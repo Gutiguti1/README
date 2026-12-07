@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample atlas · Alexander Gutierrez</title>
+  <meta name="description" content="An interactive world map with sample life-moment pins. Filter by kind, or focus a pin. The moments are examples, not a biography.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/README/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/README/">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="/README/"><span class="idx">01</span> Overview</a>
+      <a href="/README/resume.html"><span class="idx">02</span> Resume</a>
+      <a href="/README/books.html"><span class="idx">03</span> Books</a>
+      <a href="/README/photography.html"><span class="idx">04</span> Photography</a>
+      <a href="/README/portfolio/" aria-current="true"><span class="idx">05</span> Portfolio</a>
+    </nav>
+  </header>
+  <main id="content" class="atlas" tabindex="-1">
+    <p class="kicker">05 — Portfolio</p>
+    <h1>Sample atlas</h1>
+    <p class="lede">Eight pins on a simplified world map. Every moment is a sample, including the city and the sentence.</p>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="/README/portfolio/">Both pieces</a>
+      <a href="/README/portfolio/map.html" aria-current="page">Sample atlas</a>
+      <a href="/README/portfolio/walk.html">Ridge walk</a>
+    </nav>
+    <p class="banner">These are not moments from Alexander's life. Filter them, or choose one and the map moves toward it. Then replace the set with places that are yours.</p>
+    <p id="filter-label" class="kicker">Filter sample moments</p>
+    <div class="choices" role="radiogroup" aria-labelledby="filter-label">
+      <label class="choice"><input type="radio" name="kind" id="kind-all" checked> All</label>
+      <label class="choice"><input type="radio" name="kind" id="kind-travel"> Travel</label>
+      <label class="choice"><input type="radio" name="kind" id="kind-outdoors"> Outdoors</label>
+      <label class="choice"><input type="radio" name="kind" id="kind-making"> Making</label>
+    </div>
+    <ul class="legend">
+      <li><span class="swatch travel" aria-hidden="true"></span> Travel</li>
+      <li><span class="swatch outdoors" aria-hidden="true"></span> Outdoors</li>
+      <li><span class="swatch making" aria-hidden="true"></span> Making</li>
+    </ul>
+    <p id="map-hint" class="hint">Choose a filter, then a sample moment in the list. The same moments sit on the map. With the map focused, the arrow keys move between the moments still in view.</p>
+
+    <div class="map-layout">
+      <div class="map-scroll">
+        <div class="map-stage" id="map-stage" tabindex="0" aria-label="Sample world map" aria-describedby="map-hint">
+          <div class="map-world" id="map-world">
+            <img src="/README/assets/world.svg" alt="" width="960" height="480">
+            <div class="pins" id="pins"></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-side">
+        <div class="detail" id="detail">
+          <p id="detail-kicker" class="kicker">How to look</p>
+          <h2 id="detail-title">The whole map</h2>
+          <p id="detail-meta"></p>
+          <p id="detail-copy">Pick a sample moment from the map or the list. The map will move toward it. Nothing pinned here is a claim about Alexander's life.</p>
+          <button type="button" class="button secondary" id="clear-focus" hidden>Show the whole map</button>
+        </div>
+      </div>
+    </div>
+    <p id="moment-count" class="count" aria-live="polite">All 8 sample moments</p>
+    <ul id="moments" class="moments">
+          <li class="kind-travel" data-lat="38.72" data-lon="-9.14">
+            <label class="moment">
+              <input type="radio" name="moment" value="lisbon">
+              <span class="mark sample">Sample</span>
+              <span class="what">A week of walking with no plan</span>
+              <span class="where">Lisbon, Portugal</span>
+              <span class="kind-name">Travel</span>
+            </label>
+          </li>
+          <li class="kind-travel" data-lat="19.43" data-lon="-99.13">
+            <label class="moment">
+              <input type="radio" name="moment" value="mexico-city">
+              <span class="mark sample">Sample</span>
+              <span class="what">Learning a city by its markets</span>
+              <span class="where">Mexico City, Mexico</span>
+              <span class="kind-name">Travel</span>
+            </label>
+          </li>
+          <li class="kind-travel" data-lat="5.60" data-lon="-0.19">
+            <label class="moment">
+              <input type="radio" name="moment" value="accra">
+              <span class="mark sample">Sample</span>
+              <span class="what">Evening light on a long street</span>
+              <span class="where">Accra, Ghana</span>
+              <span class="kind-name">Travel</span>
+            </label>
+          </li>
+          <li class="kind-outdoors" data-lat="64.15" data-lon="-21.94">
+            <label class="moment">
+              <input type="radio" name="moment" value="reykjavik">
+              <span class="mark sample">Sample</span>
+              <span class="what">Weather that changes the photograph</span>
+              <span class="where">Reykjavík, Iceland</span>
+              <span class="kind-name">Outdoors</span>
+            </label>
+          </li>
+          <li class="kind-outdoors" data-lat="35.01" data-lon="135.77">
+            <label class="moment">
+              <input type="radio" name="moment" value="kyoto">
+              <span class="mark sample">Sample</span>
+              <span class="what">A garden, visited twice in one day</span>
+              <span class="where">Kyoto, Japan</span>
+              <span class="kind-name">Outdoors</span>
+            </label>
+          </li>
+          <li class="kind-outdoors" data-lat="-13.53" data-lon="-71.97">
+            <label class="moment">
+              <input type="radio" name="moment" value="cusco">
+              <span class="mark sample">Sample</span>
+              <span class="what">Thin air above a valley</span>
+              <span class="where">Cusco, Peru</span>
+              <span class="kind-name">Outdoors</span>
+            </label>
+          </li>
+          <li class="kind-making" data-lat="41.88" data-lon="-87.63">
+            <label class="moment">
+              <input type="radio" name="moment" value="chicago">
+              <span class="mark sample">Sample</span>
+              <span class="what">The day a small project shipped</span>
+              <span class="where">Chicago, United States</span>
+              <span class="kind-name">Making</span>
+            </label>
+          </li>
+          <li class="kind-making" data-lat="-37.81" data-lon="144.96">
+            <label class="moment">
+              <input type="radio" name="moment" value="melbourne">
+              <span class="mark sample">Sample</span>
+              <span class="what">A sketch that turned into a tool</span>
+              <span class="where">Melbourne, Australia</span>
+              <span class="kind-name">Making</span>
+            </label>
+          </li>
+        </ul>
+        <p class="hint">The order is not a chronology. Pins and the focus need the small script on this page. The list and the filter still read without it.</p>
+        <p class="credit">Coastlines are simplified from Natural Earth, which is in the public domain. Antarctica is drawn as a plain band so the pole does not streak across the ocean.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Alexander Gutierrez. Placeholder sections are labeled. Sample books, sample moments, and the ridge walk are examples, not a personal record.</p>
+    <nav aria-label="Footer">
+      <a href="/README/">Overview</a>
+      <a href="/README/resume.html">Resume</a>
+      <a href="/README/books.html">Books</a>
+      <a href="/README/photography.html">Photography</a>
+      <a href="/README/portfolio/">Portfolio</a>
+    </nav>
+  </footer>
+  <script src="/README/assets/map.js" defer></script>
+</body>
+</html>
