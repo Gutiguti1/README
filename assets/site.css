@@ -1209,6 +1209,7 @@ dialog form { margin: 0 0 0.6rem; }
 .books-card .intro-copy p.is-regular {
   font-family: var(--sans);
   font-weight: 400;
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
 }
 
 .books-covers {
