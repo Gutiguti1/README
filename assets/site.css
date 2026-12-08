@@ -1161,6 +1161,147 @@ dialog form { margin: 0 0 0.6rem; }
 
 .resume-download { margin: 0 0 1.3rem; }
 
+.career {
+  position: relative;
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0.7rem 0 0.4rem;
+}
+
+.career::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0.45rem;
+  transform: translateX(-50%);
+  background: #161311;
+  border-radius: 999px;
+}
+
+.career-stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.4rem minmax(0, 1fr);
+  align-items: center;
+  margin: 0.85rem 0;
+}
+
+.career-year {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  justify-self: center;
+  background: #161311;
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  min-width: 3.15rem;
+  padding: 0.34rem 0.15rem;
+  text-align: center;
+}
+
+.career-node {
+  display: block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin: 0.12rem auto;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.career-track {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.career-stop:nth-child(odd) .career-track {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: flex-end;
+}
+
+.career-stop:nth-child(odd) .career-card { order: -1; }
+
+.career-stop:nth-child(even) .career-track {
+  grid-column: 3;
+  grid-row: 1;
+  justify-content: flex-start;
+}
+
+.career-bar {
+  flex: none;
+  width: max(2.75rem, calc(var(--months) * 0.24rem));
+  height: 0.7rem;
+  background: var(--pine);
+}
+
+.career-stop.is-school .career-bar { background: #6b4e2e; }
+
+.career-stop.is-undated .career-bar { width: 2.75rem; }
+
+.career-card {
+  flex: 0 1 22rem;
+  min-width: 0;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.8rem 0.75rem;
+}
+
+.career-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.career-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+}
+
+.career-logo {
+  height: 1.45rem;
+  width: auto;
+  flex: none;
+}
+
+.career-logo.is-mark { height: 2.75rem; }
+
+.career-when {
+  margin: 0.28rem 0 0;
+  font-weight: 600;
+}
+
+.career-card ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+
+.career-card li { margin: 0.2rem 0; }
+
+@media (max-width: 760px) {
+  .career::before { left: 1.55rem; transform: none; }
+  .career-stop { grid-template-columns: 3.2rem minmax(0, 1fr); }
+  .career-year { grid-column: 1; }
+  .career-stop:nth-child(odd) .career-track,
+  .career-stop:nth-child(even) .career-track {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .career-stop:nth-child(odd) .career-card { order: 0; }
+  .career-bar {
+    order: -1;
+    width: max(1.5rem, calc(var(--months) * 0.12rem));
+  }
+  .career-stop.is-undated .career-bar { width: 1.5rem; }
+  .career-card { flex-basis: auto; }
+}
+
 main p a {
   color: var(--pine);
   font-weight: 600;
@@ -1232,7 +1373,7 @@ main p a {
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
-  .spine, .scene, .map-world, .frame, .intro-photo img { print-color-adjust: exact; }
+  .spine, .scene, .map-world, .frame, .intro-photo img, .career::before, .career-year, .career-bar { print-color-adjust: exact; }
   .intro-card { border-color: black; }
   .intro-photo img { position: static; height: auto; }
 }
