@@ -1124,15 +1124,44 @@ main p a {
   font-weight: 600;
 }
 
-.portrait {
-  margin: 0.2rem 0 0.4rem;
-  max-width: 16.5rem;
+.intro-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+  min-height: 32rem;
 }
 
-.portrait img {
-  display: block;
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.2rem 1.9rem 2rem;
+}
+
+.intro-card h1 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.intro-copy p:last-child { margin-bottom: 0; }
+
+.intro-photo { position: relative; min-height: 22rem; }
+
+.intro-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+@media (max-width: 800px) {
+  .intro-card { grid-template-columns: 1fr; min-height: 0; }
+  .intro-copy { padding: 1.45rem 1.15rem 1.25rem; }
+  .intro-photo { min-height: 0; }
+  .intro-photo img { position: static; height: 24rem; }
 }
 
 .cert-list { margin: 0.2rem 0 0; padding-left: 1.15rem; }
@@ -1145,5 +1174,7 @@ main p a {
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
-  .spine, .scene, .map-world, .frame { print-color-adjust: exact; }
+  .spine, .scene, .map-world, .frame, .intro-photo img { print-color-adjust: exact; }
+  .intro-card { border-color: black; }
+  .intro-photo img { position: static; height: auto; }
 }
