@@ -1241,14 +1241,12 @@ dialog form { margin: 0 0 0.6rem; }
   padding-bottom: 0.85rem;
 }
 
-.h-scale { width: 117rem; }
+.h-scale { width: 320rem; }
 
 .h-lane {
   position: relative;
-  height: 22rem;
+  height: 10.75rem;
 }
-
-.h-work .h-label { top: 11.2rem; }
 
 .h-spine {
   display: flex;
@@ -1320,24 +1318,25 @@ dialog form { margin: 0 0 0.6rem; }
 .h-entry.is-label-start .h-logos { justify-content: flex-end; }
 
 .h-logo {
-  height: 2.35rem;
+  height: 1.7rem;
   width: auto;
   flex: none;
 }
 
-.h-logo.is-mark { height: 3.5rem; }
+.h-logo.is-mark { height: 2.45rem; }
 
 .h-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 0.84rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .h-where,
-.h-when { margin: 0; }
+.h-when { margin: 0; white-space: nowrap; }
 
 .h-where { color: var(--ink-soft); font-size: 0.92rem; }
 
