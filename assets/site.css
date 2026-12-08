@@ -1241,11 +1241,11 @@ dialog form { margin: 0 0 0.6rem; }
   padding-bottom: 0.85rem;
 }
 
-.h-scale { width: 320rem; }
+.h-scale { width: 174rem; }
 
 .h-lane {
   position: relative;
-  height: 10.75rem;
+  height: 12rem;
 }
 
 .h-spine {
@@ -1332,7 +1332,6 @@ dialog form { margin: 0 0 0.6rem; }
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  white-space: nowrap;
 }
 
 .h-where,
@@ -1341,15 +1340,6 @@ dialog form { margin: 0 0 0.6rem; }
 .h-where { color: var(--ink-soft); font-size: 0.92rem; }
 
 .h-when { font-weight: 600; font-size: 0.92rem; }
-
-.h-undated {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-  margin: 0.85rem 0 0.2rem;
-  max-width: 18rem;
-}
 
 main p a {
   color: var(--pine);
