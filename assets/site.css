@@ -1119,6 +1119,11 @@ dialog form { margin: 0 0 0.6rem; }
 
 .resume-download { margin: 0 0 1.3rem; }
 
+main p a {
+  color: var(--pine);
+  font-weight: 600;
+}
+
 .portrait {
   margin: 0.2rem 0 0.4rem;
   max-width: 16.5rem;
