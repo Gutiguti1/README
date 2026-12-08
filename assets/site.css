@@ -1054,27 +1054,23 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .h-timeline {
-  overflow: visible;
+  overflow: clip;
   margin: 0.2rem 0 0.8rem;
 }
 
 .h-scale {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.16rem;
   width: 100%;
+  max-width: 100%;
 }
 
 .h-lane { position: relative; }
 
-.h-edu-lane { height: 10.4rem; }
+.h-edu-lane { height: 8.6rem; }
 
-.h-work-lane { height: 12rem; }
-
-@media (max-width: 1079px) {
-  .h-timeline { overflow-x: auto; overflow-y: clip; }
-  .h-scale { min-width: 65.1rem; }
-}
+.h-work-lane { height: 10.2rem; }
 
 .h-spine {
   display: flex;
@@ -1082,7 +1078,7 @@ dialog form { margin: 0 0 0.6rem; }
   margin: 0;
   padding: 0 calc(100% / 27) 0 0;
   list-style: none;
-  height: 2.7rem;
+  height: 2.15rem;
   background: #111;
   color: #f4efe6;
   border-radius: 2px;
@@ -1092,7 +1088,7 @@ dialog form { margin: 0 0 0.6rem; }
   flex: 1 1 0;
   text-align: center;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
 }
 
 .h-entry {
@@ -1105,9 +1101,9 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-bar {
   position: absolute;
-  left: 3px;
-  right: 3px;
-  height: 1.7rem;
+  left: 2px;
+  right: 2px;
+  height: 1.15rem;
   background: #4e8fd4;
 }
 
@@ -1123,14 +1119,15 @@ dialog form { margin: 0 0 0.6rem; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.18rem;
-  width: var(--label, 11rem);
+  gap: 0.08rem;
+  width: var(--label, 9rem);
+  max-width: 16rem;
   box-sizing: border-box;
 }
 
-.h-edu .h-label { bottom: 1.95rem; }
+.h-edu .h-label { bottom: 1.28rem; }
 
-.h-work .h-label { top: 1.95rem; }
+.h-work .h-label { top: 1.28rem; }
 
 .h-entry.is-label-start .h-label {
   left: auto;
@@ -1157,16 +1154,16 @@ dialog form { margin: 0 0 0.6rem; }
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 1.7rem;
+  max-height: 1.25rem;
   object-fit: contain;
 }
 
-.h-logo.is-mark { max-height: 2.35rem; }
+.h-logo.is-mark { max-height: 1.7rem; }
 
 .h-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 0.84rem;
+  font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -1175,9 +1172,9 @@ dialog form { margin: 0 0 0.6rem; }
 .h-where,
 .h-when { margin: 0; max-width: 100%; }
 
-.h-where { color: var(--ink-soft); font-size: 0.92rem; }
+.h-where { color: var(--ink-soft); font-size: 0.74rem; }
 
-.h-when { font-weight: 600; font-size: 0.92rem; }
+.h-when { font-weight: 600; font-size: 0.74rem; }
 
 main p a {
   color: var(--pine);
