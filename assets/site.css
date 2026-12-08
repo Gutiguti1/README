@@ -518,157 +518,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .spine:has(input:checked) { margin-bottom: 0.8rem; }
 
-.book-stage {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 1.35rem;
-}
-
-.book-card {
-  display: none;
-  max-width: 68ch;
-  padding: 0.75rem 0.85rem;
-  border-left: 3px solid transparent;
-}
-
-.book-card h2 { margin: 0.35rem 0 0.1rem; font-size: 1.5rem; }
-
-.by { margin: 0; font-weight: 600; }
-
-.shelf-wrap:has(#book-1:checked) + .book-stage [data-book="book-1"],
-.shelf-wrap:has(#book-2:checked) + .book-stage [data-book="book-2"],
-.shelf-wrap:has(#book-3:checked) + .book-stage [data-book="book-3"],
-.shelf-wrap:has(#book-4:checked) + .book-stage [data-book="book-4"],
-.shelf-wrap:has(#book-5:checked) + .book-stage [data-book="book-5"],
-.shelf-wrap:has(#book-6:checked) + .book-stage [data-book="book-6"],
-.shelf-wrap:has(#book-7:checked) + .book-stage [data-book="book-7"],
-.shelf-wrap:has(#book-8:checked) + .book-stage [data-book="book-8"],
-.shelf-wrap:has(#book-9:checked) + .book-stage [data-book="book-9"],
-.shelf-wrap:has(#book-10:checked) + .book-stage [data-book="book-10"],
-.shelf-wrap:has(#book-11:checked) + .book-stage [data-book="book-11"],
-.shelf-wrap:has(#book-12:checked) + .book-stage [data-book="book-12"],
-.shelf-wrap:has(#book-13:checked) + .book-stage [data-book="book-13"],
-.shelf-wrap:has(#book-14:checked) + .book-stage [data-book="book-14"],
-.shelf-wrap:has(#book-15:checked) + .book-stage [data-book="book-15"],
-.shelf-wrap:has(#book-16:checked) + .book-stage [data-book="book-16"],
-.shelf-wrap:has(#book-17:checked) + .book-stage [data-book="book-17"],
-.shelf-wrap:has(#book-18:checked) + .book-stage [data-book="book-18"],
-.shelf-wrap:has(#book-19:checked) + .book-stage [data-book="book-19"],
-.shelf-wrap:has(#book-20:checked) + .book-stage [data-book="book-20"],
-.shelf-wrap:has(#book-21:checked) + .book-stage [data-book="book-21"],
-.shelf-wrap:has(#book-22:checked) + .book-stage [data-book="book-22"],
-.shelf-wrap:has(#book-23:checked) + .book-stage [data-book="book-23"],
-.shelf-wrap:has(#book-24:checked) + .book-stage [data-book="book-24"],
-.shelf-wrap:has(#book-25:checked) + .book-stage [data-book="book-25"],
-.shelf-wrap:has(#book-26:checked) + .book-stage [data-book="book-26"],
-.shelf-wrap:has(#book-27:checked) + .book-stage [data-book="book-27"],
-.shelf-wrap:has(#book-28:checked) + .book-stage [data-book="book-28"],
-.shelf-wrap:has(#book-29:checked) + .book-stage [data-book="book-29"],
-.shelf-wrap:has(#book-30:checked) + .book-stage [data-book="book-30"],
-.shelf-wrap:has(#book-31:checked) + .book-stage [data-book="book-31"],
-.shelf-wrap:has(#book-32:checked) + .book-stage [data-book="book-32"],
-.shelf-wrap:has(#book-33:checked) + .book-stage [data-book="book-33"],
-.shelf-wrap:has(#book-34:checked) + .book-stage [data-book="book-34"],
-.shelf-wrap:has(#book-35:checked) + .book-stage [data-book="book-35"],
-.shelf-wrap:has(#book-36:checked) + .book-stage [data-book="book-36"],
-.shelf-wrap:has(#book-37:checked) + .book-stage [data-book="book-37"],
-.shelf-wrap:has(#book-38:checked) + .book-stage [data-book="book-38"],
-.shelf-wrap:has(#book-39:checked) + .book-stage [data-book="book-39"],
-.shelf-wrap:has(#book-40:checked) + .book-stage [data-book="book-40"],
-.shelf-wrap:has(#book-41:checked) + .book-stage [data-book="book-41"],
-.shelf-wrap:has(#book-42:checked) + .book-stage [data-book="book-42"],
-.shelf-wrap:has(#book-43:checked) + .book-stage [data-book="book-43"],
-.shelf-wrap:has(#book-44:checked) + .book-stage [data-book="book-44"],
-.shelf-wrap:has(#book-45:checked) + .book-stage [data-book="book-45"],
-.shelf-wrap:has(#book-46:checked) + .book-stage [data-book="book-46"],
-.shelf-wrap:has(#book-47:checked) + .book-stage [data-book="book-47"],
-.shelf-wrap:has(#book-48:checked) + .book-stage [data-book="book-48"],
-.shelf-wrap:has(#book-49:checked) + .book-stage [data-book="book-49"],
-.shelf-wrap:has(#book-50:checked) + .book-stage [data-book="book-50"],
-.shelf-wrap:has(#book-51:checked) + .book-stage [data-book="book-51"],
-.shelf-wrap:has(#book-52:checked) + .book-stage [data-book="book-52"],
-.shelf-wrap:has(#book-53:checked) + .book-stage [data-book="book-53"],
-.shelf-wrap:has(#book-54:checked) + .book-stage [data-book="book-54"],
-.shelf-wrap:has(#book-55:checked) + .book-stage [data-book="book-55"],
-.shelf-wrap:has(#book-56:checked) + .book-stage [data-book="book-56"],
-.shelf-wrap:has(#book-57:checked) + .book-stage [data-book="book-57"],
-.shelf-wrap:has(#book-58:checked) + .book-stage [data-book="book-58"],
-.shelf-wrap:has(#book-59:checked) + .book-stage [data-book="book-59"],
-.shelf-wrap:has(#book-60:checked) + .book-stage [data-book="book-60"],
-.shelf-wrap:has(#book-61:checked) + .book-stage [data-book="book-61"],
-.shelf-wrap:has(#book-62:checked) + .book-stage [data-book="book-62"],
-.shelf-wrap:has(#book-63:checked) + .book-stage [data-book="book-63"],
-.shelf-wrap:has(#book-64:checked) + .book-stage [data-book="book-64"],
-.shelf-wrap:has(#book-65:checked) + .book-stage [data-book="book-65"],
-.shelf-wrap:has(#book-66:checked) + .book-stage [data-book="book-66"],
-.shelf-wrap:has(#book-67:checked) + .book-stage [data-book="book-67"],
-.shelf-wrap:has(#book-68:checked) + .book-stage [data-book="book-68"],
-.shelf-wrap:has(#book-69:checked) + .book-stage [data-book="book-69"],
-.shelf-wrap:has(#book-70:checked) + .book-stage [data-book="book-70"],
-.shelf-wrap:has(#book-71:checked) + .book-stage [data-book="book-71"],
-.shelf-wrap:has(#book-72:checked) + .book-stage [data-book="book-72"],
-.shelf-wrap:has(#book-73:checked) + .book-stage [data-book="book-73"],
-.shelf-wrap:has(#book-74:checked) + .book-stage [data-book="book-74"],
-.shelf-wrap:has(#book-75:checked) + .book-stage [data-book="book-75"],
-.shelf-wrap:has(#book-76:checked) + .book-stage [data-book="book-76"],
-.shelf-wrap:has(#book-77:checked) + .book-stage [data-book="book-77"],
-.shelf-wrap:has(#book-78:checked) + .book-stage [data-book="book-78"],
-.shelf-wrap:has(#book-79:checked) + .book-stage [data-book="book-79"],
-.shelf-wrap:has(#book-80:checked) + .book-stage [data-book="book-80"],
-.shelf-wrap:has(#book-81:checked) + .book-stage [data-book="book-81"],
-.shelf-wrap:has(#book-82:checked) + .book-stage [data-book="book-82"],
-.shelf-wrap:has(#book-83:checked) + .book-stage [data-book="book-83"],
-.shelf-wrap:has(#book-84:checked) + .book-stage [data-book="book-84"],
-.shelf-wrap:has(#book-85:checked) + .book-stage [data-book="book-85"],
-.shelf-wrap:has(#book-86:checked) + .book-stage [data-book="book-86"],
-.shelf-wrap:has(#book-87:checked) + .book-stage [data-book="book-87"],
-.shelf-wrap:has(#book-88:checked) + .book-stage [data-book="book-88"],
-.shelf-wrap:has(#book-89:checked) + .book-stage [data-book="book-89"],
-.shelf-wrap:has(#book-90:checked) + .book-stage [data-book="book-90"],
-.shelf-wrap:has(#book-91:checked) + .book-stage [data-book="book-91"],
-.shelf-wrap:has(#book-92:checked) + .book-stage [data-book="book-92"],
-.shelf-wrap:has(#book-93:checked) + .book-stage [data-book="book-93"],
-.shelf-wrap:has(#book-94:checked) + .book-stage [data-book="book-94"],
-.shelf-wrap:has(#book-95:checked) + .book-stage [data-book="book-95"],
-.shelf-wrap:has(#book-96:checked) + .book-stage [data-book="book-96"],
-.shelf-wrap:has(#book-97:checked) + .book-stage [data-book="book-97"],
-.shelf-wrap:has(#book-98:checked) + .book-stage [data-book="book-98"],
-.shelf-wrap:has(#book-99:checked) + .book-stage [data-book="book-99"],
-.shelf-wrap:has(#book-100:checked) + .book-stage [data-book="book-100"],
-.shelf-wrap:has(#book-101:checked) + .book-stage [data-book="book-101"],
-.shelf-wrap:has(#book-102:checked) + .book-stage [data-book="book-102"],
-.shelf-wrap:has(#book-103:checked) + .book-stage [data-book="book-103"],
-.shelf-wrap:has(#book-104:checked) + .book-stage [data-book="book-104"],
-.shelf-wrap:has(#book-105:checked) + .book-stage [data-book="book-105"],
-.shelf-wrap:has(#book-106:checked) + .book-stage [data-book="book-106"],
-.shelf-wrap:has(#book-107:checked) + .book-stage [data-book="book-107"],
-.shelf-wrap:has(#book-108:checked) + .book-stage [data-book="book-108"],
-.shelf-wrap:has(#book-109:checked) + .book-stage [data-book="book-109"],
-.shelf-wrap:has(#book-110:checked) + .book-stage [data-book="book-110"],
-.shelf-wrap:has(#book-111:checked) + .book-stage [data-book="book-111"],
-.shelf-wrap:has(#book-112:checked) + .book-stage [data-book="book-112"],
-.shelf-wrap:has(#book-113:checked) + .book-stage [data-book="book-113"],
-.shelf-wrap:has(#book-114:checked) + .book-stage [data-book="book-114"],
-.shelf-wrap:has(#book-115:checked) + .book-stage [data-book="book-115"],
-.shelf-wrap:has(#book-116:checked) + .book-stage [data-book="book-116"],
-.shelf-wrap:has(#book-117:checked) + .book-stage [data-book="book-117"],
-.shelf-wrap:has(#book-118:checked) + .book-stage [data-book="book-118"],
-.shelf-wrap:has(#book-119:checked) + .book-stage [data-book="book-119"],
-.shelf-wrap:has(#book-120:checked) + .book-stage [data-book="book-120"],
-.shelf-wrap:has(#book-121:checked) + .book-stage [data-book="book-121"],
-.shelf-wrap:has(#book-121-2:checked) + .book-stage [data-book="book-121-2"],
-.shelf-wrap:has(#book-122:checked) + .book-stage [data-book="book-122"],
-.shelf-wrap:has(#book-123:checked) + .book-stage [data-book="book-123"],
-.shelf-wrap:has(#book-123-2:checked) + .book-stage [data-book="book-123-2"],
-.shelf-wrap:has(#book-124:checked) + .book-stage [data-book="book-124"],
-.shelf-wrap:has(#book-125:checked) + .book-stage [data-book="book-125"],
-.shelf-wrap:has(#book-126:checked) + .book-stage [data-book="book-126"] {
-  display: block;
-  border-left-color: var(--clay);
-  background: var(--paper-2);
-}
-
-
 .spine.is-favorite {
   box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.14), inset 5px 0 0 rgba(255, 255, 255, 0.1), inset 0 -7px 0 var(--clay);
 }
@@ -690,16 +539,13 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   cursor: pointer;
 }
 
-.cover-card img,
-.picked-cover {
+.cover-card img {
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   background: #efe6d6;
   box-shadow: 0 12px 28px rgba(40, 28, 16, 0.12);
 }
-
-.picked-cover { width: 8.5rem; margin-top: 0.75rem; }
 
 .cover-title {
   font-family: var(--serif);
