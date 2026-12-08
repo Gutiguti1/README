@@ -1257,8 +1257,8 @@ dialog form { margin: 0 0 0.6rem; }
 .h-bar {
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 3px;
+  right: 3px;
   height: 1.7rem;
   background: #4e8fd4;
 }
@@ -1267,14 +1267,15 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-label {
   position: absolute;
-  left: 0;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 0.18rem;
   width: var(--label, 16rem);
   box-sizing: border-box;
-  padding-right: 0.7rem;
   top: 1.95rem;
 }
 
@@ -1290,6 +1291,7 @@ dialog form { margin: 0 0 0.6rem; }
 .h-logos {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   margin: 0;
 }
