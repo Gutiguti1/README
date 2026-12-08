@@ -61,7 +61,7 @@ body {
   min-height: 100vh;
   background:
     linear-gradient(90deg, var(--pine) 0 0.55rem, transparent 0.55rem),
-    var(--paper);
+    #fff;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
@@ -606,12 +606,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .ig-panel .button:hover { background: white; color: var(--pine); }
 
 .ig-panel .button[aria-disabled="true"] { opacity: 0.55; }
-
-.photo-page {
-  background:
-    linear-gradient(90deg, var(--pine) 0 0.55rem, transparent 0.55rem),
-    #fff;
-}
 
 .photo-page h1 {
   margin-bottom: 0.3rem;
