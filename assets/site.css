@@ -535,13 +535,13 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .fav-row {
   display: grid;
-  grid-template-columns: 4.8rem minmax(10rem, 16rem) minmax(0, 1fr);
-  gap: 0.85rem 1.25rem;
+  grid-template-columns: 8.75rem minmax(11rem, 16rem) minmax(0, 1fr);
+  gap: 1rem 1.4rem;
   align-items: center;
 }
 
 .fav-row img {
-  width: 4.8rem;
+  width: 8.75rem;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   background: #efe6d6;
@@ -569,7 +569,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 @media (max-width: 700px) {
-  .fav-row { grid-template-columns: 4.2rem minmax(0, 1fr); }
+  .fav-row { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .fav-quote { grid-column: 1 / -1; }
 }
 
@@ -671,8 +671,9 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
     grid-template-columns: 1.05fr 0.9fr 1.2fr 1.05fr 0.95fr 1.15fr;
     grid-template-rows: 1.15fr 0.82fr 1.18fr 0.9fr 1.15fr 0.82fr 1.15fr 0.82fr 1.18fr 0.9fr 1.15fr 0.82fr 1.18fr 0.9fr;
     gap: 0.45rem;
-    width: min(100%, 42rem);
-    height: 84rem;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 2;
     min-height: 0;
   }
 
@@ -690,12 +691,14 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   .photo-grid[data-filter="macro"],
   .photo-grid[data-filter="city"] {
     grid-template-rows: 1.15fr 0.82fr 1.18fr 0.9fr;
-    height: 24rem;
+    height: auto;
+    aspect-ratio: 42 / 24;
   }
 
   .photo-grid[data-filter="nature"] {
     grid-template-rows: 1.15fr 0.82fr 1.18fr 0.9fr 1.15fr 0.82fr;
-    height: 36rem;
+    height: auto;
+    aspect-ratio: 42 / 36;
   }
 
   .photo-grid[data-filter="macro"] .photo-card,
