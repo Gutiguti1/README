@@ -1201,8 +1201,14 @@ dialog form { margin: 0 0 0.6rem; }
   max-width: 34ch;
   font-family: var(--serif);
   font-size: clamp(1.22rem, 2.15vw, 1.62rem);
+  font-weight: 500;
   line-height: 1.32;
   letter-spacing: -0.02em;
+}
+
+.books-card .intro-copy p.is-regular {
+  font-family: var(--sans);
+  font-weight: 400;
 }
 
 .books-covers {
@@ -1237,11 +1243,12 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-scale { width: 117rem; }
 
-.h-lane { position: relative; }
+.h-lane {
+  position: relative;
+  height: 22rem;
+}
 
-.h-edu { height: 13.5rem; }
-
-.h-work { height: 13.25rem; }
+.h-work .h-label { top: 11.2rem; }
 
 .h-spine {
   display: flex;
