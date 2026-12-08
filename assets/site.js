@@ -114,4 +114,33 @@
   });
 
   dialog.addEventListener("close", clearPressed);
+
+  var filterButtons = document.querySelectorAll(".photo-filters [data-filter]");
+  var emptyNote = document.getElementById("photo-empty");
+
+  function applyFilter(name) {
+    grid.querySelectorAll(".photo-card").forEach(function (card) {
+      card.hidden = !!name && name !== "city" && card.getAttribute("data-group") !== name;
+    });
+    if (name) grid.setAttribute("data-filter", name);
+    else grid.removeAttribute("data-filter");
+    grid.hidden = name === "city";
+    if (emptyNote) emptyNote.hidden = name !== "city";
+  }
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var name = button.getAttribute("data-filter");
+      var wasActive = button.getAttribute("aria-pressed") === "true";
+      filterButtons.forEach(function (item) {
+        item.setAttribute("aria-pressed", "false");
+      });
+      if (wasActive) {
+        applyFilter("");
+        return;
+      }
+      button.setAttribute("aria-pressed", "true");
+      applyFilter(name);
+    });
+  });
 })();
