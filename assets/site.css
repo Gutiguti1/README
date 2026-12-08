@@ -642,7 +642,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .cover-row {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.85rem;
   margin: 0 0 1.6rem;
 }

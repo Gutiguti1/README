@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Books · Alexander Gutierrez</title>
-  <meta name="description" content="Books Alexander Gutierrez has read since 2019, with covers for the six favorites he named.">
+  <meta name="description" content="Books Alexander Gutierrez has read since 2019, with covers for the ten favorites he named.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,11 +33,16 @@
     <p class="kicker">03 — Books</p>
     <h1>Books</h1>
     <p class="lede">What Alexander has read since 2019, in the order he listed it.</p>
-    <p class="banner">He called these a top 10 and named six. Those six have covers. The shelf is the full list, with his numbering, including 121 and 123 twice.</p>
+    <p class="banner">He called these a top 10. The covers are those ten. The shelf is the full list, with his numbering, including 121 and 123 twice.</p>
 
     <section aria-labelledby="fav-heading">
-      <h2 id="fav-heading">Six favorites</h2>
+      <h2 id="fav-heading">Ten favorites</h2>
       <div class="cover-row">
+      <label class="cover-card" for="book-8">
+        <img src="/README/assets/covers/for-whom-the-bell-tolls.jpg" alt="Cover of For Whom the Bell Tolls by Ernest Hemingway">
+        <span class="cover-title">For Whom the Bell Tolls</span>
+        <span class="cover-by">Hemingway</span>
+      </label>
       <label class="cover-card" for="book-21">
         <img src="/README/assets/covers/dispossessed.jpg" alt="Cover of The Dispossessed by Ursula K. Le Guin">
         <span class="cover-title">The Dispossessed</span>
@@ -48,10 +53,20 @@
         <span class="cover-title">Enlightenment Now</span>
         <span class="cover-by">Steven Pinker</span>
       </label>
+      <label class="cover-card" for="book-44">
+        <img src="/README/assets/covers/speed-and-scale.jpg" alt="Cover of Speed and Scale by John Doerr">
+        <span class="cover-title">Speed and Scale</span>
+        <span class="cover-by">John Doerr</span>
+      </label>
       <label class="cover-card" for="book-47">
         <img src="/README/assets/covers/childhoods-end.jpg" alt="Cover of Childhood's End by Arthur C. Clarke">
         <span class="cover-title">Childhood's End</span>
         <span class="cover-by">Arthur C. Clarke</span>
+      </label>
+      <label class="cover-card" for="book-63">
+        <img src="/README/assets/covers/ice.jpg" alt="Cover of Ice by Anna Kavan">
+        <span class="cover-title">Ice</span>
+        <span class="cover-by">Anna Kavan</span>
       </label>
       <label class="cover-card" for="book-75">
         <img src="/README/assets/covers/one-hundred-years.jpg" alt="Cover of One Hundred Years of Solitude by Gabriel García Márquez">
@@ -62,6 +77,11 @@
         <img src="/README/assets/covers/narcissus-goldmund.jpg" alt="Cover of Narcissus and Goldmund by Hermann Hesse">
         <span class="cover-title">Narcissus and Goldmund</span>
         <span class="cover-by">Herman Hesse</span>
+      </label>
+      <label class="cover-card" for="book-121">
+        <img src="/README/assets/covers/seeing-is-forgetting.jpg" alt="Cover of Seeing Is Forgetting the Name of the Thing One Sees by Lawrence Weschler">
+        <span class="cover-title">Seeing is Forgetting (on Robert Irwin)</span>
+        <span class="cover-by">Lawrence Weschler</span>
       </label>
       <label class="cover-card" for="book-123-2">
         <img src="/README/assets/covers/life-on-our-planet.jpg" alt="Cover of A Life on Our Planet by David Attenborough">
@@ -125,10 +145,10 @@
           </label>
         </li>
         <li>
-          <label class="spine" style="--h: 14.2rem; --c: #24382f">
+          <label class="spine is-favorite" style="--h: 14.2rem; --c: #24382f">
             <input type="radio" name="book" id="book-8">
             <span class="sr-only">8. Hemingway.</span>
-            <span class="spine-title">For whom the bells toll</span>
+            <span class="spine-title">For Whom the Bell Tolls</span>
           </label>
         </li>
         <li>
@@ -377,7 +397,7 @@
           </label>
         </li>
         <li>
-          <label class="spine" style="--h: 12.5rem; --c: #24382f">
+          <label class="spine is-favorite" style="--h: 12.5rem; --c: #24382f">
             <input type="radio" name="book" id="book-44">
             <span class="sr-only">44. John Doerr.</span>
             <span class="spine-title">Speed and Scale</span>
@@ -510,7 +530,7 @@
           </label>
         </li>
         <li>
-          <label class="spine" style="--h: 12.5rem; --c: #1e4d6b">
+          <label class="spine is-favorite" style="--h: 12.5rem; --c: #1e4d6b">
             <input type="radio" name="book" id="book-63">
             <span class="sr-only">63. Anna Kavan.</span>
             <span class="spine-title">Ice</span>
@@ -916,7 +936,7 @@
           </label>
         </li>
         <li>
-          <label class="spine" style="--h: 18.1rem; --c: #1d3c32">
+          <label class="spine is-favorite" style="--h: 18.1rem; --c: #1d3c32">
             <input type="radio" name="book" id="book-121">
             <span class="sr-only">121. Lawrence Weschler.</span>
             <span class="spine-title is-long">Seeing is Forgetting (on Robert Irwin)</span>
@@ -1011,8 +1031,9 @@
       </article>
       <article class="book-card" data-book="book-8">
         <p class="kicker">8</p>
-        <h2>For whom the bells toll</h2>
+        <h2>For Whom the Bell Tolls</h2>
         <p class="by">Hemingway</p>
+        <img class="picked-cover" src="/README/assets/covers/for-whom-the-bell-tolls.jpg" alt="Cover of For Whom the Bell Tolls by Ernest Hemingway">
       </article>
       <article class="book-card" data-book="book-9">
         <p class="kicker">9</p>
@@ -1195,6 +1216,7 @@
         <p class="kicker">44</p>
         <h2>Speed and Scale</h2>
         <p class="by">John Doerr</p>
+        <img class="picked-cover" src="/README/assets/covers/speed-and-scale.jpg" alt="Cover of Speed and Scale by John Doerr">
       </article>
       <article class="book-card" data-book="book-45">
         <p class="kicker">45</p>
@@ -1291,6 +1313,7 @@
         <p class="kicker">63</p>
         <h2>Ice</h2>
         <p class="by">Anna Kavan</p>
+        <img class="picked-cover" src="/README/assets/covers/ice.jpg" alt="Cover of Ice by Anna Kavan">
       </article>
       <article class="book-card" data-book="book-64">
         <p class="kicker">64</p>
@@ -1583,6 +1606,7 @@
         <p class="kicker">121</p>
         <h2>Seeing is Forgetting (on Robert Irwin)</h2>
         <p class="by">Lawrence Weschler</p>
+        <img class="picked-cover" src="/README/assets/covers/seeing-is-forgetting.jpg" alt="Cover of Seeing Is Forgetting the Name of the Thing One Sees by Lawrence Weschler">
       </article>
       <article class="book-card" data-book="book-121-2">
         <p class="kicker">121</p>
