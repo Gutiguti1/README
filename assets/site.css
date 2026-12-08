@@ -405,24 +405,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .slot li { margin: 0.25rem 0; }
 
-.skill-group { margin: 0 0 1rem; }
-
-.skill-group h3 {
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
-
-.chip {
-  padding: 0.35rem 0.7rem;
-  border: 1px dashed #b7aa9a;
-  border-radius: 999px;
-  color: var(--ink-soft);
-}
-
 .shelf-wrap {
   margin-top: 0.4rem;
   border-bottom: 14px solid #6b4e2e;
@@ -1393,10 +1375,6 @@ main p a {
   .resume-card .intro-copy { align-items: flex-start; }
   .books-card .intro-copy { align-items: flex-start; }
 }
-
-.cert-list { margin: 0.2rem 0 0; padding-left: 1.15rem; }
-
-.cert-list li { margin: 0.3rem 0; }
 
 @media print {
   body { background: white; padding: 0; }
