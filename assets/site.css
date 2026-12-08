@@ -761,33 +761,75 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .ig-panel .button[aria-disabled="true"] { opacity: 0.55; }
 
-.frames {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.1rem;
+.filmstrip {
+  overflow-x: auto;
+  padding: 0.7rem 0.15rem;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  scrollbar-width: none;
 }
 
-.frame {
+.filmstrip::-webkit-scrollbar { display: none; }
+
+.filmstrip.is-dragging { cursor: grabbing; }
+
+.filmstrip-track {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: max-content;
+}
+
+.film-frame {
+  flex: 0 0 auto;
+  width: 9.5rem;
+  height: 13rem;
   margin: 0;
-  padding: 0.65rem 0.65rem 0.85rem;
-  background: white;
-  box-shadow: 0 16px 36px rgba(40, 28, 16, 0.08);
+  padding: 0;
+  border: 0;
+  background: #1c1915;
+  cursor: pointer;
+  overflow: hidden;
 }
 
-.frame svg,
-.frame img { display: block; width: 100%; height: auto; }
-
-.frame figcaption {
-  display: grid;
-  gap: 0.2rem;
-  margin-top: 0.6rem;
+.film-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
 
-.frame figcaption strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+.film-frame[aria-pressed="true"] {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+}
 
-.frame figcaption span:last-child { color: var(--ink-soft); font-size: 0.95rem; }
+.photo-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--clay);
+  background: var(--paper-2);
+}
 
-.frame .button { margin-top: 0.65rem; }
+.photo-panel[hidden] { display: none; }
+
+.photo-panel h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.45rem;
+}
+
+.photo-panel p { margin: 0; max-width: 62ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .filmstrip:not(.is-dragging) .film-frame { transition: transform 0.18s ease; }
+  .filmstrip:not(.is-dragging) .film-frame:hover { transform: scale(1.06); }
+}
 
 dialog {
   width: min(960px, calc(100% - 1.5rem));
@@ -1146,15 +1188,18 @@ main p a {
 
 .intro-photo {
   position: relative;
-  flex: 0 0 12.5rem;
-  width: 12.5rem;
+  flex: 0 0 11.4rem;
+  width: 11.4rem;
 }
 
 .intro-photo img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.15rem;
+  width: calc(100% - 0.75rem);
+  height: calc(100% - 1.2rem);
   object-fit: cover;
   object-position: center 42%;
 }
@@ -1166,6 +1211,14 @@ main p a {
     flex: none;
     width: auto;
     height: 16rem;
+  }
+  .intro-photo img {
+    top: 0;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.6rem;
+    width: calc(100% - 1.2rem);
+    height: calc(100% - 0.6rem);
   }
 }
 

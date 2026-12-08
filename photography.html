@@ -33,58 +33,27 @@
     <h1>Nature photography</h1>
     <p class="lede">Photographs by Alexander Gutierrez.</p>
 
-    <div class="frames">
-      <figure class="frame">
-        <img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="A heron standing in shallow water.">
-        <figcaption><strong>Heron</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Heron</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/02-night-heron.jpg" width="1400" height="1031" alt="A night heron perched on a rock at the water's edge." loading="lazy">
-        <figcaption><strong>Night heron</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Night heron</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/03-iguana.jpg" width="1400" height="933" alt="An iguana resting on a rock." loading="lazy">
-        <figcaption><strong>Iguana</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Iguana</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/04-alligator.jpg" width="933" height="1400" alt="Alligators resting among water plants." loading="lazy">
-        <figcaption><strong>Alligator</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Alligator</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/05-lion.jpg" width="1125" height="1377" alt="A lion walking a track through dry grassland." loading="lazy">
-        <figcaption><strong>Lion</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Lion</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/06-lioness-cub.jpg" width="1123" height="1400" alt="A lioness and her cubs in tall grass." loading="lazy">
-        <figcaption><strong>Lioness and cub</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Lioness and cub</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/07-cub.jpg" width="1400" height="1016" alt="A lion cub in tall grass." loading="lazy">
-        <figcaption><strong>Cub</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Cub</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/08-balloons.jpg" width="1342" height="1400" alt="Two hot air balloons over grassland, with a lion on a path below." loading="lazy">
-        <figcaption><strong>Balloons</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Balloons</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/09-cheetah.jpg" width="978" height="1400" alt="A cheetah lying in the shade of a tree." loading="lazy">
-        <figcaption><strong>Cheetah</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Cheetah</button>
-      </figure>
-      <figure class="frame">
-        <img src="/README/assets/photos/10-img-2549.jpg" width="1175" height="1400" alt="A person holding a camera on a gravel road, with a snow-capped mountain and a lake behind them." loading="lazy">
-        <figcaption><strong>Mountain road</strong></figcaption>
-        <button type="button" class="button secondary" data-enlarge>Larger view of Mountain road</button>
-      </figure>
+    <div class="filmstrip" id="filmstrip">
+      <div class="filmstrip-track">
+        <button type="button" class="film-frame" data-caption="Heron"><img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="Heron"></button>
+        <button type="button" class="film-frame" data-caption="Night heron"><img src="/README/assets/photos/02-night-heron.jpg" width="1400" height="1031" alt="Night heron" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Iguana"><img src="/README/assets/photos/03-iguana.jpg" width="1400" height="933" alt="Iguana" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Alligator"><img src="/README/assets/photos/04-alligator.jpg" width="933" height="1400" alt="Alligator" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Lion"><img src="/README/assets/photos/05-lion.jpg" width="1125" height="1377" alt="Lion" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Lioness and cub"><img src="/README/assets/photos/06-lioness-cub.jpg" width="1123" height="1400" alt="Lioness and cub" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Cub"><img src="/README/assets/photos/07-cub.jpg" width="1400" height="1016" alt="Cub" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Balloons"><img src="/README/assets/photos/08-balloons.jpg" width="1342" height="1400" alt="Balloons" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="Cheetah"><img src="/README/assets/photos/09-cheetah.jpg" width="978" height="1400" alt="Cheetah" loading="lazy"></button>
+        <button type="button" class="film-frame" data-caption="HEIC photo"><img src="/README/assets/photos/10-img-2549.jpg" width="1175" height="1400" alt="HEIC photo" loading="lazy"></button>
+      </div>
     </div>
+    <section class="photo-panel" id="photo-panel" hidden aria-labelledby="photo-panel-title">
+      <div>
+        <h2 id="photo-panel-title"></h2>
+        <p id="photo-panel-copy"></p>
+      </div>
+      <button type="button" class="button secondary" id="photo-panel-close">Close</button>
+    </section>
 
     <section class="ig-panel" aria-labelledby="ig-heading">
       <div>
@@ -100,14 +69,6 @@
     </section>
 
   </main>
-  <dialog id="viewer" aria-labelledby="viewer-title">
-    <form method="dialog">
-      <button class="button secondary" type="submit">Close</button>
-    </form>
-    <h2 id="viewer-title"></h2>
-    <div id="viewer-stage"></div>
-    <p id="viewer-cap"></p>
-  </dialog>
   <footer class="site-footer">
     <nav aria-label="Contact">
       <a href="mailto:alex.gutrrz@gmail.com">Email</a>
