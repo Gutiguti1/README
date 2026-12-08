@@ -552,13 +552,13 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .fav-row {
   display: grid;
-  grid-template-columns: 8.75rem minmax(11rem, 16rem) minmax(0, 1fr);
+  grid-template-columns: 10.5rem minmax(11rem, 16rem) minmax(0, 1fr);
   gap: 1rem 1.4rem;
   align-items: center;
 }
 
 .fav-row img {
-  width: 8.75rem;
+  width: 10.5rem;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   background: #efe6d6;
@@ -586,7 +586,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 @media (max-width: 700px) {
-  .fav-row { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .fav-row { grid-template-columns: 7.75rem minmax(0, 1fr); }
   .fav-quote { grid-column: 1 / -1; }
 }
 
