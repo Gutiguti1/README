@@ -1171,9 +1171,9 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-lane { position: relative; }
 
-.h-above { height: 13.5rem; }
+.h-above { height: 16rem; }
 
-.h-below { height: 9.75rem; }
+.h-below { height: 13rem; }
 
 .h-spine {
   display: flex;
@@ -1217,6 +1217,10 @@ dialog form { margin: 0 0 0.6rem; }
 .h-label {
   position: absolute;
   left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
   width: var(--label, 16rem);
   box-sizing: border-box;
   padding-right: 0.7rem;
@@ -1229,47 +1233,53 @@ dialog form { margin: 0 0 0.6rem; }
 .h-entry.is-label-start .h-label {
   left: auto;
   right: 0;
+  align-items: flex-end;
   text-align: right;
   padding-right: 0.85rem;
   padding-left: 0.4rem;
 }
 
-.h-brand {
+.h-logos {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   margin: 0;
 }
 
-.h-entry.is-label-start .h-brand {
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-}
+.h-entry.is-label-start .h-logos { justify-content: flex-end; }
 
 .h-logo {
-  height: 1.35rem;
+  height: 2.35rem;
   width: auto;
   flex: none;
 }
 
-.h-logo.is-mark { height: 2.45rem; }
+.h-logo.is-mark { height: 3.5rem; }
 
-.h-brand span {
-  min-width: 0;
-  flex: 1 1 8rem;
+.h-title {
+  margin: 0;
   font-family: var(--serif);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.h-meta,
-.h-when { margin: 0.12rem 0 0; }
+.h-where,
+.h-when { margin: 0; }
 
-.h-meta { color: var(--ink-soft); font-size: 0.92rem; }
+.h-where { color: var(--ink-soft); font-size: 0.92rem; }
 
 .h-when { font-weight: 600; font-size: 0.92rem; }
+
+.h-undated {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin: 0.85rem 0 0.2rem;
+  max-width: 18rem;
+}
 
 main p a {
   color: var(--pine);
