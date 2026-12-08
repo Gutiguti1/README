@@ -524,6 +524,23 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .spine-title.is-long { font-size: 0.72rem; }
 
+@media (hover: hover) and (pointer: fine) {
+  .spine.has-cover {
+    z-index: 1;
+    transform-origin: bottom center;
+    transition: transform 0.16s ease;
+  }
+
+  .spine.has-cover:hover {
+    z-index: 3;
+    transform: translateY(-0.4rem) scale(1.2);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .spine.has-cover { transition: none; }
+}
+
 .fav-list {
   list-style: none;
   margin: 3.75rem 0 1.6rem;
@@ -1096,8 +1113,9 @@ dialog form { margin: 0 0 0.6rem; }
   margin: 0 0 0.7rem;
   max-width: none;
   font-family: var(--serif);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  line-height: 1.3;
+  font-size: clamp(1.22rem, 2.15vw, 1.62rem);
+  font-weight: 500;
+  line-height: 1.32;
   letter-spacing: -0.02em;
 }
 
@@ -1105,19 +1123,6 @@ dialog form { margin: 0 0 0.6rem; }
   font-family: var(--sans);
   font-weight: 400;
   font-size: clamp(1rem, 1.65vw, 1.2rem);
-}
-
-.resume-preview {
-  flex: 0 0 9.2rem;
-  width: 9.2rem;
-  min-height: 11.8rem;
-  text-decoration: none;
-}
-
-.resume-preview img {
-  object-fit: contain;
-  object-position: center;
-  background: #fff;
 }
 
 .books-card { margin: 0 0 1.5rem; }
@@ -1328,8 +1333,6 @@ main p a {
     height: calc(100% - 0.6rem);
   }
   .resume-card .intro-copy { align-items: flex-start; }
-  .resume-preview { height: 13.5rem; }
-  .resume-preview img { object-fit: contain; object-position: center; }
   .books-card .intro-copy { align-items: flex-start; }
 }
 
