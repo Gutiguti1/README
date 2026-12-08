@@ -11,7 +11,7 @@
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/README/assets/site.css">
 </head>
-<body>
+<body class="photo-page">
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/README/">
@@ -33,19 +33,17 @@
     <h1>Nature photography</h1>
     <p class="lede">Photographs by Alexander Gutierrez.</p>
 
-    <div class="filmstrip" id="filmstrip">
-      <div class="filmstrip-track">
-        <button type="button" class="film-frame" data-caption="Heron"><img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="Heron"></button>
-        <button type="button" class="film-frame" data-caption="Night heron"><img src="/README/assets/photos/02-night-heron.jpg" width="1400" height="1031" alt="Night heron" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Iguana"><img src="/README/assets/photos/03-iguana.jpg" width="1400" height="933" alt="Iguana" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Alligator"><img src="/README/assets/photos/04-alligator.jpg" width="933" height="1400" alt="Alligator" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Lion"><img src="/README/assets/photos/05-lion.jpg" width="1125" height="1377" alt="Lion" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Lioness and cub"><img src="/README/assets/photos/06-lioness-cub.jpg" width="1123" height="1400" alt="Lioness and cub" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Cub"><img src="/README/assets/photos/07-cub.jpg" width="1400" height="1016" alt="Cub" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Balloons"><img src="/README/assets/photos/08-balloons.jpg" width="1342" height="1400" alt="Balloons" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="Cheetah"><img src="/README/assets/photos/09-cheetah.jpg" width="978" height="1400" alt="Cheetah" loading="lazy"></button>
-        <button type="button" class="film-frame" data-caption="HEIC photo"><img src="/README/assets/photos/10-img-2549.jpg" width="1175" height="1400" alt="HEIC photo" loading="lazy"></button>
-      </div>
+    <div class="photo-grid" id="photo-grid">
+      <button type="button" class="photo-card" data-caption="Heron"><img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="Heron"></button>
+      <button type="button" class="photo-card" data-caption="Night heron"><img src="/README/assets/photos/02-night-heron.jpg" width="1400" height="1031" alt="Night heron" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Iguana"><img src="/README/assets/photos/03-iguana.jpg" width="1400" height="933" alt="Iguana" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Alligator"><img src="/README/assets/photos/04-alligator.jpg" width="933" height="1400" alt="Alligator" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Lion"><img src="/README/assets/photos/05-lion.jpg" width="1125" height="1377" alt="Lion" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Lioness and cub"><img src="/README/assets/photos/06-lioness-cub.jpg" width="1123" height="1400" alt="Lioness and cub" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Cub"><img src="/README/assets/photos/07-cub.jpg" width="1400" height="1016" alt="Cub" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Balloons"><img src="/README/assets/photos/08-balloons.jpg" width="1342" height="1400" alt="Balloons" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="Cheetah"><img src="/README/assets/photos/09-cheetah.jpg" width="978" height="1400" alt="Cheetah" loading="lazy"></button>
+      <button type="button" class="photo-card" data-caption="HEIC photo"><img src="/README/assets/photos/10-img-2549.jpg" width="1175" height="1400" alt="HEIC photo" loading="lazy"></button>
     </div>
     <section class="photo-panel" id="photo-panel" hidden aria-labelledby="photo-panel-title">
       <div>
