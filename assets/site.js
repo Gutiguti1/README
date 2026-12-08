@@ -82,12 +82,14 @@
   document.querySelectorAll("[data-enlarge]").forEach(function (button) {
     button.addEventListener("click", function () {
       var figure = button.closest("figure");
-      var svg = figure && figure.querySelector("svg");
+      var img = figure && figure.querySelector("img");
       var strong = figure && figure.querySelector("figcaption strong");
-      if (!svg || !strong) return;
-      stage.replaceChildren(svg.cloneNode(true));
+      if (!img || !strong) return;
+      var big = img.cloneNode(true);
+      big.removeAttribute("loading");
+      stage.replaceChildren(big);
       title.textContent = strong.textContent;
-      caption.textContent = "Placeholder frame. Original drawing, not a photograph.";
+      caption.textContent = img.alt;
       if (!dialog.open) dialog.showModal();
     });
   });

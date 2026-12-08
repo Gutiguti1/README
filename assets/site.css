@@ -774,7 +774,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   box-shadow: 0 16px 36px rgba(40, 28, 16, 0.08);
 }
 
-.frame svg { display: block; width: 100%; height: auto; }
+.frame svg,
+.frame img { display: block; width: 100%; height: auto; }
 
 .frame figcaption {
   display: grid;
@@ -799,7 +800,8 @@ dialog {
 
 dialog::backdrop { background: rgba(28, 25, 21, 0.62); }
 
-dialog svg { display: block; width: 100%; height: auto; background: white; }
+dialog svg,
+dialog img { display: block; width: 100%; height: auto; background: white; }
 
 dialog form { margin: 0 0 0.6rem; }
 
