@@ -1298,20 +1298,15 @@ dialog form { margin: 0 0 0.6rem; }
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0.55rem;
-  margin: 0.9rem 0 0;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
 }
 
 .role-photos img {
-  height: 12.5rem;
+  height: 4.5rem;
   width: auto;
   max-width: 100%;
   object-fit: contain;
-}
-
-@media (max-width: 640px) {
-  .role-photos { flex-direction: column; align-items: stretch; }
-  .role-photos img { width: 100%; height: auto; }
 }
 
 .h-title {
