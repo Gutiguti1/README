@@ -630,6 +630,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 .photo-grid[hidden],
+.photo-grid:not([data-filter]),
 .photo-card[hidden] { display: none; }
 
 .photo-grid {

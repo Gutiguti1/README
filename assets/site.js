@@ -118,12 +118,14 @@
   var filterButtons = document.querySelectorAll(".photo-filters [data-filter]");
 
   function applyFilter(name) {
+    if (!name) grid.removeAttribute("data-filter");
     grid.querySelectorAll(".photo-card").forEach(function (card) {
-      card.hidden = !!name && card.getAttribute("data-group") !== name;
+      card.hidden = !name || card.getAttribute("data-group") !== name;
     });
     if (name) grid.setAttribute("data-filter", name);
-    else grid.removeAttribute("data-filter");
   }
+
+  applyFilter("");
 
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
