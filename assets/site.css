@@ -1337,8 +1337,11 @@ main p a {
   display: flex;
   align-items: stretch;
   border: 1px solid #000;
-  background: var(--paper-2);
+  background: var(--pine);
+  color: #f3ecdf;
 }
+
+.intro-card a { color: #f3ecdf; }
 
 .intro-copy {
   flex: 1 1 auto;
@@ -1402,6 +1405,7 @@ main p a {
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
   .spine, .scene, .map-world, .frame, .intro-photo img, .h-spine, .h-bar { print-color-adjust: exact; }
-  .intro-card { border-color: black; }
+  .intro-card { background: white; color: black; border-color: black; }
+  .intro-card a { color: black; }
   .intro-photo img { position: static; height: auto; }
 }
