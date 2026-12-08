@@ -34,24 +34,24 @@
     <p class="lede">Photographs by Alexander Gutierrez.</p>
 
     <div class="photo-grid" id="photo-grid">
-      <button type="button" class="photo-card" data-caption="Heron"><img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="Heron"></button>
-      <button type="button" class="photo-card" data-caption="Night heron"><img src="/README/assets/photos/02-night-heron.jpg" width="1400" height="1031" alt="Night heron" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Iguana"><img src="/README/assets/photos/03-iguana.jpg" width="1400" height="933" alt="Iguana" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Alligator"><img src="/README/assets/photos/04-alligator.jpg" width="933" height="1400" alt="Alligator" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Lion"><img src="/README/assets/photos/05-lion.jpg" width="1125" height="1377" alt="Lion" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Lioness and cub"><img src="/README/assets/photos/06-lioness-cub.jpg" width="1123" height="1400" alt="Lioness and cub" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Cub"><img src="/README/assets/photos/07-cub.jpg" width="1400" height="1016" alt="Cub" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Balloons"><img src="/README/assets/photos/08-balloons.jpg" width="1342" height="1400" alt="Balloons" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="Cheetah"><img src="/README/assets/photos/09-cheetah.jpg" width="978" height="1400" alt="Cheetah" loading="lazy"></button>
-      <button type="button" class="photo-card" data-caption="HEIC photo"><img src="/README/assets/photos/10-img-2549.jpg" width="1175" height="1400" alt="HEIC photo" loading="lazy"></button>
+      <button type="button" class="photo-card" style="--c: 1; --r: 1; --cs: 2; --rs: 2" data-caption="Heron"><img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="Heron"></button>
+      <button type="button" class="photo-card" style="--c: 3; --r: 1; --cs: 2; --rs: 1" data-caption="Night heron"><img src="/README/assets/photos/02-night-heron.jpg" width="1400" height="1031" alt="Night heron"></button>
+      <button type="button" class="photo-card" style="--c: 5; --r: 1; --cs: 2; --rs: 1" data-caption="Iguana"><img src="/README/assets/photos/03-iguana.jpg" width="1400" height="933" alt="Iguana"></button>
+      <button type="button" class="photo-card" style="--c: 3; --r: 2; --cs: 2; --rs: 1" data-caption="Cub"><img src="/README/assets/photos/07-cub.jpg" width="1400" height="1016" alt="Cub"></button>
+      <button type="button" class="photo-card" style="--c: 5; --r: 2; --cs: 2; --rs: 1" data-caption="Balloons"><img src="/README/assets/photos/08-balloons.jpg" width="1342" height="1400" alt="Balloons"></button>
+      <button type="button" class="photo-card" style="--c: 1; --r: 3; --cs: 1; --rs: 2" data-caption="Alligator"><img src="/README/assets/photos/04-alligator.jpg" width="933" height="1400" alt="Alligator"></button>
+      <button type="button" class="photo-card" style="--c: 2; --r: 3; --cs: 2; --rs: 2" data-caption="Lion"><img src="/README/assets/photos/05-lion.jpg" width="1125" height="1377" alt="Lion"></button>
+      <button type="button" class="photo-card" style="--c: 4; --r: 3; --cs: 2; --rs: 1" data-caption="Lioness and cub"><img src="/README/assets/photos/06-lioness-cub.jpg" width="1123" height="1400" alt="Lioness and cub"></button>
+      <button type="button" class="photo-card" style="--c: 6; --r: 3; --cs: 1; --rs: 2" data-caption="Cheetah"><img src="/README/assets/photos/09-cheetah.jpg" width="978" height="1400" alt="Cheetah"></button>
+      <button type="button" class="photo-card" style="--c: 4; --r: 4; --cs: 2; --rs: 1" data-caption="HEIC photo"><img src="/README/assets/photos/10-img-2549.jpg" width="1175" height="1400" alt="HEIC photo"></button>
     </div>
-    <section class="photo-panel" id="photo-panel" hidden aria-labelledby="photo-panel-title">
-      <div>
-        <h2 id="photo-panel-title"></h2>
-        <p id="photo-panel-copy"></p>
+    <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-caption">
+      <div class="photo-dialog-frame">
+        <button type="button" class="photo-dialog-close" id="photo-dialog-close">Close</button>
+        <img id="photo-dialog-img" alt="">
+        <p id="photo-dialog-caption"></p>
       </div>
-      <button type="button" class="button secondary" id="photo-panel-close">Close</button>
-    </section>
+    </dialog>
 
     <section class="ig-panel" aria-labelledby="ig-heading">
       <div>

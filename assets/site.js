@@ -75,33 +75,43 @@
   }
 
   var grid = document.getElementById("photo-grid");
-  var panel = document.getElementById("photo-panel");
-  if (!grid || !panel) return;
-  var panelTitle = document.getElementById("photo-panel-title");
-  var panelCopy = document.getElementById("photo-panel-copy");
-  var closePanel = document.getElementById("photo-panel-close");
+  var dialog = document.getElementById("photo-dialog");
+  if (!grid || !dialog) return;
+  var dialogImg = document.getElementById("photo-dialog-img");
+  var dialogCaption = document.getElementById("photo-dialog-caption");
+  var closeDialog = document.getElementById("photo-dialog-close");
 
-  function openPanel(card) {
-    var caption = card.getAttribute("data-caption") || "";
-    panelTitle.textContent = caption;
-    panelCopy.textContent = caption;
-    panel.hidden = false;
+  function clearPressed() {
     grid.querySelectorAll(".photo-card").forEach(function (item) {
-      item.setAttribute("aria-pressed", item === card ? "true" : "false");
+      item.setAttribute("aria-pressed", "false");
     });
+  }
+
+  function openPhoto(card) {
+    var img = card.querySelector("img");
+    var caption = card.getAttribute("data-caption") || "";
+    dialogImg.src = img.getAttribute("src");
+    dialogImg.alt = caption || img.getAttribute("alt") || "";
+    dialogCaption.textContent = caption;
+    clearPressed();
+    card.setAttribute("aria-pressed", "true");
+    if (!dialog.open) dialog.showModal();
   }
 
   grid.querySelectorAll(".photo-card").forEach(function (card) {
     card.setAttribute("aria-pressed", "false");
     card.addEventListener("click", function () {
-      openPanel(card);
+      openPhoto(card);
     });
   });
 
-  closePanel.addEventListener("click", function () {
-    panel.hidden = true;
-    grid.querySelectorAll(".photo-card").forEach(function (item) {
-      item.setAttribute("aria-pressed", "false");
-    });
+  closeDialog.addEventListener("click", function () {
+    dialog.close();
   });
+
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("close", clearPressed);
 })();
