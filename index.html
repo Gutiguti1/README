@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Overview · Alexander Gutierrez</title>
   <meta name="description" content="Alexander Gutierrez. A personal site with a résumé, a shelf of books, nature photography, and two portfolio pieces.">
-  <meta name="theme-color" content="#f3efe6">
+  <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/README/assets/site.css">
 </head>
-<body class="home">
+<body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="home-top">
-    <nav class="home-nav" aria-label="Sections">
+  <header class="site-header">
+    <a class="brand" href="/README/">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
       <a href="/README/" aria-current="page">Overview</a>
       <a href="/README/resume.html">Resume</a>
       <a href="/README/books.html">Books</a>
@@ -22,30 +29,26 @@
       <a href="/README/portfolio/">Portfolio</a>
     </nav>
   </header>
-  <main id="content" class="home-main" tabindex="-1">
-    <article class="intro-card">
-      <div class="intro-copy">
-        <h1>Alexander Gutierrez</h1>
-        <p class="intro-line">I'm looking for the next role, and I would rather you meet me here.</p>
-        <div class="intro-social">
-          <a class="intro-handle" href="https://www.instagram.com/alexguti_nature/">@alexguti_nature</a>
-          <ul class="intro-icons">
-            <li>
-              <a href="https://www.instagram.com/alexguti_nature/" aria-label="Instagram, @alexguti_nature">
-                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                  <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                  <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                  <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="intro-photo">
-        <img src="/README/assets/portrait.webp" width="1200" height="1600" alt="Alexander Gutierrez in a navy blazer and white shirt, standing against a pale wall.">
-      </div>
-    </article>
+  <main id="content" tabindex="-1">
+    <p class="kicker">01 — Overview</p>
+    <h1>Alexander Gutierrez</h1>
+    <p class="lede">I'm looking for the next role, and I would rather you meet me here.</p>
+    <p class="resume-contact">
+      <a href="https://www.instagram.com/alexguti_nature/">@alexguti_nature</a>
+    </p>
+    <figure class="portrait">
+      <img src="/README/assets/portrait.webp" width="1200" height="1600" alt="Alexander Gutierrez in a navy blazer and white shirt, standing against a pale wall.">
+    </figure>
   </main>
+  <footer class="site-footer">
+    <p>Alexander Gutierrez. Placeholder sections are labeled. Sample books, sample moments, and the ridge walk are examples, not a personal record.</p>
+    <nav aria-label="Footer">
+      <a href="/README/" aria-current="page">Overview</a>
+      <a href="/README/resume.html">Resume</a>
+      <a href="/README/books.html">Books</a>
+      <a href="/README/photography.html">Photography</a>
+      <a href="/README/portfolio/">Portfolio</a>
+    </nav>
+  </footer>
 </body>
 </html>
