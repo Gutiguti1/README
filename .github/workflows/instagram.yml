@@ -1,0 +1,39 @@
+name: Instagram counts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 12 * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/instagram.yml
+      - scripts/instagram_counts.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-counts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update instagram.json when a token is configured
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python3 scripts/instagram_counts.py
+      - name: Commit instagram.json
+        run: |
+          if git diff --quiet -- instagram.json; then
+            echo "instagram.json is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- instagram.json
+          git commit -m "Update Instagram follower and like counts."
+          git push

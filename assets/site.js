@@ -1,47 +1,77 @@
 (function () {
-  var input = document.getElementById("instagram-url");
-  var open = document.getElementById("ig-open");
-  var hint = document.getElementById("ig-hint");
-  if (input && open && hint) {
-    function profileUrl(value) {
-      try {
-        var url = new URL(String(value).trim());
-        if (url.protocol !== "https:") return null;
-        if (url.username || url.password) return null;
-        var host = url.hostname.toLowerCase().replace(/^www\./, "");
-        if (host !== "instagram.com") return null;
-        var path = url.pathname.replace(/\/+$/, "");
-        if (!path || path === "/") return null;
-        return url.toString();
-      } catch (err) {
-        return null;
-      }
+  var live = document.getElementById("ig-live");
+  if (live) {
+    var fallback = "Live follower and like counts appear once the Instagram token is connected.";
+
+    function showFallback() {
+      live.replaceChildren();
+      var note = document.createElement("p");
+      note.id = "ig-hint";
+      note.textContent = fallback;
+      live.appendChild(note);
     }
 
-    function syncInstagram() {
-      var next = profileUrl(input.value);
-      if (!next) {
-        open.removeAttribute("href");
-        open.setAttribute("aria-disabled", "true");
-        open.tabIndex = -1;
-        hint.textContent = input.value.trim()
-          ? "Use a full https://www.instagram.com/… address, including your handle. This page does not load Instagram."
-          : "Placeholder. No profile is linked. Paste your own URL when you have one. Nothing is saved, and Instagram is not embedded.";
+    function asCount(value) {
+      return typeof value === "number" && isFinite(value) ? value : null;
+    }
+
+    function formatCount(value) {
+      return value.toLocaleString("en-US");
+    }
+
+    function showCounts(data) {
+      var followers = asCount(data && data.followers);
+      var posts = Array.isArray(data && data.posts) ? data.posts.filter(function (post) {
+        return post && asCount(post.like_count) !== null;
+      }) : [];
+      if (followers === null || posts.length === 0) {
+        showFallback();
         return;
       }
-      open.href = next;
-      open.removeAttribute("aria-disabled");
-      open.tabIndex = 0;
-      hint.textContent = "This link stays in your browser. Nothing is saved on a server, and the page still does not load Instagram. Opens in a new tab.";
+
+      live.replaceChildren();
+      var summary = document.createElement("p");
+      summary.className = "ig-followers";
+      var strong = document.createElement("strong");
+      strong.textContent = formatCount(followers);
+      summary.appendChild(strong);
+      summary.appendChild(document.createTextNode(followers === 1 ? " follower" : " followers"));
+      live.appendChild(summary);
+
+      var list = document.createElement("ul");
+      list.className = "ig-likes";
+      posts.forEach(function (post) {
+        var item = document.createElement("li");
+        var likes = asCount(post.like_count);
+        var label = formatCount(likes) + (likes === 1 ? " like" : " likes");
+        var href = typeof post.permalink === "string" ? post.permalink : "";
+        var allowed = false;
+        try {
+          var url = new URL(href);
+          allowed = url.protocol === "https:" && url.hostname.replace(/^www\./, "") === "instagram.com";
+        } catch (err) {
+          allowed = false;
+        }
+        if (allowed) {
+          var link = document.createElement("a");
+          link.href = href;
+          link.textContent = label;
+          item.appendChild(link);
+        } else {
+          item.textContent = label;
+        }
+        list.appendChild(item);
+      });
+      live.appendChild(list);
     }
 
-    input.addEventListener("input", syncInstagram);
-    open.addEventListener("click", function (event) {
-      if (open.getAttribute("aria-disabled") === "true" || !open.getAttribute("href")) {
-        event.preventDefault();
-      }
-    });
-    syncInstagram();
+    fetch("/README/instagram.json", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("missing");
+        return response.json();
+      })
+      .then(showCounts)
+      .catch(showFallback);
   }
 
   var dialog = document.getElementById("viewer");
