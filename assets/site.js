@@ -143,3 +143,35 @@
     });
   });
 })();
+
+(function () {
+  var buttons = document.querySelectorAll(".h-logo-btn");
+  var box = document.getElementById("role-detail");
+  if (!buttons.length || !box) return;
+  var panels = {};
+  box.querySelectorAll("[data-role]").forEach(function (panel) {
+    panels[panel.getAttribute("data-role")] = panel;
+  });
+
+  function closeAll() {
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-expanded", "false");
+    });
+    Object.keys(panels).forEach(function (key) {
+      panels[key].hidden = true;
+    });
+    box.hidden = true;
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-role");
+      var wasOpen = btn.getAttribute("aria-expanded") === "true";
+      closeAll();
+      if (wasOpen || !panels[id]) return;
+      btn.setAttribute("aria-expanded", "true");
+      panels[id].hidden = false;
+      box.hidden = false;
+    });
+  });
+})();
