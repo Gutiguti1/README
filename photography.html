@@ -30,8 +30,18 @@
     </nav>
   </header>
   <main id="content" tabindex="-1">
-    <h1>Nature photography</h1>
-    <p class="lede">Photographs by Alexander Gutierrez.</p>
+    <section class="ig-panel" aria-labelledby="ig-heading">
+      <div>
+        <h2 id="ig-heading">Instagram</h2>
+        <p>Nature photographs from Alexander Gutierrez, posted as <a href="https://www.instagram.com/alexguti_nature/">@alexguti_nature</a>. This page does not embed Instagram.</p>
+        <p class="ig-actions">
+          <a class="button" href="https://www.instagram.com/alexguti_nature/">Open @alexguti_nature on Instagram</a>
+        </p>
+      </div>
+      <div id="ig-live" aria-live="polite">
+        <p id="ig-hint">Live follower and like counts appear once the Instagram token is connected.</p>
+      </div>
+    </section>
 
     <div class="photo-grid" id="photo-grid">
       <button type="button" class="photo-card" style="--c: 1; --r: 1; --cs: 2; --rs: 2" data-caption="Heron"><img src="/README/assets/photos/01-heron.jpg" width="1145" height="1400" alt="Heron"></button>
@@ -52,19 +62,6 @@
         <p id="photo-dialog-caption"></p>
       </div>
     </dialog>
-
-    <section class="ig-panel" aria-labelledby="ig-heading">
-      <div>
-        <h2 id="ig-heading">Instagram</h2>
-        <p>Nature photographs from Alexander Gutierrez, posted as <a href="https://www.instagram.com/alexguti_nature/">@alexguti_nature</a>. This page does not embed Instagram.</p>
-        <p class="ig-actions">
-          <a class="button" href="https://www.instagram.com/alexguti_nature/">Open @alexguti_nature on Instagram</a>
-        </p>
-      </div>
-      <div id="ig-live" aria-live="polite">
-        <p id="ig-hint">Live follower and like counts appear once the Instagram token is connected.</p>
-      </div>
-    </section>
 
   </main>
   <footer class="site-footer">

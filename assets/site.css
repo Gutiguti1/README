@@ -566,7 +566,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .ig-panel {
   display: grid;
   gap: 0.9rem;
-  margin: 1.6rem 0 0;
+  margin: 0 0 1.15rem;
   padding: 1.15rem 1.15rem 1.25rem;
   background: var(--pine);
   color: var(--paper);
@@ -606,13 +606,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .ig-panel .button:hover { background: white; color: var(--pine); }
 
 .ig-panel .button[aria-disabled="true"] { opacity: 0.55; }
-
-.photo-page h1 {
-  margin-bottom: 0.3rem;
-  font-size: clamp(2.1rem, 4vw, 3rem);
-}
-
-.photo-page .lede { margin: 0 0 0.75rem; }
 
 .photo-grid {
   display: grid;
