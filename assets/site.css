@@ -77,6 +77,10 @@ body {
   outline-offset: 3px;
 }
 
+#content:focus {
+  outline: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -705,13 +709,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   background: #111;
 }
 
-.photo-dialog p {
-  margin: 0.55rem 0 0;
-  text-align: center;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .photo-card img { transition: opacity 0.18s ease; }
   .photo-card:hover img { opacity: 0.92; }
@@ -1269,7 +1266,7 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-photos img {
-  height: 4.5rem;
+  height: 9.5rem;
   width: auto;
   max-width: 100%;
   object-fit: contain;

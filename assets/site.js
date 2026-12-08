@@ -78,7 +78,6 @@
   var dialog = document.getElementById("photo-dialog");
   if (!grid || !dialog) return;
   var dialogImg = document.getElementById("photo-dialog-img");
-  var dialogCaption = document.getElementById("photo-dialog-caption");
   var closeDialog = document.getElementById("photo-dialog-close");
 
   function clearPressed() {
@@ -89,10 +88,8 @@
 
   function openPhoto(card) {
     var img = card.querySelector("img");
-    var caption = card.getAttribute("data-caption") || "";
     dialogImg.src = img.getAttribute("src");
-    dialogImg.alt = caption || img.getAttribute("alt") || "";
-    dialogCaption.textContent = caption;
+    dialogImg.alt = img.getAttribute("alt") || "";
     clearPressed();
     card.setAttribute("aria-pressed", "true");
     if (!dialog.open) dialog.showModal();
