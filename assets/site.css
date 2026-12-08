@@ -1230,17 +1230,18 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-timeline {
   overflow-x: auto;
+  overflow-y: clip;
   margin: 0.2rem 0 0.8rem;
-  padding-bottom: 0.35rem;
+  padding-bottom: 0.85rem;
 }
 
 .h-scale { width: 117rem; }
 
 .h-lane { position: relative; }
 
-.h-edu { height: 11.4rem; }
+.h-edu { height: 13.5rem; }
 
-.h-work { height: 11rem; }
+.h-work { height: 13.25rem; }
 
 .h-spine {
   display: flex;
