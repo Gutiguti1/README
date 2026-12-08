@@ -1194,11 +1194,12 @@ dialog form { margin: 0 0 0.6rem; }
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 100%;
 }
 
 .books-card .intro-copy p {
   margin: 0 0 0.7rem;
-  max-width: 34ch;
+  max-width: none;
   font-family: var(--serif);
   font-size: clamp(1.22rem, 2.15vw, 1.62rem);
   font-weight: 500;
@@ -1230,7 +1231,7 @@ dialog form { margin: 0 0 0.6rem; }
   display: flex;
   align-items: center;
   margin: 0;
-  padding: 0;
+  padding: 0 calc(100% / 27) 0 0;
   list-style: none;
   height: 2.7rem;
   background: #111;
@@ -1249,8 +1250,8 @@ dialog form { margin: 0 0 0.6rem; }
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--start) / 156 * 100%);
-  width: calc((var(--end) - var(--start)) / 156 * 100%);
+  left: calc((var(--start) + 6) / 162 * 100%);
+  width: calc((var(--end) - var(--start)) / 162 * 100%);
 }
 
 .h-bar {
