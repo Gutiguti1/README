@@ -1098,6 +1098,7 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .h-scale {
+  --scale: 115;
   display: flex;
   flex-direction: column;
   gap: 0.16rem;
@@ -1107,15 +1108,15 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-lane { position: relative; }
 
-.h-edu-lane { height: 8.6rem; }
+.h-edu-lane { height: 8.9rem; }
 
 .h-work-lane { height: 10.2rem; }
 
 .h-spine {
-  display: flex;
-  align-items: center;
+  position: relative;
+  display: block;
   margin: 0;
-  padding: 0 calc(100% / 27) 0 0;
+  padding: 0;
   list-style: none;
   height: 2.15rem;
   background: #111;
@@ -1124,18 +1125,62 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .h-spine li {
-  flex: 1 1 0;
-  text-align: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   font-weight: 600;
   font-size: 0.78rem;
+  line-height: 1;
+  white-space: nowrap;
+  left: calc(var(--at) / var(--scale) * 100%);
+  transform: translateX(-50%);
+}
+
+.h-spine li.is-collapsed {
+  left: 0;
+  width: calc(12 / var(--scale) * 100%);
+  transform: none;
+  padding: 0 0.95rem 0 0.2rem;
+  font-size: 0.68rem;
+  letter-spacing: -0.03em;
+}
+
+.h-spine li.h-break {
+  z-index: 1;
+  width: 1.35rem;
+  padding: 0;
+  pointer-events: none;
+}
+
+.h-spine li.h-break svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.h-years-short { display: none; }
+
+@media (max-width: 640px) {
+  .h-years-long { display: none; }
+  .h-years-short { display: inline; }
+  .h-spine li.is-collapsed {
+    padding-right: 0.7rem;
+    font-size: 0.6rem;
+    letter-spacing: -0.04em;
+  }
 }
 
 .h-entry {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc((var(--start) + 6) / 162 * 100%);
-  width: calc((var(--end) - var(--start)) / 162 * 100%);
+  left: calc(var(--start) / var(--scale) * 100%);
+  width: calc((var(--end) - var(--start)) / var(--scale) * 100%);
 }
 
 .h-bar {
