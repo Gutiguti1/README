@@ -571,6 +571,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   line-height: 1.35;
 }
 
+.fav-quote a { color: var(--pine); font-weight: 600; }
+
 @media (max-width: 700px) {
   .fav-row { grid-template-columns: 7.75rem minmax(0, 1fr); }
   .fav-quote { grid-column: 1 / -1; }
