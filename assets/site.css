@@ -684,31 +684,21 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   max-height: calc(100vh - 2rem);
   padding: 0;
   border: 0;
+  outline: 0;
   background: transparent;
   overflow: visible;
 }
 
 .photo-dialog::backdrop { background: rgba(12, 10, 8, 0.82); }
 
-.photo-dialog-frame {
-  position: relative;
-  background: #fff;
-  padding: 2.15rem 0.4rem 0.55rem;
-}
-
-.photo-dialog-close {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.5rem;
-}
-
 .photo-dialog img {
   width: auto;
-  max-width: calc(100vw - 2.2rem);
-  max-height: calc(100vh - 5rem);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
   height: auto;
   margin: 0 auto;
-  background: #111;
+  background: transparent;
+  outline: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {

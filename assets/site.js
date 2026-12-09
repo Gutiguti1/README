@@ -78,7 +78,6 @@
   var dialog = document.getElementById("photo-dialog");
   if (!grid || !dialog) return;
   var dialogImg = document.getElementById("photo-dialog-img");
-  var closeDialog = document.getElementById("photo-dialog-close");
 
   function clearPressed() {
     grid.querySelectorAll(".photo-card").forEach(function (item) {
@@ -100,10 +99,6 @@
     card.addEventListener("click", function () {
       openPhoto(card);
     });
-  });
-
-  closeDialog.addEventListener("click", function () {
-    dialog.close();
   });
 
   dialog.addEventListener("click", function (event) {
