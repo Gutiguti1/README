@@ -549,6 +549,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   object-fit: cover;
   background: #efe6d6;
   box-shadow: 0 8px 18px rgba(40, 28, 16, 0.12);
+  cursor: pointer;
 }
 
 .fav-title {
@@ -692,6 +693,29 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .photo-dialog::backdrop { background: rgba(12, 10, 8, 0.82); }
 
 .photo-dialog img {
+  width: auto;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  height: auto;
+  margin: 0 auto;
+  background: transparent;
+  outline: 0;
+}
+
+.book-dialog {
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.book-dialog::backdrop { background: rgba(12, 10, 8, 0.82); }
+
+.book-dialog img {
   width: auto;
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 2rem);
