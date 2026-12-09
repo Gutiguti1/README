@@ -1118,12 +1118,36 @@
       var dialogImg = document.getElementById("book-dialog-img");
       if (!dialog || !dialogImg) return;
 
+      function fitCover() {
+        var nw = dialogImg.naturalWidth;
+        var nh = dialogImg.naturalHeight;
+        if (!nw || !nh) return;
+        var edge = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
+        var maxW = window.innerWidth - edge;
+        var maxH = window.innerHeight - edge;
+        var w = nw * 2.5;
+        var h = nh * 2.5;
+        var scale = Math.min(maxW / w, maxH / h, 1);
+        var width = (w * scale) + "px";
+        var height = (h * scale) + "px";
+        dialogImg.style.width = width;
+        dialogImg.style.height = height;
+        dialogImg.style.maxWidth = width;
+        dialogImg.style.maxHeight = height;
+      }
+
       function openCover(img) {
         if (!img) return;
+        dialogImg.onload = fitCover;
         dialogImg.src = img.getAttribute("src");
         dialogImg.alt = img.getAttribute("alt") || "";
+        if (dialogImg.complete) fitCover();
         if (!dialog.open) dialog.showModal();
       }
+
+      window.addEventListener("resize", function () {
+        if (dialog.open) fitCover();
+      });
 
       document.querySelectorAll(".shelf .spine").forEach(function (spine) {
         var cover = spine.querySelector(".spine-cover");

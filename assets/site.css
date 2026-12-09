@@ -723,6 +723,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   margin: 0 auto;
   background: transparent;
   outline: 0;
+  object-fit: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {
