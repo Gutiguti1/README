@@ -1197,6 +1197,14 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-work .h-bar { top: 0; background: #d14343; }
 
+.h-entry.is-dim .h-bar { opacity: 0.34; }
+
+.h-entry.is-dim .h-label { opacity: 0.4; }
+
+.h-edu.is-current .h-bar { background: #8ec0ff; }
+
+.h-work.is-current .h-bar { background: #ff7a72; }
+
 .h-label {
   position: absolute;
   left: 50%;
@@ -1266,8 +1274,22 @@ dialog form { margin: 0 0 0.6rem; }
   outline-offset: 3px;
 }
 
+.role-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 1.15rem 0 0.7rem;
+}
+
+.role-count {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .role-detail {
-  margin: 1.15rem 0 0;
+  margin: 0;
   padding: 1.15rem 1.25rem 1.25rem;
   border: 1px solid #000;
   background: var(--paper-2);

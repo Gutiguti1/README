@@ -142,33 +142,36 @@
 })();
 
 (function () {
-  var buttons = document.querySelectorAll(".h-logo-btn");
-  var box = document.getElementById("role-detail");
-  if (!buttons.length || !box) return;
-  var panels = {};
-  box.querySelectorAll("[data-role]").forEach(function (panel) {
-    panels[panel.getAttribute("data-role")] = panel;
-  });
+  var deck = document.getElementById("role-deck");
+  if (!deck) return;
+  var pages = Array.prototype.slice.call(deck.querySelectorAll(".role-page"));
+  var prev = document.getElementById("role-prev");
+  var next = document.getElementById("role-next");
+  var count = document.getElementById("role-count");
+  var entries = Array.prototype.slice.call(document.querySelectorAll(".h-entry"));
+  var index = 0;
 
-  function closeAll() {
-    buttons.forEach(function (btn) {
-      btn.setAttribute("aria-expanded", "false");
+  function show(nextIndex) {
+    index = nextIndex;
+    pages.forEach(function (page, i) {
+      page.hidden = i !== index;
     });
-    Object.keys(panels).forEach(function (key) {
-      panels[key].hidden = true;
+    var role = pages[index].getAttribute("data-role");
+    entries.forEach(function (entry) {
+      var on = entry.getAttribute("data-role") === role;
+      entry.classList.toggle("is-current", on);
+      entry.classList.toggle("is-dim", !on);
     });
-    box.hidden = true;
+    count.textContent = (index + 1) + " of " + pages.length;
+    prev.disabled = index === 0;
+    next.disabled = index === pages.length - 1;
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-role");
-      var wasOpen = btn.getAttribute("aria-expanded") === "true";
-      closeAll();
-      if (wasOpen || !panels[id]) return;
-      btn.setAttribute("aria-expanded", "true");
-      panels[id].hidden = false;
-      box.hidden = false;
-    });
+  prev.addEventListener("click", function () {
+    if (index > 0) show(index - 1);
   });
+  next.addEventListener("click", function () {
+    if (index < pages.length - 1) show(index + 1);
+  });
+  show(0);
 })();
