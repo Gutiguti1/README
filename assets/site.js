@@ -135,38 +135,3 @@
     });
   });
 })();
-
-(function () {
-  var deck = document.getElementById("role-deck");
-  if (!deck) return;
-  var pages = Array.prototype.slice.call(deck.querySelectorAll(".role-page"));
-  var prev = document.getElementById("role-prev");
-  var next = document.getElementById("role-next");
-  var count = document.getElementById("role-count");
-  var entries = Array.prototype.slice.call(document.querySelectorAll(".h-entry"));
-  var index = 0;
-
-  function show(nextIndex) {
-    index = nextIndex;
-    pages.forEach(function (page, i) {
-      page.hidden = i !== index;
-    });
-    var role = pages[index].getAttribute("data-role");
-    entries.forEach(function (entry) {
-      var on = entry.getAttribute("data-role") === role;
-      entry.classList.toggle("is-current", on);
-      entry.classList.toggle("is-dim", !on);
-    });
-    count.textContent = (index + 1) + " of " + pages.length;
-    prev.disabled = index === 0;
-    next.disabled = index === pages.length - 1;
-  }
-
-  prev.addEventListener("click", function () {
-    if (index > 0) show(index - 1);
-  });
-  next.addEventListener("click", function () {
-    if (index < pages.length - 1) show(index + 1);
-  });
-  show(0);
-})();

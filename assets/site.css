@@ -1100,7 +1100,7 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-lane { position: relative; }
 
-.h-edu-lane { height: 9.5rem; }
+.h-edu-lane { height: 10.25rem; }
 
 .h-work-lane { height: 10.2rem; }
 
@@ -1238,15 +1238,15 @@ dialog form { margin: 0 0 0.6rem; }
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 1.5625rem;
+  max-height: 1.875rem;
   object-fit: contain;
 }
 
-.h-logo.is-mark { max-height: 2.125rem; }
+.h-logo.is-mark { max-height: 2.55rem; }
 
-.h-logo.is-mark.is-larger { max-height: 2.5625rem; }
+.h-logo.is-mark.is-larger { max-height: 3.075rem; }
 
-.h-logo.is-larger:not(.is-mark) { max-height: 1.9375rem; }
+.h-logo.is-larger:not(.is-mark) { max-height: 2.325rem; }
 
 .h-logo-btn {
   display: inline-flex;
