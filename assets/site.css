@@ -556,18 +556,20 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   margin: 0;
   font-family: var(--serif);
   font-weight: 600;
+  font-size: clamp(1.22rem, 2.15vw, 1.62rem);
   line-height: 1.2;
 }
 
 .fav-by {
   margin: 0.15rem 0 0;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: clamp(1.22rem, 2.15vw, 1.62rem);
 }
 
 .fav-quote {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
+  font-weight: 400;
   font-size: 1.15rem;
   line-height: 1.35;
 }
