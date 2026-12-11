@@ -7,6 +7,7 @@
       live.replaceChildren();
       var note = document.createElement("p");
       note.id = "ig-hint";
+      note.className = "is-regular";
       note.textContent = fallback;
       live.appendChild(note);
     }
