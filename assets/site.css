@@ -1124,6 +1124,7 @@ dialog form { margin: 0 0 0.6rem; }
 .h-timeline {
   overflow: clip;
   margin: 0.2rem 0 0.8rem;
+  font-family: var(--sans);
 }
 
 .h-scale {
@@ -1425,7 +1426,7 @@ dialog form { margin: 0 0 0.6rem; }
 
 .h-title {
   margin: 0;
-  font-family: var(--serif);
+  font-family: inherit;
   font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.2;
