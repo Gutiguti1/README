@@ -1401,22 +1401,7 @@ dialog form { margin: 0 0 0.6rem; }
 
 .role-page { min-width: 0; }
 
-.role-page:has(.role-photos) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
-  column-gap: 1.5rem;
-  align-items: start;
-}
-
-.role-page:has(.role-photos) > * { grid-column: 1; }
-
-.role-page:has(.role-photos) > .role-photos {
-  grid-column: 2;
-  grid-row: 1 / span 12;
-}
-
 .role-detail .role-body {
-  max-width: 36.25em;
   margin: 0.75rem 0 0;
 }
 
@@ -1426,7 +1411,6 @@ dialog form { margin: 0 0 0.6rem; }
 
 .role-detail .role-sub {
   width: 100%;
-  max-width: 36.25em;
   margin: 1.15rem 0 0;
   padding-top: 0.8rem;
   border-top: 1px solid rgba(29, 60, 50, 0.28);
@@ -1442,7 +1426,6 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-detail ul {
-  max-width: 36.25em;
   margin: 0.45rem 0 0;
   padding-left: 1.15rem;
 }
@@ -1467,61 +1450,6 @@ dialog form { margin: 0 0 0.6rem; }
   background: rgba(255, 250, 242, 0.72);
   line-height: 1.35;
 }
-
-.role-photos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  align-content: flex-start;
-  gap: 0.75rem;
-  width: 18rem;
-  max-width: 100%;
-  margin: 0;
-}
-
-.role-photos img {
-  width: 9.5rem;
-  height: auto;
-  max-width: 100%;
-  aspect-ratio: 1;
-  flex: 0 1 9.5rem;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-}
-
-@media (max-width: 720px) {
-  .role-page:has(.role-photos) {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .role-page:has(.role-photos) > .role-photos {
-    order: 1;
-    width: 100%;
-    margin-top: 1.1rem;
-  }
-}
-
-.role-photos img.is-wvu-group { object-position: center 42%; }
-.role-photos img.is-uva-webank { object-position: center 32%; }
-.role-page[data-role="wvu"] .role-photos img,
-.role-page[data-role="uva"] .role-photos img,
-.role-page[data-role="carnival"] .role-photos img,
-.role-page[data-role="dandelion"] .role-photos img,
-.role-page[data-role="indxx"] .role-photos img,
-.role-page[data-role="lse"] .role-photos img,
-.role-page[data-role="south-pole"] .role-photos img {
-  width: 100%;
-  max-width: 18rem;
-  flex: 1 1 auto;
-}
-
-.role-photos img.is-carnival { object-position: 62% center; }
-.role-photos img.is-indxx-conference { object-position: 28% center; }
-.role-photos img.is-south-pole-group { object-position: 46% center; }
-.role-photos img.is-lse-sculpture { object-position: center 62%; }
-.role-photos img.is-dandelion-van { object-position: center 78%; }
 
 .h-title {
   margin: 0;
