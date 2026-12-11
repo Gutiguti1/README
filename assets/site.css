@@ -1402,14 +1402,14 @@ dialog form { margin: 0 0 0.6rem; }
   }
 }
 
-.role-photos img.is-wvu-group { object-position: center 64%; }
-.role-photos img.is-uva-gate { object-position: center 88%; }
-.role-photos img.is-uva-group { object-position: 42% center; }
-.role-photos img.is-uva-graduation { object-position: center 42%; }
-.role-photos img.is-uva-webank { object-position: center 36%; }
+.role-photos img.is-wvu-group { object-position: center 42%; }
+.role-photos img.is-uva-webank { object-position: center 32%; }
+.role-page[data-role="wvu"] .role-photos img,
+.role-page[data-role="uva"] .role-photos img,
 .role-page[data-role="carnival"] .role-photos img,
 .role-page[data-role="dandelion"] .role-photos img,
 .role-page[data-role="indxx"] .role-photos img,
+.role-page[data-role="lse"] .role-photos img,
 .role-page[data-role="south-pole"] .role-photos img {
   width: 100%;
   max-width: 20rem;
@@ -1419,10 +1419,7 @@ dialog form { margin: 0 0 0.6rem; }
 .role-photos img.is-carnival { object-position: 62% center; }
 .role-photos img.is-indxx-reception { object-position: 54% center; }
 .role-photos img.is-south-pole-group { object-position: 46% center; }
-.role-photos img.is-lse-atrium { object-position: center 55%; }
-.role-photos img.is-lse-sculpture { object-position: center 62%; }
-.role-photos img.is-lse-entrance { object-position: center 78%; }
-.role-photos img.is-lse-study { object-position: center 42%; }
+.role-photos img.is-lse-entrance { object-position: center 52%; }
 .role-photos img.is-dandelion-van { object-position: center 78%; }
 
 .h-title {
