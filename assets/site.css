@@ -1321,13 +1321,14 @@ dialog form { margin: 0 0 0.6rem; }
   border: 0;
   background: #e7efe4;
   color: var(--ink);
+  font-size: 0.72rem;
 }
 
 .role-page { min-width: 0; }
 
 .role-page:has(.role-photos) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-columns: minmax(0, 1fr) 18rem;
   column-gap: 1.5rem;
   align-items: start;
 }
@@ -1350,7 +1351,7 @@ dialog form { margin: 0 0 0.6rem; }
 .role-detail .role-sub {
   margin: 1.05rem 0 0;
   font-family: var(--sans);
-  font-size: 0.98rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1373,7 +1374,7 @@ dialog form { margin: 0 0 0.6rem; }
   align-items: flex-start;
   align-content: flex-start;
   gap: 0.75rem;
-  width: 20rem;
+  width: 18rem;
   max-width: 100%;
   margin: 0;
 }
@@ -1412,7 +1413,7 @@ dialog form { margin: 0 0 0.6rem; }
 .role-page[data-role="lse"] .role-photos img,
 .role-page[data-role="south-pole"] .role-photos img {
   width: 100%;
-  max-width: 20rem;
+  max-width: 18rem;
   flex: 1 1 auto;
 }
 
