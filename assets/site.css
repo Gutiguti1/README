@@ -1105,10 +1105,6 @@ dialog form { margin: 0 0 0.6rem; }
   font-size: clamp(1rem, 1.65vw, 1.2rem);
 }
 
-.photo-page .intro-copy p.is-lead {
-  font-weight: 700;
-}
-
 .books-card { margin: 0 0 1.5rem; }
 
 .books-card .intro-copy {
