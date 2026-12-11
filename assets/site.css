@@ -1405,6 +1405,8 @@ dialog form { margin: 0 0 0.6rem; }
 .role-photos img.is-wvu-group { object-position: center 64%; }
 .role-photos img.is-uva-gate { object-position: center 88%; }
 .role-photos img.is-uva-group { object-position: 42% center; }
+.role-photos img.is-uva-graduation { object-position: center 42%; }
+.role-photos img.is-uva-webank { object-position: center 36%; }
 .role-photos img.is-carnival { object-position: 62% center; }
 
 .h-title {
