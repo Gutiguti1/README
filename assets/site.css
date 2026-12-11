@@ -1412,6 +1412,12 @@ main p a {
   .intro-card:not(.resume-card):not(.books-card) .intro-copy p {
     margin-right: 6.5rem;
   }
+
+  .intro-card:not(.resume-card):not(.books-card) .intro-photo {
+    flex: 0 0 16.63rem;
+    width: 16.63rem;
+    height: 16.63rem;
+  }
 }
 
 .intro-copy p:last-child { margin-bottom: 0; }
