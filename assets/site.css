@@ -1407,13 +1407,15 @@ dialog form { margin: 0 0 0.6rem; }
 .role-photos img.is-uva-group { object-position: 42% center; }
 .role-photos img.is-uva-graduation { object-position: center 42%; }
 .role-photos img.is-uva-webank { object-position: center 36%; }
-.role-page[data-role="carnival"] .role-photos img {
+.role-page[data-role="carnival"] .role-photos img,
+.role-page[data-role="dandelion"] .role-photos img {
   width: 100%;
   max-width: 20rem;
   flex: 1 1 auto;
 }
 
 .role-photos img.is-carnival { object-position: 62% center; }
+.role-photos img.is-dandelion-van { object-position: center 78%; }
 
 .h-title {
   margin: 0;
