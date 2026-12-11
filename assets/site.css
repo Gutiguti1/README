@@ -1410,7 +1410,7 @@ main p a {
 
 @media (min-width: 641px) {
   .intro-card:not(.resume-card):not(.books-card) .intro-copy p {
-    margin-right: 6.5rem;
+    margin-right: 4.2rem;
   }
 
   .intro-card:not(.resume-card):not(.books-card) .intro-photo {
@@ -1424,7 +1424,7 @@ main p a {
     top: 0.6rem;
     right: auto;
     bottom: auto;
-    left: -3.45rem;
+    left: calc(-2.3rem - 1px);
     width: calc(16.63rem - 1.2rem);
     height: calc(16.63rem - 1.2rem);
   }
