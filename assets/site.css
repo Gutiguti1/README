@@ -1214,6 +1214,19 @@ dialog form { margin: 0 0 0.6rem; }
   }
 }
 
+@media (max-width: 1040px) {
+  .h-timeline {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .h-scale {
+    width: 66rem;
+    max-width: none;
+    margin-inline: 0.5rem;
+  }
+}
+
 .h-entry {
   position: absolute;
   top: 0;
@@ -1315,8 +1328,31 @@ dialog form { margin: 0 0 0.6rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 0.8rem;
   margin: 1.15rem 0 0.7rem;
+}
+
+.role-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+}
+
+.role-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 1px solid var(--pine);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.role-dot[aria-current="true"] {
+  background: var(--pine);
 }
 
 .role-count {
@@ -1326,12 +1362,41 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-detail {
+  position: relative;
   margin: 0;
   padding: 1.35rem 1.45rem 1.4rem;
   border: 0;
+  border-radius: 0.5rem;
   background: #e7efe4;
   color: var(--ink);
   font-size: 0.9166667rem;
+  line-height: 1.65;
+  --role-stripe: #8ec0ff;
+}
+
+.role-detail:has(.role-page[data-role="wvu"]:not([hidden])),
+.role-detail:has(.role-page[data-role="uva"]:not([hidden])),
+.role-detail:has(.role-page[data-role="lse"]:not([hidden])) {
+  --role-stripe: #8ec0ff;
+}
+
+.role-detail:has(.role-page[data-role="carnival"]:not([hidden])),
+.role-detail:has(.role-page[data-role="indxx"]:not([hidden])),
+.role-detail:has(.role-page[data-role="dandelion"]:not([hidden])),
+.role-detail:has(.role-page[data-role="south-pole"]:not([hidden])) {
+  --role-stripe: #ff7a72;
+}
+
+.role-detail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: var(--role-stripe);
+  pointer-events: none;
 }
 
 .role-page { min-width: 0; }
@@ -1351,6 +1416,7 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-detail .role-body {
+  max-width: 62ch;
   margin: 0.75rem 0 0;
 }
 
@@ -1359,7 +1425,11 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-detail .role-sub {
-  margin: 1.05rem 0 0;
+  width: 100%;
+  max-width: 62ch;
+  margin: 1.15rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(29, 60, 50, 0.28);
   font-family: var(--sans);
   font-size: 0.9166667rem;
   font-weight: 600;
@@ -1372,11 +1442,31 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-detail ul {
+  max-width: 62ch;
   margin: 0.45rem 0 0;
   padding-left: 1.15rem;
 }
 
 .role-detail li { margin: 0.35rem 0; }
+
+.role-detail ul.role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.45rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-detail ul.role-tags li {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid rgba(29, 60, 50, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.72);
+  line-height: 1.35;
+}
 
 .role-photos {
   display: flex;

@@ -9,7 +9,7 @@
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/README/assets/site.css?v=20261211x">
+  <link rel="stylesheet" href="/README/assets/site.css?v=20261212a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -125,8 +125,17 @@
       <div class="role-deck" id="role-deck">
         <div class="role-nav">
           <button type="button" class="button secondary" id="role-prev" disabled>Previous</button>
-          <p class="role-count" id="role-count" aria-live="polite">1 of 7</p>
-          <button type="button" class="button" id="role-next">Next</button>
+          <div class="role-dots" role="group" aria-label="Résumé pages">
+            <button type="button" class="role-dot" data-page="0" aria-current="true" aria-label="Page 1 of 7"></button>
+            <button type="button" class="role-dot" data-page="1" aria-label="Page 2 of 7"></button>
+            <button type="button" class="role-dot" data-page="2" aria-label="Page 3 of 7"></button>
+            <button type="button" class="role-dot" data-page="3" aria-label="Page 4 of 7"></button>
+            <button type="button" class="role-dot" data-page="4" aria-label="Page 5 of 7"></button>
+            <button type="button" class="role-dot" data-page="5" aria-label="Page 6 of 7"></button>
+            <button type="button" class="role-dot" data-page="6" aria-label="Page 7 of 7"></button>
+          </div>
+          <p class="role-count sr-only" id="role-count" aria-live="polite">Page 1 of 7</p>
+          <button type="button" class="button secondary" id="role-next">Next</button>
         </div>
         <div class="role-detail">
           <article class="role-page" data-role="wvu" aria-label="West Virginia University">
@@ -136,7 +145,7 @@
               <img class="is-wvu-group" src="/README/assets/resume/wvu/nasdaq-group.jpg" width="731" height="1024" alt="West Virginia University students holding a Let’s Go flag outside Nasdaq during the Stitch Fix listing.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-tags">
               <li>Financial Statement Analysis</li>
               <li>Equity Research</li>
             </ul>
@@ -148,7 +157,7 @@
               <img class="is-uva-webank" src="/README/assets/resume/uva/webank-penguin.jpg?v=20261211p" width="765" height="1024" alt="Alexander Gutierrez in a navy blazer beside a large penguin statue under the WeBank sign.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-tags">
               <li>Presentations and public speaking</li>
               <li>International teamwork</li>
               <li>GMAT: 710</li>
@@ -161,7 +170,7 @@
               <img class="is-carnival" src="/README/assets/resume/carnival/deck.jpg" width="3793" height="2845" alt="Alexander Gutierrez with colleagues on a Carnival cruise ship deck, the ship funnel and a city skyline behind them.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-tags">
               <li>Business analysis and forecasting</li>
               <li>Fast-close reporting</li>
             </ul>
@@ -174,7 +183,7 @@
               <img class="is-indxx-conference" src="/README/assets/resume/indxx/conference-logo.jpg?v=20261211x" width="736" height="611" alt="Alexander Gutierrez in a blue suit, seated at a conference table and listening across the table, with the Indxx logo on the wall behind him.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-tags">
               <li>Investment thesis development</li>
               <li><a href="https://www.cfainstitute.org/programs/sustainable-investing-certificate" target="_blank" rel="noopener noreferrer">CFA Level 4</a> (on ESG Investing)</li>
             </ul>
@@ -187,7 +196,7 @@
               <img class="is-dandelion-van" src="/README/assets/resume/dandelion/van.jpg" width="480" height="640" alt="A yellow Dandelion Geothermal van parked in a warehouse, with 833-GEO-4ALL on the side.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-tags">
               <li>Customer Communications</li>
               <li>Business Applications: Tableau, Hubspot, Docusign, Salesforce</li>
             </ul>
@@ -199,12 +208,12 @@
               <img class="is-lse-sculpture" src="/README/assets/resume/lse/sculpture.jpg" width="1536" height="2048" alt="Alexander Gutierrez and a woman sitting in the curve of a large red LSE sculpture.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-tags">
               <li>Policy Research</li>
               <li>Presentations and public speaking</li>
             </ul>
             <h4 class="role-sub">Projects:</h4>
-            <ul>
+            <ul class="role-lines">
               <li><a href="/README/assets/resume/lse/AlexGutierrez_Dissertation.pdf" target="_blank" rel="noopener noreferrer">Master's Dissertation</a>: Public Net Zero Innovation: UK Actors, Budgets, and Political Drivers</li>
               <li><a href="/README/assets/resume/lse/Work%20Sample_Policy%20Brief.pdf" target="_blank" rel="noopener noreferrer">Policy Brief</a>: Latin American biodiversity conservation laws</li>
             </ul>
@@ -217,8 +226,10 @@
               <img class="is-south-pole-group" src="/README/assets/resume/south-pole/group.jpg" width="1346" height="1044" alt="The South Pole team on a city sidewalk, standing together in front of a brick building and trees.">
             </div>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
-            <ul>
+            <ul class="role-lines">
               <li>Business Applications: Salesforce, Outreach.io, LinkedIn Sales Navigator, Google Suite</li>
+            </ul>
+            <ul class="role-tags">
               <li><a href="https://ghgprotocol.org/corporate-standard-training-webinar" target="_blank" rel="noopener noreferrer">GHG Protocol: Corporate Standard Training</a> Course</li>
               <li><a href="https://www.nasdaq.com/products/european-markets/carbon-academy" target="_blank" rel="noopener noreferrer">Nasdaq Carbon Academy</a> Courses</li>
               <li><a href="https://sciencebasedtargets.org/academy" target="_blank" rel="noopener noreferrer">SBTi Academy</a> Courses</li>
@@ -243,6 +254,7 @@
       var next = document.getElementById("role-next");
       var count = document.getElementById("role-count");
       var entries = Array.prototype.slice.call(document.querySelectorAll(".h-entry"));
+      var dots = Array.prototype.slice.call(deck.querySelectorAll(".role-dot"));
       var index = 0;
       if (!pages.length || !prev || !next || !count) return;
 
@@ -257,7 +269,11 @@
           entry.classList.toggle("is-current", on);
           entry.classList.toggle("is-dim", !on);
         });
-        count.textContent = (index + 1) + " of " + pages.length;
+        count.textContent = "Page " + (index + 1) + " of " + pages.length;
+        dots.forEach(function (dot, i) {
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
         prev.disabled = index === 0;
         next.disabled = index === pages.length - 1;
       }
@@ -267,6 +283,11 @@
       });
       next.addEventListener("click", function () {
         if (index < pages.length - 1) show(index + 1);
+      });
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          show(Number(dot.getAttribute("data-page")));
+        });
       });
       show(0);
     })();
