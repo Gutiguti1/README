@@ -118,7 +118,10 @@
     if (name) grid.setAttribute("data-filter", name);
   }
 
-  applyFilter("");
+  filterButtons.forEach(function (button) {
+    button.setAttribute("aria-pressed", button.getAttribute("data-filter") === "macro" ? "true" : "false");
+  });
+  applyFilter("macro");
 
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
