@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ridge walk · Alexander Gutierrez</title>
-  <meta name="description" content="A short interactive visual story: move through five stops on a sample ridge and change the light from dawn to night.">
+  <title>TBD · Alexander Gutierrez</title>
+  <meta name="description" content="Alexander Gutierrez’s portfolio of AI projects.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/README/assets/site.css">
+  <link rel="stylesheet" href="/README/assets/site.css?v=20261211i">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -24,174 +24,24 @@
     <nav class="tabs" aria-label="Sections">
       <a href="/README/">Overview</a>
       <a href="/README/resume.html">Resume</a>
-      <a href="/README/portfolio/" aria-current="true">AI Portfolio</a>
+      <a href="/README/portfolio/" aria-current="page">AI Portfolio</a>
       <a href="/README/photography.html">Photography</a>
       <a href="/README/books.html">Books</a>
     </nav>
   </header>
   <main id="content" tabindex="-1">
-    <h1>Ridge walk</h1>
-    <p class="lede">A short visual story in five stops. Move along the ridge, then change the light.</p>
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
     <nav class="subtabs" aria-label="Portfolio">
       <a href="/README/portfolio/">Both pieces</a>
-      <a href="/README/portfolio/map.html">Sample atlas</a>
-      <a href="/README/portfolio/walk.html" aria-current="page">Ridge walk</a>
+      <a href="/README/portfolio/map.html">TBD</a>
+      <a href="/README/portfolio/walk.html" aria-current="page">TBD</a>
     </nav>
-    <p class="banner"><span class="mark sample">Sample</span> This walk is an example. It is not a trip Alexander took. The diamond is a marker, not a person.</p>
-
-    <div class="walker">
-      <div class="walk-layout">
-        <div>
-          <p class="progress" aria-hidden="true">
-            <span class="prog prog-1">Stop 1 of 5 · Trailhead</span>
-            <span class="prog prog-2">Stop 2 of 5 · Switchback</span>
-            <span class="prog prog-3">Stop 3 of 5 · Saddle</span>
-            <span class="prog prog-4">Stop 4 of 5 · Tarn</span>
-            <span class="prog prog-5">Stop 5 of 5 · Descent</span>
-          </p>
-          <div class="scene" id="scene" tabindex="0" aria-label="Sample ridge, stop 1, Trailhead" aria-describedby="scene-hint">
-            <svg viewBox="0 0 800 460" aria-hidden="true">
-              <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop id="sky-top" offset="0%" stop-color="#f6d8b2"/>
-                  <stop id="sky-bottom" offset="100%" stop-color="#a6ccd8"/>
-                </linearGradient>
-              </defs>
-              <rect width="800" height="460" fill="url(#sky)"/>
-              <circle id="sun" cx="202" cy="168" r="26" fill="#f0c46e"/>
-              <g class="place" data-place="1">
-                <path d="M0 274 C180 252 340 292 540 262 C680 244 740 274 800 256 L800 460 L0 460 Z" fill="#24382f"/>
-                <path d="M400 460 C410 392 368 340 390 292 C406 258 386 244 396 228" fill="none" stroke="#d7c09a" stroke-width="16" stroke-linecap="round"/>
-                <polygon points="70,148 32,248 108,248" fill="#1a332b"/>
-                <polygon points="70,188 42,272 98,272" fill="#23483c"/>
-                <polygon points="150,112 104,236 196,236" fill="#1a332b"/>
-                <polygon points="150,160 114,260 186,260" fill="#23483c"/>
-                <polygon points="224,168 190,258 258,258" fill="#1a332b"/>
-                <polygon points="224,204 196,280 252,280" fill="#23483c"/>
-                <polygon points="590,128 548,244 632,244" fill="#1a332b"/>
-                <polygon points="590,172 556,268 624,268" fill="#23483c"/>
-                <polygon points="674,100 626,232 722,232" fill="#1a332b"/>
-                <polygon points="674,150 634,258 714,258" fill="#23483c"/>
-                <polygon points="748,156 714,250 782,250" fill="#1a332b"/>
-                <polygon points="748,190 720,272 776,272" fill="#23483c"/>
-                <ellipse cx="390" cy="246" rx="330" ry="20" fill="#f4efe6" opacity="0.38"/>
-                <polygon points="400,424 408,436 400,448 392,436" fill="#f3ecdf"/>
-                <polygon points="400,428 406,436 400,444 394,436" fill="#a33b24"/>
-              </g>
-              <g class="place" data-place="2">
-                <path d="M0 214 L800 176 L800 460 L0 460 Z" fill="#d5dece"/>
-                <path d="M0 176 C180 140 300 198 480 154 L800 214 L800 460 L0 460 Z" fill="#3e5c49"/>
-                <path d="M520 214 L660 164 L800 200 L800 258 L500 250 Z" fill="#8eaa98"/>
-                <path d="M64 424 H290 L150 362 H370 L214 300 H480 L330 246" fill="none" stroke="#ead7b4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-                <polygon points="330,238 338,250 330,262 322,250" fill="#f3ecdf"/>
-                <polygon points="330,242 336,250 330,258 324,250" fill="#a33b24"/>
-              </g>
-              <g class="place" data-place="3">
-                <path d="M0 310 L150 150 L270 252 L430 96 L590 240 L710 140 L800 214 L800 460 L0 460 Z" fill="#2c463b"/>
-                <path d="M0 348 L180 252 L310 320 L470 206 L630 308 L760 236 L800 268 L800 460 L0 460 Z" fill="#1d332c"/>
-                <path d="M36 108 C110 94 160 126 236 106" fill="none" stroke="#f6f1e7" stroke-width="2.5"/>
-                <path d="M58 132 C140 116 200 150 286 128" fill="none" stroke="#f6f1e7" stroke-width="2" opacity="0.75"/>
-                <path d="M500 112 C570 98 630 128 720 108" fill="none" stroke="#f6f1e7" stroke-width="2.5" opacity="0.85"/>
-                <polygon points="500,214 508,226 500,238 492,226" fill="#f3ecdf"/>
-                <polygon points="500,218 506,226 500,234 494,226" fill="#a33b24"/>
-              </g>
-              <g class="place" data-place="4">
-                <path d="M0 268 C150 240 250 300 420 262 L430 460 L0 460 Z" fill="#3e5c49"/>
-                <path d="M430 460 L478 248 L600 136 L742 214 L800 168 L800 460 Z" fill="#a34b32"/>
-                <path d="M520 250 L600 176 L690 236 L640 258 Z" fill="#7d2c1b"/>
-                <ellipse cx="230" cy="362" rx="200" ry="48" fill="#6e9aa8"/>
-                <ellipse cx="214" cy="356" rx="120" ry="18" fill="#d7e8ee" opacity="0.5"/>
-                <polygon points="236,328 244,340 236,352 228,340" fill="#f3ecdf"/>
-                <polygon points="236,332 242,340 236,348 230,340" fill="#a33b24"/>
-              </g>
-              <g class="place" data-place="5">
-                <path d="M0 230 L170 176 L320 214 L540 150 L800 196 L800 286 L0 270 Z" fill="#7d988a"/>
-                <path d="M0 308 C220 270 440 340 800 252 L800 460 L0 460 Z" fill="#c4a574"/>
-                <path d="M800 200 L800 460 L490 460 Z" fill="#1c1915" opacity="0.2"/>
-                <ellipse cx="148" cy="392" rx="78" ry="26" fill="#8a5a32"/>
-                <ellipse cx="252" cy="416" rx="48" ry="16" fill="#a34b32"/>
-                <path d="M430 248 C468 320 414 380 470 460" fill="none" stroke="#efe2c8" stroke-width="12" stroke-linecap="round"/>
-                <polygon points="448,348 456,360 448,372 440,360" fill="#fffaf2"/>
-                <polygon points="448,352 454,360 448,368 442,360" fill="#1d3c32"/>
-              </g>
-              <rect id="night-wash" width="800" height="460" fill="#070b14" opacity="0"/>
-              <g id="stars" opacity="0" fill="#f6f1e7">
-                <circle cx="48" cy="32" r="1.5"/>
-                <circle cx="110" cy="58" r="1.1"/>
-                <circle cx="186" cy="26" r="1.6"/>
-                <circle cx="250" cy="46" r="1"/>
-                <circle cx="92" cy="84" r="1"/>
-                <circle cx="560" cy="24" r="1.4"/>
-                <circle cx="640" cy="40" r="1.2"/>
-                <circle cx="704" cy="22" r="1.7"/>
-                <circle cx="742" cy="64" r="1.1"/>
-                <circle cx="610" cy="72" r="1"/>
-              </g>
-            </svg>
-          </div>
-          <p id="scene-hint" class="hint">With the picture focused, the left and right arrow keys move along the ridge. Light is separate from the stop.</p>
-          <div class="light-row">
-            <label for="light">Light: <span id="light-name">Morning</span></label>
-            <input id="light" type="range" min="5" max="20" value="8" step="1" aria-valuetext="Morning">
-          </div>
-          <div class="walk-actions">
-            <button type="button" class="button secondary" id="prev-stop" disabled>Previous stop</button>
-            <button type="button" class="button" id="next-stop">Next stop</button>
-          </div>
-        </div>
-        <div>
-          <div class="stops" role="radiogroup" aria-label="Stops on the sample walk">
-            <label class="stop">
-              <input type="radio" name="stop" id="stop-1" checked>
-              <span class="stop-no">1</span>
-              <span>Trailhead</span>
-            </label>
-            <label class="stop">
-              <input type="radio" name="stop" id="stop-2">
-              <span class="stop-no">2</span>
-              <span>Switchback</span>
-            </label>
-            <label class="stop">
-              <input type="radio" name="stop" id="stop-3">
-              <span class="stop-no">3</span>
-              <span>Saddle</span>
-            </label>
-            <label class="stop">
-              <input type="radio" name="stop" id="stop-4">
-              <span class="stop-no">4</span>
-              <span>Tarn</span>
-            </label>
-            <label class="stop">
-              <input type="radio" name="stop" id="stop-5">
-              <span class="stop-no">5</span>
-              <span>Descent</span>
-            </label>
-          </div>
-          <div class="stories">
-            <article class="story" data-place="1">
-              <h2>Trailhead</h2>
-              <p>The walk starts under cedars. Fog sits low, and the path is barely a shade lighter than the ground.</p>
-            </article>
-            <article class="story" data-place="2">
-              <h2>Switchback</h2>
-              <p>The trees break. A pale valley opens, and the path doubles back before it climbs.</p>
-            </article>
-            <article class="story" data-place="3">
-              <h2>Saddle</h2>
-              <p>Two ridges meet in a dip. The wind draws the only line across the sky.</p>
-            </article>
-            <article class="story" data-place="4">
-              <h2>Tarn</h2>
-              <p>A rock face turns copper. The water below holds the same color and does not wrinkle.</p>
-            </article>
-            <article class="story" data-place="5">
-              <h2>Descent</h2>
-              <p>The way down is warm stone. The shadow on the path is longer than it was at the top.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- Project content goes here. -->
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">
@@ -199,6 +49,5 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="/README/assets/walk.js" defer></script>
 </body>
 </html>
