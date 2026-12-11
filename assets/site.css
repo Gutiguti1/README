@@ -1408,6 +1408,12 @@ main p a {
   font-size: clamp(1rem, 1.65vw, 1.2rem);
 }
 
+@media (min-width: 641px) {
+  .intro-card:not(.resume-card):not(.books-card) .intro-copy p {
+    margin-right: 6.5rem;
+  }
+}
+
 .intro-copy p:last-child { margin-bottom: 0; }
 
 .intro-photo {
@@ -1424,7 +1430,7 @@ main p a {
   left: 0.15rem;
   width: calc(100% - 0.75rem);
   height: calc(100% - 1.2rem);
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
