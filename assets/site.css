@@ -683,7 +683,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .photo-grid.is-switching { opacity: 0; }
 
 .photo-card {
-  position: relative;
   display: block;
   width: 100%;
   height: auto;
@@ -713,26 +712,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   outline: 3px solid var(--clay);
   outline-offset: 3px;
 }
-
-.photo-title {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 2.4rem 0.8rem 0.65rem;
-  background: linear-gradient(to top, rgba(12, 10, 8, 0.74), rgba(12, 10, 8, 0));
-  color: var(--paper);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: left;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.photo-card:hover .photo-title,
-.photo-card:focus-visible .photo-title { opacity: 1; }
 
 .photo-dialog {
   width: fit-content;
@@ -789,7 +768,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 @media (prefers-reduced-motion: no-preference) {
   .photo-grid { transition: opacity 0.2s ease; }
-  .photo-title { transition: opacity 0.22s ease; }
+  .photo-card img { transition: opacity 0.18s ease; }
+  .photo-card:hover img { opacity: 0.92; }
 }
 
 dialog {
