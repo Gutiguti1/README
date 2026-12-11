@@ -1417,6 +1417,16 @@ main p a {
     flex: 0 0 16.63rem;
     width: 16.63rem;
     height: 16.63rem;
+    align-self: center;
+  }
+
+  .intro-card:not(.resume-card):not(.books-card) .intro-photo img {
+    top: 0.6rem;
+    right: auto;
+    bottom: auto;
+    left: -3.45rem;
+    width: calc(16.63rem - 1.2rem);
+    height: calc(16.63rem - 1.2rem);
   }
 }
 
