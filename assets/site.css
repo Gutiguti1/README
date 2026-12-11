@@ -1317,13 +1317,30 @@ dialog form { margin: 0 0 0.6rem; }
 
 .role-detail {
   margin: 0;
-  padding: 1.15rem 1.25rem 1.25rem;
-  border: 1px solid #000;
-  background: var(--paper-2);
+  padding: 1.35rem 1.45rem 1.4rem;
+  border: 0;
+  background: #e7efe4;
+  color: var(--ink);
+}
+
+.role-page { min-width: 0; }
+
+.role-page:has(.role-photos) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.role-page:has(.role-photos) > * { grid-column: 1; }
+
+.role-page:has(.role-photos) > .role-photos {
+  grid-column: 2;
+  grid-row: 1 / span 12;
 }
 
 .role-detail .role-body {
-  margin: 0.7rem 0 0;
+  margin: 0.75rem 0 0;
 }
 
 .role-detail .role-body:first-child {
@@ -1353,18 +1370,36 @@ dialog form { margin: 0 0 0.6rem; }
 .role-photos {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0.9rem 0 0;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 0.75rem;
+  width: 20rem;
+  max-width: 100%;
+  margin: 0;
 }
 
 .role-photos img {
   width: 9.5rem;
-  height: 9.5rem;
+  height: auto;
   max-width: 100%;
+  aspect-ratio: 1;
+  flex: 0 1 9.5rem;
   border-radius: 50%;
   object-fit: cover;
   object-position: center;
+}
+
+@media (max-width: 720px) {
+  .role-page:has(.role-photos) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .role-page:has(.role-photos) > .role-photos {
+    order: 1;
+    width: 100%;
+    margin-top: 1.1rem;
+  }
 }
 
 .role-photos img.is-wvu-group { object-position: center 64%; }
@@ -1487,7 +1522,7 @@ main p a {
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
-  .spine, .scene, .map-world, .frame, .intro-photo img, .h-spine, .h-bar { print-color-adjust: exact; }
+  .spine, .scene, .map-world, .frame, .intro-photo img, .h-spine, .h-bar, .role-detail { print-color-adjust: exact; }
   .intro-card { background: white; color: black; border-color: black; }
   .intro-card a { color: black; }
   .intro-photo img { position: static; height: auto; }
