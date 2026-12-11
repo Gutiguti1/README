@@ -1420,7 +1420,7 @@ main p a {
   left: 0.15rem;
   width: calc(100% - 0.75rem);
   height: calc(100% - 1.2rem);
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
@@ -1439,6 +1439,7 @@ main p a {
     left: 0.6rem;
     width: calc(100% - 1.2rem);
     height: calc(100% - 0.6rem);
+    object-fit: contain;
   }
   .resume-card .intro-copy { align-items: flex-start; }
   .books-card .intro-copy { align-items: flex-start; }
