@@ -1336,6 +1336,10 @@ dialog form { margin: 0 0 0.6rem; }
   color: var(--ink-soft);
 }
 
+.role-detail .role-body {
+  margin: 0.7rem 0 0;
+}
+
 .role-detail ul {
   margin: 0.7rem 0 0;
   padding-left: 1.15rem;
@@ -1416,8 +1420,8 @@ main p a {
   left: 0.15rem;
   width: calc(100% - 0.75rem);
   height: calc(100% - 1.2rem);
-  object-fit: cover;
-  object-position: center 42%;
+  object-fit: contain;
+  object-position: center;
 }
 
 @media (max-width: 640px) {
