@@ -1474,6 +1474,10 @@ main p a {
     margin-right: 1.15rem;
   }
 
+  .intro-card:not(.resume-card):not(.books-card) .intro-copy p:nth-of-type(2) {
+    max-width: 36.55em;
+  }
+
   .intro-card:not(.resume-card):not(.books-card) .intro-photo {
     flex: 0 0 14.05rem;
     width: 14.05rem;
@@ -1485,7 +1489,7 @@ main p a {
     top: 0.6rem;
     right: auto;
     bottom: auto;
-    left: calc(-1.76rem - 1px);
+    left: calc(-2.51rem - 1px);
     width: calc(16.63rem - 1.2rem);
     height: calc(16.63rem - 1.2rem);
     max-width: none;
