@@ -298,14 +298,16 @@ a.button.secondary {
 .button.secondary:hover,
 a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
-.subtabs {
+.subtabs,
+.photo-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0 0 1.2rem;
 }
 
-.subtabs a {
+.subtabs a,
+.photo-filters .button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -316,7 +318,10 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   text-decoration: none;
 }
 
-.subtabs a[aria-current="page"] {
+.photo-filters .button { font-weight: 400; }
+
+.subtabs a[aria-current="page"],
+.photo-filters .button[aria-pressed="true"] {
   background: var(--pine);
   border-color: var(--pine);
   color: var(--paper);
@@ -619,23 +624,11 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .ig-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
 
-.photo-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.15rem;
-}
-
 .ig-panel .button { background: #f3ecdf; color: var(--pine); }
 
 .ig-panel .button:hover { background: white; color: var(--pine); }
 
 .ig-panel .button[aria-disabled="true"] { opacity: 0.55; }
-
-.photo-filters .button[aria-pressed="true"] {
-  background: var(--clay-deep);
-  box-shadow: inset 0 -3px 0 #fffaf2;
-}
 
 .resume-card .intro-copy .ig-followers {
   font-family: var(--serif);
