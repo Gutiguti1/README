@@ -1312,32 +1312,12 @@ dialog form { margin: 0 0 0.6rem; }
   background: var(--paper-2);
 }
 
-.role-detail h3.role-org {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: clamp(1.15rem, 2vw, 1.4rem);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-.role-detail .role-title {
-  margin: 0.12rem 0 0;
-  font-weight: 400;
-  font-size: 1.05rem;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-.role-detail .role-title.role-split { margin-top: 1rem; }
-
-.role-detail .role-when {
-  margin: 0.12rem 0 0;
-  color: var(--ink-soft);
-}
-
 .role-detail .role-body {
   margin: 0.7rem 0 0;
+}
+
+.role-detail .role-body:first-child {
+  margin-top: 0;
 }
 
 .role-detail .role-sub {
