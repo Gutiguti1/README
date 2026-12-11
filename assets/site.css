@@ -1404,6 +1404,10 @@ main p a {
   font-size: clamp(2.15rem, 4vw, 3.1rem);
 }
 
+.intro-card:not(.resume-card):not(.books-card) .intro-copy p {
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+}
+
 .intro-copy p:last-child { margin-bottom: 0; }
 
 .intro-photo {
