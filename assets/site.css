@@ -1408,13 +1408,17 @@ dialog form { margin: 0 0 0.6rem; }
 .role-photos img.is-uva-graduation { object-position: center 42%; }
 .role-photos img.is-uva-webank { object-position: center 36%; }
 .role-page[data-role="carnival"] .role-photos img,
-.role-page[data-role="dandelion"] .role-photos img {
+.role-page[data-role="dandelion"] .role-photos img,
+.role-page[data-role="indxx"] .role-photos img,
+.role-page[data-role="south-pole"] .role-photos img {
   width: 100%;
   max-width: 20rem;
   flex: 1 1 auto;
 }
 
 .role-photos img.is-carnival { object-position: 62% center; }
+.role-photos img.is-indxx-reception { object-position: 54% center; }
+.role-photos img.is-south-pole-group { object-position: 46% center; }
 .role-photos img.is-lse-atrium { object-position: center 55%; }
 .role-photos img.is-lse-sculpture { object-position: center 62%; }
 .role-photos img.is-lse-entrance { object-position: center 78%; }
