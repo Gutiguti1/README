@@ -699,7 +699,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   margin: 0;
 }
 
-.photo-card picture { display: block; }
+.photo-card picture,
+.photo-dialog picture { display: block; }
 
 .photo-card img {
   display: block;
@@ -726,7 +727,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .photo-dialog::backdrop { background: rgba(12, 10, 8, 0.82); }
 
-/* The script sets --full-width and --full-ratio from the full-size photo, so
+/* The script sets --full-width and --full-ratio from the lightbox photo, so
    the box has its final size before the photo arrives, and puts the grid
    thumbnail behind it as a stand-in until then. */
 .photo-dialog img {

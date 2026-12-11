@@ -79,6 +79,7 @@
   var dialog = document.getElementById("photo-dialog");
   if (!grid || !dialog) return;
   var dialogImg = document.getElementById("photo-dialog-img");
+  var dialogWebp = document.getElementById("photo-dialog-webp");
 
   function clearPressed() {
     grid.querySelectorAll(".photo-card").forEach(function (item) {
@@ -93,7 +94,10 @@
     dialogImg.style.setProperty("--full-width", fullWidth + "px");
     dialogImg.style.setProperty("--full-ratio", fullWidth / fullHeight);
     dialogImg.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
-    dialogImg.src = card.getAttribute("data-full");
+    // data-full names the JPEG; the WebP of the same photo sits beside it.
+    var full = card.getAttribute("data-full");
+    dialogWebp.srcset = full.replace(/\.jpg$/, ".webp");
+    dialogImg.src = full;
     dialogImg.alt = img.getAttribute("alt") || "";
     clearPressed();
     card.setAttribute("aria-pressed", "true");
@@ -116,6 +120,7 @@
     if (dialog.open) return;
     clearPressed();
     // Otherwise the next photo opens showing this one until its own file arrives.
+    dialogWebp.removeAttribute("srcset");
     dialogImg.removeAttribute("src");
     dialogImg.style.backgroundImage = "";
   });
