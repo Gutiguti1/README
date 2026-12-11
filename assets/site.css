@@ -1265,7 +1265,7 @@ dialog form { margin: 0 0 0.6rem; }
   justify-content: center;
   gap: 0.45rem;
   width: 100%;
-  margin: 0;
+  margin: 0 0 5px;
 }
 
 .h-entry.is-label-start .h-logos { justify-content: flex-end; }
