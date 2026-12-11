@@ -1415,6 +1415,10 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 .role-photos img.is-carnival { object-position: 62% center; }
+.role-photos img.is-lse-atrium { object-position: center 55%; }
+.role-photos img.is-lse-sculpture { object-position: center 62%; }
+.role-photos img.is-lse-entrance { object-position: center 78%; }
+.role-photos img.is-lse-study { object-position: center 42%; }
 .role-photos img.is-dandelion-van { object-position: center 78%; }
 
 .h-title {
