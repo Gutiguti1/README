@@ -1321,7 +1321,7 @@ dialog form { margin: 0 0 0.6rem; }
   border: 0;
   background: #e7efe4;
   color: var(--ink);
-  font-size: 0.72rem;
+  font-size: 0.9166667rem;
 }
 
 .role-page { min-width: 0; }
@@ -1351,7 +1351,7 @@ dialog form { margin: 0 0 0.6rem; }
 .role-detail .role-sub {
   margin: 1.05rem 0 0;
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.9166667rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1471,12 +1471,12 @@ main p a {
 
 @media (min-width: 641px) {
   .intro-card:not(.resume-card):not(.books-card) .intro-copy p {
-    margin-right: 4.2rem;
+    margin-right: 1.15rem;
   }
 
   .intro-card:not(.resume-card):not(.books-card) .intro-photo {
-    flex: 0 0 16.63rem;
-    width: 16.63rem;
+    flex: 0 0 14.05rem;
+    width: 14.05rem;
     height: 16.63rem;
     align-self: center;
   }
@@ -1485,9 +1485,10 @@ main p a {
     top: 0.6rem;
     right: auto;
     bottom: auto;
-    left: calc(-2.3rem - 1px);
+    left: calc(-1.76rem - 1px);
     width: calc(16.63rem - 1.2rem);
     height: calc(16.63rem - 1.2rem);
+    max-width: none;
   }
 }
 
