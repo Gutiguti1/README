@@ -647,7 +647,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 .photo-grid[hidden],
-.photo-grid:not([data-filter]),
 .photo-card[hidden] { display: none; }
 
 /* Without script the gallery is a plain multi-column masonry. The inline
@@ -674,6 +673,9 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
     --photo-cols: 4;
     --photo-gap: 2.25rem;
   }
+
+  /* City has too few photos to fill four columns evenly. */
+  .photo-grid[data-filter="city"] { --photo-cols: 3; }
 }
 
 .photo-grid.is-masonry { column-count: auto; }
@@ -697,6 +699,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   position: absolute;
   margin: 0;
 }
+
+.photo-card picture { display: block; }
 
 .photo-card img {
   display: block;
@@ -743,13 +747,19 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .photo-dialog::backdrop { background: rgba(12, 10, 8, 0.82); }
 
+/* The script sets --full-width and --full-ratio from the full-size photo, so
+   the box has its final size before the photo arrives, and puts the grid
+   thumbnail behind it as a stand-in until then. */
 .photo-dialog img {
+  display: block;
   width: auto;
+  width: min(var(--full-width, 100vw), 100vw - 2rem, (100vh - 2rem) * var(--full-ratio, 1));
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 2rem);
   height: auto;
+  aspect-ratio: var(--full-ratio, auto);
   margin: 0 auto;
-  background: transparent;
+  background: transparent center / 100% 100% no-repeat;
   outline: 0;
 }
 

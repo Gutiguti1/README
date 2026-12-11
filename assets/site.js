@@ -88,7 +88,12 @@
 
   function openPhoto(card) {
     var img = card.querySelector("img");
-    dialogImg.src = img.getAttribute("src");
+    var fullWidth = Number(card.getAttribute("data-full-width"));
+    var fullHeight = Number(card.getAttribute("data-full-height"));
+    dialogImg.style.setProperty("--full-width", fullWidth + "px");
+    dialogImg.style.setProperty("--full-ratio", fullWidth / fullHeight);
+    dialogImg.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
+    dialogImg.src = card.getAttribute("data-full");
     dialogImg.alt = img.getAttribute("alt") || "";
     clearPressed();
     card.setAttribute("aria-pressed", "true");
@@ -106,17 +111,23 @@
     if (event.target === dialog) dialog.close();
   });
 
-  dialog.addEventListener("close", clearPressed);
+  dialog.addEventListener("close", function () {
+    // The close event arrives late, so another photo may already be open.
+    if (dialog.open) return;
+    clearPressed();
+    // Otherwise the next photo opens showing this one until its own file arrives.
+    dialogImg.removeAttribute("src");
+    dialogImg.style.backgroundImage = "";
+  });
 
   var filterButtons = document.querySelectorAll(".photo-filters [data-filter]");
 
   function applyFilter(name) {
-    if (!name) grid.removeAttribute("data-filter");
     grid.querySelectorAll(".photo-card").forEach(function (card) {
-      card.hidden = !name || card.getAttribute("data-group") !== name;
+      card.hidden = card.getAttribute("data-group") !== name;
     });
-    if (name) grid.setAttribute("data-filter", name);
-    if (name && window.layoutPhotoGrid) window.layoutPhotoGrid();
+    grid.setAttribute("data-filter", name);
+    if (window.layoutPhotoGrid) window.layoutPhotoGrid();
   }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -130,13 +141,11 @@
       applyFilter(name);
       return;
     }
-    var wasShown = grid.hasAttribute("data-filter");
     grid.classList.add("is-switching");
     switchTimer = window.setTimeout(function () {
       applyFilter(name);
-      void grid.offsetWidth;
       grid.classList.remove("is-switching");
-    }, wasShown ? 200 : 0);
+    }, 200);
   }
 
   filterButtons.forEach(function (button) {
@@ -146,17 +155,12 @@
 
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      var name = button.getAttribute("data-filter");
-      var wasActive = button.getAttribute("aria-pressed") === "true";
+      if (button.getAttribute("aria-pressed") === "true") return;
       filterButtons.forEach(function (item) {
         item.setAttribute("aria-pressed", "false");
       });
-      if (wasActive) {
-        switchFilter("");
-        return;
-      }
       button.setAttribute("aria-pressed", "true");
-      switchFilter(name);
+      switchFilter(button.getAttribute("data-filter"));
     });
   });
 })();
