@@ -1461,9 +1461,9 @@ dialog form { margin: 0 0 0.6rem; }
 .role-detail ul.role-tags li {
   max-width: 100%;
   margin: 0;
-  padding: 0.12rem 0.55rem;
+  padding: 0.4rem 0.7rem;
   border: 1px solid rgba(29, 60, 50, 0.18);
-  border-radius: 999px;
+  border-radius: 0.7rem;
   background: rgba(255, 250, 242, 0.72);
   line-height: 1.35;
 }
