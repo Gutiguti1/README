@@ -9,7 +9,7 @@
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/README/assets/site.css?v=20261212a">
+  <link rel="stylesheet" href="/README/assets/site.css?v=20261212c">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -276,6 +276,23 @@
         });
         prev.disabled = index === 0;
         next.disabled = index === pages.length - 1;
+        centerCurrentEntry();
+      }
+
+      function centerCurrentEntry() {
+        var timeline = document.querySelector(".h-timeline");
+        var current = document.querySelector(".h-entry.is-current");
+        if (!timeline || !current) return;
+        if (timeline.scrollWidth <= timeline.clientWidth) return;
+        var view = timeline.getBoundingClientRect();
+        var entry = current.getBoundingClientRect();
+        var delta = (entry.left + entry.width / 2) - (view.left + view.width / 2);
+        var left = timeline.scrollLeft + delta;
+        var max = timeline.scrollWidth - timeline.clientWidth;
+        if (left < 0) left = 0;
+        if (left > max) left = max;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        timeline.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
       }
 
       prev.addEventListener("click", function () {

@@ -1227,7 +1227,7 @@ dialog form { margin: 0 0 0.6rem; }
   .h-scale {
     width: 66rem;
     max-width: none;
-    margin-inline: 0.5rem;
+    margin-inline: max(0.5rem, calc(50% - 3.45rem));
   }
 }
 
