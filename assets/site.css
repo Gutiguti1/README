@@ -650,33 +650,58 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .photo-grid:not([data-filter]),
 .photo-card[hidden] { display: none; }
 
+/* Without script the gallery is a plain multi-column masonry. The inline
+   script in photography.html adds .is-masonry and places each card itself,
+   so the cards read across the columns in source order. */
 .photo-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1.65rem;
+  --photo-cols: 2;
+  --photo-gap: 1rem;
+  position: relative;
   margin: 0.35rem 0 0;
+  column-count: var(--photo-cols);
+  column-gap: var(--photo-gap);
 }
 
+@media (min-width: 600px) {
+  .photo-grid {
+    --photo-cols: 3;
+    --photo-gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .photo-grid {
+    --photo-cols: 4;
+    --photo-gap: 2.25rem;
+  }
+}
+
+.photo-grid.is-masonry { column-count: auto; }
+
+.photo-grid.is-switching { opacity: 0; }
+
 .photo-card {
+  position: relative;
   display: block;
-  width: auto;
+  width: 100%;
   height: auto;
-  flex: 0 0 auto;
-  margin: 0;
+  margin: 0 0 var(--photo-gap);
   padding: 0;
   border: 0;
-  background: transparent;
-  overflow: visible;
+  background: var(--paper);
+  break-inside: avoid;
   cursor: pointer;
+}
+
+.photo-grid.is-masonry .photo-card {
+  position: absolute;
+  margin: 0;
 }
 
 .photo-card img {
   display: block;
-  width: auto;
-  height: 8.5rem;
-  max-width: 100%;
-  object-fit: contain;
+  width: 100%;
+  height: auto;
   pointer-events: none;
 }
 
@@ -685,10 +710,25 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
-  .photo-grid { gap: 1.2rem; }
-  .photo-card img { height: 6.5rem; }
+.photo-title {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2.4rem 0.8rem 0.65rem;
+  background: linear-gradient(to top, rgba(12, 10, 8, 0.74), rgba(12, 10, 8, 0));
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
 }
+
+.photo-card:hover .photo-title,
+.photo-card:focus-visible .photo-title { opacity: 1; }
 
 .photo-dialog {
   width: fit-content;
@@ -738,8 +778,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .photo-card img { transition: opacity 0.18s ease; }
-  .photo-card:hover img { opacity: 0.92; }
+  .photo-grid { transition: opacity 0.2s ease; }
+  .photo-title { transition: opacity 0.22s ease; }
 }
 
 dialog {

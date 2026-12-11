@@ -116,6 +116,27 @@
       card.hidden = !name || card.getAttribute("data-group") !== name;
     });
     if (name) grid.setAttribute("data-filter", name);
+    if (name && window.layoutPhotoGrid) window.layoutPhotoGrid();
+  }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var switchTimer = 0;
+
+  // Fades the gallery out, swaps the category while it is invisible, then fades it back in.
+  function switchFilter(name) {
+    window.clearTimeout(switchTimer);
+    if (reduceMotion.matches) {
+      grid.classList.remove("is-switching");
+      applyFilter(name);
+      return;
+    }
+    var wasShown = grid.hasAttribute("data-filter");
+    grid.classList.add("is-switching");
+    switchTimer = window.setTimeout(function () {
+      applyFilter(name);
+      void grid.offsetWidth;
+      grid.classList.remove("is-switching");
+    }, wasShown ? 200 : 0);
   }
 
   filterButtons.forEach(function (button) {
@@ -131,11 +152,11 @@
         item.setAttribute("aria-pressed", "false");
       });
       if (wasActive) {
-        applyFilter("");
+        switchFilter("");
         return;
       }
       button.setAttribute("aria-pressed", "true");
-      applyFilter(name);
+      switchFilter(name);
     });
   });
 })();
