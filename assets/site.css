@@ -1414,13 +1414,23 @@ main p a {
 
 @media (min-width: 641px) {
   .intro-card:not(.resume-card):not(.books-card) .intro-copy {
-    padding-left: 1.05rem;
-    padding-right: 0.45rem;
+    padding-left: 0.45rem;
+    padding-right: 0.3rem;
   }
 
   .intro-card:not(.resume-card):not(.books-card) .intro-photo {
-    flex: 0 0 16.2rem;
-    width: 16.2rem;
+    flex: 0 0 22rem;
+    width: 22rem;
+    min-height: 22rem;
+  }
+
+  .intro-card:not(.resume-card):not(.books-card) .intro-photo img {
+    top: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.4rem;
+    width: calc(100% - 0.8rem);
+    height: calc(100% - 0.8rem);
   }
 }
 
