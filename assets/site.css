@@ -1340,8 +1340,21 @@ dialog form { margin: 0 0 0.6rem; }
   margin: 0.7rem 0 0;
 }
 
+.role-detail .role-sub {
+  margin: 1.05rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.role-detail a {
+  color: var(--pine);
+  font-weight: 600;
+}
+
 .role-detail ul {
-  margin: 0.7rem 0 0;
+  margin: 0.45rem 0 0;
   padding-left: 1.15rem;
 }
 
@@ -1350,17 +1363,24 @@ dialog form { margin: 0 0 0.6rem; }
 .role-photos {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.4rem;
-  margin: 0.7rem 0 0;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0;
 }
 
 .role-photos img {
+  width: 9.5rem;
   height: 9.5rem;
-  width: auto;
   max-width: 100%;
-  object-fit: contain;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
 }
+
+.role-photos img.is-wvu-group { object-position: center 64%; }
+.role-photos img.is-uva-gate { object-position: center 88%; }
+.role-photos img.is-uva-group { object-position: 42% center; }
+.role-photos img.is-carnival { object-position: 62% center; }
 
 .h-title {
   margin: 0;
