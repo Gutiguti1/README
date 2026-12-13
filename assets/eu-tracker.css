@@ -1,0 +1,316 @@
+/* EU climate policy tracker (portfolio/map.html). Builds on the variables in site.css. */
+
+.tracker { margin-top: 0.4rem; }
+
+.tracker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.tracker-head h2 { margin-bottom: 0.3rem; }
+
+.tracker-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.tracker-save {
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  padding: 0.45rem 1rem;
+}
+
+.tracker-save svg { width: 1.05rem; height: 1.05rem; }
+
+.tracker-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+.tracker-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 5.6rem;
+  padding: 0.85rem 0.85rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(40, 28, 16, 0.06);
+  text-align: left;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tracker-stat:hover { border-color: var(--pine); }
+
+.tracker-stat[aria-pressed="true"] {
+  border-color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--pine), 0 4px 12px rgba(29, 60, 50, 0.1);
+}
+
+.tracker-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.55rem;
+  background: #e7efe4;
+  color: var(--pine);
+}
+
+.tracker-icon svg { width: 1.2rem; height: 1.2rem; }
+
+.tracker-icon.is-key { background: #f6ead2; color: #8a5a12; }
+.tracker-icon.is-proposed { background: #f8ebe4; color: var(--clay-deep); }
+.tracker-icon.is-enacted { background: #e5efe6; color: var(--pine); }
+.tracker-icon.is-amended { background: #e8edf5; color: #2f4f7a; }
+.tracker-icon.is-changed { background: var(--clay); color: #fffaf2; }
+
+.tracker-stat-text { display: flex; flex-direction: column; min-width: 0; }
+
+.tracker-stat-value {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracker-stat-label {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tracker-stat-note {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.2;
+}
+
+.tracker-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+  gap: 0.65rem 0.75rem;
+  align-items: end;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper-2);
+}
+
+.tracker-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+
+.tracker-field > span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.tracker-field select,
+.tracker-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.tracker-field select:focus-visible,
+.tracker-field input:focus-visible { outline-offset: 1px; }
+
+.tracker-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.tracker-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--clay); }
+
+.tracker-reset {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--pine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.tracker-count {
+  margin: 1rem 0 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.tracker-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tracker-item {
+  padding: 0.95rem 1.05rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.tracker-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.tracker-chip,
+.tracker-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.tracker-chip.is-place { font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
+.tracker-chip.is-tag { border-color: #e6cf9f; background: #fbf3e2; color: #6f4a0f; }
+.tracker-chip.is-status { font-weight: 600; }
+.tracker-chip.is-proposed { border-color: #e0b2a4; background: #f8ebe4; color: var(--clay-deep); }
+.tracker-chip.is-enacted { border-color: #b7cfc0; background: #e5efe6; color: var(--pine); }
+.tracker-chip.is-amended { border-color: #bccbe0; background: #e8edf5; color: #2f4f7a; }
+
+.tracker-badge {
+  border-color: var(--clay);
+  background: var(--clay);
+  color: #fffaf2;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.tracker-badge.is-updated { border-color: var(--pine); background: var(--pine); }
+
+.tracker-item-title {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.tracker-item-title a { color: var(--ink); text-decoration: none; }
+
+.tracker-item-title a:hover { color: var(--clay-deep); text-decoration: underline; text-underline-offset: 0.15em; }
+
+.tracker-item-official {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.tracker-item-summary {
+  margin: 0.4rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tracker-item-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+main .tracker-item-foot a { color: var(--pine); font-weight: 600; }
+
+.tracker-item-foot a::after { content: " ↗"; }
+
+.tracker-empty {
+  padding: 1.2rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.tracker-more { margin-top: 0.9rem; border-radius: 0.55rem; }
+
+.tracker-about {
+  margin-top: 1.6rem;
+  padding: 0.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper-2);
+}
+
+.tracker-about summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.tracker-about-body { padding: 0.2rem 0 0.8rem; max-width: 72ch; font-size: 0.98rem; }
+
+.tracker-about h3 { margin: 1rem 0 0.4rem; font-size: 1.1rem; }
+
+.tracker-sources { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
+
+.tracker-sources li { margin: 0.2rem 0; }
+
+.tracker-sources a { color: var(--pine); font-weight: 600; }
+
+.tracker-sources .is-failed span,
+.tracker-sources .is-blocked span { color: var(--clay-deep); }
+
+@media (max-width: 1000px) {
+  .tracker-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tracker-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .tracker-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .tracker-stat { min-height: 0; padding: 0.7rem; gap: 0.55rem; }
+  .tracker-icon { width: 1.85rem; height: 1.85rem; }
+  .tracker-stat-value { font-size: 1.45rem; }
+  .tracker-filters { grid-template-columns: 1fr; padding: 0.8rem; }
+  .tracker-save { width: 100%; }
+  .tracker-item { padding: 0.85rem 0.85rem 0.75rem; }
+}
+
+@media print {
+  .tracker-filters, .tracker-save, .tracker-more, .tracker-stats { display: none; }
+}

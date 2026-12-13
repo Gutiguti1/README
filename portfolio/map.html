@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TBD · Alexander Gutierrez</title>
-  <meta name="description" content="Alexander Gutierrez’s portfolio of AI projects.">
+  <title>EU climate policy tracker · Alexander Gutierrez</title>
+  <meta name="description" content="A daily tracker of EU and national climate and sustainability regulations, collected from official regulator and government sources.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/README/assets/site.css?v=20261212l">
+  <link rel="stylesheet" href="/README/assets/eu-tracker.css?v=20261213a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -38,10 +39,74 @@
     </article>
     <nav class="subtabs" aria-label="Portfolio">
       <a href="/README/portfolio/">Both pieces</a>
-      <a href="/README/portfolio/map.html" aria-current="page">TBD</a>
+      <a href="/README/portfolio/map.html" aria-current="page">EU climate tracker</a>
       <a href="/README/portfolio/walk.html">TBD</a>
     </nav>
-    <!-- Project content goes here. -->
+
+    <section class="tracker" aria-labelledby="tracker-title">
+      <div class="tracker-head">
+        <div>
+          <p class="kicker">Regulations landscape</p>
+          <h2 id="tracker-title">EU climate &amp; sustainability policy tracker</h2>
+          <p class="tracker-meta" id="tracker-meta">Loading the latest data…</p>
+        </div>
+        <button type="button" class="button tracker-save" id="tracker-save">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-3.6-5 3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>Save view</span>
+        </button>
+      </div>
+
+      <div class="tracker-stats" id="tracker-stats" aria-label="Summary of the current view"></div>
+
+      <form class="tracker-filters" id="tracker-filters" role="search" aria-label="Filter regulations">
+        <label class="tracker-field">
+          <span>Country</span>
+          <select name="country" id="f-country">
+            <option value="">All jurisdictions</option>
+          </select>
+        </label>
+        <label class="tracker-field">
+          <span>Topic</span>
+          <select name="topic" id="f-topic">
+            <option value="">All topics</option>
+          </select>
+        </label>
+        <label class="tracker-field">
+          <span>Status</span>
+          <select name="status" id="f-status">
+            <option value="">Any status</option>
+            <option value="proposed">Proposed</option>
+            <option value="enacted">Enacted</option>
+            <option value="amended">Amended</option>
+          </select>
+        </label>
+        <label class="tracker-field tracker-search">
+          <span>Search</span>
+          <input type="search" name="q" id="f-q" placeholder="CSRD, CBAM, Fit for 55…" autocomplete="off">
+        </label>
+        <label class="tracker-check">
+          <input type="checkbox" name="changed" id="f-changed">
+          <span>Only new &amp; updated</span>
+        </label>
+        <button type="button" class="tracker-reset" id="tracker-reset">Clear filters</button>
+      </form>
+
+      <p class="tracker-count" id="tracker-count" aria-live="polite"></p>
+      <ol class="tracker-list" id="tracker-list"></ol>
+      <button type="button" class="button secondary tracker-more" id="tracker-more" hidden>Show more</button>
+
+      <details class="tracker-about">
+        <summary>How this works and where the data comes from</summary>
+        <div class="tracker-about-body">
+          <p>A Python script runs every morning on GitHub Actions. It reads public RSS feeds, APIs and the EU Publications Office SPARQL endpoint, keeps only climate and sustainability items, and commits the result as a JSON file that this page filters in your browser. Every item links to the original official text.</p>
+          <p>Each run compares itself with the previous file by item id and content hash. Items first seen in the last 14 days are marked <strong>New</strong>; items whose official record changed in that window, such as an act that picked up an amendment, are marked <strong>Updated</strong>. Summaries are trimmed from each source’s own abstract or official title, with no AI rewriting yet.</p>
+          <h3>Sources on the last run</h3>
+          <ul class="tracker-sources" id="tracker-sources"></ul>
+          <h3>Sources tried but not usable</h3>
+          <ul class="tracker-sources" id="tracker-blocked"></ul>
+        </div>
+      </details>
+    </section>
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">
@@ -49,5 +114,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
+  <script src="/README/assets/eu-tracker.js?v=20261213a" defer></script>
 </body>
 </html>
