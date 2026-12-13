@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TBD · Alexander Gutierrez</title>
-  <meta name="description" content="Alexander Gutierrez’s portfolio of AI projects.">
+  <title>Reef dive · Alexander Gutierrez</title>
+  <meta name="description" content="Reef dive: a small browser game about identifying real marine species and how they are faring, before your air runs out.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/README/assets/site.css?v=20261212l">
+  <link rel="stylesheet" href="/README/assets/dive-game.css?v=20261213a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -38,9 +39,97 @@
     </article>
     <nav class="subtabs" aria-label="Portfolio">
       <a href="/README/portfolio/map.html">EU climate tracker</a>
-      <a href="/README/portfolio/walk.html" aria-current="page">TBD</a>
+      <a href="/README/portfolio/walk.html" aria-current="page">Reef dive game</a>
     </nav>
-    <!-- Project content goes here. -->
+
+    <section class="dive" aria-labelledby="dive-title">
+      <div class="dive-head">
+        <p class="kicker">Ocean literacy game</p>
+        <h2 id="dive-title">Reef dive</h2>
+        <p class="dive-lede">Swim a coral reef, identify the real species you meet and learn how each one is faring, before your air runs out.</p>
+      </div>
+
+      <div class="dive-game" id="dive-game">
+        <div class="dive-hud">
+          <div class="dive-stat"><span>Score</span><strong id="dive-score">0</strong></div>
+          <div class="dive-stat"><span>Best</span><strong id="dive-best">0</strong></div>
+          <div class="dive-air">
+            <span class="dive-air-label" id="dive-air-label">Air</span>
+            <div class="dive-air-track" id="dive-air" role="meter" aria-labelledby="dive-air-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% air">
+              <div class="dive-air-fill" id="dive-air-fill"></div>
+            </div>
+          </div>
+          <div class="dive-buttons">
+            <button type="button" class="button secondary" id="dive-pause" aria-keyshortcuts="P" disabled>Pause</button>
+            <button type="button" class="button secondary" id="dive-restart" aria-keyshortcuts="R" disabled>Restart</button>
+          </div>
+        </div>
+
+        <div class="dive-stage" id="dive-stage">
+          <canvas id="dive-canvas" tabindex="0" role="img" aria-label="Underwater reef. Use the arrow keys or W A S D to swim, hold Shift to swim fast, Space to identify a nearby species, P to pause and R to restart." width="960" height="560"></canvas>
+
+          <button type="button" class="dive-identify" id="dive-identify" hidden>Identify</button>
+
+          <div class="dive-panel" id="dive-start" role="dialog" aria-labelledby="dive-start-title">
+            <div class="dive-card">
+              <h3 id="dive-start-title">Reef dive</h3>
+              <ul class="dive-rules">
+                <li><strong>Swim</strong> with the arrow keys or WASD; hold Shift to go fast. On a phone, drag anywhere to steer or tap to swim to a spot.</li>
+                <li><strong>Identify</strong> species by swimming close and pressing Space, or tapping them. Pick the right name of three.</li>
+                <li><strong>Watch your air.</strong> It drains faster when you swim fast. Surface or catch a rare silver bubble to refill.</li>
+              </ul>
+              <p class="dive-keys">P pauses · R restarts</p>
+              <button type="button" class="button" id="dive-go">Start dive</button>
+            </div>
+          </div>
+
+          <div class="dive-panel" id="dive-question" role="dialog" aria-labelledby="dive-q-title" hidden>
+            <div class="dive-card dive-qcard">
+              <div class="dive-qtop">
+                <canvas class="dive-qthumb" id="dive-qthumb" width="160" height="110" aria-hidden="true"></canvas>
+                <h3 id="dive-q-title">Which species is this?</h3>
+              </div>
+              <div class="dive-options" id="dive-options"></div>
+              <div class="dive-result" id="dive-result" hidden>
+                <p class="dive-verdict" id="dive-verdict"></p>
+                <p class="dive-fact" id="dive-fact"></p>
+                <button type="button" class="button" id="dive-continue">Keep diving</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dive-panel" id="dive-paused" role="dialog" aria-labelledby="dive-paused-title" hidden>
+            <div class="dive-card">
+              <h3 id="dive-paused-title">Paused</h3>
+              <p>Your air is on hold.</p>
+              <div class="dive-row">
+                <button type="button" class="button" id="dive-resume">Resume</button>
+                <button type="button" class="button secondary" id="dive-restart-2">Restart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dive-panel" id="dive-over" role="dialog" aria-labelledby="dive-over-title" hidden>
+            <div class="dive-card">
+              <h3 id="dive-over-title">Out of air</h3>
+              <p class="dive-final" id="dive-final"></p>
+              <p class="dive-summary" id="dive-summary"></p>
+              <button type="button" class="button" id="dive-again">Dive again</button>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" id="dive-live" aria-live="polite"></p>
+      </div>
+
+      <div class="dive-log">
+        <div class="dive-log-head">
+          <h3>Species logbook</h3>
+          <p id="dive-log-count"></p>
+        </div>
+        <ol class="dive-log-list" id="dive-log-list"></ol>
+        <p class="dive-note">Conservation status is each species’ global category on the IUCN Red List. All art is drawn in code.</p>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">
@@ -48,5 +137,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
+  <script src="/README/assets/dive-game.js?v=20261213a" defer></script>
 </body>
 </html>
