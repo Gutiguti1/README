@@ -863,10 +863,11 @@ def main():
     now = (f"{args.as_of}T06:00:00Z" if args.as_of
            else dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"))
 
-    previous = {}
+    previous, prev_items = {}, None
     if out_path.exists() and not args.as_of:
         prev = json.loads(out_path.read_text())
-        previous = {it["id"]: it for it in prev.get("items", [])}
+        prev_items = prev.get("items", [])
+        previous = {it["id"]: it for it in prev_items}
 
     results, status = collect(ctx, args.boe_days)
     snapshot = {k for k, _, _, snap in SOURCES if snap}
@@ -913,11 +914,15 @@ def main():
     items = [{k: it[k] for k in order if k in it} for it in items]
     sources = [dict(key=k, name=n, url=u, **status.get(k, {"ok": False, "count": 0, "error": "not run"}))
                for k, n, u, _ in SOURCES]
+    ok = sum(1 for s in sources if s["ok"])
+    # Leave the file untouched when no item changed, so the workflow has nothing to commit.
+    if items == prev_items:
+        log(f"no item changed; left {out_path} as is ({ok}/{len(sources)} sources ok)")
+        return
     data = {"generated_at": now, "as_of": args.as_of, "window_days": WINDOW_DAYS,
             "baseline": not previous, "sources": sources, "blocked": BLOCKED, "items": items}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    ok = sum(1 for s in sources if s["ok"])
     log(f"wrote {len(items)} items to {out_path} ({ok}/{len(sources)} sources ok)")
 
 
