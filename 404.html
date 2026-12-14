@@ -3,16 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // GitHub Pages keeps the missing address in the URL bar, so relative links
+    // would otherwise resolve against that address. Point them at the site root.
+    (function () {
+      var base = document.createElement("base");
+      base.href = location.hostname.endsWith("github.io") ? "/README/" : "/";
+      document.head.appendChild(base);
+    })();
+  </script>
   <title>Not found · Alexander Gutierrez</title>
   <meta name="description" content="That page is not on Alexander Gutierrez's site.">
   <meta name="theme-color" content="#1d3c32">
-  <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/README/assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="/README/">
+    <a class="brand" href="./">
       <span class="seal" aria-hidden="true">AG</span>
       <span class="brand-text">
         <span class="brand-name">Alexander Gutierrez</span>
@@ -20,18 +29,18 @@
       </span>
     </a>
     <nav class="tabs" aria-label="Sections">
-      <a href="/README/">Overview</a>
-      <a href="/README/resume.html">Resume</a>
-      <a href="/README/portfolio/map.html">AI Portfolio</a>
-      <a href="/README/photography.html">Photography</a>
-      <a href="/README/books.html">Books</a>
+      <a href="./">Overview</a>
+      <a href="resume.html">Resume</a>
+      <a href="portfolio/map.html">AI Portfolio</a>
+      <a href="photography.html">Photography</a>
+      <a href="books.html">Books</a>
     </nav>
   </header>
   <main id="content" tabindex="-1">
     <p class="kicker">Missing page</p>
     <h1>That page is not here</h1>
     <p class="lede">The address does not match a page on this site.</p>
-    <p><a class="button" href="/README/">Back to the overview</a></p>
+    <p><a class="button" href="./">Back to the overview</a></p>
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">

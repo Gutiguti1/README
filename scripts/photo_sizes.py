@@ -20,7 +20,7 @@ from PIL import Image, ImageCms, ImageOps
 PHOTOS = Path("assets/photos")
 THUMBS = PHOTOS / "thumbs"
 LARGE = PHOTOS / "large"
-SITE_ROOT = "/README/"
+SITE_ROOT = ""  # relative to photography.html, so the same markup works at /README/ and at the domain root
 
 # Twice the widest column a photo is shown in: City uses three wider columns.
 THUMB_WIDTH = 480

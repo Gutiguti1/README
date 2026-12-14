@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "/README/portfolio/eu-climate-tracker.json";
+  var DATA_URL = new URL("../portfolio/eu-climate-tracker.json", document.currentScript.src).href;
   var PAGE = 25;
 
   var JURISDICTIONS = {

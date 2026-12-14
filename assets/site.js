@@ -66,7 +66,7 @@
       live.appendChild(list);
     }
 
-    fetch("/README/instagram.json", { cache: "no-store" })
+    fetch(new URL("../instagram.json", document.currentScript.src).href, { cache: "no-store" })
       .then(function (response) {
         if (!response.ok) throw new Error("missing");
         return response.json();
