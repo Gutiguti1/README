@@ -9,7 +9,7 @@
   <link rel="icon" href="/README/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/README/assets/site.css?v=20261212g">
+  <link rel="stylesheet" href="/README/assets/site.css?v=20261213a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -34,15 +34,17 @@
       <div class="intro-copy">
         <p>I’ve worked in corporate finance, product development, operations, and sales.</p>
         <p class="is-regular">My traditional resume can be downloaded <a href="/README/assets/AGutierrez-Resume.pdf?v=20261212k">here</a>, or you can explore the timeline below to see my career progression.</p>
-        <p class="is-regular">The pages under the timeline walk through each experience.</p>
+        <p class="is-regular">Select a bar or a strip. That experience opens, and the others stay collapsed.</p>
       </div>
     </article>
 
     <section class="resume-block" aria-label="Experience and education">
+      <div class="a-layout" id="a-layout">
       <div class="h-timeline" tabindex="0">
         <div class="h-scale">
           <div class="h-lane h-edu-lane">
-            <article class="h-entry h-edu" data-role="wvu" style="--start: 0; --end: 12; --label: 6.6rem">
+            <article class="h-entry h-edu is-current" data-role="wvu" style="--start: 0; --end: 12; --label: 6.6rem">
+              <button type="button" class="a-hit" aria-current="true"><span class="sr-only">Show West Virginia University</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo is-mark is-larger" src="/README/assets/logos/wvu.png" width="282" height="160" alt="West Virginia University"></p>
@@ -51,7 +53,8 @@
                 <p class="h-when">August 2014 – May 2018</p>
               </div>
             </article>
-            <article class="h-entry h-edu" data-role="uva" style="--start: 14; --end: 25; --label: 8.6rem">
+            <article class="h-entry h-edu is-dim" data-role="uva" style="--start: 14; --end: 25; --label: 8.6rem">
+              <button type="button" class="a-hit"><span class="sr-only">Show University of Virginia</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo is-mark is-larger" src="/README/assets/logos/uva.png" width="260" height="160" alt="University of Virginia"></p>
@@ -60,7 +63,8 @@
                 <p class="h-when">August 2018 – July 2019</p>
               </div>
             </article>
-            <article class="h-entry h-edu" data-role="lse" style="--start: 75; --end: 90; --label: 11.2rem">
+            <article class="h-entry h-edu is-dim" data-role="lse" style="--start: 75; --end: 90; --label: 11.2rem">
+              <button type="button" class="a-hit"><span class="sr-only">Show London School of Economics</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo is-larger" src="/README/assets/logos/lse.png" width="281" height="96" alt="London School of Economics"></p>
@@ -83,7 +87,8 @@
             <li style="--at: 103">2026</li>
           </ol>
           <div class="h-lane h-work-lane">
-            <article class="h-entry h-work" data-role="carnival" style="--start: 25; --end: 36; --label: 8.2rem">
+            <article class="h-entry h-work is-dim" data-role="carnival" style="--start: 25; --end: 36; --label: 8.2rem">
+              <button type="button" class="a-hit"><span class="sr-only">Show Carnival Cruise Lines</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo" src="/README/assets/logos/carnival.png" width="299" height="72" alt="Carnival Cruise Lines"></p>
@@ -92,7 +97,8 @@
                 <p class="h-when">June 2019 – May 2020</p>
               </div>
             </article>
-            <article class="h-entry h-work" data-role="indxx" style="--start: 36; --end: 68; --label: 6.6rem">
+            <article class="h-entry h-work is-dim" data-role="indxx" style="--start: 36; --end: 68; --label: 6.6rem">
+              <button type="button" class="a-hit"><span class="sr-only">Show Indxx</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo" src="/README/assets/logos/indxx.png" width="225" height="72" alt="Indxx"></p>
@@ -101,7 +107,8 @@
                 <p class="h-when">June 2020 – January 2023</p>
               </div>
             </article>
-            <article class="h-entry h-work" data-role="dandelion" style="--start: 68; --end: 75; --label: 10.7rem">
+            <article class="h-entry h-work is-dim" data-role="dandelion" style="--start: 68; --end: 75; --label: 10.7rem">
+              <button type="button" class="a-hit"><span class="sr-only">Show Dandelion Energy</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo" src="/README/assets/logos/dandelion.png" width="404" height="72" alt="Dandelion Energy"></p>
@@ -110,7 +117,8 @@
                 <p class="h-when">February 2023 – August 2023</p>
               </div>
             </article>
-            <article class="h-entry h-work" data-role="south-pole" style="--start: 95; --end: 115; --label: 9.4rem">
+            <article class="h-entry h-work is-dim" data-role="south-pole" style="--start: 95; --end: 115; --label: 9.4rem">
+              <button type="button" class="a-hit"><span class="sr-only">Show South Pole</span></button>
               <span class="h-bar" aria-hidden="true"></span>
               <div class="h-label">
                 <p class="h-logos"><img class="h-logo" src="/README/assets/logos/south-pole.png" width="352" height="72" alt="South Pole"></p>
@@ -122,23 +130,12 @@
           </div>
         </div>
       </div>
-      <div class="role-deck" id="role-deck">
-        <div class="role-nav">
-          <button type="button" class="button secondary" id="role-prev" disabled>Previous</button>
-          <div class="role-dots" role="group" aria-label="Résumé pages">
-            <button type="button" class="role-dot" data-page="0" aria-current="true" aria-label="Page 1 of 7"></button>
-            <button type="button" class="role-dot" data-page="1" aria-label="Page 2 of 7"></button>
-            <button type="button" class="role-dot" data-page="2" aria-label="Page 3 of 7"></button>
-            <button type="button" class="role-dot" data-page="3" aria-label="Page 4 of 7"></button>
-            <button type="button" class="role-dot" data-page="4" aria-label="Page 5 of 7"></button>
-            <button type="button" class="role-dot" data-page="5" aria-label="Page 6 of 7"></button>
-            <button type="button" class="role-dot" data-page="6" aria-label="Page 7 of 7"></button>
-          </div>
-          <p class="role-count sr-only" id="role-count" aria-live="polite">Page 1 of 7</p>
-          <button type="button" class="button secondary" id="role-next">Next</button>
-        </div>
-        <div class="role-detail">
-          <article class="role-page" data-role="wvu" aria-label="West Virginia University">
+      <div class="a-stem is-edu" id="a-stem" aria-hidden="true"></div>
+            <div class="b-row" id="b-row">
+        <div class="b-block role-detail is-edu is-open" data-role="wvu">
+          <button type="button" class="b-name" aria-expanded="true">WVU</button>
+          <div class="b-full">
+            <article class="role-page" data-role="wvu" aria-label="West Virginia University">
             <p class="role-body">At West Virginia University I studied finance.</p>
             <p class="role-body">As a member of the school’s <a href="https://business.wvu.edu/academics/finance-department/finance/student-managed-investment-fund" target="_blank" rel="noopener noreferrer">Student Managed Investment Fund</a>, I helped manage a portfolio with $500,000 AUM. Each semester the group would visit New York City to pitch our investment ideas to the fund’s donors, and visit financial centers like the Nasdaq and New York Stock Exchanges.</p>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
@@ -147,7 +144,13 @@
               <li>Equity Research</li>
             </ul>
           </article>
-          <article class="role-page" data-role="uva" aria-label="University of Virginia" hidden>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
+        </div>
+        <div class="b-block role-detail is-edu" data-role="uva">
+          <button type="button" class="b-name" aria-expanded="false">UVA</button>
+          <div class="b-full">
+            <article class="role-page" data-role="uva" aria-label="University of Virginia">
             <p class="role-body">After graduating from my bachelor’s, I continued my studies at the University of Virginia for a <a href="https://www.commerce.virginia.edu/ms-global" target="_blank" rel="noopener noreferrer">M.S. in Global Commerce</a>.</p>
             <p class="role-body">The program focused on international business and gave me the unique opportunity to live and study in three countries, spending one semester each in Charlottesville, Virginia; Guangzhou, China; and Barcelona, Spain.</p>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
@@ -157,7 +160,13 @@
               <li>GMAT: 710</li>
             </ul>
           </article>
-          <article class="role-page" data-role="carnival" aria-label="Carnival Cruise Lines" hidden>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
+        </div>
+        <div class="b-block role-detail is-work" data-role="carnival">
+          <button type="button" class="b-name" aria-expanded="false">Carnival</button>
+          <div class="b-full">
+            <article class="role-page" data-role="carnival" aria-label="Carnival Cruise Lines">
             <p class="role-body">At <a href="https://www.carnivalcorp.com" target="_blank" rel="noopener noreferrer">Carnival Cruise Lines</a>, I supported the Financial Planning &amp; Analysis (FP&amp;A) team by preparing reports for quarterly earnings calls.</p>
             <p class="role-body">The role also sparked my professional interest in sustainability and climate change; for one special project, I combined ship-level financial data with fuel consumption and CO₂ emissions modeling.</p>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
@@ -166,7 +175,13 @@
               <li>Fast-close reporting</li>
             </ul>
           </article>
-          <article class="role-page" data-role="indxx" aria-label="Indxx" hidden>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
+        </div>
+        <div class="b-block role-detail is-work" data-role="indxx">
+          <button type="button" class="b-name" aria-expanded="false">Indxx</button>
+          <div class="b-full">
+            <article class="role-page" data-role="indxx" aria-label="Indxx">
             <p class="role-body">During the Covid pandemic I joined <a href="https://www.indxx.com" target="_blank" rel="noopener noreferrer">Indxx</a>, a company focused on index development for ETFs. There I worked in a number of roles including operations, product development, and client engagement.</p>
             <p class="role-body">Much of my work revolved around developing ESG and green-thematic investment products and, after a few years, I realized I wanted to transition to a full-time career in sustainability.</p>
             <p class="role-body">Yet, I felt underprepared to make that shift, especially without an educational background in sustainability issues. This led to my application and acceptance to the London School of Economics (LSE) for an MSc. in Environmental Policy.</p>
@@ -176,7 +191,13 @@
               <li><a href="https://www.cfainstitute.org/programs/sustainable-investing-certificate" target="_blank" rel="noopener noreferrer">CFA Level 4</a> (on ESG Investing)</li>
             </ul>
           </article>
-          <article class="role-page" data-role="dandelion" aria-label="Dandelion Energy" hidden>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
+        </div>
+        <div class="b-block role-detail is-work" data-role="dandelion">
+          <button type="button" class="b-name" aria-expanded="false">Dandelion</button>
+          <div class="b-full">
+            <article class="role-page" data-role="dandelion" aria-label="Dandelion Energy">
             <p class="role-body">Before starting at LSE, I wanted to gain experience in climate tech, so joined <a href="https://dandelionenergy.com/" target="_blank" rel="noopener noreferrer">Dandelion Energy</a> in a temporary role.</p>
             <p class="role-body">Dandelion Energy, a startup that spun out of <a href="https://x.company/" target="_blank" rel="noopener noreferrer">Google X</a> in 2017, specializes in residential geothermal heating and cooling systems.</p>
             <p class="role-body">There I managed hundreds of rebate applications per month to utility companies, helping reduce customers’ upfront costs. For the first time, I could see the real-world impact of my work: each installed heat pump replaced a home’s connection to fossil fuels like natural gas, propane, and heating oil.</p>
@@ -186,7 +207,13 @@
               <li>Business Applications: Tableau, Hubspot, Docusign, Salesforce</li>
             </ul>
           </article>
-          <article class="role-page" data-role="lse" aria-label="London School of Economics" hidden>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
+        </div>
+        <div class="b-block role-detail is-edu" data-role="lse">
+          <button type="button" class="b-name" aria-expanded="false">LSE</button>
+          <div class="b-full">
+            <article class="role-page" data-role="lse" aria-label="London School of Economics">
             <p class="role-body">At <a href="https://www.lse.ac.uk/study-at-lse/graduate/msc-environmental-policy-and-regulation" target="_blank" rel="noopener noreferrer">LSE</a>, I was so excited to be a student again and take my first classes on topics like environmental justice, climate policy, and the clean energy transition.</p>
             <p class="role-body">Outside of class, I got to work as a research assistant at the <a href="https://www.lse.ac.uk/granthaminstitute/" target="_blank" rel="noopener noreferrer">Grantham Institute for Climate Change</a>, assisting Dr. Marion Dumas on her study of the UK’s Public R&amp;D spending on climate technologies.</p>
             <h4 class="role-sub">Skills &amp; Certifications:</h4>
@@ -200,7 +227,13 @@
               <li><a href="/README/assets/resume/lse/Work%20Sample_Policy%20Brief.pdf" target="_blank" rel="noopener noreferrer">Policy Brief</a>: Latin American biodiversity conservation laws</li>
             </ul>
           </article>
-          <article class="role-page" data-role="south-pole" aria-label="South Pole" hidden>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
+        </div>
+        <div class="b-block role-detail is-work" data-role="south-pole">
+          <button type="button" class="b-name" aria-expanded="false">South Pole</button>
+          <div class="b-full">
+            <article class="role-page" data-role="south-pole" aria-label="South Pole">
             <p class="role-body">Getting to work at <a href="https://www.southpole.com" target="_blank" rel="noopener noreferrer">South Pole</a> was the culmination of a four-year effort to launch a career in sustainability!</p>
             <p class="role-body">As a Climate Solutions Advisor, I led the North America division’s outbound lead generation efforts, securing 100+ meetings, 40 qualified opportunities, and $2.2M in total pipeline value in 2026.</p>
             <p class="role-body">I also supported account managers on large-scale deals (for carbon credits, renewable energy certificates, and climate advisory services) while independently managing smaller accounts.</p>
@@ -212,7 +245,10 @@
               <li><a href="https://sciencebasedtargets.org/academy" target="_blank" rel="noopener noreferrer">SBTi Academy</a> Courses</li>
             </ul>
           </article>
+          </div>
+          <span class="a-notch" aria-hidden="true"></span>
         </div>
+      </div>
       </div>
     </section>
   </main>
@@ -224,66 +260,128 @@
   </footer>
   <script>
     (function () {
-      var deck = document.getElementById("role-deck");
-      if (!deck) return;
-      var pages = Array.prototype.slice.call(deck.querySelectorAll(".role-page"));
-      var prev = document.getElementById("role-prev");
-      var next = document.getElementById("role-next");
-      var count = document.getElementById("role-count");
+      var layout = document.getElementById("a-layout");
+      var stem = document.getElementById("a-stem");
+      var timeline = document.querySelector(".h-timeline");
+      var blocks = Array.prototype.slice.call(document.querySelectorAll(".b-block"));
       var entries = Array.prototype.slice.call(document.querySelectorAll(".h-entry"));
-      var dots = Array.prototype.slice.call(deck.querySelectorAll(".role-dot"));
-      var index = 0;
-      if (!pages.length || !prev || !next || !count) return;
+      var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var frame = 0;
+      var tracking = 0;
+      if (!layout || !stem || !blocks.length) return;
 
-      function show(nextIndex) {
-        index = nextIndex;
-        var role = pages[index].getAttribute("data-role");
-        pages.forEach(function (page, i) {
-          page.hidden = i !== index;
+      function reduced() { return motion.matches; }
+
+      function centerCurrentEntry() {
+        var current = document.querySelector(".h-entry.is-current");
+        if (!timeline || !current) return;
+        if (timeline.scrollWidth <= timeline.clientWidth + 1) return;
+        var view = timeline.getBoundingClientRect();
+        var box = current.getBoundingClientRect();
+        var left = timeline.scrollLeft + (box.left + box.width / 2) - (view.left + view.width / 2);
+        var max = timeline.scrollWidth - timeline.clientWidth;
+        if (left < 0) left = 0;
+        if (left > max) left = max;
+        if (Math.abs(left - timeline.scrollLeft) < 2) return;
+        timeline.scrollTo({ left: left, behavior: reduced() ? "auto" : "smooth" });
+      }
+
+      function place() {
+        var current = document.querySelector(".h-entry.is-current");
+        var block = document.querySelector(".b-block.is-open");
+        if (!current || !block) return;
+        var bar = current.querySelector(".h-bar");
+        var notch = block.querySelector(".a-notch");
+        var layoutBox = layout.getBoundingClientRect();
+        var barBox = bar.getBoundingClientRect();
+        var blockBox = block.getBoundingClientRect();
+        var labelBox = current.querySelector(".h-label").getBoundingClientRect();
+        var work = current.classList.contains("h-work");
+        var xInViewport = barBox.left + barBox.width / 2;
+        var gap = 6;
+        var anchor = labelBox.bottom + gap;
+        var labels = document.querySelectorAll(".h-label");
+        for (var i = 0; i < labels.length; i++) {
+          var box = labels[i].getBoundingClientRect();
+          if (xInViewport < box.left || xInViewport > box.right) continue;
+          if (box.bottom + gap > anchor) anchor = box.bottom + gap;
+        }
+        var spineBottom = document.querySelector(".h-spine").getBoundingClientRect().bottom;
+        if (anchor < spineBottom) anchor = spineBottom + gap;
+        var x = xInViewport - layoutBox.left;
+        var along = xInViewport - blockBox.left;
+        var notchX = Math.max(16, Math.min(blockBox.width - 16, along));
+        stem.classList.toggle("is-work", work);
+        stem.classList.toggle("is-edu", !work);
+        stem.style.left = x + "px";
+        stem.style.top = (anchor - layoutBox.top) + "px";
+        stem.style.height = Math.max(0, blockBox.top - anchor) + "px";
+        notch.style.left = notchX + "px";
+        block.style.setProperty("--link", work ? "#ff7a72" : "#8ec0ff");
+      }
+
+      function track() {
+        if (reduced()) {
+          place();
+          return;
+        }
+        var start = performance.now();
+        cancelAnimationFrame(tracking);
+        function step(now) {
+          place();
+          if (now - start < 380) tracking = requestAnimationFrame(step);
+        }
+        tracking = requestAnimationFrame(step);
+      }
+
+      function show(role, animate) {
+        blocks.forEach(function (block) {
+          var on = block.getAttribute("data-role") === role;
+          block.classList.toggle("is-open", on);
+          block.classList.toggle("is-in", on && animate && !reduced());
+          var name = block.querySelector(".b-name");
+          if (name) name.setAttribute("aria-expanded", on ? "true" : "false");
         });
         entries.forEach(function (entry) {
           var on = entry.getAttribute("data-role") === role;
           entry.classList.toggle("is-current", on);
           entry.classList.toggle("is-dim", !on);
+          var hit = entry.querySelector(".a-hit");
+          if (!hit) return;
+          if (on) hit.setAttribute("aria-current", "true");
+          else hit.removeAttribute("aria-current");
         });
-        count.textContent = "Page " + (index + 1) + " of " + pages.length;
-        dots.forEach(function (dot, i) {
-          if (i === index) dot.setAttribute("aria-current", "true");
-          else dot.removeAttribute("aria-current");
-        });
-        prev.disabled = index === 0;
-        next.disabled = index === pages.length - 1;
         centerCurrentEntry();
+        track();
       }
 
-      function centerCurrentEntry() {
-        var timeline = document.querySelector(".h-timeline");
-        var current = document.querySelector(".h-entry.is-current");
-        if (!timeline || !current) return;
-        if (timeline.scrollWidth <= timeline.clientWidth) return;
-        var view = timeline.getBoundingClientRect();
-        var entry = current.getBoundingClientRect();
-        var delta = (entry.left + entry.width / 2) - (view.left + view.width / 2);
-        var left = timeline.scrollLeft + delta;
-        var max = timeline.scrollWidth - timeline.clientWidth;
-        if (left < 0) left = 0;
-        if (left > max) left = max;
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        timeline.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
-      }
-
-      prev.addEventListener("click", function () {
-        if (index > 0) show(index - 1);
-      });
-      next.addEventListener("click", function () {
-        if (index < pages.length - 1) show(index + 1);
-      });
-      dots.forEach(function (dot) {
-        dot.addEventListener("click", function () {
-          show(Number(dot.getAttribute("data-page")));
+      entries.forEach(function (entry) {
+        var hit = entry.querySelector(".a-hit");
+        if (!hit) return;
+        hit.addEventListener("click", function () {
+          show(entry.getAttribute("data-role"), true);
         });
       });
-      show(0);
+      blocks.forEach(function (block) {
+        var name = block.querySelector(".b-name");
+        if (!name) return;
+        name.addEventListener("click", function () {
+          show(block.getAttribute("data-role"), true);
+        });
+      });
+
+      if (timeline) {
+        timeline.addEventListener("scroll", function () {
+          if (frame) return;
+          frame = window.requestAnimationFrame(function () {
+            frame = 0;
+            place();
+          });
+        }, { passive: true });
+      }
+      window.addEventListener("resize", place);
+      show("wvu", false);
+      layout.classList.add("is-ready");
     })();
   </script>
   <script src="/README/assets/site.js" defer></script>
