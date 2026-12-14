@@ -7,7 +7,7 @@
 .forest-head h2 { margin-bottom: 0.4rem; }
 
 .forest-lede {
-  max-width: 62ch;
+  max-width: none;
   margin: 0;
   color: var(--ink-soft);
 }

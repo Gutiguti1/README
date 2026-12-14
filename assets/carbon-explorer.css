@@ -3,19 +3,35 @@
 .cx { margin-top: 0.4rem; }
 
 .cx-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.8rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 1.5rem;
+  row-gap: 0;
   margin-bottom: 1.1rem;
 }
 
-.cx-head h2 { margin-bottom: 0.3rem; }
+.cx-head > div { display: contents; }
 
-.cx-meta { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.cx-head h2 { grid-column: 1; grid-row: 1; margin-bottom: 0.3rem; }
 
-.cx-save { gap: 0.45rem; border-radius: 0.55rem; padding: 0.45rem 1rem; }
+
+.cx-meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: none;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .cx-head { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 0.8rem; }
+  .cx-head > div { display: block; flex: 1 1 100%; min-width: 0; }
+  .cx-save { margin-top: 0.2rem; }
+}
+
+.cx-save { grid-column: 2; grid-row: 1; gap: 0.45rem; border-radius: 0.55rem; padding: 0.45rem 1rem; }
 .cx-save svg { width: 1.05rem; height: 1.05rem; }
 
 .cx-stats {
