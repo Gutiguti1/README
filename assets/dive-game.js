@@ -39,6 +39,9 @@
     { id: 'cave', name: 'Cave' }
   ];
   const ZONE_NAME = Object.fromEntries(ZONES.map((z) => [z.id, z.name]));
+  const PLACE_NAME = { ...ZONE_NAME, shore: 'Rocky shore' };
+  // Which species zones may swim through each place.
+  const PLACE_POOL = { open: ['open'], reef: ['reef'], shore: ['open', 'reef'], cave: ['cave'] };
 
   // move: swim (crosses the view), drift, home (stays near a fixed spot), fixed (does not move)
   const SPECIES = [
@@ -93,13 +96,15 @@
   ];
   const BY_ID = Object.fromEntries(SPECIES.map((s) => [s.id, s]));
 
-  // Home and fixed creatures: species id, world x, offset from the floor.
+  // Home and fixed creatures: species id, world x, offset from the floor (the tunnel floor for cave species).
   const HOMES = [
-    ['coral', 1660, 8], ['clownfish', 1860, -40], ['seahorse', 2120, -64], ['clam', 2260, 4],
-    ['clownfish', 2420, -40], ['coral', 2580, 8], ['lionfish', 2740, -80],
-    ['lobster', 3240, -8], ['shrimp', 3470, -14], ['moray', 3640, -6], ['octopus', 3900, -16], ['shrimp', 4230, -14]
+    ['coral', 1960, 8], ['clownfish', 1780, -40], ['clam', 2140, 4], ['seahorse', 2330, -64],
+    ['lionfish', 2470, -80], ['coral', 2560, 8], ['clownfish', 2720, -40],
+    ['lobster', 3440, -8], ['shrimp', 3660, -14], ['moray', 3850, -6], ['octopus', 4100, -16], ['shrimp', 4520, -14]
   ];
-  const ANEMONES = [1860, 2140, 2420];
+  const ANEMONES = [1780, 2020, 2720];
+  const BOMMIES = [[1960, 52, 190], [2560, 64, 230]];
+  const CHANNELS = [[2140, 40, 70], [2420, 36, 64]];
 
   const store = {
     get(key, fallback) {
@@ -117,31 +122,61 @@
   const bump = (v, c, w) => Math.exp(-(((v - c) / w) ** 2));
 
   // ---------- world ----------
-  const WW = 4400, WH = 1000, SURF = 44, REEF_X = 1400, CAVE_X = 2900, POCKET_X = 4080, POCKET_Y = 440;
+  // The outer ground runs open water -> hilly reef -> a rocky slope that rises to a beach. The cave is a
+  // tunnel inside that slope, so a point is open water if it is above the ground or inside the tunnel.
+  const WW = 4750, WH = 1000, SURF = 44, SKY = 120, REEF_X = 1400, SHORE_X = 2900, LAND_X = 4150;
+  const TUN_X = 3060, TUN_END = 4640, POCKET_X = 4380, POCKET_Y = 440;
 
-  function zoneAt(x) { return x < REEF_X ? 'open' : x < CAVE_X ? 'reef' : 'cave'; }
-  function sandFloor(x) {
-    const open = 930 + 10 * Math.sin(x / 90) + 4 * Math.sin(x / 37);
-    const reef = 800 + 25 * Math.sin(x / 140) + 8 * Math.sin(x / 45);
-    return open + (reef - open) * smooth((x - 1250) / 300);
+  function reefFloor(x) {
+    let y = 795 + 50 * Math.sin((x - REEF_X) / 210) + 20 * Math.sin(x / 83) + 5 * Math.sin(x / 23);
+    y -= 100 * bump(x, 2300, 110);
+    for (const [c, w, h] of BOMMIES) y -= h * Math.exp(-(((x - c) / w) ** 4));
+    for (const [c, w, d] of CHANNELS) y += d * bump(x, c, w);
+    return y;
   }
-  function caveFloor(u) { return 820 + 45 * Math.sin(u / 160) + 18 * Math.sin(u / 57); }
-  function caveGap(u) {
-    const gap = Math.max(110, 235 + 55 * Math.sin(u / 210 + 0.8) - 125 * bump(u, 450, 70) - 125 * bump(u, 880, 70));
-    return gap * (1 - smooth((u - 1330) / 110));
+  function seaFloor(x) {
+    const open = 930 + 10 * Math.sin(x / 90) + 4 * Math.sin(x / 37);
+    const m = smooth((x - 1250) / 300);
+    return m <= 0 ? open : open + (reefFloor(x) - open) * m;
+  }
+  function landY(x) {
+    const u = (x - SHORE_X) / (LAND_X - SHORE_X);
+    const rocky = 1 - smooth((x - LAND_X + 260) / 220);
+    const y = 840 - (840 - SURF) * u + (16 * Math.sin(x / 61) + 24 * Math.sin(x / 173)) * rocky;
+    return Math.max(y, -22 + 4 * Math.sin(x / 90));
   }
   function floorY(x) {
-    if (x < CAVE_X) return sandFloor(x);
-    const u = x - CAVE_X;
-    return u < 120 ? sandFloor(x) + (caveFloor(u) - sandFloor(x)) * (u / 120) : caveFloor(u);
+    if (x < 2850) return seaFloor(x);
+    const land = landY(x);
+    return x < 3000 ? seaFloor(x) + (land - seaFloor(x)) * smooth((x - 2850) / 150) : land;
   }
-  function ceilRaw(x) {
-    const u = x - CAVE_X;
-    return Math.min(floorY(x) - caveGap(u), 380 + 500 * (((u - (POCKET_X - CAVE_X)) / 120) ** 4));
+  function tunnelBot(x) {
+    const u = x - TUN_X, e = smooth(u / 300);
+    return floorY(TUN_X) + 140 * smooth(u / 450) + (30 * Math.sin(u / 160) + 14 * Math.sin(u / 57)) * e;
   }
-  function topAt(x) { return x < CAVE_X ? SURF - 10 : Math.max(ceilRaw(x), POCKET_Y - 10); }
-  function islandTop(x) { return 20 + 5 * Math.sin(x / 47) + 3 * Math.sin(x / 13); }
-  function solid(x, y) { return x < 24 || x > WW - 24 || y < topAt(x) || y > floorY(x); }
+  function tunnelTop(x) {
+    const u = x - TUN_X;
+    const gap = Math.max(112, 230 + 50 * Math.sin(u / 210 + 0.8) - 125 * bump(u, 540, 70) - 125 * bump(u, 1000, 70))
+      * (1 - smooth((x - (TUN_END - 130)) / 110));
+    return Math.min(tunnelBot(x) - gap, 380 + 500 * (((x - POCKET_X) / 120) ** 4));
+  }
+  const inTunnelX = (x) => x > TUN_X && x < TUN_END;
+  let SHORELINE = LAND_X;
+  function inTunnel(x, y) { return inTunnelX(x) && y > floorY(x) - 4 && y < tunnelBot(x) + 4; }
+  // Ceiling for something inside the tunnel: the rock, or the air pocket's waterline.
+  function tunnelCeil(x) { return Math.max(tunnelTop(x), floorY(x), POCKET_Y - 10); }
+  function zoneAt(x, y) {
+    if (y !== undefined && inTunnel(x, y)) return 'cave';
+    return x < REEF_X ? 'open' : x < SHORE_X ? 'reef' : 'shore';
+  }
+  function solid(x, y) {
+    if (x < 24 || x > WW - 24 || y < SURF - 10) return true;
+    if (y <= floorY(x)) return false;
+    if (inTunnelX(x)) { const t = tunnelTop(x); return !(y < tunnelBot(x) && y > Math.max(t, POCKET_Y - 10)); }
+    return true;
+  }
+  for (let x = SHORE_X; x < WW; x += 2) if (floorY(x) <= SURF) { SHORELINE = x; break; }
+  function pocketAir(x) { return inTunnelX(x) && tunnelTop(x) < POCKET_Y && floorY(x) < tunnelTop(x); }
 
   const TURTLE = {
     green: { rear: '#6a9150', far: '#557a3f', plas: '#e2d29a', shell: '#5b7f3c', edge: '#34501f', scute: '#7a9b4a', skin: '#7fa760', skinEdge: '#4c6e36' },
@@ -644,36 +679,48 @@
   let creatures = [], bubbles = [], trail = [], floats = [];
   let score = 0, elapsed = 0, spawnIn = 0, bubbleIn = 0, trailIn = 0;
   let diveLog = [], answered = 0, lowWarned = false, refillNoted = false;
-  let current = null, nearby = null, lastNearby = null, zone = 'open', toast = null;
+  let current = null, nearby = null, lastNearby = null, zone = 'open', zoneHold = 0, toast = null;
   const keys = new Set();
   let pointer = null, target = null;
-  let skyGrad = null, waterGrad = null;
+  let skyGrad = null, waterGrad = null, groundGrad = null, beachGrad = null, tunnelGrad = null;
 
   // ---------- scenery ----------
   function seeded(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-  const VENTS = [620, 1160, 2010, 2660, 3560, 3960];
+  const VENTS = [{ x: 620 }, { x: 1160 }, { x: 2090 }, { x: 2660 }, { x: 3000 }, { x: 3720, cave: true }, { x: 4200, cave: true }];
+  const ventY = (v) => (v.cave ? tunnelBot(v.x) : floorY(v.x));
+  const slopeAt = (x) => Math.abs(floorY(x + 6) - floorY(x - 6)) / 12;
   const scenery = (() => {
     const r = seeded(11);
     const decor = [];
     for (let x = 30; x < REEF_X - 40; x += 18 + r() * 22) decor.push({ x, type: r() < 0.88 ? 'grass' : 'rock', s: 0.7 + r() * 0.8, c: r() < 0.5 ? '#3c8a52' : '#2f7445', p: r() * TAU });
     const reefColors = { branch: ['#e5739a', '#a77bd1', '#f2a65a', '#5fc4b4'], brain: ['#d9b45a', '#9fc06b', '#c98bb0'], fan: ['#8b5fbf', '#d0586a'], sponge: ['#e8a33c', '#c95a8a'] };
-    for (let x = REEF_X + 40; x < CAVE_X - 30; x += 20 + r() * 16) {
+    for (let x = REEF_X + 40; x < SHORE_X + 40; x += 18 + r() * 16) {
       if (ANEMONES.some((a) => Math.abs(a - x) < 28) || HOMES.some(([id, hx]) => (id === 'coral' || id === 'clam') && Math.abs(hx - x) < 40)) continue;
+      if (CHANNELS.some(([c, w]) => bump(x, c, w) > 0.3)) { if (r() < 0.5) decor.push({ x, type: 'ripple', s: 1, c: '#e6d3a0', p: 0 }); continue; }
+      const steep = slopeAt(x) > 1.4;
       const roll = r();
-      const type = roll < 0.28 ? 'branch' : roll < 0.52 ? 'brain' : roll < 0.67 ? 'fan' : roll < 0.82 ? 'sponge' : 'grass';
+      const type = steep ? (roll < 0.5 ? 'sponge' : 'fan') : roll < 0.28 ? 'branch' : roll < 0.52 ? 'brain' : roll < 0.67 ? 'fan' : roll < 0.82 ? 'sponge' : 'grass';
       const pal = reefColors[type] || ['#3c8a52'];
-      decor.push({ x, type, s: 0.7 + r() * 0.7, c: pal[Math.floor(r() * pal.length)], p: r() * TAU });
+      decor.push({ x, type, s: (steep ? 0.5 : 0.7) + r() * 0.6, c: pal[Math.floor(r() * pal.length)], p: r() * TAU });
     }
     ANEMONES.forEach((x) => decor.push({ x, type: 'anemone', s: 1, c: '#f0a0bd', p: r() * TAU }));
-    for (let x = CAVE_X + 30; x < WW - 60; x += 40 + r() * 60) {
-      if (Math.abs(x - POCKET_X) < 130) continue;
+    for (let x = SHORE_X + 60; x < LAND_X - 30; x += 26 + r() * 30) {
+      if (x > TUN_X - 30 && x < 3370) continue;
+      const depth = floorY(x) - SURF, roll = r();
+      const type = depth > 220 && roll < 0.35 ? 'kelp' : roll < 0.7 ? 'boulder' : roll < 0.85 ? 'urchin' : 'grass';
+      decor.push({ x, type, s: 0.6 + r() * 0.7, c: type === 'kelp' ? '#7d8a3a' : '#3c8a52', p: r() * TAU });
+    }
+    for (let x = TUN_X + 300; x < TUN_END - 60; x += 40 + r() * 60) {
+      if (Math.abs(x - POCKET_X) < 140) continue;
       decor.push({ x, type: 'stalactite', s: 0.6 + r() * 0.9, c: '#3b484b', p: 0 });
       if (r() < 0.45) decor.push({ x: x + 20, type: 'stalagmite', s: 0.5 + r() * 0.7, c: '#36433f', p: 0 });
     }
-    VENTS.forEach((x) => decor.push({ x, type: 'vent', s: 1, c: '#44504f', p: 0 }));
+    [4330, 4570].forEach((x, i) => decor.push({ x, type: 'palm', s: i ? 0.85 : 1, c: '#3f7d3a', p: r() * TAU }));
+    for (let x = LAND_X + 80; x < WW - 20; x += 50 + r() * 60) decor.push({ x, type: 'tuft', s: 0.7 + r() * 0.5, c: '#8aa34f', p: r() * TAU });
+    VENTS.forEach((v) => decor.push({ x: v.x, type: 'vent', s: 1, c: v.cave ? '#1f2a2c' : '#44504f', p: 0, cave: v.cave }));
     decor.sort((a, b) => a.x - b.x);
     const rays = [];
-    for (let x = 40; x < CAVE_X - 100; x += 160 + r() * 160) rays.push({ x, w: 40 + r() * 70, p: r() * TAU });
+    for (let x = 40; x < LAND_X - 200; x += 160 + r() * 160) rays.push({ x, w: 40 + r() * 70, p: r() * TAU });
     const snow = [];
     for (let i = 0; i < 36; i++) snow.push({ x: r(), y: r(), s: 0.6 + r() * 1.4, p: r() * TAU });
     return { decor, rays, snow };
@@ -681,7 +728,7 @@
 
   function drawDecor(d, amb) {
     const g = ctx, s = d.s;
-    const y = d.type === 'stalactite' ? ceilRaw(d.x) : floorY(d.x);
+    const y = d.type === 'stalactite' ? tunnelTop(d.x) : d.type === 'stalagmite' || d.cave ? tunnelBot(d.x) : floorY(d.x);
     const sway = Math.sin(amb * 1.2 + d.p);
     g.lineCap = 'round';
     switch (d.type) {
@@ -749,8 +796,53 @@
       case 'stalagmite':
         g.fillStyle = d.c; g.beginPath(); g.moveTo(d.x - 14 * s, y + 6); g.lineTo(d.x - 2 * s, y - 40 * s); g.lineTo(d.x + 14 * s, y + 6); g.closePath(); g.fill();
         break;
+      case 'ripple':
+        g.strokeStyle = 'rgba(255,248,225,0.55)'; g.lineWidth = 1.5;
+        for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(d.x + i * 7 - 7, y + 10 + i * 3, 9, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+        break;
+      case 'boulder':
+        g.fillStyle = '#56615f'; ellP(g, d.x, y + 4, 22 * s, 13 * s, 0.2); g.fill();
+        g.fillStyle = 'rgba(255,255,255,0.1)'; ellP(g, d.x - 6 * s, y - 2 * s, 8 * s, 4 * s); g.fill();
+        break;
+      case 'urchin':
+        g.strokeStyle = '#141a24'; g.lineWidth = 1.4;
+        for (let i = 0; i < 12; i++) { const a = Math.PI + (i / 11) * Math.PI; g.beginPath(); g.moveTo(d.x, y - 3); g.lineTo(d.x + Math.cos(a) * 14 * s, y - 3 + Math.sin(a) * 14 * s); g.stroke(); }
+        g.fillStyle = '#1d2433'; ellP(g, d.x, y - 2, 6 * s, 5 * s); g.fill();
+        break;
+      case 'kelp':
+        g.strokeStyle = d.c; g.lineWidth = 4;
+        for (let i = -1; i <= 1; i++) {
+          const h = (120 + i * 30) * s;
+          g.beginPath(); g.moveTo(d.x + i * 6, y + 4);
+          g.bezierCurveTo(d.x + i * 6 + sway * 10, y - h * 0.35, d.x + i * 6 - sway * 10, y - h * 0.7, d.x + i * 8 + sway * 14, y - h); g.stroke();
+          g.fillStyle = '#9aa84a';
+          for (let j = 1; j <= 3; j++) { ellP(g, d.x + i * 7 + sway * 6 * j / 3 + 5, y - h * j / 3.4, 6, 2.6, -0.5); g.fill(); }
+        }
+        break;
+      case 'palm': {
+        const lean = 0.25 + sway * 0.03, h = 110 * s;
+        const tx = d.x - Math.sin(lean) * h, ty = y - Math.cos(lean) * h;
+        g.strokeStyle = '#8a6a44'; g.lineWidth = 8 * s;
+        g.beginPath(); g.moveTo(d.x, y + 4); g.quadraticCurveTo(d.x - 4, y - h * 0.5, tx, ty); g.stroke();
+        g.strokeStyle = 'rgba(60,40,20,0.35)'; g.lineWidth = 1.5;
+        for (let i = 1; i < 8; i++) { const f = i / 8; g.beginPath(); g.moveTo(d.x + (tx - d.x) * f - 4, y + (ty - y) * f); g.lineTo(d.x + (tx - d.x) * f + 4, y + (ty - y) * f - 2); g.stroke(); }
+        g.fillStyle = d.c;
+        for (let i = 0; i < 7; i++) {
+          const a = -Math.PI + i * (Math.PI / 6) + sway * 0.05, len = 48 * s;
+          g.beginPath(); g.moveTo(tx, ty);
+          g.quadraticCurveTo(tx + Math.cos(a) * len * 0.6, ty + Math.sin(a) * len * 0.6 - 16 * s, tx + Math.cos(a) * len, ty + Math.sin(a) * len * 0.5 + 10 * s);
+          g.quadraticCurveTo(tx + Math.cos(a) * len * 0.5, ty + Math.sin(a) * len * 0.3 - 4 * s, tx, ty);
+          g.fill();
+        }
+        g.fillStyle = '#6b4a2a'; ellP(g, tx + 3, ty + 5, 4 * s, 4 * s); ellP(g, tx - 4, ty + 6, 4 * s, 4 * s); g.fill();
+        break;
+      }
+      case 'tuft':
+        g.strokeStyle = d.c; g.lineWidth = 2;
+        for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(d.x + i * 2, y + 2); g.lineTo(d.x + i * 5 + sway * 2, y - 14 * s + Math.abs(i) * 3); g.stroke(); }
+        break;
       case 'vent':
-        g.fillStyle = d.x > CAVE_X ? '#1f2a2c' : '#44504f'; ellP(g, d.x, y + 4, 18, 9); g.fill();
+        g.fillStyle = d.c; ellP(g, d.x, y + 4, 18, 9); g.fill();
         g.fillStyle = '#121a1a'; ellP(g, d.x, y + 1, 6, 3); g.fill();
         break;
       default:
@@ -767,8 +859,14 @@
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssW * dpr * H / W);
     k = canvas.width / W;
-    skyGrad = ctx.createLinearGradient(0, 0, 0, SURF);
+    skyGrad = ctx.createLinearGradient(0, -SKY, 0, SURF);
     skyGrad.addColorStop(0, '#f3ecdf'); skyGrad.addColorStop(1, '#cfe7e6');
+    groundGrad = ctx.createLinearGradient(SHORE_X - 60, 0, SHORE_X + 140, 0);
+    groundGrad.addColorStop(0, '#d6c08a'); groundGrad.addColorStop(1, 'rgba(214,192,138,0)');
+    beachGrad = ctx.createLinearGradient(LAND_X - 320, 0, LAND_X - 120, 0);
+    beachGrad.addColorStop(0, 'rgba(226,207,152,0)'); beachGrad.addColorStop(1, '#e2cf98');
+    tunnelGrad = ctx.createLinearGradient(TUN_X, 0, TUN_X + 450, 0);
+    tunnelGrad.addColorStop(0, '#174f63'); tunnelGrad.addColorStop(1, '#0a2632');
     waterGrad = ctx.createLinearGradient(0, SURF, 0, WH);
     waterGrad.addColorStop(0, '#4fb0c4'); waterGrad.addColorStop(0.45, '#1f7895'); waterGrad.addColorStop(1, '#0b3550');
     updateCamera(1, true);
@@ -776,7 +874,7 @@
   }
 
   function updateCamera(dt, snap) {
-    const tx = clamp(diver.x - W / 2, 0, WW - W), ty = clamp(diver.y - H * 0.5, 0, WH - H);
+    const tx = clamp(diver.x - W / 2, 0, WW - W), ty = clamp(diver.y - H * 0.5, -SKY, WH - H);
     if (snap || reduce) { cam.x = tx; cam.y = ty; return; }
     const e = Math.min(1, dt * 5);
     cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e;
@@ -795,9 +893,17 @@
   }
 
   function swimY(c) {
-    const r = c.sp.r, top = c.sp.zone === 'cave' ? topAt(c.x) : SURF + 40, floor = floorY(c.x) - (c.sp.zone === 'reef' ? 30 : 10);
+    const cave = c.sp.zone === 'cave';
+    const r = c.sp.r, top = cave ? tunnelCeil(c.x) : SURF + 40, floor = cave ? tunnelBot(c.x) - 10 : floorY(c.x) - (c.sp.zone === 'reef' ? 30 : 10);
     const lo = top + r * 0.5, hi = floor - r * 0.6;
     return lo < hi ? lo + (hi - lo) * c.frac : (top + floor) / 2;
+  }
+
+  function blockedAhead(c) {
+    const x = c.x + c.dir * (c.sp.r + 20);
+    if (x < c.sp.r || x > WW - c.sp.r) return true;
+    if (c.sp.zone === 'cave') return x < 3320 || x > TUN_END - 60;
+    return !PLACE_POOL[zoneAt(x)].includes(c.sp.zone) || floorY(x) - SURF < c.sp.r * 2 + 80;
   }
 
   function spawnSwimmer(inside) {
@@ -809,11 +915,12 @@
       if (x < 40 || x > WW - 40) x = side < 0 ? cam.x + W + 150 : cam.x - 150;
       if (x < 40 || x > WW - 40) return;
     }
-    const z = zoneAt(x);
-    const pool = SPECIES.filter((s) => s.zone === z && (s.move === 'swim' || s.move === 'drift') && !(s.r > 55 && creatures.some((c) => c.sp === s)));
+    const place = inTunnelX(x) && zone === 'cave' ? 'cave' : zoneAt(x);
+    const pool = SPECIES.filter((s) => PLACE_POOL[place].includes(s.zone) && (s.move === 'swim' || s.move === 'drift') && !(s.r > 55 && creatures.some((c) => c.sp === s)));
     if (!pool.length) return;
     let pick = Math.random() * pool.reduce((a, s) => a + s.weight, 0), sp = pool[0];
     for (const s of pool) { pick -= s.weight; if (pick <= 0) { sp = s; break; } }
+    if (place !== 'cave' && floorY(x) - SURF < sp.r * 2 + 80) return;
     const dir = inside ? (Math.random() < 0.5 ? 1 : -1) : (x < cam.x ? 1 : -1);
     const c = { sp, x, y: 0, dir, speed: rand(sp.speed[0], sp.speed[1]), t: rand(0, 10), frac: rand(sp.band[0], sp.band[1]), done: false };
     c.y = swimY(c);
@@ -824,7 +931,7 @@
     diver.x = 260; diver.y = 230; diver.vx = diver.vy = 0; diver.dir = 1; diver.air = AIR_MAX;
     updateCamera(1, true);
     creatures = HOMES.map(([id, x, off]) => {
-      const sp = BY_ID[id], y = floorY(x) + off;
+      const sp = BY_ID[id], y = (sp.zone === 'cave' ? tunnelBot(x) : floorY(x)) + off;
       return { sp, x, y, hx: x, hy: y, dir: Math.random() < 0.5 ? 1 : -1, t: rand(0, 10), ph: rand(0, TAU), done: false };
     });
     for (let i = 0; i < 3; i++) spawnSwimmer(true);
@@ -832,7 +939,7 @@
     score = 0; elapsed = 0; spawnIn = 2; bubbleIn = 7; trailIn = 0;
     diveLog = []; answered = 0; lowWarned = false; refillNoted = false;
     current = null; nearby = null; lastNearby = null; target = null; pointer = null; toast = null;
-    zone = 'open'; ui.zone.textContent = ZONE_NAME.open;
+    zone = 'open'; ui.zone.textContent = PLACE_NAME.open;
     keys.clear();
   }
 
@@ -898,7 +1005,7 @@
         continue;
       }
       c.x += c.dir * c.speed * (c.done ? 1.7 : 1) * dt;
-      if (zoneAt(c.x + c.dir * (c.sp.r + 20)) !== c.sp.zone || c.x < c.sp.r || c.x > WW - c.sp.r) c.dir *= -1;
+      if (blockedAhead(c)) c.dir *= -1;
       const base = swimY(c);
       c.y = base + (m === 'drift' ? Math.sin(c.t * 0.7) * 30 : Math.sin(c.t * 0.9) * 8);
     }
@@ -924,16 +1031,19 @@
     if (diver.vx > 12) diver.dir = 1; else if (diver.vx < -12) diver.dir = -1;
     updateCamera(dt, false);
 
-    const z = zoneAt(diver.x);
-    if (z !== zone) {
-      zone = z; ui.zone.textContent = ZONE_NAME[z];
-      toast = { text: ZONE_NAME[z], t: 0 };
-      announce(z === 'cave' ? 'Entering the cave. You cannot surface here; look for the air pocket.' : `Entering ${ZONE_NAME[z].toLowerCase()}.`);
+    const here = zoneAt(diver.x, diver.y);
+    zoneHold = here === zone ? 0 : zoneHold + dt;
+    if (zoneHold > 0.4) {
+      zone = here; zoneHold = 0; ui.zone.textContent = PLACE_NAME[here];
+      toast = { text: PLACE_NAME[here], t: 0 };
+      announce(here === 'cave' ? 'Entering the cave. You cannot surface here; look for the air pocket.'
+        : here === 'shore' ? 'Rocky shore. The slope rises to a beach; the cave opens into the slope.' : `Entering ${PLACE_NAME[here].toLowerCase()}.`);
     }
+    const z = here;
 
     const speedFrac = Math.hypot(diver.vx, diver.vy) / BASE_SPEED;
     const atSurface = z !== 'cave' && diver.y <= SURF + 16;
-    const inPocket = z === 'cave' && ceilRaw(diver.x) < POCKET_Y && diver.y <= POCKET_Y + 18;
+    const inPocket = z === 'cave' && pocketAir(diver.x) && diver.y <= POCKET_Y + 18;
     if (atSurface || inPocket) {
       diver.air = Math.min(AIR_MAX, diver.air + 30 * dt);
       if (!refillNoted) { refillNoted = true; announce(inPocket ? 'Air pocket. Refilling air.' : 'At the surface, refilling air.'); }
@@ -952,11 +1062,11 @@
 
     bubbleIn -= dt;
     if (bubbleIn <= 0) {
-      const near = VENTS.filter((v) => v > cam.x - 150 && v < cam.x + W + 150);
+      const near = VENTS.filter((v) => v.x > cam.x - 150 && v.x < cam.x + W + 150 && !!v.cave === (zone === 'cave'));
       if (near.length) {
-        const vx = near[Math.floor(Math.random() * near.length)];
-        bubbles.push({ x: vx, y: floorY(vx) - 6, r: 13, t: 0 });
-        bubbleIn = rand(9, 15) * (vx > CAVE_X ? 1.3 : 1);
+        const v = near[Math.floor(Math.random() * near.length)];
+        bubbles.push({ x: v.x, y: ventY(v) - 6, r: 13, t: 0, cave: v.cave });
+        bubbleIn = rand(9, 15) * (v.cave ? 1.3 : 1);
       } else bubbleIn = 2;
     }
     for (const b of bubbles) {
@@ -969,7 +1079,7 @@
         announce('Air bubble caught. Plus 30 air.');
       }
     }
-    bubbles = bubbles.filter((b) => !b.caught && b.y > (zoneAt(b.x) === 'cave' ? Math.max(ceilRaw(b.x), POCKET_Y) : SURF) + 6);
+    bubbles = bubbles.filter((b) => !b.caught && b.y > (b.cave ? Math.max(tunnelTop(b.x), POCKET_Y) : SURF) + 6 && !(b.cave ? false : solid(b.x, b.y)));
 
     trailIn -= dt;
     if (trailIn <= 0 && !atSurface && !inPocket) {
@@ -1016,74 +1126,102 @@
     if (T < SURF) { ctx.fillStyle = skyGrad; ctx.fillRect(L, T, W, SURF - T); }
     ctx.fillStyle = waterGrad; ctx.fillRect(L, Math.max(T, SURF), W, B - Math.max(T, SURF));
 
-    const sandR = Math.min(R, CAVE_X);
-    if (sandR > L) {
+    if (T < SURF - 10 && R > LAND_X - 900) {
+      ctx.fillStyle = 'rgba(246,217,139,0.9)'; ellP(ctx, WW - 300, -70, 24, 24); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      [[WW - 720, -80, 46], [WW - 520, -40, 34], [WW - 160, -96, 30]].forEach(([x, y, w]) => {
+        ellP(ctx, x, y, w, 9); ctx.fill(); ellP(ctx, x + w * 0.3, y - 7, w * 0.45, 9); ctx.fill();
+      });
+    }
+
+    const farR = Math.min(R, SHORE_X + 200);
+    if (farR > L) {
       ctx.fillStyle = 'rgba(14,74,96,0.5)';
       ctx.beginPath(); ctx.moveTo(L, B);
-      terrainPath(L, sandR, (x) => { const px = x - cam.x * 0.5; return floorY(x) - 50 - 30 * Math.sin(px / 130) - 20 * Math.sin(px / 53); }, 30);
-      ctx.lineTo(sandR, B); ctx.closePath(); ctx.fill();
-
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      for (const ray of scenery.rays) {
-        if (ray.x < L - 300 || ray.x > R) continue;
-        const sway = Math.sin(amb * 0.3 + ray.p) * 30;
-        const grad = ctx.createLinearGradient(0, SURF, 0, SURF + 560);
-        grad.addColorStop(0, 'rgba(200,245,255,0.10)'); grad.addColorStop(1, 'rgba(200,245,255,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.moveTo(ray.x, SURF); ctx.lineTo(ray.x + ray.w, SURF);
-        ctx.lineTo(ray.x + ray.w * 1.8 + sway + 80, SURF + 560); ctx.lineTo(ray.x + sway + 80, SURF + 560); ctx.closePath(); ctx.fill();
-      }
-      ctx.restore();
+      terrainPath(L, farR, (x) => { const px = x - cam.x * 0.5; return Math.min(floorY(x), 830) - 40 - 30 * Math.sin(px / 130) - 20 * Math.sin(px / 53); }, 30);
+      ctx.lineTo(farR, B); ctx.closePath(); ctx.fill();
     }
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const ray of scenery.rays) {
+      if (ray.x < L - 300 || ray.x > R) continue;
+      const sway = Math.sin(amb * 0.3 + ray.p) * 30;
+      const grad = ctx.createLinearGradient(0, SURF, 0, SURF + 560);
+      grad.addColorStop(0, 'rgba(200,245,255,0.10)'); grad.addColorStop(1, 'rgba(200,245,255,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.moveTo(ray.x, SURF); ctx.lineTo(ray.x + ray.w, SURF);
+      ctx.lineTo(ray.x + ray.w * 1.8 + sway + 80, SURF + 560); ctx.lineTo(ray.x + sway + 80, SURF + 560); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
 
     if (!reduce) {
       ctx.fillStyle = 'rgba(230,250,255,0.35)';
-      for (const s of scenery.snow) {
-        const x = L + ((((s.x * W - cam.x * 0.3 + Math.sin(amb * 0.5 + s.p) * 6) % W) + W) % W);
-        const y = T + ((((s.y * H - cam.y * 0.3 + amb * 6 * s.s) % H) + H) % H);
+      for (const sn of scenery.snow) {
+        const x = L + ((((sn.x * W - cam.x * 0.3 + Math.sin(amb * 0.5 + sn.p) * 6) % W) + W) % W);
+        const y = T + ((((sn.y * H - cam.y * 0.3 + amb * 6 * sn.s) % H) + H) % H);
         if (y < SURF || solid(x, y)) continue;
-        ellP(ctx, x, y, s.s, s.s); ctx.fill();
+        ellP(ctx, x, y, sn.s, sn.s); ctx.fill();
       }
     }
 
-    const caveL = Math.max(L, CAVE_X);
-    if (R > CAVE_X) {
-      ctx.fillStyle = 'rgba(3,16,26,0.62)';
-      ctx.beginPath(); ctx.moveTo(caveL, ceilRaw(caveL));
-      terrainPath(caveL, R, ceilRaw, step);
-      for (let x = R; x > caveL - step; x -= step) ctx.lineTo(Math.max(x, caveL), floorY(Math.max(x, caveL)));
-      ctx.closePath(); ctx.fill();
+    const rockL = Math.max(L, SHORE_X - 120);
+    if (R > rockL) {
+      ctx.fillStyle = '#454d4e';
+      ctx.beginPath(); ctx.moveTo(rockL, B + 10); terrainPath(rockL, R, floorY, step); ctx.lineTo(R, B + 10); ctx.closePath(); ctx.fill();
     }
-
+    const sandR = Math.min(R, SHORE_X + 140);
     if (sandR > L) {
-      ctx.fillStyle = '#d6c08a';
+      ctx.fillStyle = groundGrad;
       ctx.beginPath(); ctx.moveTo(L, B + 10); terrainPath(L, sandR, floorY, step); ctx.lineTo(sandR, B + 10); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#c4aa70'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(L, floorY(L)); terrainPath(L, sandR, floorY, step); ctx.stroke();
     }
-    if (R > CAVE_X) {
-      ctx.fillStyle = '#2b3638';
-      ctx.beginPath(); ctx.moveTo(caveL, B + 10); terrainPath(caveL, R, floorY, step); ctx.lineTo(R, B + 10); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(caveL, islandTop(caveL)); terrainPath(caveL, R, islandTop, 20);
-      for (let x = R; x > caveL - step; x -= step) ctx.lineTo(Math.max(x, caveL), ceilRaw(Math.max(x, caveL)));
+    for (const [c, w, h] of BOMMIES) {
+      const x0 = Math.max(L, c - w * 1.35), x1 = Math.min(R, c + w * 1.35);
+      if (x1 <= x0) continue;
+      const base = (x) => floorY(x) + h * Math.exp(-(((x - c) / w) ** 4));
+      ctx.fillStyle = '#a58d6d';
+      ctx.beginPath(); ctx.moveTo(x0, base(x0)); terrainPath(x0, x1, floorY, 6);
+      for (let x = x1; x > x0 - 6; x -= 6) ctx.lineTo(Math.max(x, x0), base(Math.max(x, x0)) + 4);
       ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#46565a'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(caveL, floorY(caveL)); terrainPath(caveL, R, floorY, step); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(caveL, ceilRaw(caveL)); terrainPath(caveL, R, ceilRaw, step); ctx.stroke();
-      if (L <= CAVE_X + 4) { ctx.beginPath(); ctx.moveTo(CAVE_X, islandTop(CAVE_X)); ctx.lineTo(CAVE_X, ceilRaw(CAVE_X)); ctx.stroke(); }
-      ctx.strokeStyle = '#5e8a48'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(caveL, islandTop(caveL)); terrainPath(caveL, R, islandTop, 20); ctx.stroke();
-      const pl = Math.max(caveL, POCKET_X - 130), pr = Math.min(R, POCKET_X + 130);
+      ctx.fillStyle = 'rgba(70,50,30,0.25)';
+      for (let i = 0; i < 9; i++) { const x = c - w + (i * 0.23 % 1) * w * 2; ellP(ctx, x, floorY(x) + 20 + (i * 37) % (h - 30), 5, 3); ctx.fill(); }
+    }
+    const beachL = Math.max(L, LAND_X - 320);
+    if (R > beachL) {
+      ctx.fillStyle = beachGrad;
+      ctx.beginPath(); ctx.moveTo(beachL, floorY(beachL)); terrainPath(beachL, R, floorY, step);
+      for (let x = R; x > beachL - step; x -= step) { const xx = Math.max(x, beachL); ctx.lineTo(xx, floorY(xx) + 60 + 10 * Math.sin(xx / 40)); }
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(40,30,20,0.18)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(L, floorY(L)); terrainPath(L, R, floorY, step); ctx.stroke();
+
+    const tL = Math.max(L, TUN_X), tR = Math.min(R, TUN_END);
+    if (tR > tL) {
+      const roof = (x) => Math.max(tunnelTop(x), floorY(x));
+      ctx.fillStyle = tunnelGrad;
+      ctx.beginPath(); ctx.moveTo(tL, roof(tL)); terrainPath(tL, tR, roof, 8);
+      for (let x = tR; x > tL - 8; x -= 8) ctx.lineTo(Math.max(x, tL), tunnelBot(Math.max(x, tL)));
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#5b6567'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(tL, tunnelBot(tL)); terrainPath(tL, tR, tunnelBot, 8); ctx.stroke();
+      ctx.beginPath();
+      let on = false;
+      for (let x = tL; x <= tR; x += 8) {
+        const t = tunnelTop(x);
+        if (t <= floorY(x)) { on = false; continue; }
+        if (on) ctx.lineTo(x, t); else { ctx.moveTo(x, t); on = true; }
+      }
+      ctx.stroke();
+      const pl = Math.max(tL, POCKET_X - 130), pr = Math.min(tR, POCKET_X + 130);
       if (pr > pl) {
-        ctx.fillStyle = 'rgba(150,180,190,0.32)';
+        ctx.fillStyle = '#3e5157';
         ctx.beginPath(); ctx.moveTo(pl, POCKET_Y);
-        terrainPath(pl, pr, (x) => Math.min(ceilRaw(x), POCKET_Y), 6);
+        terrainPath(pl, pr, (x) => Math.min(tunnelTop(x), POCKET_Y), 6);
         ctx.lineTo(pr, POCKET_Y); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = 'rgba(210,245,255,0.8)'; ctx.lineWidth = 2;
         ctx.beginPath();
         let started = false;
         for (let x = pl; x <= pr; x += 6) {
-          if (ceilRaw(x) >= POCKET_Y) { started = false; continue; }
+          if (tunnelTop(x) >= POCKET_Y) { started = false; continue; }
           const y = POCKET_Y + Math.sin(x / 14 + amb * 2) * 1.5;
           if (started) ctx.lineTo(x, y); else { ctx.moveTo(x, y); started = true; }
         }
@@ -1126,18 +1264,23 @@
       ctx.restore();
     }
 
-    if (L < CAVE_X) {
-      const x1 = Math.min(R, CAVE_X);
+    if (L < SHORELINE) {
+      const x1 = Math.min(R, SHORELINE);
       const wave = (x) => SURF + Math.sin(x / 40 + amb * 1.5) * 2.5;
       ctx.fillStyle = 'rgba(220,245,250,0.55)';
       ctx.beginPath(); ctx.moveTo(L, SURF - 4); terrainPath(L, x1, wave, 16);
       ctx.lineTo(x1, SURF + 6); ctx.lineTo(L, SURF + 6); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(L, wave(L)); terrainPath(L, x1, wave, 16); ctx.stroke();
+      if (R > SHORELINE - 40) {
+        const f = reduce ? 0 : Math.sin(amb * 1.2) * 6;
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ellP(ctx, SHORELINE - 14 + f, SURF + 1, 22, 3.5); ctx.fill(); ellP(ctx, SHORELINE - 46 - f, SURF + 2, 12, 2.5); ctx.fill();
+      }
     }
 
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    const dk = state === 'start' ? 0 : smooth((diver.x - CAVE_X - 30) / 220);
+    const dk = state === 'start' || !inTunnel(diver.x, diver.y) ? 0 : smooth((diver.x - 3230) / 220);
     if (dk > 0) {
       const sx = diver.x - cam.x, sy = diver.y - cam.y, R0 = W < 700 ? 240 : 210;
       const v = ctx.createRadialGradient(sx, sy, R0 * 0.25, sx, sy, R0);
@@ -1158,7 +1301,7 @@
     }
     if (state === 'playing' && diver.air < AIR_MAX) {
       if (zone !== 'cave' && diver.y <= SURF + 16) label('Refilling air…', diver.x, SURF + 46);
-      else if (zone === 'cave' && ceilRaw(diver.x) < POCKET_Y && diver.y <= POCKET_Y + 18) label('Air pocket · refilling…', diver.x, POCKET_Y + 50);
+      else if (zone === 'cave' && pocketAir(diver.x) && diver.y <= POCKET_Y + 18) label('Air pocket · refilling…', diver.x, POCKET_Y + 50);
     }
     if (target && state === 'playing') {
       ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ellP(ctx, target.x, target.y, 10, 10); ctx.stroke();
@@ -1213,20 +1356,27 @@
 
   function drawMinimap() {
     const mw = W < 700 ? 230 : 200, mh = Math.round(mw * 0.23), mx = W - mw - 12, my = 12;
-    const sx = mw / WW, sy = mh / WH;
+    const sx = mw / WW, sy = mh / (WH + SKY), Y = (y) => my + (y + SKY) * sy;
     rr(ctx, mx - 5, my - 5, mw + 10, mh + 10, 8); ctx.fillStyle = 'rgba(8,22,30,0.78)'; ctx.fill();
-    [[0, REEF_X, '#3d9fb8'], [REEF_X, CAVE_X, '#47b39b'], [CAVE_X, WW, '#4d6e79']].forEach(([x0, x1, col]) => {
+    [[0, REEF_X, '#3d9fb8'], [REEF_X, SHORE_X, '#47b39b'], [SHORE_X, SHORELINE, '#5aa9b8']].forEach(([x0, x1, col]) => {
       ctx.beginPath();
-      for (let x = x0; x <= x1; x += 40) ctx.lineTo(mx + x * sx, my + (x < CAVE_X ? SURF : ceilRaw(x)) * sy);
-      for (let x = x1; x >= x0; x -= 40) ctx.lineTo(mx + x * sx, my + floorY(x) * sy);
+      for (let x = x0; x <= x1; x += 25) ctx.lineTo(mx + x * sx, Y(SURF));
+      for (let x = x1; x >= x0; x -= 25) ctx.lineTo(mx + x * sx, Y(Math.max(SURF, floorY(x))));
       ctx.closePath(); ctx.fillStyle = col; ctx.fill();
     });
-    ctx.fillStyle = '#d9f6ff'; ellP(ctx, mx + POCKET_X * sx, my + (POCKET_Y - 20) * sy, 2.2, 2.2); ctx.fill();
+    ctx.beginPath();
+    for (let x = TUN_X; x <= TUN_END; x += 25) ctx.lineTo(mx + x * sx, Y(Math.max(tunnelTop(x), floorY(x))));
+    for (let x = TUN_END; x >= TUN_X; x -= 25) ctx.lineTo(mx + x * sx, Y(tunnelBot(x)));
+    ctx.closePath(); ctx.fillStyle = '#4d6e79'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(mx + SHORELINE * sx, Y(SURF));
+    for (let x = SHORELINE; x <= WW; x += 25) ctx.lineTo(mx + x * sx, Y(floorY(x)));
+    ctx.lineTo(mx + WW * sx, Y(SURF)); ctx.closePath(); ctx.fillStyle = '#e2cf98'; ctx.fill();
+    ctx.fillStyle = '#d9f6ff'; ellP(ctx, mx + POCKET_X * sx, Y(POCKET_Y - 20), 2.2, 2.2); ctx.fill();
     ctx.strokeStyle = 'rgba(255,250,242,0.75)'; ctx.lineWidth = 1;
-    ctx.strokeRect(mx + cam.x * sx, my + cam.y * sy, W * sx, H * sy);
+    ctx.strokeRect(mx + cam.x * sx, Y(cam.y), W * sx, H * sy);
     if (state !== 'start') {
       ctx.fillStyle = '#e8643f'; ctx.strokeStyle = '#fffaf2'; ctx.lineWidth = 1.5;
-      ellP(ctx, mx + diver.x * sx, my + diver.y * sy, 3.6, 3.6); ctx.fill(); ctx.stroke();
+      ellP(ctx, mx + diver.x * sx, Y(diver.y), 3.6, 3.6); ctx.fill(); ctx.stroke();
     }
   }
 
