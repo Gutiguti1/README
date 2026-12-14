@@ -1,0 +1,1005 @@
+(function () {
+  var DATA_URL = new URL("../portfolio/carbon-credits.json", document.currentScript.src).href;
+  var PAGE = 50;
+  var PARIS = 2016;
+
+  var REGISTRIES = {
+    VCS: { name: "Verra (VCS)", short: "Verra", url: "https://registry.verra.org/" },
+    GOLD: { name: "Gold Standard", short: "Gold Std", url: "https://registry.goldstandard.org/" },
+    CAR: { name: "Climate Action Reserve", short: "CAR", url: "https://thereserve2.apx.com/" },
+    ACR: { name: "ACR", short: "ACR", url: "https://acrcarbon.org/" },
+    ART: { name: "ART (TREES)", short: "ART", url: "https://www.artredd.org/" },
+    ISO: { name: "Isometric", short: "Isometric", url: "https://registry.isometric.com/" }
+  };
+  var CREDIT_KIND = { R: "Reduction", I: "Impermanent removal", L: "Long-duration removal", M: "Mixed reduction and removal" };
+  var TYPE_LABELS = {
+    "Afforestation/Reforestation": "Afforestation / reforestation (ARR)",
+    "Improved Forest Management": "Improved forest management (IFM)",
+    "Landfill Methane": "Landfill gas",
+    "Jurisdictional REDD+": "Jurisdictional REDD+ (JREDD)"
+  };
+  var CERT_LABELS = {
+    ccp: "ICVCM CCP label",
+    corsia: "CORSIA eligible",
+    ccb: "CCB (Climate, Community & Biodiversity)",
+    sdvista: "SD VISta",
+    social: "Social Carbon",
+    art6: "Article 6 authorisation"
+  };
+  var GRID_RE = /ACM0002|AMS-I\.D|VMR0017|AM0026|AMS-I\.F/i;
+  var LEGACY_REDD = /VM0006|VM0007|VM0009|VM0011|VM0015|VM0037/i;
+  var MODERN_COOKSTOVE = /Metered|VM0050|CLEAR/i;
+  var STATUS_WARN = /late to verify|inactive|withdrawn|on hold|rejected|terminat|suspend|cancel/i;
+  var SOIL_TYPES = ["Sustainable Agriculture", "Sustainable Grassland Management", "Avoided Grassland Conversion", "Wetland Restoration"];
+
+  // Rules are kept here, next to their explanations, so the page can publish them verbatim.
+  var FLAGS = [
+    {
+      id: "legacy-redd", level: "caution", label: "Legacy REDD+ baseline",
+      rule: "Project-level REDD+ using Verra's VM0006, VM0007, VM0009, VM0011, VM0015 or VM0037 without VM0048.",
+      test: function (p) { return p.type === "REDD+" && LEGACY_REDD.test(p.method) && !/VM0048/i.test(p.method); },
+      text: function () {
+        return "Avoided-deforestation credits under these older Verra methodologies rely on project-drawn counterfactual baselines, which independent studies (e.g. West et al., Science 2023) found often overstated the deforestation that would have happened. Verra replaced them with the consolidated VM0048 methodology in 2023, and the ICVCM did not approve the legacy methods for its Core Carbon Principles label.";
+      }
+    },
+    {
+      id: "hydro", level: "caution", label: "Hydropower additionality",
+      rule: "Project type is hydropower.",
+      test: function (p) { return p.type === "Hydropower"; },
+      text: function () {
+        return "Hydropower, and large dams in particular, has long-standing additionality concerns: many plants are financially viable or policy-driven without carbon revenue, and large reservoirs can emit methane and carry social impacts. The dataset doesn't record installed capacity, so this flag applies to all hydro projects; check the project documents for size and the World Commission on Dams safeguards.";
+      }
+    },
+    {
+      id: "grid-re", level: "caution", label: "Grid-connected renewables",
+      rule: "Non-hydro renewable energy project using a grid-connected methodology (ACM0002, AMS-I.D, AMS-I.F, AM0026, VMR0017), or a centralised wind or solar project.",
+      test: function (p) {
+        return p.scope === "Renewable Energy" && p.type !== "Hydropower" &&
+          (GRID_RE.test(p.method) || /^(Wind|Solar - Centralized)$/i.test(p.type));
+      },
+      text: function () {
+        return "Wind and solar are now often the cheapest new power, so carbon revenue rarely decides whether a grid-connected plant gets built. In 2024 the ICVCM concluded that the main grid-connected renewable energy methodologies do not meet its additionality requirements, so these credits cannot carry the CCP label.";
+      }
+    },
+    {
+      id: "industrial-gas", level: "caution", label: "Industrial gas destruction",
+      rule: "HFC-23 destruction or N₂O destruction in adipic acid production.",
+      test: function (p) { return p.type === "HFC23 Destruction" || p.type === "N2O Destruction in Adipic Acid Production"; },
+      text: function () {
+        return "HFC-23 and adipic-acid N₂O credits created perverse incentives under the CDM, where crediting could be worth more than the product, encouraging extra production of the waste gas. The EU barred these credits from its Emissions Trading System from 2013.";
+      }
+    },
+    {
+      id: "cookstove-method", level: "caution", label: "Cookstove over-crediting risk",
+      rule: "Cookstove project not using a metered-usage methodology (Gold Standard Metered & Measured, VM0050 or CLEAR).",
+      test: function (p) { return p.type === "Cookstoves" && !MODERN_COOKSTOVE.test(p.method); },
+      text: function () {
+        return "Gill-Wiehl, Kammen and Haya (Nature Sustainability, 2024) estimated that cookstove projects under the main older methodologies were over-credited by roughly nine times on average, mostly through survey-based usage, default fuel-savings and fraction of non-renewable biomass (fNRB) assumptions. Newer metered approaches address several of these issues.";
+      }
+    },
+    {
+      id: "old-vintage", level: "caution", label: "Mostly pre-2016 vintages",
+      rule: "At least half of issued credits have vintages before 2016.",
+      test: function (p) { return p.issued > 0 && p.preParis / p.issued >= 0.5; },
+      text: function (p) {
+        return pct(p.preParis / p.issued) + " of this project's issued credits are from vintages before 2016, before the Paris Agreement took effect. These vintages are ineligible for CORSIA (its pilot phase took 2016–2020 vintages and its first phase takes 2021–2026), and many buyers' policies cap vintage age. " +
+          (p.preParisLeft > 0 ? fmt(p.preParisLeft) + " pre-2016 credits are still unretired." : "None of them remain unretired.");
+      }
+    },
+    {
+      id: "low-retirement", level: "caution", label: "Low retirement ratio",
+      rule: "At least 10,000 credits issued, less than 25% retired, and a first vintage at least four years before the data cut-off.",
+      test: function (p, meta) { return p.issued >= 10000 && p.share < 0.25 && p.first && p.first <= meta.year - 4; },
+      text: function (p) {
+        return "Only " + pct(p.share) + " of the " + fmt(p.issued) + " credits issued have been retired or cancelled. A large unretired stock can mean weak demand for the credits, but also intermediaries holding inventory or buyers that haven't retired yet, so treat it as a question rather than a verdict.";
+      }
+    },
+    {
+      id: "status", level: "caution", label: "Registry status warning",
+      rule: "Registry status is late to verify, inactive, withdrawn, on hold, rejected or similar.",
+      test: function (p) { return STATUS_WARN.test(p.status); },
+      text: function (p) { return "The registry lists this project as “" + p.status + "”. Check the registry page for notices before relying on its credits."; }
+    },
+    {
+      id: "reversal", level: "caution", label: "Reversal recorded",
+      rule: "The registry records reversals, covered by the buffer pool or not.",
+      test: function (p) { return p.revBuffer + p.revOther > 0; },
+      text: function (p) {
+        return "Reversals of " + fmt(p.revBuffer + p.revOther) + " tCO₂e are recorded: " + fmt(p.revBuffer) + " compensated from the buffer pool and " + fmt(p.revOther) + " that had to be replaced from issued credits (usually intentional or avoidable losses).";
+      }
+    },
+    {
+      id: "reversal-risk", level: "context", label: "Reversal risk (buffer)",
+      rule: "Forestry & land use, soil or wetland project, or credits classed as impermanent removals.",
+      test: function (p) { return p.scope === "Forestry & Land Use" || p.kind === "I" || SOIL_TYPES.indexOf(p.type) !== -1; },
+      text: function (p) {
+        var base = "Carbon stored in trees, soils and wetlands can be released by fire, drought, pests, logging or land-use change. Registries insure against this with a pooled buffer of non-tradable credits.";
+        if (p.buffer > 0) {
+          return base + " This project has deposited " + fmt(p.buffer) + " buffer credits, " + pct(p.buffer / (p.buffer + p.issued)) + " of its issued plus buffered total.";
+        }
+        return base + (p.issued > 0 ? " No buffer deposits are recorded for this project in the dataset." : "");
+      }
+    },
+    {
+      id: "ex-ante", level: "context", label: "Ex-ante credits issued",
+      rule: "Gold Standard planned emission reductions (PERs) have been issued.",
+      test: function (p) { return p.pers > 0; },
+      text: function (p) {
+        return fmt(p.pers) + " planned emission reductions (PERs) have been issued ahead of the removals they represent. They can't be retired against emissions until verified, and they are not counted in the issuance totals here.";
+      }
+    },
+    {
+      id: "compliance", level: "context", label: "Compliance-linked",
+      rule: "Also listed under California's (ARB) or Washington's compliance offset programme.",
+      test: function (p) { return !!p.arb; },
+      text: function (p) {
+        return "This project is also part of a compliance programme (" + p.arb + "). Its retirements include compliance surrenders by regulated emitters, so its retirement share says little about voluntary demand.";
+      }
+    },
+    {
+      id: "ccp", level: "label", label: "CCP label",
+      rule: "Registry reports ICVCM Core Carbon Principles (CCP) labelled issuances.",
+      test: function (p) { return p.certs.indexOf("ccp") !== -1; },
+      text: function () {
+        return "The registry reports CCP-labelled credits for this project, meaning the methodology was approved by the Integrity Council for the Voluntary Carbon Market. Labels attach to specific issuances, so not every credit from the project necessarily carries one.";
+      }
+    },
+    {
+      id: "corsia", level: "label", label: "CORSIA eligible",
+      rule: "Registry reports CORSIA eligibility for some issuances.",
+      test: function (p) { return p.certs.indexOf("corsia") !== -1; },
+      text: function () {
+        return "The registry reports CORSIA-eligible issuances, usable by airlines under ICAO's offsetting scheme for the phase noted on the registry. First-phase (2024–2026) eligibility also needs a host-country letter of authorisation and corresponding adjustment.";
+      }
+    },
+    {
+      id: "cobenefit", level: "label", label: "Co-benefit label",
+      rule: "Registry reports a CCB, SD VISta or Social Carbon label.",
+      test: function (p) { return p.certs.some(function (c) { return c === "ccb" || c === "sdvista" || c === "social"; }); },
+      text: function (p) {
+        return "The registry reports " + p.certs.filter(function (c) { return c === "ccb" || c === "sdvista" || c === "social"; }).map(function (c) { return CERT_LABELS[c]; }).join(", ") + ". These certify community and biodiversity safeguards or benefits, not the carbon accounting.";
+      }
+    }
+  ];
+  var FLAG_BY_ID = {};
+  FLAGS.forEach(function (f) { FLAG_BY_ID[f.id] = f; });
+  var LEVEL_LABELS = { caution: "Caution", context: "Context", label: "Label" };
+
+  var els = {
+    meta: document.getElementById("cx-meta"),
+    stats: document.getElementById("cx-stats"),
+    form: document.getElementById("cx-filters"),
+    reg: document.getElementById("f-reg"),
+    cat: document.getElementById("f-cat"),
+    country: document.getElementById("f-country"),
+    from: document.getElementById("f-from"),
+    to: document.getElementById("f-to"),
+    flag: document.getElementById("f-flag"),
+    q: document.getElementById("f-q"),
+    issuing: document.getElementById("f-issuing"),
+    noarb: document.getElementById("f-noarb"),
+    reset: document.getElementById("cx-reset"),
+    save: document.getElementById("cx-save"),
+    vintage: document.getElementById("cx-vintage-chart"),
+    types: document.getElementById("cx-types"),
+    count: document.getElementById("cx-count"),
+    table: document.getElementById("cx-table"),
+    rows: document.getElementById("cx-rows"),
+    more: document.getElementById("cx-more"),
+    rules: document.getElementById("cx-rules"),
+    sources: document.getElementById("cx-sources"),
+    dialog: document.getElementById("cx-detail"),
+    dBody: document.getElementById("cx-d-body"),
+    dClose: document.getElementById("cx-d-close")
+  };
+  if (!els.rows) return;
+
+  var data = null;
+  var meta = null;
+  var projects = [];
+  var byId = {};
+  var years = [];
+  var sortKey = "issued";
+  var sortDir = -1;
+  var shown = PAGE;
+  var current = [];
+  var lastTrigger = null;
+
+  var compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  var whole = new Intl.NumberFormat("en");
+
+  function fmt(n) { return whole.format(Math.round(n)); }
+  function short(n) { return Math.abs(n) < 1000 ? fmt(n) : compact.format(n); }
+  function pct(x) {
+    if (!isFinite(x)) return "–";
+    var v = x * 100;
+    return (v > 0 && v < 1 ? v.toFixed(1) : Math.round(v)) + "%";
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function typeLabel(t) { return TYPE_LABELS[t] || t; }
+
+  function registryLink(p) {
+    if (p.link) return p.link;
+    var pattern = meta.link_patterns[p.registry];
+    if (!pattern) return REGISTRIES[p.registry] ? REGISTRIES[p.registry].url : "";
+    var n = (p.id.match(/\d+/g) || [""]).join("").replace(/^0+/, "") || "0";
+    return pattern.replace("{id}", encodeURIComponent(p.id)).replace("{n}", n);
+  }
+
+  function hydrate(row) {
+    var p = {
+      id: row[0], name: row[1] || row[0], registry: row[2],
+      status: data.statuses[row[3]] || "",
+      scope: data.scopes[row[4]] || "", type: data.types[row[5]] || "",
+      kind: row[6], method: data.methodologies[row[7]] || "", methodVersion: row[8],
+      country: data.countries[row[9]] || "", state: row[10],
+      developer: data.developers[row[11]] || "", verifier: data.verifiers[row[12]] || "",
+      issued: row[13], retired: row[14], buffer: row[15], revBuffer: row[16], revOther: row[17],
+      pers: row[18], arb: row[19], poa: row[20], certs: row[21], link: row[22],
+      first: row[23], vIssued: row[24], vRetired: row[25],
+      ryStart: row[26].length ? row[26][0] : 0, ryValues: row[26].length ? row[26][1] : []
+    };
+    p.last = p.vIssued.length ? p.first + p.vIssued.length - 1 : 0;
+    p.share = p.issued > 0 ? p.retired / p.issued : NaN;
+    p.preParis = 0;
+    p.preParisLeft = 0;
+    for (var i = 0; i < p.vIssued.length; i++) {
+      if (p.first + i < PARIS) {
+        p.preParis += p.vIssued[i];
+        p.preParisLeft += p.vIssued[i] - (p.vRetired[i] || 0);
+      }
+    }
+    p.search = (p.id + " " + p.name + " " + p.developer + " " + p.method + " " + p.state).toLowerCase();
+    return p;
+  }
+
+  function computeFlags(p) {
+    p.flags = FLAGS.filter(function (f) { return f.test(p, meta); }).map(function (f) { return f.id; });
+    p.cautions = p.flags.filter(function (id) { return FLAG_BY_ID[id].level === "caution"; }).length;
+  }
+
+  /* ---------- filters & URL state ---------- */
+
+  function state() {
+    return {
+      reg: els.reg.value, cat: els.cat.value, country: els.country.value,
+      from: els.from.value ? +els.from.value : 0, to: els.to.value ? +els.to.value : 0,
+      flag: els.flag.value, q: els.q.value.trim().toLowerCase(),
+      issuing: els.issuing.checked, noarb: els.noarb.checked
+    };
+  }
+
+  function readParams() {
+    var params = new URLSearchParams(window.location.search);
+    function setSelect(select, value) {
+      if (value && Array.prototype.some.call(select.options, function (o) { return o.value === value; })) select.value = value;
+    }
+    setSelect(els.reg, params.get("registry"));
+    setSelect(els.cat, params.get("type"));
+    setSelect(els.country, params.get("country"));
+    setSelect(els.from, params.get("from"));
+    setSelect(els.to, params.get("to"));
+    setSelect(els.flag, params.get("flag"));
+    els.q.value = params.get("q") || "";
+    els.issuing.checked = params.get("issuing") === "1";
+    els.noarb.checked = params.get("compliance") === "exclude";
+    var sort = params.get("sort");
+    if (sort && /^(name|registry|type|country|vintage|issued|retired|share|flags)$/.test(sort)) sortKey = sort;
+    if (params.get("dir") === "asc") sortDir = 1;
+    else if (params.get("dir") === "desc") sortDir = -1;
+    return params.get("project");
+  }
+
+  function writeParams(openId) {
+    var s = state();
+    var params = new URLSearchParams();
+    if (s.reg) params.set("registry", s.reg);
+    if (s.cat) params.set("type", s.cat);
+    if (s.country) params.set("country", s.country);
+    if (s.from) params.set("from", s.from);
+    if (s.to) params.set("to", s.to);
+    if (s.flag) params.set("flag", s.flag);
+    if (els.q.value.trim()) params.set("q", els.q.value.trim());
+    if (s.issuing) params.set("issuing", "1");
+    if (s.noarb) params.set("compliance", "exclude");
+    if (sortKey !== "issued" || sortDir !== -1) {
+      params.set("sort", sortKey);
+      params.set("dir", sortDir === 1 ? "asc" : "desc");
+    }
+    if (openId) params.set("project", openId);
+    var query = params.toString();
+    var url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+    window.history.replaceState(null, "", url);
+    return window.location.origin + url;
+  }
+
+  function vintageTotals(p, from, to) {
+    if (!from && !to) return { issued: p.issued, retired: p.retired };
+    var issued = 0;
+    var retired = 0;
+    for (var i = 0; i < p.vIssued.length; i++) {
+      var y = p.first + i;
+      if ((from && y < from) || (to && y > to)) continue;
+      issued += p.vIssued[i];
+      retired += p.vRetired[i] || 0;
+    }
+    return { issued: issued, retired: retired };
+  }
+
+  function matches(p, s) {
+    if (s.reg && p.registry !== s.reg) return false;
+    if (s.cat) {
+      var kind = s.cat.slice(0, 2);
+      var val = s.cat.slice(2);
+      if (kind === "s:" && p.scope !== val) return false;
+      if (kind === "t:" && p.type !== val) return false;
+    }
+    if (s.country && p.country !== s.country) return false;
+    if (s.flag === "none") {
+      if (p.cautions) return false;
+    } else if (s.flag && p.flags.indexOf(s.flag) === -1) return false;
+    if (s.noarb && p.arb) return false;
+    if (s.q && p.search.indexOf(s.q) === -1) return false;
+    return true;
+  }
+
+  function filtered(s) {
+    var ranged = !!(s.from || s.to);
+    var out = [];
+    projects.forEach(function (p) {
+      if (!matches(p, s)) return;
+      var t = vintageTotals(p, s.from, s.to);
+      if ((ranged || s.issuing) && t.issued <= 0) return;
+      p.vIss = t.issued;
+      p.vRet = t.retired;
+      p.vShare = t.issued > 0 ? t.retired / t.issued : NaN;
+      out.push(p);
+    });
+    return out;
+  }
+
+  /* ---------- rendering ---------- */
+
+  var ICONS = {
+    projects: '<path d="M3.5 16.5h13 M5 16.5V9l5-4 5 4v7.5 M8.5 16.5v-4h3v4" />',
+    issued: '<path d="M10 3v9.5 M6.2 8.8 10 12.6l3.8-3.8 M4 15.5h12" />',
+    retired: '<path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z M6.6 10.2l2.3 2.3 4.6-4.8" />',
+    share: '<path d="M10 2.5v7.5h7.5 M10 2.5a7.5 7.5 0 1 0 7.5 7.5" />'
+  };
+
+  function stat(iconName, value, label, note) {
+    var card = el("div", "cx-stat");
+    var ic = el("span", "cx-icon is-" + iconName);
+    ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONS[iconName] + "</svg>";
+    var text = el("span", "cx-stat-text");
+    text.appendChild(el("span", "cx-stat-value", value));
+    text.appendChild(el("span", "cx-stat-label", label));
+    if (note) text.appendChild(el("span", "cx-stat-note", note));
+    card.appendChild(ic);
+    card.appendChild(text);
+    return card;
+  }
+
+  function renderStats(list, s) {
+    var issued = 0;
+    var retired = 0;
+    var issuing = 0;
+    list.forEach(function (p) {
+      issued += p.vIss;
+      retired += p.vRet;
+      if (p.vIss > 0) issuing++;
+    });
+    var range = (s.from || s.to) ? " in vintages " + (s.from || years[0]) + "–" + (s.to || years[years.length - 1]) : "";
+    els.stats.textContent = "";
+    els.stats.appendChild(stat("projects", fmt(list.length), "Projects", fmt(issuing) + " with issuances"));
+    els.stats.appendChild(stat("issued", short(issued), "Credits issued", "tCO₂e" + range));
+    els.stats.appendChild(stat("retired", short(retired), "Retired or cancelled", short(Math.max(0, issued - retired)) + " not yet retired"));
+    els.stats.appendChild(stat("share", issued > 0 ? pct(retired / issued) : "–", "Retirement share", "of credits issued"));
+  }
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    return node;
+  }
+
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log10(v)));
+    var steps = [1, 2, 2.5, 5, 10];
+    for (var i = 0; i < steps.length; i++) if (steps[i] * mag >= v) return steps[i] * mag;
+    return 10 * mag;
+  }
+
+  // series: [{ year, a, b }] drawn as stacked bars, a (dark) at the bottom and b (light) on top.
+  function barChart(container, series, opts) {
+    container.textContent = "";
+    if (!series.length) {
+      container.appendChild(el("p", "cx-empty", "No issuances in this view."));
+      return;
+    }
+    var W = Math.max(280, Math.round(container.clientWidth || opts.width || 640));
+    var H = opts.height || 220;
+    var m = { t: 10, r: 8, b: 24, l: 44 };
+    var max = niceMax(Math.max.apply(null, series.map(function (d) { return d.a + d.b; })));
+    var iw = W - m.l - m.r;
+    var ih = H - m.t - m.b;
+    var bw = iw / series.length;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg", role: "img", "aria-label": opts.label });
+    for (var g = 0; g <= 4; g++) {
+      var gy = m.t + ih - (ih * g) / 4;
+      svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: gy, y2: gy, class: "cx-grid" }));
+      var tl = svgEl("text", { x: m.l - 6, y: gy + 4, class: "cx-axis", "text-anchor": "end" });
+      tl.textContent = short((max * g) / 4);
+      svg.appendChild(tl);
+    }
+    var every = Math.max(1, [1, 2, 5, 10].filter(function (n) { return bw * n >= 34; })[0] || 10);
+    series.forEach(function (d, i) {
+      var x = m.l + i * bw + bw * 0.12;
+      var w = Math.max(1, bw * 0.76);
+      var ha = (d.a / max) * ih;
+      var hb = (d.b / max) * ih;
+      var group = svgEl("g", {});
+      var title = svgEl("title", {});
+      title.textContent = opts.tip(d);
+      group.appendChild(title);
+      group.appendChild(svgEl("rect", { x: x, y: m.t + ih - ha - hb, width: w, height: hb, class: "cx-bar-b" }));
+      group.appendChild(svgEl("rect", { x: x, y: m.t + ih - ha, width: w, height: ha, class: "cx-bar-a" }));
+      svg.appendChild(group);
+      if (d.year % every === 0 || series.length <= 6) {
+        var t = svgEl("text", { x: x + w / 2, y: H - 7, class: "cx-axis", "text-anchor": "middle" });
+        t.textContent = d.year;
+        svg.appendChild(t);
+      }
+    });
+    container.appendChild(svg);
+  }
+
+  function renderVintageChart(list, s) {
+    var issued = {};
+    var retired = {};
+    list.forEach(function (p) {
+      for (var i = 0; i < p.vIssued.length; i++) {
+        var y = p.first + i;
+        if ((s.from && y < s.from) || (s.to && y > s.to)) continue;
+        issued[y] = (issued[y] || 0) + p.vIssued[i];
+        retired[y] = (retired[y] || 0) + (p.vRetired[i] || 0);
+      }
+    });
+    var ys = Object.keys(issued).map(Number).filter(function (y) { return issued[y] > 0; });
+    var series = [];
+    if (ys.length) {
+      var lo = Math.max(Math.min.apply(null, ys), s.from || 0);
+      var hi = Math.max.apply(null, ys);
+      for (var y = lo; y <= hi; y++) {
+        var a = Math.min(retired[y] || 0, issued[y] || 0);
+        series.push({ year: y, a: a, b: Math.max(0, (issued[y] || 0) - a) });
+      }
+    }
+    var total = series.reduce(function (sum, d) { return sum + d.a + d.b; }, 0);
+    barChart(els.vintage, series, {
+      height: els.vintage.clientWidth < 480 ? 210 : 270,
+      label: "Bar chart of credits issued per vintage year, split into retired and not yet retired. " +
+        (series.length ? short(total) + " credits across vintages " + series[0].year + " to " + series[series.length - 1].year + "." : ""),
+      tip: function (d) {
+        var iss = d.a + d.b;
+        return d.year + ": " + fmt(iss) + " issued, " + fmt(d.a) + " retired (" + pct(iss ? d.a / iss : 0) + ")";
+      }
+    });
+  }
+
+  function renderTypes(list, s) {
+    var agg = {};
+    list.forEach(function (p) {
+      if (!p.vIss) return;
+      var a = agg[p.type] || (agg[p.type] = { type: p.type, issued: 0, retired: 0, n: 0 });
+      a.issued += p.vIss;
+      a.retired += p.vRet;
+      a.n++;
+    });
+    var rows = Object.keys(agg).map(function (k) { return agg[k]; })
+      .sort(function (a, b) { return b.issued - a.issued; }).slice(0, 8);
+    els.types.textContent = "";
+    if (!rows.length) {
+      els.types.appendChild(el("li", "cx-empty", "No issuances in this view."));
+      return;
+    }
+    var max = rows[0].issued;
+    rows.forEach(function (r) {
+      var li = el("li");
+      var b = el("button", "cx-type");
+      b.type = "button";
+      var active = s.cat === "t:" + r.type;
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      b.setAttribute("aria-label", typeLabel(r.type) + ": " + fmt(r.issued) + " credits issued, " + pct(r.retired / r.issued) + " retired, " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
+      var top = el("span", "cx-type-top");
+      top.appendChild(el("span", "cx-type-name", typeLabel(r.type)));
+      top.appendChild(el("span", "cx-type-val", short(r.issued) + " · " + pct(r.retired / r.issued) + " retired"));
+      var bar = el("span", "cx-type-bar");
+      var fill = el("span", "cx-type-fill");
+      fill.style.width = (r.issued / max) * 100 + "%";
+      var ret = el("span", "cx-type-ret");
+      ret.style.width = (r.retired / r.issued) * 100 + "%";
+      fill.appendChild(ret);
+      bar.appendChild(fill);
+      b.appendChild(top);
+      b.appendChild(bar);
+      b.addEventListener("click", function () {
+        els.cat.value = active ? "" : "t:" + r.type;
+        update(true);
+      });
+      li.appendChild(b);
+      els.types.appendChild(li);
+    });
+  }
+
+  function sortValue(p, key) {
+    switch (key) {
+      case "name": return p.name.toLowerCase();
+      case "registry": return p.registry;
+      case "type": return typeLabel(p.type).toLowerCase();
+      case "country": return p.country.toLowerCase();
+      case "vintage": return p.first || 9999;
+      case "issued": return p.vIss;
+      case "retired": return p.vRet;
+      case "share": return isNaN(p.vShare) ? -1 : p.vShare;
+      case "flags": return p.cautions * 100 + p.flags.length;
+    }
+    return 0;
+  }
+
+  function sortList(list) {
+    var key = sortKey;
+    var dir = sortDir;
+    list.sort(function (a, b) {
+      var va = sortValue(a, key);
+      var vb = sortValue(b, key);
+      if (va < vb) return -dir;
+      if (va > vb) return dir;
+      return b.vIss - a.vIss;
+    });
+    Array.prototype.forEach.call(els.table.querySelectorAll("th[data-key]"), function (th) {
+      th.setAttribute("aria-sort", th.dataset.key === key ? (dir === 1 ? "ascending" : "descending") : "none");
+    });
+  }
+
+  function flagDots(p) {
+    var wrap = el("span", "cx-dots");
+    var counts = { caution: 0, context: 0, label: 0 };
+    p.flags.forEach(function (id) { counts[FLAG_BY_ID[id].level]++; });
+    var spoken = [];
+    ["caution", "context", "label"].forEach(function (lvl) {
+      if (!counts[lvl]) return;
+      var d = el("span", "cx-dot is-" + lvl, String(counts[lvl]));
+      d.setAttribute("aria-hidden", "true");
+      d.title = counts[lvl] + " " + LEVEL_LABELS[lvl].toLowerCase() + " flag" + (counts[lvl] > 1 ? "s" : "");
+      wrap.appendChild(d);
+      spoken.push(d.title);
+    });
+    wrap.appendChild(el("span", "sr-only", spoken.length ? spoken.join(", ") : "No flags"));
+    return wrap;
+  }
+
+  function renderRows() {
+    els.rows.textContent = "";
+    var frag = document.createDocumentFragment();
+    current.slice(0, shown).forEach(function (p) {
+      var tr = el("tr");
+      var tdName = el("td", "cx-name");
+      var btn = el("button", "cx-open", p.name);
+      btn.type = "button";
+      btn.dataset.id = p.id;
+      tdName.appendChild(btn);
+      var sub = el("span", "cx-sub", p.id + " · " + (REGISTRIES[p.registry] ? REGISTRIES[p.registry].short : p.registry));
+      tdName.appendChild(sub);
+      var subSm = el("span", "cx-sub cx-show-sm", typeLabel(p.type) + " · " + p.country);
+      tdName.appendChild(subSm);
+      tr.appendChild(tdName);
+      tr.appendChild(el("td", "cx-hide-sm", REGISTRIES[p.registry] ? REGISTRIES[p.registry].short : p.registry));
+      tr.appendChild(el("td", "cx-hide-sm", typeLabel(p.type)));
+      tr.appendChild(el("td", "cx-hide-sm", p.country));
+      tr.appendChild(el("td", "cx-hide-md", p.first ? (p.first === p.last ? String(p.first) : p.first + "–" + p.last) : "–"));
+      tr.appendChild(el("td", "is-num", p.vIss ? fmt(p.vIss) : "–"));
+      tr.appendChild(el("td", "is-num cx-hide-sm", p.vIss ? fmt(p.vRet) : "–"));
+      tr.appendChild(el("td", "is-num", isNaN(p.vShare) ? "–" : pct(p.vShare)));
+      var tdFlags = el("td");
+      tdFlags.appendChild(flagDots(p));
+      tr.appendChild(tdFlags);
+      frag.appendChild(tr);
+    });
+    els.rows.appendChild(frag);
+    if (!current.length) {
+      var empty = el("tr");
+      var td = el("td", "cx-empty", "No projects match these filters.");
+      td.colSpan = 9;
+      empty.appendChild(td);
+      els.rows.appendChild(empty);
+    }
+    els.more.hidden = current.length <= shown;
+    els.more.textContent = "Show " + Math.min(PAGE, current.length - shown) + " more";
+  }
+
+  function update(resetPage) {
+    var s = state();
+    if (s.from && s.to && s.from > s.to) {
+      var tmp = els.from.value;
+      els.from.value = els.to.value;
+      els.to.value = tmp;
+      s = state();
+    }
+    if (resetPage) shown = PAGE;
+    current = filtered(s);
+    sortList(current);
+    renderStats(current, s);
+    renderVintageChart(current, s);
+    renderTypes(current, s);
+    els.count.textContent = fmt(current.length) + (current.length === 1 ? " project" : " projects") +
+      ((s.from || s.to) ? " with credits in the selected vintages" : "") + ", sorted by " +
+      els.table.querySelector('th[data-key="' + sortKey + '"] button').textContent.replace(/\u00a0/g, " ").toLowerCase() +
+      (sortDir === 1 ? " (ascending)" : " (descending)") + ".";
+    renderRows();
+    writeParams(els.dialog.open ? els.dialog.dataset.id : "");
+  }
+
+  /* ---------- project detail ---------- */
+
+  function dlRow(dl, term, value, href) {
+    if (!value && value !== 0) return;
+    dl.appendChild(el("dt", null, term));
+    var dd = el("dd");
+    if (href) {
+      var a = el("a", null, value);
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      dd.appendChild(a);
+    } else {
+      dd.textContent = value;
+    }
+    dl.appendChild(dd);
+  }
+
+  function openDetail(id, trigger) {
+    var p = byId[id];
+    if (!p) return;
+    lastTrigger = trigger || null;
+    var body = els.dBody;
+    body.textContent = "";
+    els.dialog.dataset.id = p.id;
+    if (!els.dialog.open) {
+      if (typeof els.dialog.showModal === "function") els.dialog.showModal();
+      else els.dialog.setAttribute("open", "");
+    }
+
+    var chips = el("p", "cx-chips");
+    chips.appendChild(el("span", "cx-chip is-reg", REGISTRIES[p.registry] ? REGISTRIES[p.registry].name : p.registry));
+    chips.appendChild(el("span", "cx-chip", p.id));
+    if (p.status) chips.appendChild(el("span", "cx-chip" + (STATUS_WARN.test(p.status) ? " is-warn" : ""), p.status));
+    body.appendChild(chips);
+    var h = el("h2", "cx-d-title", p.name);
+    h.id = "cx-d-title";
+    body.appendChild(h);
+    var loc = [p.state, p.country].filter(Boolean).join(", ");
+    body.appendChild(el("p", "cx-d-sub", typeLabel(p.type) + " · " + loc));
+
+    var link = registryLink(p);
+    if (link) {
+      var a = el("a", "button cx-d-link", "Open on the " + (REGISTRIES[p.registry] ? REGISTRIES[p.registry].short : "") + " registry");
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      body.appendChild(a);
+      if (p.registry === "ACR" || p.registry === "ART") {
+        body.appendChild(el("p", "cx-d-hint", "This registry has no stable per-project link; search for " + p.id + " on its project list."));
+      }
+    }
+
+    var nums = el("div", "cx-d-nums");
+    [["Issued", fmt(p.issued)], ["Retired or cancelled", fmt(p.retired)], ["Not yet retired", fmt(Math.max(0, p.issued - p.retired))], ["Retirement share", pct(p.share)]]
+      .forEach(function (pair) {
+        var d = el("div", "cx-d-num");
+        d.appendChild(el("span", "cx-d-num-v", pair[1]));
+        d.appendChild(el("span", "cx-d-num-l", pair[0]));
+        nums.appendChild(d);
+      });
+    body.appendChild(nums);
+
+    if (p.vIssued.length) {
+      var f1 = el("figure", "cx-chart cx-d-chart");
+      var c1 = el("figcaption");
+      c1.appendChild(el("span", "cx-chart-title", "Issued vs retired, by vintage"));
+      var lg = el("span", "cx-legend");
+      lg.innerHTML = '<i class="is-retired"></i>Retired <i class="is-remaining"></i>Not yet retired';
+      c1.appendChild(lg);
+      f1.appendChild(c1);
+      var box1 = el("div");
+      f1.appendChild(box1);
+      body.appendChild(f1);
+      var s1 = p.vIssued.map(function (v, i) {
+        var r = Math.min(p.vRetired[i] || 0, v);
+        return { year: p.first + i, a: r, b: Math.max(0, v - r) };
+      });
+      barChart(box1, s1, {
+        height: 180,
+        label: "Credits issued per vintage for " + p.name + ", split into retired and not yet retired.",
+        tip: function (d) { return d.year + " vintage: " + fmt(d.a + d.b) + " issued, " + fmt(d.a) + " retired"; }
+      });
+    }
+    if (p.ryValues.length) {
+      var f2 = el("figure", "cx-chart cx-d-chart");
+      var c2 = el("figcaption");
+      c2.appendChild(el("span", "cx-chart-title", "Retirements and cancellations, by year they happened"));
+      f2.appendChild(c2);
+      var box2 = el("div");
+      f2.appendChild(box2);
+      body.appendChild(f2);
+      var s2 = p.ryValues.map(function (v, i) { return { year: p.ryStart + i, a: Math.max(0, v), b: 0 }; });
+      barChart(box2, s2, {
+        height: 160,
+        label: "Credits retired or cancelled per calendar year for " + p.name + ".",
+        tip: function (d) { return d.year + ": " + fmt(d.a) + " retired or cancelled"; }
+      });
+    }
+
+    var flagsHead = el("h3", "cx-d-h", "Quality flags");
+    body.appendChild(flagsHead);
+    if (p.flags.length) {
+      var ul = el("ul", "cx-d-flags");
+      ["caution", "context", "label"].forEach(function (lvl) {
+        p.flags.forEach(function (id) {
+          var f = FLAG_BY_ID[id];
+          if (f.level !== lvl) return;
+          var li = el("li", "cx-d-flag is-" + lvl);
+          var t = el("p", "cx-d-flag-t");
+          t.appendChild(el("span", "cx-badge is-" + lvl, LEVEL_LABELS[lvl]));
+          t.appendChild(document.createTextNode(" " + f.label));
+          li.appendChild(t);
+          li.appendChild(el("p", "cx-d-flag-x", f.text(p)));
+          ul.appendChild(li);
+        });
+      });
+      body.appendChild(ul);
+    } else {
+      body.appendChild(el("p", "cx-d-hint", "No rule-based flags apply. That is not an endorsement: the dataset can't speak to baselines, leakage, monitoring or safeguards."));
+    }
+    body.appendChild(el("p", "cx-d-hint", "Flags are heuristics from registry fields, not ratings."));
+
+    body.appendChild(el("h3", "cx-d-h", "Project facts"));
+    var dl = el("dl", "cx-d-facts");
+    dlRow(dl, "Methodology", (p.method || "Not recorded") + (p.methodVersion ? " (" + p.methodVersion + ")" : ""));
+    dlRow(dl, "Category", p.scope + " › " + typeLabel(p.type));
+    dlRow(dl, "Credit type", CREDIT_KIND[p.kind] || p.kind);
+    dlRow(dl, "Vintages", p.first ? (p.first === p.last ? String(p.first) : p.first + "–" + p.last) : "No issuances yet");
+    dlRow(dl, "Developer", p.developer);
+    dlRow(dl, "Verifier", p.verifier);
+    dlRow(dl, "Programme structure", p.poa);
+    dlRow(dl, "Labels", p.certs.map(function (c) { return CERT_LABELS[c] || c; }).join(", "));
+    dlRow(dl, "Buffer pool deposits", p.buffer ? fmt(p.buffer) : "");
+    dlRow(dl, "Reversals", (p.revBuffer + p.revOther) ? fmt(p.revBuffer + p.revOther) : "");
+    dlRow(dl, "Ex-ante PERs issued", p.pers ? fmt(p.pers) : "");
+    dlRow(dl, "Compliance programme", p.arb);
+    body.appendChild(dl);
+    body.appendChild(el("p", "cx-d-hint", "Source: Berkeley Carbon Trading Project VROD " + meta.version + ", data through " + meta.through + "."));
+
+    els.dialog.scrollTop = 0;
+    els.dClose.focus();
+    writeParams(p.id);
+  }
+
+  function closeDetail() {
+    if (els.dialog.open) {
+      if (typeof els.dialog.close === "function") els.dialog.close();
+      else els.dialog.removeAttribute("open");
+    }
+  }
+
+  /* ---------- setup ---------- */
+
+  function fillOptions() {
+    var regCounts = {};
+    var countryCounts = {};
+    var scopeTypes = {};
+    var flagCounts = {};
+    projects.forEach(function (p) {
+      regCounts[p.registry] = (regCounts[p.registry] || 0) + 1;
+      countryCounts[p.country] = (countryCounts[p.country] || 0) + 1;
+      var st = scopeTypes[p.scope] || (scopeTypes[p.scope] = {});
+      st[p.type] = (st[p.type] || 0) + 1;
+      p.flags.forEach(function (f) { flagCounts[f] = (flagCounts[f] || 0) + 1; });
+    });
+    Object.keys(regCounts).sort(function (a, b) { return regCounts[b] - regCounts[a]; }).forEach(function (r) {
+      els.reg.appendChild(new Option((REGISTRIES[r] ? REGISTRIES[r].name : r) + " (" + fmt(regCounts[r]) + ")", r));
+    });
+    Object.keys(scopeTypes).sort().forEach(function (scope) {
+      var group = document.createElement("optgroup");
+      group.label = scope;
+      var total = 0;
+      Object.keys(scopeTypes[scope]).forEach(function (t) { total += scopeTypes[scope][t]; });
+      group.appendChild(new Option("All " + scope + " (" + fmt(total) + ")", "s:" + scope));
+      Object.keys(scopeTypes[scope]).sort(function (a, b) { return typeLabel(a).localeCompare(typeLabel(b)); }).forEach(function (t) {
+        group.appendChild(new Option(typeLabel(t) + " (" + fmt(scopeTypes[scope][t]) + ")", "t:" + t));
+      });
+      els.cat.appendChild(group);
+    });
+    Object.keys(countryCounts).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (c) {
+      els.country.appendChild(new Option(c + " (" + fmt(countryCounts[c]) + ")", c));
+    });
+    years.forEach(function (y) {
+      els.from.appendChild(new Option(String(y), String(y)));
+      els.to.appendChild(new Option(String(y), String(y)));
+    });
+    ["caution", "context", "label"].forEach(function (lvl) {
+      var group = document.createElement("optgroup");
+      group.label = LEVEL_LABELS[lvl] + " flags";
+      FLAGS.forEach(function (f) {
+        if (f.level === lvl) group.appendChild(new Option(f.label + " (" + fmt(flagCounts[f.id] || 0) + ")", f.id));
+      });
+      els.flag.appendChild(group);
+    });
+    var clean = projects.filter(function (p) { return !p.cautions; }).length;
+    var none = new Option("No caution flags (" + fmt(clean) + ")", "none");
+    els.flag.insertBefore(none, els.flag.children[1]);
+  }
+
+  function renderRules() {
+    els.rules.textContent = "";
+    FLAGS.forEach(function (f) {
+      var dt = el("dt");
+      dt.appendChild(el("span", "cx-badge is-" + f.level, LEVEL_LABELS[f.level]));
+      dt.appendChild(document.createTextNode(" " + f.label));
+      els.rules.appendChild(dt);
+      els.rules.appendChild(el("dd", null, "Rule: " + f.rule));
+    });
+  }
+
+  function renderSources() {
+    var box = els.sources;
+    box.textContent = "";
+    var p1 = el("p");
+    p1.appendChild(document.createTextNode("Project, issuance, retirement and buffer data come from the "));
+    var a = el("a", null, "Voluntary Registry Offsets Database " + meta.version);
+    a.href = meta.source_page;
+    a.rel = "noopener";
+    p1.appendChild(a);
+    p1.appendChild(document.createTextNode(" by the Berkeley Carbon Trading Project at UC Berkeley, covering all projects, issuances and retirements through " + meta.through + ". It harmonises the public records of six registries into common project types, and is released under "));
+    var lic = el("a", null, "CC BY 4.0");
+    lic.href = "https://creativecommons.org/licenses/by/4.0/";
+    lic.rel = "noopener";
+    p1.appendChild(lic);
+    p1.appendChild(document.createTextNode("."));
+    box.appendChild(p1);
+    box.appendChild(el("p", "cx-cite", "Citation: " + meta.citation));
+    box.appendChild(el("h3", null, "Registries covered"));
+    var ul = el("ul", "cx-sources");
+    Object.keys(meta.registries).forEach(function (r) {
+      var li = el("li");
+      var ra = el("a", null, REGISTRIES[r] ? REGISTRIES[r].name : r);
+      ra.href = REGISTRIES[r] ? REGISTRIES[r].url : "#";
+      ra.rel = "noopener";
+      li.appendChild(ra);
+      li.appendChild(document.createTextNode(" · " + fmt(meta.registries[r]) + " projects"));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    box.appendChild(el("h3", null, "How it's built"));
+    [
+      "A Python script (standard library only) checks the Berkeley page every week on GitHub Actions, downloads the newest workbook, and writes a compact JSON file that this page filters in your browser. The file only changes, and is only committed, when Berkeley publishes a new release, which happens every few months.",
+      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or cancelled. Retirements by vintage are issued minus remaining credits per vintage, so filtering by vintage restricts every total to those vintages.",
+      "Verra's and ACR's registries were checked directly: Verra's now runs as a client-side application without a documented public API, and ACR's exports sit behind a login on ICE GreenTrace. Gold Standard's public API works, but mixing raw registry feeds with Berkeley's harmonised categories would double-count or mislabel projects, so this explorer uses one consistent source."
+    ].forEach(function (t) { box.appendChild(el("p", null, t)); });
+  }
+
+  function init(json) {
+    data = json;
+    meta = json.meta;
+    var m = /(\d{4})/.exec(meta.through || "");
+    meta.year = m ? +m[1] : new Date().getFullYear();
+    projects = json.projects.map(hydrate);
+    var lo = 9999;
+    var hi = 0;
+    projects.forEach(function (p) {
+      computeFlags(p);
+      byId[p.id] = p;
+      if (p.first && p.first < lo) lo = p.first;
+      if (p.last > hi) hi = p.last;
+    });
+    for (var y = lo; y <= hi; y++) years.push(y);
+
+    fillOptions();
+    renderRules();
+    renderSources();
+    var regs = Object.keys(meta.registries).map(function (r) { return REGISTRIES[r] ? REGISTRIES[r].name : r; });
+    els.meta.textContent = "Berkeley Carbon Trading Project VROD " + meta.version + " · data through " + meta.through + " · " + fmt(projects.length) + " projects from " + regs.join(", ") + ".";
+    var openId = readParams();
+    update(false);
+    if (openId && byId[openId]) openDetail(openId, null);
+  }
+
+  var resizeTimer = null;
+  var lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (!data || window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { renderVintageChart(current, state()); }, 150);
+  });
+
+  els.form.addEventListener("submit", function (e) { e.preventDefault(); });
+  [els.reg, els.cat, els.country, els.from, els.to, els.flag, els.issuing, els.noarb].forEach(function (node) {
+    node.addEventListener("change", function () { update(true); });
+  });
+  var qTimer = null;
+  els.q.addEventListener("input", function () {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { update(true); }, 180);
+  });
+  els.reset.addEventListener("click", function () {
+    els.form.reset();
+    sortKey = "issued";
+    sortDir = -1;
+    update(true);
+  });
+  els.more.addEventListener("click", function () {
+    var next = els.rows.children.length;
+    shown += PAGE;
+    renderRows();
+    var row = els.rows.children[next];
+    if (row) row.querySelector("button").focus();
+  });
+  els.table.querySelector("thead").addEventListener("click", function (e) {
+    var th = e.target.closest("th[data-key]");
+    if (!th) return;
+    var key = th.dataset.key;
+    if (key === sortKey) sortDir = -sortDir;
+    else {
+      sortKey = key;
+      sortDir = /^(name|registry|type|country|vintage)$/.test(key) ? 1 : -1;
+    }
+    update(false);
+  });
+  els.rows.addEventListener("click", function (e) {
+    var b = e.target.closest("button.cx-open");
+    if (b) openDetail(b.dataset.id, b);
+  });
+  els.dClose.addEventListener("click", closeDetail);
+  els.dialog.addEventListener("click", function (e) {
+    if (e.target === els.dialog) closeDetail();
+  });
+  els.dialog.addEventListener("close", function () {
+    els.dialog.dataset.id = "";
+    writeParams("");
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+  });
+  els.save.addEventListener("click", function () {
+    var url = writeParams(els.dialog.open ? els.dialog.dataset.id : "");
+    var label = els.save.querySelector("span");
+    function done(text) {
+      label.textContent = text;
+      setTimeout(function () { label.textContent = "Save view"; }, 2200);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { done("Link copied"); }, function () { done("Copy the address bar"); });
+    } else {
+      done("Copy the address bar");
+    }
+  });
+
+  fetch(DATA_URL, { cache: "no-cache" })
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    })
+    .then(init)
+    .catch(function (err) {
+      if (window.console) console.error(err);
+      els.meta.textContent = "The registry data could not be loaded. Please try again later.";
+    });
+})();

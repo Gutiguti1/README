@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carbon credit explorer · Alexander Gutierrez</title>
+  <meta name="description" content="Explore voluntary carbon market projects, issuances and retirements across Verra, Gold Standard, ACR, Climate Action Reserve, ART and Isometric, with transparent rule-based quality flags.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=20261212l">
+  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214a">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../portfolio/forest.html" aria-current="page">AI Portfolio</a>
+      <a href="../photography.html">Photography</a>
+      <a href="../books.html">Books</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="../portfolio/forest.html">Deforestation globe</a>
+      <a href="../portfolio/map.html">EU climate tracker</a>
+      <a href="../portfolio/walk.html">Reef dive game</a>
+      <a href="../portfolio/carbon.html" aria-current="page">Carbon credit explorer</a>
+    </nav>
+
+    <section class="cx" aria-labelledby="cx-title">
+      <div class="cx-head">
+        <div>
+          <h2 id="cx-title">Voluntary carbon market explorer</h2>
+          <p class="cx-meta" id="cx-meta">Loading registry data…</p>
+        </div>
+        <button type="button" class="button cx-save" id="cx-save">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-3.6-5 3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>Save view</span>
+        </button>
+      </div>
+
+      <div class="cx-stats" id="cx-stats" aria-label="Summary of the current view" aria-live="polite"></div>
+
+      <form class="cx-filters" id="cx-filters" role="search" aria-label="Filter projects">
+        <label class="cx-field">
+          <span>Registry</span>
+          <select name="reg" id="f-reg">
+            <option value="">All registries</option>
+          </select>
+        </label>
+        <label class="cx-field">
+          <span>Project type</span>
+          <select name="cat" id="f-cat">
+            <option value="">All types</option>
+          </select>
+        </label>
+        <label class="cx-field">
+          <span>Country</span>
+          <select name="country" id="f-country">
+            <option value="">All countries</option>
+          </select>
+        </label>
+        <fieldset class="cx-field cx-range">
+          <legend>Vintage</legend>
+          <div class="cx-range-row">
+            <label><span class="sr-only">Vintage from</span>
+              <select name="from" id="f-from"><option value="">From</option></select>
+            </label>
+            <span aria-hidden="true">–</span>
+            <label><span class="sr-only">Vintage to</span>
+              <select name="to" id="f-to"><option value="">To</option></select>
+            </label>
+          </div>
+        </fieldset>
+        <label class="cx-field">
+          <span>Quality flag</span>
+          <select name="flag" id="f-flag">
+            <option value="">Any flags</option>
+          </select>
+        </label>
+        <label class="cx-field cx-search">
+          <span>Search</span>
+          <input type="search" name="q" id="f-q" placeholder="Name, ID, developer, methodology…" autocomplete="off">
+        </label>
+        <div class="cx-checks">
+          <label class="cx-check">
+            <input type="checkbox" name="issuing" id="f-issuing">
+            <span>Only projects with issuances</span>
+          </label>
+          <label class="cx-check">
+            <input type="checkbox" name="noarb" id="f-noarb">
+            <span>Exclude California / Washington compliance projects</span>
+          </label>
+        </div>
+        <button type="button" class="cx-reset" id="cx-reset">Clear filters</button>
+      </form>
+
+      <div class="cx-charts">
+        <figure class="cx-chart">
+          <figcaption>
+            <span class="cx-chart-title">Issued vs retired, by vintage</span>
+            <span class="cx-legend"><i class="is-retired"></i>Retired or cancelled <i class="is-remaining"></i>Not yet retired</span>
+          </figcaption>
+          <div id="cx-vintage-chart"></div>
+        </figure>
+        <figure class="cx-chart">
+          <figcaption>
+            <span class="cx-chart-title">Top project types by credits issued</span>
+            <span class="cx-chart-note">Select a type to filter</span>
+          </figcaption>
+          <ol class="cx-types" id="cx-types"></ol>
+        </figure>
+      </div>
+
+      <p class="cx-disclaimer"><strong>Quality flags are heuristics, not ratings.</strong> They are simple, published rules applied to registry data, meant as prompts for due diligence. They do not measure whether a credit represents a real tonne. <a href="#cx-flags-about">How the flags work</a></p>
+
+      <p class="cx-count" id="cx-count" aria-live="polite"></p>
+      <div class="cx-table-wrap">
+        <table class="cx-table" id="cx-table">
+          <caption class="sr-only">Carbon credit projects matching the filters. Column headers sort the table.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-key="name" aria-sort="none"><button type="button">Project</button></th>
+              <th scope="col" data-key="registry" class="cx-hide-sm" aria-sort="none"><button type="button">Registry</button></th>
+              <th scope="col" data-key="type" class="cx-hide-sm" aria-sort="none"><button type="button">Type</button></th>
+              <th scope="col" data-key="country" class="cx-hide-sm" aria-sort="none"><button type="button">Country</button></th>
+              <th scope="col" data-key="vintage" class="cx-hide-md" aria-sort="none"><button type="button">Vintages</button></th>
+              <th scope="col" data-key="issued" class="is-num" aria-sort="none"><button type="button">Issued</button></th>
+              <th scope="col" data-key="retired" class="is-num cx-hide-sm" aria-sort="none"><button type="button">Retired</button></th>
+              <th scope="col" data-key="share" class="is-num" aria-sort="none"><button type="button">Retired&nbsp;%</button></th>
+              <th scope="col" data-key="flags" aria-sort="none"><button type="button">Flags</button></th>
+            </tr>
+          </thead>
+          <tbody id="cx-rows"></tbody>
+        </table>
+      </div>
+      <button type="button" class="button secondary cx-more" id="cx-more" hidden>Show more</button>
+
+      <details class="cx-about" id="cx-flags-about">
+        <summary>How the quality flags work</summary>
+        <div class="cx-about-body">
+          <p>Each flag is a fixed rule over the registry fields in the dataset, with no weighting, scoring or machine judgement. A project can carry several. <strong>Caution</strong> flags point to known integrity or market concerns worth checking, <strong>context</strong> flags describe structural features such as reversal risk, and <strong>label</strong> flags record third-party labels the registry reports. None of them is a rating, and a project without flags is not thereby high quality: the dataset has no information on baselines, leakage, monitoring or safeguards, which is where most of the real assessment happens.</p>
+          <dl class="cx-rules" id="cx-rules"></dl>
+        </div>
+      </details>
+
+      <details class="cx-about">
+        <summary>Sources, dataset dates and attribution</summary>
+        <div class="cx-about-body" id="cx-sources">
+          <p>Loading…</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <dialog class="cx-dialog" id="cx-detail" aria-labelledby="cx-d-title">
+    <div class="cx-d-inner">
+      <button type="button" class="cx-d-close" id="cx-d-close" aria-label="Close project details">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div id="cx-d-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <nav aria-label="Contact">
+      <a href="mailto:alex.gutrrz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
+    </nav>
+  </footer>
+  <script src="../assets/carbon-explorer.js?v=20261214a" defer></script>
+</body>
+</html>

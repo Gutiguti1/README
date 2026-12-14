@@ -1,0 +1,42 @@
+name: Carbon credit explorer data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 6 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/carbon-credits.yml
+      - scripts/carbon_credits.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carbon-credits
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild from the newest Berkeley VROD release
+        run: python3 scripts/carbon_credits.py
+      - name: Commit portfolio/carbon-credits.json
+        run: |
+          if git diff --quiet -- portfolio/carbon-credits.json; then
+            echo "Carbon credit data is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- portfolio/carbon-credits.json
+          git commit -m "Update carbon credit explorer data."
+          git pull --rebase origin main
+          git push
