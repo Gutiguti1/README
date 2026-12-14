@@ -1,0 +1,1113 @@
+{
+  "description": "Annual global mean temperature anomalies used for the Overview warming stripes.",
+  "source": {
+    "dataset": "HadCRUT5 analysis",
+    "version": "5.2.0.0",
+    "publisher": "Met Office Hadley Centre and Climatic Research Unit, University of East Anglia",
+    "url": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv",
+    "about": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+    "retrieved": "2026-12-14",
+    "license": "Open Government Licence v3.0. British Crown Copyright, Met Office.",
+    "nativeBaseline": "1961-1990",
+    "nativeUnit": "deg C"
+  },
+  "stripeBaseline": {
+    "period": "1971-2000",
+    "offsetFromNative": 0.1555,
+    "note": "anomaly = native anomaly minus the 1971-2000 mean of this series, so the blue/red boundary is that average."
+  },
+  "colourScale": {
+    "name": "Ed Hawkins warming stripes",
+    "credit": "https://showyourstripes.info/",
+    "palette": [
+      "ColorBrewer 8 most saturated Blues, dark to light",
+      "ColorBrewer 8 most saturated Reds, light to dark"
+    ],
+    "colors": [
+      "#08306b",
+      "#08519c",
+      "#2171b5",
+      "#4292c6",
+      "#6baed6",
+      "#9ecae1",
+      "#c6dbef",
+      "#deebf7",
+      "#fee0d2",
+      "#fcbba1",
+      "#fc9272",
+      "#fb6a4a",
+      "#ef3b2c",
+      "#cb181d",
+      "#a50f15",
+      "#67000d"
+    ],
+    "limits": "plus or minus 2.6 standard deviations of the 1901-2000 annual anomalies, centred on the 1971-2000 mean",
+    "standardDeviation1901to2000": 0.2508,
+    "limit": 0.6522,
+    "mapping": "Sixteen equal bins from -limit to +limit. Values outside the limits keep the end colour, which is how years warmer than the historical range read on the standard scale."
+  },
+  "coverage": {
+    "first": 1850,
+    "last": 2025,
+    "omitted": "2026 is in the HadCRUT file and was left out because that year is not complete."
+  },
+  "pulse": "pulse is 0.08 on years at or below the baseline and rises toward 1 on the warmest year. It only changes brightness.",
+  "years": [
+    {
+      "year": 1850,
+      "anomaly": -0.582,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1851,
+      "anomaly": -0.414,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1852,
+      "anomaly": -0.38,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1853,
+      "anomaly": -0.42,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1854,
+      "anomaly": -0.451,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1855,
+      "anomaly": -0.45,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1856,
+      "anomaly": -0.488,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1857,
+      "anomaly": -0.639,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1858,
+      "anomaly": -0.564,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1859,
+      "anomaly": -0.452,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1860,
+      "anomaly": -0.568,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1861,
+      "anomaly": -0.623,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1862,
+      "anomaly": -0.713,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1863,
+      "anomaly": -0.54,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1864,
+      "anomaly": -0.652,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1865,
+      "anomaly": -0.55,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1866,
+      "anomaly": -0.558,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1867,
+      "anomaly": -0.555,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1868,
+      "anomaly": -0.518,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1869,
+      "anomaly": -0.475,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1870,
+      "anomaly": -0.486,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1871,
+      "anomaly": -0.532,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1872,
+      "anomaly": -0.467,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1873,
+      "anomaly": -0.478,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1874,
+      "anomaly": -0.523,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1875,
+      "anomaly": -0.524,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1876,
+      "anomaly": -0.568,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1877,
+      "anomaly": -0.24,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1878,
+      "anomaly": -0.148,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1879,
+      "anomaly": -0.448,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1880,
+      "anomaly": -0.46,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1881,
+      "anomaly": -0.369,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1882,
+      "anomaly": -0.428,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1883,
+      "anomaly": -0.484,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1884,
+      "anomaly": -0.631,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1885,
+      "anomaly": -0.615,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1886,
+      "anomaly": -0.565,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1887,
+      "anomaly": -0.646,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1888,
+      "anomaly": -0.531,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1889,
+      "anomaly": -0.409,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1890,
+      "anomaly": -0.658,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1891,
+      "anomaly": -0.554,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1892,
+      "anomaly": -0.663,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1893,
+      "anomaly": -0.651,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1894,
+      "anomaly": -0.634,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1895,
+      "anomaly": -0.597,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1896,
+      "anomaly": -0.434,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1897,
+      "anomaly": -0.41,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1898,
+      "anomaly": -0.63,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1899,
+      "anomaly": -0.5,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1900,
+      "anomaly": -0.386,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1901,
+      "anomaly": -0.443,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1902,
+      "anomaly": -0.593,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1903,
+      "anomaly": -0.691,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1904,
+      "anomaly": -0.753,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1905,
+      "anomaly": -0.562,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1906,
+      "anomaly": -0.471,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1907,
+      "anomaly": -0.656,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1908,
+      "anomaly": -0.663,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1909,
+      "anomaly": -0.69,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1910,
+      "anomaly": -0.679,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1911,
+      "anomaly": -0.697,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1912,
+      "anomaly": -0.633,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1913,
+      "anomaly": -0.621,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1914,
+      "anomaly": -0.417,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1915,
+      "anomaly": -0.348,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1916,
+      "anomaly": -0.578,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1917,
+      "anomaly": -0.702,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1918,
+      "anomaly": -0.584,
+      "color": "#08306b",
+      "pulse": 0.08
+    },
+    {
+      "year": 1919,
+      "anomaly": -0.49,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1920,
+      "anomaly": -0.462,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1921,
+      "anomaly": -0.399,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1922,
+      "anomaly": -0.496,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1923,
+      "anomaly": -0.472,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1924,
+      "anomaly": -0.466,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1925,
+      "anomaly": -0.437,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1926,
+      "anomaly": -0.278,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1927,
+      "anomaly": -0.384,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1928,
+      "anomaly": -0.366,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1929,
+      "anomaly": -0.548,
+      "color": "#08519c",
+      "pulse": 0.08
+    },
+    {
+      "year": 1930,
+      "anomaly": -0.327,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1931,
+      "anomaly": -0.258,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1932,
+      "anomaly": -0.302,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1933,
+      "anomaly": -0.43,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1934,
+      "anomaly": -0.282,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1935,
+      "anomaly": -0.316,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1936,
+      "anomaly": -0.279,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1937,
+      "anomaly": -0.127,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1938,
+      "anomaly": -0.124,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1939,
+      "anomaly": -0.134,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1940,
+      "anomaly": -0.008,
+      "color": "#deebf7",
+      "pulse": 0.08
+    },
+    {
+      "year": 1941,
+      "anomaly": -0.123,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1942,
+      "anomaly": -0.189,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1943,
+      "anomaly": -0.188,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1944,
+      "anomaly": -0.056,
+      "color": "#deebf7",
+      "pulse": 0.08
+    },
+    {
+      "year": 1945,
+      "anomaly": -0.158,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1946,
+      "anomaly": -0.292,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1947,
+      "anomaly": -0.262,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1948,
+      "anomaly": -0.298,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1949,
+      "anomaly": -0.325,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1950,
+      "anomaly": -0.411,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1951,
+      "anomaly": -0.242,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1952,
+      "anomaly": -0.158,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1953,
+      "anomaly": -0.092,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1954,
+      "anomaly": -0.288,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1955,
+      "anomaly": -0.371,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1956,
+      "anomaly": -0.44,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1957,
+      "anomaly": -0.211,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1958,
+      "anomaly": -0.192,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1959,
+      "anomaly": -0.221,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1960,
+      "anomaly": -0.287,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1961,
+      "anomaly": -0.182,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1962,
+      "anomaly": -0.225,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1963,
+      "anomaly": -0.194,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1964,
+      "anomaly": -0.465,
+      "color": "#2171b5",
+      "pulse": 0.08
+    },
+    {
+      "year": 1965,
+      "anomaly": -0.363,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1966,
+      "anomaly": -0.306,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1967,
+      "anomaly": -0.279,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1968,
+      "anomaly": -0.325,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1969,
+      "anomaly": -0.188,
+      "color": "#9ecae1",
+      "pulse": 0.08
+    },
+    {
+      "year": 1970,
+      "anomaly": -0.245,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1971,
+      "anomaly": -0.363,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1972,
+      "anomaly": -0.248,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1973,
+      "anomaly": -0.105,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1974,
+      "anomaly": -0.324,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1975,
+      "anomaly": -0.26,
+      "color": "#6baed6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1976,
+      "anomaly": -0.364,
+      "color": "#4292c6",
+      "pulse": 0.08
+    },
+    {
+      "year": 1977,
+      "anomaly": -0.048,
+      "color": "#deebf7",
+      "pulse": 0.08
+    },
+    {
+      "year": 1978,
+      "anomaly": -0.148,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1979,
+      "anomaly": -0.064,
+      "color": "#deebf7",
+      "pulse": 0.08
+    },
+    {
+      "year": 1980,
+      "anomaly": 0.041,
+      "color": "#fee0d2",
+      "pulse": 0.09
+    },
+    {
+      "year": 1981,
+      "anomaly": 0.095,
+      "color": "#fcbba1",
+      "pulse": 0.1
+    },
+    {
+      "year": 1982,
+      "anomaly": -0.121,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1983,
+      "anomaly": 0.069,
+      "color": "#fee0d2",
+      "pulse": 0.09
+    },
+    {
+      "year": 1984,
+      "anomaly": -0.106,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1985,
+      "anomaly": -0.104,
+      "color": "#c6dbef",
+      "pulse": 0.08
+    },
+    {
+      "year": 1986,
+      "anomaly": -0.057,
+      "color": "#deebf7",
+      "pulse": 0.08
+    },
+    {
+      "year": 1987,
+      "anomaly": 0.089,
+      "color": "#fcbba1",
+      "pulse": 0.1
+    },
+    {
+      "year": 1988,
+      "anomaly": 0.129,
+      "color": "#fcbba1",
+      "pulse": 0.11
+    },
+    {
+      "year": 1989,
+      "anomaly": 0.027,
+      "color": "#fee0d2",
+      "pulse": 0.08
+    },
+    {
+      "year": 1990,
+      "anomaly": 0.207,
+      "color": "#fc9272",
+      "pulse": 0.15
+    },
+    {
+      "year": 1991,
+      "anomaly": 0.187,
+      "color": "#fc9272",
+      "pulse": 0.14
+    },
+    {
+      "year": 1992,
+      "anomaly": -0.026,
+      "color": "#deebf7",
+      "pulse": 0.08
+    },
+    {
+      "year": 1993,
+      "anomaly": 0.015,
+      "color": "#fee0d2",
+      "pulse": 0.08
+    },
+    {
+      "year": 1994,
+      "anomaly": 0.081,
+      "color": "#fee0d2",
+      "pulse": 0.1
+    },
+    {
+      "year": 1995,
+      "anomaly": 0.225,
+      "color": "#fc9272",
+      "pulse": 0.16
+    },
+    {
+      "year": 1996,
+      "anomaly": 0.125,
+      "color": "#fcbba1",
+      "pulse": 0.11
+    },
+    {
+      "year": 1997,
+      "anomaly": 0.27,
+      "color": "#fb6a4a",
+      "pulse": 0.19
+    },
+    {
+      "year": 1998,
+      "anomaly": 0.427,
+      "color": "#cb181d",
+      "pulse": 0.3
+    },
+    {
+      "year": 1999,
+      "anomaly": 0.173,
+      "color": "#fc9272",
+      "pulse": 0.13
+    },
+    {
+      "year": 2000,
+      "anomaly": 0.18,
+      "color": "#fc9272",
+      "pulse": 0.14
+    },
+    {
+      "year": 2001,
+      "anomaly": 0.338,
+      "color": "#ef3b2c",
+      "pulse": 0.23
+    },
+    {
+      "year": 2002,
+      "anomaly": 0.391,
+      "color": "#ef3b2c",
+      "pulse": 0.27
+    },
+    {
+      "year": 2003,
+      "anomaly": 0.393,
+      "color": "#ef3b2c",
+      "pulse": 0.28
+    },
+    {
+      "year": 2004,
+      "anomaly": 0.317,
+      "color": "#fb6a4a",
+      "pulse": 0.22
+    },
+    {
+      "year": 2005,
+      "anomaly": 0.456,
+      "color": "#cb181d",
+      "pulse": 0.33
+    },
+    {
+      "year": 2006,
+      "anomaly": 0.421,
+      "color": "#cb181d",
+      "pulse": 0.3
+    },
+    {
+      "year": 2007,
+      "anomaly": 0.44,
+      "color": "#cb181d",
+      "pulse": 0.32
+    },
+    {
+      "year": 2008,
+      "anomaly": 0.314,
+      "color": "#fb6a4a",
+      "pulse": 0.22
+    },
+    {
+      "year": 2009,
+      "anomaly": 0.445,
+      "color": "#cb181d",
+      "pulse": 0.32
+    },
+    {
+      "year": 2010,
+      "anomaly": 0.529,
+      "color": "#a50f15",
+      "pulse": 0.4
+    },
+    {
+      "year": 2011,
+      "anomaly": 0.387,
+      "color": "#ef3b2c",
+      "pulse": 0.27
+    },
+    {
+      "year": 2012,
+      "anomaly": 0.426,
+      "color": "#cb181d",
+      "pulse": 0.3
+    },
+    {
+      "year": 2013,
+      "anomaly": 0.474,
+      "color": "#cb181d",
+      "pulse": 0.34
+    },
+    {
+      "year": 2014,
+      "anomaly": 0.523,
+      "color": "#a50f15",
+      "pulse": 0.39
+    },
+    {
+      "year": 2015,
+      "anomaly": 0.673,
+      "color": "#67000d",
+      "pulse": 0.54
+    },
+    {
+      "year": 2016,
+      "anomaly": 0.78,
+      "color": "#67000d",
+      "pulse": 0.67
+    },
+    {
+      "year": 2017,
+      "anomaly": 0.692,
+      "color": "#67000d",
+      "pulse": 0.57
+    },
+    {
+      "year": 2018,
+      "anomaly": 0.609,
+      "color": "#67000d",
+      "pulse": 0.48
+    },
+    {
+      "year": 2019,
+      "anomaly": 0.743,
+      "color": "#67000d",
+      "pulse": 0.62
+    },
+    {
+      "year": 2020,
+      "anomaly": 0.772,
+      "color": "#67000d",
+      "pulse": 0.66
+    },
+    {
+      "year": 2021,
+      "anomaly": 0.622,
+      "color": "#67000d",
+      "pulse": 0.49
+    },
+    {
+      "year": 2022,
+      "anomaly": 0.657,
+      "color": "#67000d",
+      "pulse": 0.53
+    },
+    {
+      "year": 2023,
+      "anomaly": 0.964,
+      "color": "#67000d",
+      "pulse": 0.9
+    },
+    {
+      "year": 2024,
+      "anomaly": 1.032,
+      "color": "#67000d",
+      "pulse": 1.0
+    },
+    {
+      "year": 2025,
+      "anomaly": 0.918,
+      "color": "#67000d",
+      "pulse": 0.84
+    }
+  ]
+}

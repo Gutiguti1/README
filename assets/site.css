@@ -1435,13 +1435,93 @@ main p a {
   .books-card .intro-copy { align-items: flex-start; }
 }
 
+.warming { margin: 1.15rem 0 0; }
+
+.warming-stripes {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  height: 56px;
+}
+
+.warming-stripes > span {
+  flex: 1 0 0;
+  min-width: 0;
+  animation: warming-pulse 7s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.warming-stripes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  mix-blend-mode: soft-light;
+  transform: translate3d(-130%, 0, 0);
+  animation: warming-shimmer 7s ease-in-out infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+
+.warming.is-on .warming-stripes > span,
+.warming.is-on .warming-stripes::after { animation-play-state: running; }
+
+@keyframes warming-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(calc(1 + 0.06 * var(--w, 0))); }
+}
+
+@keyframes warming-shimmer {
+  from { transform: translate3d(-130%, 0, 0); }
+  to { transform: translate3d(420%, 0, 0); }
+}
+
+.warming-years {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.28rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.warming figcaption {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.warming figcaption a { color: var(--pine); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .warming-stripes { height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warming-stripes > span,
+  .warming.is-on .warming-stripes > span,
+  .warming-stripes::after,
+  .warming.is-on .warming-stripes::after {
+    animation: none;
+    filter: none;
+  }
+}
+
 @media print {
   body { background: white; padding: 0; }
   .tabs, .subtabs, .skip, [data-enlarge] { display: none !important; }
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
-  .spine, .frame, .intro-photo img, .h-spine, .h-bar, .role-detail { print-color-adjust: exact; }
+  .spine, .frame, .intro-photo img, .h-spine, .h-bar, .role-detail,
+  .warming-stripes, .warming-stripes > span { print-color-adjust: exact; }
+  .warming-stripes > span,
+  .warming-stripes::after { animation: none; filter: none; }
   .intro-card { background: white; color: black; border-color: black; }
   .intro-card a { color: black; }
   .intro-photo img { position: static; height: auto; }
