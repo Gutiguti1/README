@@ -607,7 +607,14 @@
       tr.appendChild(el("td", "cx-hide-sm", typeLabel(p.type)));
       tr.appendChild(el("td", "cx-hide-sm", p.country));
       tr.appendChild(el("td", "cx-hide-md", p.first ? (p.first === p.last ? String(p.first) : p.first + "–" + p.last) : "–"));
-      tr.appendChild(el("td", "is-num", p.vIss ? fmt(p.vIss) : "–"));
+      var tdIss = el("td", "is-num");
+      if (p.vIss) {
+        tdIss.appendChild(el("span", "cx-hide-sm", fmt(p.vIss)));
+        tdIss.appendChild(el("span", "cx-show-sm", short(p.vIss)));
+      } else {
+        tdIss.textContent = "–";
+      }
+      tr.appendChild(tdIss);
       tr.appendChild(el("td", "is-num cx-hide-sm", p.vIss ? fmt(p.vRet) : "–"));
       tr.appendChild(el("td", "is-num", isNaN(p.vShare) ? "–" : pct(p.vShare)));
       var tdFlags = el("td");

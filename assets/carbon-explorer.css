@@ -502,6 +502,10 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
   .cx-hide-sm { display: none; }
   .cx-show-sm { display: block; }
   .cx-name { min-width: 0; }
+  .cx-table td.is-num .cx-show-sm { display: inline; }
+  .cx-dots { flex-wrap: wrap; max-width: 3rem; gap: 0.2rem; }
+  .cx-dot { min-width: 1.25rem; height: 1.25rem; font-size: 0.7rem; }
+  .cx-table th button { letter-spacing: 0.04em; }
   .cx-table td,
   .cx-table th button { padding-left: 0.45rem; padding-right: 0.45rem; }
   .cx-d-inner { padding: 1rem 0.9rem 1.1rem; }
