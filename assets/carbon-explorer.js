@@ -547,7 +547,7 @@
     return pat;
   }
 
-  // rows: [{ year, issued, retired, partial }], kinds: series drawn side by side in each year.
+  // rows: [{ year, issued, retired, partial }], kinds: one series, or issued with retired nested inside it.
   function annualChart(container, rows, kinds, opts) {
     container.textContent = "";
     if (!rows.length) {
@@ -563,7 +563,8 @@
     var iw = W - m.l - m.r;
     var ih = H - m.t - m.b;
     var bw = iw / rows.length;
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg", role: "img", "aria-label": opts.label });
+    var nested = kinds.length > 1;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg" + (nested ? " is-nested" : ""), role: "img", "aria-label": opts.label });
     if (rows.some(function (d) { return d.partial; })) {
       var defs = svgEl("defs", {});
       kinds.forEach(function (k) { defs.appendChild(hatch("cx-hatch-" + k, k)); });
@@ -581,7 +582,6 @@
     rows.forEach(function (d, i) {
       var x0 = m.l + i * bw + bw * 0.12;
       var span = Math.max(1, bw * 0.76);
-      var w = span / kinds.length;
       var sel = opts.selected === d.year;
       var group = svgEl("g", {
         class: "cx-year" + (sel ? " is-sel" : opts.selected ? " is-dim" : ""),
@@ -597,8 +597,9 @@
       group.appendChild(svgEl("rect", { x: m.l + i * bw, y: m.t, width: bw, height: ih + 2, class: "cx-hit" }));
       kinds.forEach(function (k, j) {
         var h = (d[k] / max) * ih;
+        var w = nested && j > 0 ? Math.max(1, span * 0.5) : span;
         group.appendChild(svgEl("rect", {
-          x: x0 + j * w, y: m.t + ih - h, width: Math.max(1, w - (kinds.length > 1 ? 0.5 : 0)), height: h,
+          x: x0 + (span - w) / 2, y: m.t + ih - h, width: w, height: h,
           class: "cx-bar-" + k + (d.partial ? " is-partial" : "")
         }));
       });
@@ -675,7 +676,7 @@
     els.legend.textContent = "";
     cfg.kinds.forEach(function (k) {
       els.legend.appendChild(el("i", "is-" + k));
-      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + " "));
+      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + (mode === "both" && k === "retired" ? " (inner bar) " : " ")));
     });
     if (meta.fullYear === false) {
       els.legend.appendChild(el("i", "is-partial"));
@@ -739,12 +740,12 @@
       : "Top project types by credits " + (mode === "both" ? "issued and retired" : mode) + inYear;
     els.typesCap.textContent = "";
     if (mode === "both") {
-      els.typesCap.appendChild(document.createTextNode("Bars = share of all credits issued" + inYear + " "));
+      els.typesCap.appendChild(document.createTextNode("Bar = share of all credits issued" + inYear + " "));
       var lg = el("span", "cx-legend");
       lg.appendChild(el("i", "is-issued"));
       lg.appendChild(document.createTextNode("Issued "));
       lg.appendChild(el("i", "is-retired"));
-      lg.appendChild(document.createTextNode("Retired"));
+      lg.appendChild(document.createTextNode("Retired (inner bar)"));
       els.typesCap.appendChild(lg);
     } else {
       els.typesCap.textContent = "Bar = share of all credits " + mode + inYear;
@@ -774,22 +775,14 @@
       var bar = el("span", "cx-type-bar");
       var fill = el("span", "cx-type-fill");
       fill.style.width = (total ? Math.min(1, r[key] / total) * 100 : 0) + "%";
+      bar.appendChild(fill);
       if (mode === "both") {
-        var bar2 = el("span", "cx-type-bar");
-        var ret = el("span", "cx-type-fill is-ret");
+        var ret = el("span", "cx-type-ret");
         ret.style.width = (total ? Math.min(1, r.retired / total) * 100 : 0) + "%";
-        bar2.appendChild(ret);
-        bar.appendChild(fill);
-        b.appendChild(top);
-        var stack = el("span", "cx-type-stack");
-        stack.appendChild(bar);
-        stack.appendChild(bar2);
-        b.appendChild(stack);
-      } else {
-        bar.appendChild(fill);
-        b.appendChild(top);
-        b.appendChild(bar);
+        bar.appendChild(ret);
       }
+      b.appendChild(top);
+      b.appendChild(bar);
       b.addEventListener("click", function () {
         els.cat.value = active ? "" : "t:" + r.type;
         update(true);

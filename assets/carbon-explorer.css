@@ -181,10 +181,11 @@
 .cx-svg .cx-bar-retired { fill: var(--pine); }
 .cx-svg .cx-bar-issued { fill: #2f4f7a; }
 .cx-svg .is-partial.cx-bar-retired { fill: url(#cx-hatch-retired); stroke: #6f9a7d; stroke-width: 1; }
+.cx-svg.is-nested .cx-bar-retired:not(.is-partial) { stroke: #fff; stroke-width: 1; }
 .cx-svg .is-partial.cx-bar-issued { fill: url(#cx-hatch-issued); stroke: #7f98bd; stroke-width: 1; }
 @media (hover: hover) {
-.cx-svg g:hover .cx-bar-retired:not(.is-partial),
-.cx-svg g:hover .cx-bar-issued:not(.is-partial) { fill: var(--clay); }
+.cx-svg:not(.is-nested) g:hover .cx-bar-retired:not(.is-partial),
+.cx-svg:not(.is-nested) g:hover .cx-bar-issued:not(.is-partial) { fill: var(--clay); }
 }
 .cx-svg .cx-hatch-bg.is-retired { fill: #eef4ec; }
 .cx-svg .cx-hatch-line.is-retired { stroke: #6f9a7d; stroke-width: 2.5; }
@@ -224,9 +225,8 @@
 .cx-type.is-retired .cx-type-fill { background: var(--pine); }
 .cx-type.is-issued .cx-type-fill,
 .cx-type.is-both .cx-type-fill { background: #2f4f7a; }
-.cx-type.is-both .cx-type-fill.is-ret { background: var(--pine); }
-.cx-type-stack { display: grid; gap: 2px; margin-top: 0.25rem; }
-.cx-type-stack .cx-type-bar { height: 0.3rem; margin-top: 0; }
+.cx-type.is-both .cx-type-bar { position: relative; height: 0.6rem; }
+.cx-type-ret { position: absolute; left: 0; top: 50%; height: 0.24rem; transform: translateY(-50%); border-radius: 999px; background: var(--pine); box-shadow: 0 0 0 1px #fff; }
 .cx-types-cap { flex-basis: 100%; font-size: 0.78rem; color: var(--ink-soft); }
 .cx-types-cap .cx-legend { margin-left: 0.4rem; font-size: inherit; white-space: nowrap; }
 .cx-types-cap .cx-legend i { width: 0.6rem; height: 0.6rem; }
