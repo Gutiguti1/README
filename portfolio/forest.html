@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deforestation globe · Alexander Gutierrez</title>
+  <meta name="description" content="An interactive globe of tree cover loss since 2001 from the UMD Hansen Global Forest Change data, with country statistics and drivers from Global Forest Watch.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://tiles.globalforestwatch.org" crossorigin>
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/site.css?v=20261212l">
+  <link rel="stylesheet" href="../assets/forest-globe.css?v=20261213a">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../portfolio/map.html" aria-current="page">AI Portfolio</a>
+      <a href="../photography.html">Photography</a>
+      <a href="../books.html">Books</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="../portfolio/map.html">EU climate tracker</a>
+      <a href="../portfolio/walk.html">Reef dive game</a>
+      <a href="../portfolio/forest.html" aria-current="page">Deforestation globe</a>
+    </nav>
+
+    <section class="forest" aria-labelledby="forest-title">
+      <div class="forest-head">
+        <p class="kicker">Geospatial data</p>
+        <h2 id="forest-title">Where the world’s forests are disappearing</h2>
+        <p class="forest-lede">Every pink pixel is a 30-metre patch of tree cover that satellites saw cleared since 2001. Spin the globe, zoom down to the clearings, scrub through the years, or click a country for its numbers.</p>
+      </div>
+
+      <div class="forest-controls" id="forest-controls">
+        <div class="forest-years">
+          <label class="forest-year-label" for="forest-year">
+            <span id="forest-range-label">Loss 2001 to</span>
+            <output id="forest-year-out" for="forest-year">2025</output>
+          </label>
+          <input type="range" id="forest-year" min="2001" max="2025" step="1" value="2025" aria-describedby="forest-range-label">
+        </div>
+        <fieldset class="forest-mode">
+          <legend class="sr-only">Years shown</legend>
+          <label><input type="radio" name="forest-mode" value="cumulative" checked><span>Since 2001</span></label>
+          <label><input type="radio" name="forest-mode" value="single"><span>That year only</span></label>
+        </fieldset>
+        <button type="button" class="button secondary forest-play" id="forest-play" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
+          <span>Play years</span>
+        </button>
+        <button type="button" class="button forest-tour-btn" id="forest-tour">Guided tour</button>
+        <label class="forest-country">
+          <span class="sr-only">Country</span>
+          <select id="forest-country">
+            <option value="">Choose a country…</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="forest-stage">
+        <div class="forest-map" id="forest-map" role="region" aria-label="Globe of tree cover loss. Drag or use the arrow keys to move, plus and minus to zoom. Click a country for its statistics."></div>
+        <p class="forest-status" id="forest-status" role="status">Loading the globe…</p>
+
+        <div class="forest-legend" aria-label="Legend">
+          <p><span class="sw sw-loss" aria-hidden="true"></span><span id="legend-earlier">Tree cover loss, 2001–2024</span></p>
+          <p><span class="sw sw-year" aria-hidden="true"></span><span id="legend-year">Loss in 2025</span></p>
+        </div>
+
+        <div class="forest-caption" id="forest-caption" role="dialog" aria-labelledby="forest-caption-title" hidden>
+          <p class="forest-caption-step" id="forest-caption-step"></p>
+          <h3 id="forest-caption-title"></h3>
+          <p id="forest-caption-text"></p>
+          <div class="forest-caption-nav">
+            <button type="button" class="button secondary" id="forest-prev">Back</button>
+            <button type="button" class="button" id="forest-next">Next</button>
+            <button type="button" class="forest-link-btn" id="forest-end">End tour</button>
+          </div>
+        </div>
+
+        <aside class="forest-panel" id="forest-panel" aria-labelledby="forest-panel-title" aria-live="polite">
+          <div id="forest-panel-body"></div>
+        </aside>
+      </div>
+
+      <details class="forest-about">
+        <summary>About the data, versions and sources</summary>
+        <div class="forest-about-body" id="forest-about">
+          <p>The map layer is the <a href="https://glad.earthengine.app/view/global-forest-change">UMD Hansen/GLAD Global Forest Change</a> tree cover loss data, read from Global Forest Watch’s public tile service. Each tile carries the year of loss and its density, so the year slider filters pixels in your browser. Country statistics come from Global Forest Watch’s country tables and are rebuilt by <code>scripts/forest_loss_stats.py</code>.</p>
+          <ul class="forest-sources" id="forest-sources"></ul>
+          <p class="forest-caveat">“Tree cover loss” counts any stand-replacing loss of vegetation taller than 5 m, including plantations harvested on rotation and forest burned in wildfires, so it is not the same as permanent deforestation. Figures use tree cover above 30% canopy density in 2000, as on Global Forest Watch. Primary forest loss covers humid tropical primary forest from 2002. Data for 2011 onward used an updated method, so compare early and recent years with care. When the globe is zoomed far out, pixels for the highlighted year are drawn slightly larger so a single year stays visible.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Contact">
+      <a href="mailto:alex.gutrrz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
+    </nav>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
+  <script src="../assets/forest-globe.js?v=20261213a" defer></script>
+</body>
+</html>
