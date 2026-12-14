@@ -188,7 +188,6 @@
     issuing: document.getElementById("f-issuing"),
     noarb: document.getElementById("f-noarb"),
     reset: document.getElementById("cx-reset"),
-    save: document.getElementById("cx-save"),
     retire: document.getElementById("cx-retire-chart"),
     retireNote: document.getElementById("cx-retire-note"),
     partialNote: document.getElementById("cx-partial-note"),
@@ -330,7 +329,6 @@
     var query = params.toString();
     var url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
     window.history.replaceState(null, "", url);
-    return window.location.origin + url;
   }
 
   function vintageTotals(p, from, to) {
@@ -1010,19 +1008,6 @@
     els.dialog.dataset.id = "";
     writeParams("");
     if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
-  });
-  els.save.addEventListener("click", function () {
-    var url = writeParams(els.dialog.open ? els.dialog.dataset.id : "");
-    var label = els.save.querySelector("span");
-    function done(text) {
-      label.textContent = text;
-      setTimeout(function () { label.textContent = "Save view"; }, 2200);
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(url).then(function () { done("Link copied"); }, function () { done("Copy the address bar"); });
-    } else {
-      done("Copy the address bar");
-    }
   });
 
   fetch(DATA_URL, { cache: "no-cache" })

@@ -2,37 +2,11 @@
 
 .cx { margin-top: 0.4rem; }
 
-.cx-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  column-gap: 1.5rem;
-  row-gap: 0;
-  margin-bottom: 1.1rem;
-}
+.cx-head { margin-bottom: 1.1rem; }
 
-.cx-head > div { display: contents; }
+.cx-head h2 { margin-bottom: 0.3rem; }
 
-.cx-head h2 { grid-column: 1; grid-row: 1; margin-bottom: 0.3rem; }
-
-
-.cx-meta {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  max-width: none;
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
-@media (max-width: 640px) {
-  .cx-head { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 0.8rem; }
-  .cx-head > div { display: block; flex: 1 1 100%; min-width: 0; }
-  .cx-save { margin-top: 0.2rem; }
-}
-
-.cx-save { grid-column: 2; grid-row: 1; gap: 0.45rem; border-radius: 0.55rem; padding: 0.45rem 1rem; }
-.cx-save svg { width: 1.05rem; height: 1.05rem; }
+.cx-meta { max-width: none; margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 
 .cx-stats {
   display: grid;
@@ -519,7 +493,6 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
   .cx-filters { grid-template-columns: 1fr; padding: 0.8rem; }
   .cx-search,
   .cx-checks { grid-column: auto; }
-  .cx-save { width: 100%; }
   .cx-chart { padding: 0.7rem 0.7rem 0.5rem; }
   .cx-hide-sm { display: none; }
   .cx-show-sm { display: block; }
@@ -537,5 +510,5 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
 }
 
 @media print {
-  .cx-filters, .cx-save, .cx-more, .cx-dialog { display: none; }
+  .cx-filters, .cx-more, .cx-dialog { display: none; }
 }
