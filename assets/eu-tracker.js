@@ -1,6 +1,7 @@
 (function () {
   var DATA_URL = new URL("../portfolio/eu-climate-tracker.json", document.currentScript.src).href;
-  var PAGE = 25;
+  var FIRST = 5;
+  var STEP = 10;
 
   var JURISDICTIONS = {
     EU: "European Union",
@@ -51,7 +52,7 @@
 
   var FF55 = "Fit for 55";
   var items = [];
-  var shown = PAGE;
+  var shown = FIRST;
   var keyOnly = false;
 
   function el(tag, className, text) {
@@ -245,22 +246,40 @@
     return li;
   }
 
+  function renderCount(rows) {
+    var visible = Math.min(shown, rows.length);
+    var text = "Showing " + visible + " of " + rows.length;
+    if (rows.length !== items.length) text += " matching (" + items.length + " tracked)";
+    els.count.textContent = rows.length ? text + ", newest first." : "";
+    var left = rows.length - visible;
+    els.more.hidden = left <= 0;
+    els.more.textContent = "Show " + Math.min(STEP, left) + " more (" + left + " left)";
+  }
+
   function renderList(s) {
     var rows = items.filter(function (item) { return matches(item, s, false); });
-    els.count.textContent = rows.length === items.length
-      ? "Showing all " + rows.length + " items, newest first."
-      : rows.length + " of " + items.length + " items match this view.";
     els.list.replaceChildren();
     if (!rows.length) {
       els.list.appendChild(el("li", "tracker-empty", "Nothing matches these filters. Try clearing one."));
     }
     rows.slice(0, shown).forEach(function (item) { els.list.appendChild(renderItem(item)); });
-    els.more.hidden = rows.length <= shown;
-    els.more.textContent = "Show more (" + (rows.length - Math.min(shown, rows.length)) + " left)";
+    renderCount(rows);
+  }
+
+  function showMore() {
+    var rows = items.filter(function (item) { return matches(item, state(), false); });
+    var from = shown;
+    shown += STEP;
+    rows.slice(from, shown).forEach(function (item) { els.list.appendChild(renderItem(item)); });
+    renderCount(rows);
+    // Move focus to the first newly revealed policy so keyboard users continue from there.
+    var first = els.list.children[from];
+    var link = first && first.querySelector(".tracker-item-title a");
+    if (link) link.focus();
   }
 
   function update(resetPage) {
-    if (resetPage) shown = PAGE;
+    if (resetPage) shown = FIRST;
     var s = state();
     writeParams(s);
     renderStats(s);
@@ -326,10 +345,7 @@
     keyOnly = false;
     update(true);
   });
-  els.more.addEventListener("click", function () {
-    shown += PAGE;
-    renderList(state());
-  });
+  els.more.addEventListener("click", showMore);
   els.save.addEventListener("click", function () {
     var url = writeParams(state());
     var label = els.save.querySelector("span");
