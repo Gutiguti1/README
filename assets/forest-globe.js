@@ -293,6 +293,8 @@
       tiles: [lossTilesUrl()],
       tileSize: 256,
       maxzoom: 12,
+      // Hansen covers 80N to 60S; GFW answers tiles outside it with a redirect that lacks CORS headers.
+      bounds: [-180, -60, 180, 80],
       attribution: `Tree cover loss: <a href="https://glad.umd.edu/">Hansen/UMD/Google/USGS/NASA</a> ${esc(state.data.sources.loss.version)} via <a href="https://www.globalforestwatch.org/">Global Forest Watch</a>, CC BY 4.0`,
     });
     map.addLayer({ id: "loss", type: "raster", source: "loss", paint: { "raster-resampling": "nearest", "raster-fade-duration": 250 } }, "labels");

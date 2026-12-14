@@ -12,14 +12,16 @@ Live site: https://aguti.xyz/
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The AI Portfolio has six projects, in tab order:
+The AI Portfolio has three tabs, in order. The first two each have a toggle at the top that switches between pages:
 
-1. [Coral Bleaching Watch](https://aguti.xyz/portfolio/coral.html), where the Portfolio tab opens. Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
-2. [Deforestation Watch](https://aguti.xyz/portfolio/forest.html)
-3. [Methane Watch](https://aguti.xyz/portfolio/methane.html), with data rebuilt by `scripts/methane_watch.py` via `.github/workflows/methane-watch.yml`.
-4. [EU Policy Tracker](https://aguti.xyz/portfolio/map.html)
-5. [Carbon Credit Tracker](https://aguti.xyz/portfolio/carbon.html), with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-6. [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
+1. Earth Watch, where the Portfolio tab opens:
+   - [Coral Bleaching](https://aguti.xyz/portfolio/coral.html). Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
+   - [Deforestation](https://aguti.xyz/portfolio/forest.html)
+   - [Methane](https://aguti.xyz/portfolio/methane.html), with data rebuilt by `scripts/methane_watch.py` via `.github/workflows/methane-watch.yml`.
+2. Business Intelligence:
+   - [EU Policy](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
+   - [Carbon Credits](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
+3. [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
 
 The [methane globe](https://aguti.xyz/portfolio/methane.html) plots methane plumes detected by satellites, from the UNEP International Methane Emissions Observatory's Methane Alert and Response System (MARS), on the same MapLibre GL JS globe. Under the plumes sits a 12-month average of methane in the air from the Copernicus Sentinel-5P S5P-PAL monthly grids, averaged to 0.25 degrees and color-mapped into `portfolio/methane-background.png`. `scripts/methane_watch.py plumes` downloads the public MARS export, which needs no key, and writes `portfolio/methane-plumes.json`. `scripts/methane_watch.py background` writes the background image and `portfolio/methane-background.json` (it needs numpy, h5py and pillow). `.github/workflows/methane-watch.yml` refreshes the plumes every Monday and the background on the 8th of each month, and commits only files that changed. The MARS data is licensed CC BY-NC-SA 4.0, so the derived file is shared under the same license; see `portfolio/methane-NOTICE.txt`.
 

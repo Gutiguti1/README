@@ -327,6 +327,39 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   color: var(--paper);
 }
 
+.tab-switch {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0 0 1.2rem;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--paper-2);
+}
+
+.tab-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pine);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tab-switch a:hover { background: #f3ecdf; }
+.tab-switch a[aria-current="page"] { background: var(--pine); color: var(--paper); }
+.tab-switch a:focus-visible { outline: 3px solid var(--clay); outline-offset: 1px; }
+
+@media (max-width: 560px) {
+  .tab-switch { display: flex; }
+  .tab-switch a { flex: 1 1 auto; padding: 0 0.5rem; }
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
@@ -1437,7 +1470,7 @@ main p a {
 
 @media print {
   body { background: white; padding: 0; }
-  .tabs, .subtabs, .skip, [data-enlarge] { display: none !important; }
+  .tabs, .subtabs, .tab-switch, .skip, [data-enlarge] { display: none !important; }
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
