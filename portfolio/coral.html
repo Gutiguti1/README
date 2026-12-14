@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coral bleaching watch · Alexander Gutierrez</title>
+  <meta name="description" content="A daily globe of coral reef heat stress from NOAA Coral Reef Watch: Bleaching Alert Area levels for 214 reef regions, the last 90 days, and each region's Degree Heating Weeks against past years.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/site.css?v=20261212l">
+  <link rel="stylesheet" href="../assets/coral-watch.css?v=20261214a">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../portfolio/forest.html" aria-current="page">AI Portfolio</a>
+      <a href="../photography.html">Photography</a>
+      <a href="../books.html">Books</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="../portfolio/forest.html">Deforestation globe</a>
+      <a href="../portfolio/map.html">EU climate tracker</a>
+      <a href="../portfolio/walk.html">Reef dive game</a>
+      <a href="../portfolio/coral.html" aria-current="page">Coral bleaching watch</a>
+      <a href="../portfolio/carbon.html">Carbon credit explorer</a>
+    </nav>
+
+    <section class="coral" aria-labelledby="coral-title">
+      <div class="coral-head">
+        <h2 id="coral-title">Where coral reefs are under heat stress</h2>
+        <p class="coral-lede">Each dot is one of NOAA Coral Reef Watch’s regional virtual stations, a reef region watched by satellite every day. Its colour is the bleaching alert level: how much heat the corals there have soaked up. Scrub back through the last 90 days, or open a station to compare this year with the last three.</p>
+      </div>
+
+      <div class="coral-stats" id="coral-stats" aria-live="polite" aria-label="Summary for the selected day"></div>
+
+      <ul class="coral-levels" id="coral-levels" aria-label="Stations at each alert level on the selected day"></ul>
+
+      <aside class="coral-event" aria-labelledby="coral-event-title">
+        <h3 id="coral-event-title">The fourth global bleaching event</h3>
+        <p>NOAA and the International Coral Reef Initiative confirmed the world’s fourth global coral bleaching event on 15 April 2024. From January 2023 to September 2025, bleaching-level heat stress reached about 84.4% of the world’s reef area, and mass bleaching was documented in at least 83 countries and territories, the largest event on record (the third, in 2014–2017, reached 68.2%). In its update of 2 June 2026, NOAA said the event <em>likely ended in 2025</em>, but heat stress keeps returning each warm season. <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch status update</a></p>
+      </aside>
+
+      <div class="coral-controls" id="coral-controls">
+        <div class="coral-days">
+          <label class="coral-day-label" for="coral-day">
+            <span>Alert on</span>
+            <output id="coral-day-out" for="coral-day">…</output>
+          </label>
+          <input type="range" id="coral-day" min="0" max="89" step="1" value="89">
+        </div>
+        <button type="button" class="button secondary coral-play" id="coral-play" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
+          <span>Play 90 days</span>
+        </button>
+        <label class="coral-station">
+          <span class="sr-only">Station</span>
+          <select id="coral-station">
+            <option value="">Choose a reef station…</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="coral-stage">
+        <div class="coral-map" id="coral-map" role="region" aria-label="Globe of coral reef stations coloured by bleaching alert level. Drag or use the arrow keys to move, plus and minus to zoom. Click a station for its heat stress chart, or choose one from the list above the map."></div>
+        <p class="coral-status" id="coral-status" role="status">Loading the globe…</p>
+        <aside class="coral-panel" id="coral-panel" aria-labelledby="coral-panel-title" aria-live="polite">
+          <div id="coral-panel-body"></div>
+        </aside>
+      </div>
+
+      <details class="coral-about">
+        <summary>What the alert levels mean</summary>
+        <div class="coral-about-body">
+          <p>Coral Reef Watch compares each day’s satellite sea surface temperature with the warmest month of a normal year at that spot (the maximum monthly mean). Water more than 1 °C above it is a <strong>HotSpot</strong>. <strong>Degree Heating Weeks</strong> (DHW) add up those HotSpots over the last 12 weeks, in °C-weeks, so they measure how much heat stress has built up. The Bleaching Alert Area shown here is the highest level reached over the past 7 days.</p>
+          <table class="coral-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Heat stress</th><th scope="col">Likely effect</th></tr></thead>
+            <tbody id="coral-level-rows"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="coral-about">
+        <summary>About the data, refresh and sources</summary>
+        <div class="coral-about-body">
+          <p>The page uses NOAA Coral Reef Watch’s <a href="https://coralreefwatch.noaa.gov/product/vs/map.php">Daily 5km Regional Virtual Stations</a>. Each station summarises the <a href="https://coralreefwatch.noaa.gov/product/5km/">daily global 5km satellite products</a> (sea surface temperature, HotSpots, Degree Heating Weeks and the 7-day maximum Bleaching Alert Area) over the reef pixels of one region. NOAA’s servers do not allow browsers on other sites to read their data, so a script on GitHub Actions, <a href="https://github.com/Gutiguti1/README/blob/main/scripts/coral_watch.py">scripts/coral_watch.py</a>, reads the station list and the end of each station’s time series twice a day, and commits compact JSON files only when NOAA has published something new.</p>
+          <ul class="coral-sources" id="coral-sources"></ul>
+          <p class="coral-caveat">Shares and counts are of stations, not reef area: each station stands for one region, whatever its size, and NOAA’s global figures are by reef area, so the two differ. A station reports the 90th percentile of heat stress across the reef pixels in its region, so most of a region can be cooler than its station value. Heat stress predicts bleaching; it does not confirm it, which needs observations in the water. Satellite data for a day is published the following day, so the latest day here is usually yesterday or the day before.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Contact">
+      <a href="mailto:alex.gutrrz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
+    </nav>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
+  <script src="../assets/coral-watch.js?v=20261214a" defer></script>
+</body>
+</html>
