@@ -15,7 +15,7 @@
 
 .tracker-stats {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.65rem;
   margin-bottom: 1.1rem;
 }
@@ -55,7 +55,6 @@
 
 .tracker-icon svg { width: 1.2rem; height: 1.2rem; }
 
-.tracker-icon.is-key { background: #f6ead2; color: #8a5a12; }
 .tracker-icon.is-proposed { background: #f8ebe4; color: var(--clay-deep); }
 .tracker-icon.is-enacted { background: #e5efe6; color: var(--pine); }
 .tracker-icon.is-amended { background: #e8edf5; color: #2f4f7a; }
@@ -283,13 +282,17 @@ main .tracker-item-foot a { color: var(--pine); font-weight: 600; }
 .tracker-sources .is-blocked span { color: var(--clay-deep); }
 
 @media (max-width: 1000px) {
-  .tracker-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Five cards: three on the first row, two wider ones on the second. */
+  .tracker-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tracker-stat { grid-column: span 2; }
+  .tracker-stat:nth-child(n+4) { grid-column: span 3; }
   .tracker-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
   .tracker-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .tracker-stat { min-height: 0; padding: 0.7rem; gap: 0.55rem; }
+  .tracker-stat, .tracker-stat:nth-child(n+4) { grid-column: auto; min-height: 0; padding: 0.7rem; gap: 0.55rem; }
+  .tracker-stat:last-child { grid-column: 1 / -1; }
   .tracker-icon { width: 1.85rem; height: 1.85rem; }
   .tracker-stat-value { font-size: 1.45rem; }
   .tracker-filters { grid-template-columns: 1fr; padding: 0.8rem; }

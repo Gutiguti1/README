@@ -24,7 +24,6 @@
 
   var ICONS = {
     all: '<path d="M4 3.5h8l4 4v9h-12z M12 3.5v4h4 M7 11h6 M7 14h4" />',
-    key: '<path d="M10 2.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" />',
     proposed: '<path d="M4 15.5l1-3.6 8.2-8.2a1.8 1.8 0 0 1 2.6 2.6l-8.2 8.2z M11.8 5.2l2.6 2.6" />',
     enacted: '<path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z M6.6 10.2l2.3 2.3 4.6-4.8" />',
     amended: '<path d="M15.5 8a5.6 5.6 0 0 0-10.3-2 M4.5 3v3.2h3.2 M4.5 12a5.6 5.6 0 0 0 10.3 2 M15.5 17v-3.2h-3.2" />',
@@ -52,7 +51,6 @@
   var FF55 = "Fit for 55";
   var items = [];
   var shown = FIRST;
-  var keyOnly = false;
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -96,7 +94,6 @@
     els.status.value = pick(els.status, params.get("status"));
     els.q.value = params.get("q") || "";
     els.changed.checked = params.get("changed") === "1";
-    keyOnly = params.get("key") === "1";
   }
 
   function state() {
@@ -105,8 +102,7 @@
       topic: els.topic.value,
       status: els.status.value,
       q: els.q.value.trim(),
-      changed: els.changed.checked,
-      key: keyOnly
+      changed: els.changed.checked
     };
   }
 
@@ -117,7 +113,6 @@
     if (s.status) params.set("status", s.status);
     if (s.q) params.set("q", s.q);
     if (s.changed) params.set("changed", "1");
-    if (s.key) params.set("key", "1");
     var query = params.toString();
     var url = window.location.pathname + (query ? "?" + query : "");
     window.history.replaceState(null, "", url);
@@ -133,7 +128,6 @@
     if (s.topic && item.topic !== s.topic) return false;
     if (!ignoreStatus && s.status && item.status !== s.status) return false;
     if (s.changed && !item.change) return false;
-    if (s.key && (item.tags || []).indexOf("Key regulation") === -1) return false;
     if (s.q) {
       var text = item._text || (item._text = haystack(item));
       var words = s.q.toLowerCase().split(/\s+/);
@@ -152,7 +146,6 @@
     var count = function (fn) { return base.filter(fn).length; };
     var cards = [
       { key: "all", label: "Tracked items", value: unscoped.length },
-      { key: "key", label: "Key regulations", value: unscoped.filter(function (i) { return (i.tags || []).indexOf("Key regulation") !== -1; }).length },
       { key: "proposed", label: "Proposed", value: count(function (i) { return i.status === "proposed"; }), status: "proposed" },
       { key: "enacted", label: "Enacted", value: count(function (i) { return i.status === "enacted"; }), status: "enacted" },
       { key: "amended", label: "Amended", value: count(function (i) { return i.status === "amended"; }), status: "amended" },
@@ -165,8 +158,7 @@
     cards.forEach(function (card) {
       var button = el("button", "tracker-stat");
       button.type = "button";
-      var active = card.key === "all" ? !s.status && !s.changed && !s.key
-        : card.key === "key" ? s.key
+      var active = card.key === "all" ? !s.status && !s.changed
         : card.changed ? s.changed
         : s.status === card.status;
       button.setAttribute("aria-pressed", active ? "true" : "false");
@@ -180,9 +172,6 @@
         if (card.key === "all") {
           els.status.value = "";
           els.changed.checked = false;
-          keyOnly = false;
-        } else if (card.key === "key") {
-          keyOnly = !keyOnly;
         } else if (card.changed) {
           els.changed.checked = !els.changed.checked;
         } else {
@@ -340,7 +329,6 @@
     els.status.value = "";
     els.q.value = "";
     els.changed.checked = false;
-    keyOnly = false;
     update(true);
   });
   els.more.addEventListener("click", showMore);
