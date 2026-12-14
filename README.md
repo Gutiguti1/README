@@ -15,8 +15,8 @@ The photography page links to https://www.instagram.com/alexguti_nature/ and rea
 The AI Portfolio has three tabs, in order. Business Intelligence has a segmented switch at the top that moves between four views:
 
 1. Business Intelligence, where the Portfolio tab opens:
-   - [Coral Bleaching](https://aguti.xyz/portfolio/coral.html). Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
-   - [Deforestation](https://aguti.xyz/portfolio/forest.html)
+   - [Coral Reef Risk Monitor](https://aguti.xyz/portfolio/coral.html). Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
+   - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 2. [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
