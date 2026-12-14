@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "portfolio" / "eu-climate-tracker.json"
-USER_AGENT = "eu-climate-tracker/1.0 (+https://gutiguti1.github.io/README/portfolio/map.html)"
+USER_AGENT = "eu-climate-tracker/1.0 (+https://aguti.xyz/portfolio/map.html)"
 WINDOW_DAYS = 14
 SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
 EURLEX = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:"

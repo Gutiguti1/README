@@ -2,21 +2,29 @@
 
 Personal site published with GitHub Pages from the root of the default branch.
 
-Live site: https://gutiguti1.github.io/README/
+Live site: https://aguti.xyz/
 
-- [Overview](https://gutiguti1.github.io/README/)
-- [Resume](https://gutiguti1.github.io/README/resume.html)
-- [Books](https://gutiguti1.github.io/README/books.html)
-- [Photography](https://gutiguti1.github.io/README/photography.html)
-- [Portfolio](https://gutiguti1.github.io/README/portfolio/)
+- [Overview](https://aguti.xyz/)
+- [Resume](https://aguti.xyz/resume.html)
+- [Books](https://aguti.xyz/books.html)
+- [Photography](https://aguti.xyz/photography.html)
+- [Portfolio](https://aguti.xyz/portfolio/)
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The first portfolio piece, the [EU climate policy tracker](https://gutiguti1.github.io/README/portfolio/map.html), reads `portfolio/eu-climate-tracker.json`. The GitHub Action in `.github/workflows/eu-climate-tracker.yml` runs `scripts/eu_climate_tracker.py` every day at 05:30 UTC. The script collects climate and sustainability updates from official sources only: EUR-Lex and the Publications Office SPARQL endpoint, the European Parliament’s open data API, the Commission’s Have Your Say, press corner and DG CLIMA/ENV newsrooms, ESMA, EFRAG, and national gazettes and government feeds for Germany, France, the Netherlands, Spain and Italy. It needs no secrets. Each run compares items with the previous file by id and content hash to set the New and Updated badges.
+The AI Portfolio has five projects, in tab order:
+
+1. [Coral bleaching watch](https://aguti.xyz/portfolio/coral.html), where the Portfolio tab opens. Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
+2. [Deforestation globe](https://aguti.xyz/portfolio/forest.html)
+3. [EU climate policy tracker](https://aguti.xyz/portfolio/map.html)
+4. [Reef dive game](https://aguti.xyz/portfolio/walk.html)
+5. [Carbon credit explorer](https://aguti.xyz/portfolio/carbon.html), with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
+
+The [EU climate policy tracker](https://aguti.xyz/portfolio/map.html) reads `portfolio/eu-climate-tracker.json`. The GitHub Action in `.github/workflows/eu-climate-tracker.yml` runs `scripts/eu_climate_tracker.py` every day at 05:30 UTC. The script collects climate and sustainability updates from official sources only: EUR-Lex and the Publications Office SPARQL endpoint, the European Parliament’s open data API, the Commission’s Have Your Say, press corner and DG CLIMA/ENV newsrooms, ESMA, EFRAG, and national gazettes and government feeds for Germany, France, the Netherlands, Spain and Italy. It needs no secrets. Each run compares items with the previous file by id and content hash to set the New and Updated badges.
 
 Summaries are trimmed from each source’s own abstract or official title. To add an LLM summarizer later, store an API key as a repository secret, pass it to the workflow step as an environment variable, and rewrite `item["summary"]` in `main()` of the script only for items whose `hash` changed, so each item is summarized once. Keep the original text link and the trimmed official text as a fallback for when the key is missing.
 
-The third portfolio piece, the [deforestation globe](https://gutiguti1.github.io/README/portfolio/forest.html), draws tree cover loss from the UMD Hansen Global Forest Change data on a MapLibre GL JS globe (version pinned in `portfolio/forest.html`) over Esri World Imagery. Loss tiles come from Global Forest Watch's public tile service in their encoded form, which stores each pixel's loss year, so `assets/forest-globe.js` filters them by year in the browser. Country figures live in `portfolio/forest-loss.json` and outlines in `portfolio/forest-countries.geojson`; rebuild both with `python3 scripts/forest_loss_stats.py` after GFW publishes a new annual loss year. The script picks the newest GFW country table and loss version, needs no API key, and writes the versions it used into the JSON, which the page shows under “About the data”.
+The [deforestation globe](https://aguti.xyz/portfolio/forest.html) draws tree cover loss from the UMD Hansen Global Forest Change data on a MapLibre GL JS globe (version pinned in `portfolio/forest.html`) over Esri World Imagery. Loss tiles come from Global Forest Watch's public tile service in their encoded form, which stores each pixel's loss year, so `assets/forest-globe.js` filters them by year in the browser. Country figures live in `portfolio/forest-loss.json` and outlines in `portfolio/forest-countries.geojson`; rebuild both with `python3 scripts/forest_loss_stats.py` after GFW publishes a new annual loss year. The script picks the newest GFW country table and loss version, needs no API key, and writes the versions it used into the JSON, which the page shows under “About the data”.
 
 Recent GLAD and RADD deforestation alerts are left out for now. GFW documents an API key as required for them; their integrated alerts tiles answered without one when this page was built in December 2026, but that is not guaranteed. To add them later, request a free Global Forest Watch API key at https://data-api.globalforestwatch.org (sign up, then create a key restricted to the domains the site is served from). Add a raster source in `addLayers()` in `assets/forest-globe.js` pointing at the integrated alerts tiles, `https://tiles.globalforestwatch.org/gfw_integrated_alerts/latest/default/{z}/{x}/{y}.png?x-api-key=KEY`, with its own legend entry and attribution. A domain-restricted key is meant to be public, but if you would rather keep it out of the repository, store it as a repository secret and have a workflow write it into a small config file at deploy time.
 

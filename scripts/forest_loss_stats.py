@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT_STATS = ROOT / "portfolio" / "forest-loss.json"
 OUT_SHAPES = ROOT / "portfolio" / "forest-countries.geojson"
-USER_AGENT = "forest-loss-globe/1.0 (+https://gutiguti1.github.io/README/portfolio/forest.html)"
+USER_AGENT = "forest-loss-globe/1.0 (+https://aguti.xyz/portfolio/forest.html)"
 API = "https://data-api.globalforestwatch.org"
 CHANGE = "gadm__tcl__iso_change"
 SUMMARY = "gadm__tcl__iso_summary"
