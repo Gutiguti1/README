@@ -180,7 +180,9 @@
     noarb: document.getElementById("f-noarb"),
     reset: document.getElementById("cx-reset"),
     save: document.getElementById("cx-save"),
-    vintage: document.getElementById("cx-vintage-chart"),
+    retire: document.getElementById("cx-retire-chart"),
+    retireNote: document.getElementById("cx-retire-note"),
+    partialNote: document.getElementById("cx-partial-note"),
     types: document.getElementById("cx-types"),
     count: document.getElementById("cx-count"),
     table: document.getElementById("cx-table"),
@@ -423,7 +425,7 @@
   function barChart(container, series, opts) {
     container.textContent = "";
     if (!series.length) {
-      container.appendChild(el("p", "cx-empty", "No issuances in this view."));
+      container.appendChild(el("p", "cx-empty", opts.empty || "No issuances in this view."));
       return;
     }
     var W = Math.max(280, Math.round(container.clientWidth || opts.width || 640));
@@ -434,6 +436,14 @@
     var ih = H - m.t - m.b;
     var bw = iw / series.length;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg", role: "img", "aria-label": opts.label });
+    if (series.some(function (d) { return d.partial; })) {
+      var defs = svgEl("defs", {});
+      var pat = svgEl("pattern", { id: "cx-hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+      pat.appendChild(svgEl("rect", { width: 6, height: 6, class: "cx-hatch-bg" }));
+      pat.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, class: "cx-hatch-line" }));
+      defs.appendChild(pat);
+      svg.appendChild(defs);
+    }
     for (var g = 0; g <= 4; g++) {
       var gy = m.t + ih - (ih * g) / 4;
       svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: gy, y2: gy, class: "cx-grid" }));
@@ -452,46 +462,47 @@
       title.textContent = opts.tip(d);
       group.appendChild(title);
       group.appendChild(svgEl("rect", { x: x, y: m.t + ih - ha - hb, width: w, height: hb, class: "cx-bar-b" }));
-      group.appendChild(svgEl("rect", { x: x, y: m.t + ih - ha, width: w, height: ha, class: "cx-bar-a" }));
+      group.appendChild(svgEl("rect", { x: x, y: m.t + ih - ha, width: w, height: ha, class: d.partial ? "cx-bar-partial" : "cx-bar-a" }));
       svg.appendChild(group);
-      if (d.year % every === 0 || series.length <= 6) {
+      var lastPartial = series[series.length - 1].partial;
+      var crowdsPartial = lastPartial && !d.partial && series.length - 1 - i < every;
+      if (((d.year % every === 0 || series.length <= 6) && !crowdsPartial) || (d.partial && i === series.length - 1)) {
         var t = svgEl("text", { x: x + w / 2, y: H - 7, class: "cx-axis", "text-anchor": "middle" });
-        t.textContent = d.year;
+        t.textContent = d.partial ? d.year + "*" : d.year;
         svg.appendChild(t);
       }
     });
     container.appendChild(svg);
   }
 
-  function renderVintageChart(list, s) {
-    var issued = {};
-    var retired = {};
+  function renderRetirementChart(list, s) {
+    var byYear = {};
     list.forEach(function (p) {
-      for (var i = 0; i < p.vIssued.length; i++) {
-        var y = p.first + i;
-        if ((s.from && y < s.from) || (s.to && y > s.to)) continue;
-        issued[y] = (issued[y] || 0) + p.vIssued[i];
-        retired[y] = (retired[y] || 0) + (p.vRetired[i] || 0);
+      for (var i = 0; i < p.ryValues.length; i++) {
+        if (p.ryValues[i] > 0) byYear[p.ryStart + i] = (byYear[p.ryStart + i] || 0) + p.ryValues[i];
       }
     });
-    var ys = Object.keys(issued).map(Number).filter(function (y) { return issued[y] > 0; });
+    var ys = Object.keys(byYear).map(Number);
     var series = [];
     if (ys.length) {
-      var lo = Math.max(Math.min.apply(null, ys), s.from || 0);
       var hi = Math.max.apply(null, ys);
-      for (var y = lo; y <= hi; y++) {
-        var a = Math.min(retired[y] || 0, issued[y] || 0);
-        series.push({ year: y, a: a, b: Math.max(0, (issued[y] || 0) - a) });
+      for (var y = Math.min.apply(null, ys); y <= hi; y++) {
+        series.push({ year: y, a: byYear[y] || 0, b: 0, partial: y === meta.year && !meta.fullYear });
       }
     }
-    var total = series.reduce(function (sum, d) { return sum + d.a + d.b; }, 0);
-    barChart(els.vintage, series, {
-      height: els.vintage.clientWidth < 480 ? 210 : 270,
-      label: "Bar chart of credits issued per vintage year, split into retired and not yet retired. " +
-        (series.length ? short(total) + " credits across vintages " + series[0].year + " to " + series[series.length - 1].year + "." : ""),
+    var total = series.reduce(function (sum, d) { return sum + d.a; }, 0);
+    els.retireNote.textContent = (s.from || s.to)
+      ? "Berkeley records retirement years per project, not per vintage, so with a vintage filter this shows every retirement by the matching projects."
+      : "";
+    els.retireNote.hidden = !(s.from || s.to);
+    barChart(els.retire, series, {
+      height: els.retire.clientWidth < 480 ? 210 : 270,
+      empty: "No retirements in this view.",
+      label: "Bar chart of credits retired or cancelled per calendar year. " +
+        (series.length ? short(total) + " credits retired from " + series[0].year + " to " + series[series.length - 1].year +
+          (series[series.length - 1].partial ? "; " + meta.year + " is partial, through " + meta.through + "." : ".") : ""),
       tip: function (d) {
-        var iss = d.a + d.b;
-        return d.year + ": " + fmt(iss) + " issued, " + fmt(d.a) + " retired (" + pct(iss ? d.a / iss : 0) + ")";
+        return d.year + ": " + fmt(d.a) + " retired or cancelled" + (d.partial ? " (partial year, through " + meta.through + ")" : "");
       }
     });
   }
@@ -646,7 +657,7 @@
     current = filtered(s);
     sortList(current);
     renderStats(current, s);
-    renderVintageChart(current, s);
+    renderRetirementChart(current, s);
     renderTypes(current, s);
     els.count.textContent = fmt(current.length) + (current.length === 1 ? " project" : " projects") +
       ((s.from || s.to) ? " with credits in the selected vintages" : "") + ", sorted by " +
@@ -899,7 +910,7 @@
     box.appendChild(el("h3", null, "How it's built"));
     [
       "A Python script (standard library only) checks the Berkeley page every week on GitHub Actions, downloads the newest workbook, and writes a compact JSON file that this page filters in your browser. The file only changes, and is only committed, when Berkeley publishes a new release, which happens every few months.",
-      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or cancelled. Retirements by vintage are issued minus remaining credits per vintage, so filtering by vintage restricts every total to those vintages.",
+      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or cancelled. The stat cards and table work by vintage (retired = issued minus remaining per vintage), so a vintage filter restricts them to those vintages. The market chart uses the calendar year of each retirement, which Berkeley reports for every registry; it isn't split by vintage. California compliance surrenders cluster in 2014, 2017 and 2020, the end of each compliance period, so exclude compliance projects to see voluntary demand alone.",
       "Verra's and ACR's registries were checked directly: Verra's now runs as a client-side application without a documented public API, and ACR's exports sit behind a login on ICE GreenTrace. Gold Standard's public API works, but mixing raw registry feeds with Berkeley's harmonised categories would double-count or mislabel projects, so this explorer uses one consistent source."
     ].forEach(function (t) { box.appendChild(el("p", null, t)); });
   }
@@ -909,6 +920,8 @@
     meta = json.meta;
     var m = /(\d{4})/.exec(meta.through || "");
     meta.year = m ? +m[1] : new Date().getFullYear();
+    meta.fullYear = /^December 31/.test(meta.through || "");
+    els.partialNote.textContent = meta.fullYear ? "" : "* " + meta.year + " is partial: data through " + meta.through + ".";
     projects = json.projects.map(hydrate);
     var lo = 9999;
     var hi = 0;
@@ -936,7 +949,7 @@
     if (!data || window.innerWidth === lastWidth) return;
     lastWidth = window.innerWidth;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { renderVintageChart(current, state()); }, 150);
+    resizeTimer = setTimeout(function () { renderRetirementChart(current, state()); }, 150);
   });
 
   els.form.addEventListener("submit", function (e) { e.preventDefault(); });

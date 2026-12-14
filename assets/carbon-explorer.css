@@ -178,12 +178,18 @@
 .cx-legend i:first-child { margin-left: 0; }
 .cx-legend .is-retired { background: var(--pine); }
 .cx-legend .is-remaining { background: #c9d9cc; }
+.cx-legend .is-partial { background: repeating-linear-gradient(45deg, #c9d9cc 0 2px, #eef4ec 2px 4px); box-shadow: inset 0 0 0 1px #9fbba6; }
+
+.cx-chart-foot { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--ink-soft); }
 
 .cx-svg { display: block; width: 100%; height: auto; }
 .cx-svg .cx-grid { stroke: #ece4d6; stroke-width: 1; }
 .cx-svg .cx-axis { fill: var(--ink-soft); font-size: 11px; font-family: var(--sans); }
 .cx-svg .cx-bar-a { fill: var(--pine); }
 .cx-svg .cx-bar-b { fill: #c9d9cc; }
+.cx-svg .cx-bar-partial { fill: url(#cx-hatch); stroke: #9fbba6; stroke-width: 1; }
+.cx-svg .cx-hatch-bg { fill: #eef4ec; }
+.cx-svg .cx-hatch-line { stroke: #9fbba6; stroke-width: 2.5; }
 .cx-svg g:hover .cx-bar-a { fill: var(--clay); }
 .cx-svg g:hover .cx-bar-b { fill: #e9c3b6; }
 

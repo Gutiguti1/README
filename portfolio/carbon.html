@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261212l">
-  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214b">
+  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214d">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -116,10 +116,12 @@
       <div class="cx-charts">
         <figure class="cx-chart">
           <figcaption>
-            <span class="cx-chart-title">Issued vs retired, by vintage</span>
-            <span class="cx-legend"><i class="is-retired"></i>Retired or cancelled <i class="is-remaining"></i>Not yet retired</span>
+            <span class="cx-chart-title">Credits retired per year</span>
+            <span class="cx-legend"><i class="is-retired"></i>Retired or cancelled <i class="is-partial"></i>Partial year</span>
           </figcaption>
-          <div id="cx-vintage-chart"></div>
+          <div id="cx-retire-chart"></div>
+          <p class="cx-chart-foot" id="cx-partial-note"></p>
+          <p class="cx-chart-foot" id="cx-retire-note" hidden></p>
         </figure>
         <figure class="cx-chart">
           <figcaption>
@@ -186,6 +188,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/carbon-explorer.js?v=20261214b" defer></script>
+  <script src="../assets/carbon-explorer.js?v=20261214d" defer></script>
 </body>
 </html>
