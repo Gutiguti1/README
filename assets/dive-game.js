@@ -1393,7 +1393,7 @@
     ui.verdict.className = `dive-verdict ${right ? 'is-right' : 'is-wrong'}`;
     ui.verdict.textContent = right
       ? `Correct! +${gained}${isNew ? ` · new logbook entry (${ZONE_NAME[sp.zone]} ${zoneGot}/${zoneList.length})` : ''}`
-      : `Not quite. That was a ${sp.name.toLowerCase()}.`;
+      : `Not quite. That was ${/^[aeiou]/i.test(sp.name) ? 'an' : 'a'} ${sp.name.toLowerCase()}.`;
     ui.fact.innerHTML = `<strong>${sp.name}</strong> <em>(${sp.sci})</em> · IUCN ${statusBadge(sp.status)}<br>${sp.fact}`;
     ui.result.hidden = false;
     updateHud();
