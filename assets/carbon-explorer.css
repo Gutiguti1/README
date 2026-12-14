@@ -2,9 +2,15 @@
 
 .cx { margin-top: 0.4rem; }
 
-.cx-head { margin-bottom: 1.1rem; }
+.cx-head { margin-bottom: 1rem; }
 
-.cx-head h2 { margin-bottom: 0; }
+.cx-head h2 { margin-bottom: 0.4rem; }
+
+.cx-lede {
+  max-width: none;
+  margin: 0;
+  color: var(--ink-soft);
+}
 
 .cx-loading { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 
