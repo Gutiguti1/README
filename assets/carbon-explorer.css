@@ -181,7 +181,8 @@
 .cx-svg .cx-bar-retired { fill: var(--pine); }
 .cx-svg .cx-bar-issued { fill: #2f4f7a; }
 .cx-svg .is-partial.cx-bar-retired { fill: url(#cx-hatch-retired); stroke: #6f9a7d; stroke-width: 1; }
-.cx-svg.is-nested .cx-bar-retired:not(.is-partial) { stroke: #fff; stroke-width: 1; }
+.cx-svg .cx-issued-mark { stroke: #7fa0d0; stroke-width: 3; }
+.cx-year.is-dim .cx-issued-mark { opacity: 0.32; }
 .cx-svg .is-partial.cx-bar-issued { fill: url(#cx-hatch-issued); stroke: #7f98bd; stroke-width: 1; }
 @media (hover: hover) {
 .cx-svg:not(.is-nested) g:hover .cx-bar-retired:not(.is-partial),
@@ -225,8 +226,9 @@
 .cx-type.is-retired .cx-type-fill { background: var(--pine); }
 .cx-type.is-issued .cx-type-fill,
 .cx-type.is-both .cx-type-fill { background: #2f4f7a; }
-.cx-type.is-both .cx-type-bar { position: relative; height: 0.6rem; }
-.cx-type-ret { position: absolute; left: 0; top: 50%; height: 0.24rem; transform: translateY(-50%); border-radius: 999px; background: var(--pine); box-shadow: 0 0 0 1px #fff; }
+.cx-type.is-both .cx-type-bar { position: relative; }
+.cx-type-ret { position: absolute; top: 0; bottom: 0; left: 0; background: var(--pine); }
+.cx-type-mark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -3px; background: #7fa0d0; box-shadow: 0 0 0 1px #fff; }
 .cx-types-cap { flex-basis: 100%; font-size: 0.78rem; color: var(--ink-soft); }
 .cx-types-cap .cx-legend { margin-left: 0.4rem; font-size: inherit; white-space: nowrap; }
 .cx-types-cap .cx-legend i { width: 0.6rem; height: 0.6rem; }

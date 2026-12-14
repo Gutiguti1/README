@@ -547,7 +547,7 @@
     return pat;
   }
 
-  // rows: [{ year, issued, retired, partial }], kinds: one series, or issued with retired nested inside it.
+  // rows: [{ year, issued, retired, partial }], kinds: one series, or issued with retired overlaid in front of it.
   function annualChart(container, rows, kinds, opts) {
     container.textContent = "";
     if (!rows.length) {
@@ -597,12 +597,15 @@
       group.appendChild(svgEl("rect", { x: m.l + i * bw, y: m.t, width: bw, height: ih + 2, class: "cx-hit" }));
       kinds.forEach(function (k, j) {
         var h = (d[k] / max) * ih;
-        var w = nested && j > 0 ? Math.max(1, span * 0.5) : span;
         group.appendChild(svgEl("rect", {
-          x: x0 + (span - w) / 2, y: m.t + ih - h, width: w, height: h,
+          x: x0, y: m.t + ih - h, width: span, height: h,
           class: "cx-bar-" + k + (d.partial ? " is-partial" : "")
         }));
       });
+      if (nested && d.retired > d.issued && d.issued > 0) {
+        var iy = m.t + ih - (d.issued / max) * ih;
+        group.appendChild(svgEl("line", { x1: x0 - 1, x2: x0 + span + 1, y1: iy, y2: iy, class: "cx-issued-mark" }));
+      }
       svg.appendChild(group);
       var crowdsPartial = lastPartial && !d.partial && rows.length - 1 - i < every;
       if (((d.year % every === 0 || rows.length <= 6) && !crowdsPartial) || (d.partial && i === rows.length - 1)) {
@@ -676,7 +679,7 @@
     els.legend.textContent = "";
     cfg.kinds.forEach(function (k) {
       els.legend.appendChild(el("i", "is-" + k));
-      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + (mode === "both" && k === "retired" ? " (inner bar) " : " ")));
+      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + " "));
     });
     if (meta.fullYear === false) {
       els.legend.appendChild(el("i", "is-partial"));
@@ -745,7 +748,7 @@
       lg.appendChild(el("i", "is-issued"));
       lg.appendChild(document.createTextNode("Issued "));
       lg.appendChild(el("i", "is-retired"));
-      lg.appendChild(document.createTextNode("Retired (inner bar)"));
+      lg.appendChild(document.createTextNode("Retired"));
       els.typesCap.appendChild(lg);
     } else {
       els.typesCap.textContent = "Bar = share of all credits " + mode + inYear;
@@ -780,6 +783,11 @@
         var ret = el("span", "cx-type-ret");
         ret.style.width = (total ? Math.min(1, r.retired / total) * 100 : 0) + "%";
         bar.appendChild(ret);
+        if (r.retired > r.issued) {
+          var mark = el("span", "cx-type-mark");
+          mark.style.left = (total ? Math.min(1, r.issued / total) * 100 : 0) + "%";
+          bar.appendChild(mark);
+        }
       }
       b.appendChild(top);
       b.appendChild(bar);
