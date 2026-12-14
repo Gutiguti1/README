@@ -44,7 +44,6 @@
     count: document.getElementById("tracker-count"),
     list: document.getElementById("tracker-list"),
     more: document.getElementById("tracker-more"),
-    save: document.getElementById("tracker-save"),
     sources: document.getElementById("tracker-sources"),
     blocked: document.getElementById("tracker-blocked")
   };
@@ -122,7 +121,6 @@
     var query = params.toString();
     var url = window.location.pathname + (query ? "?" + query : "");
     window.history.replaceState(null, "", url);
-    return window.location.origin + url;
   }
 
   function haystack(item) {
@@ -346,19 +344,6 @@
     update(true);
   });
   els.more.addEventListener("click", showMore);
-  els.save.addEventListener("click", function () {
-    var url = writeParams(state());
-    var label = els.save.querySelector("span");
-    function done(text) {
-      label.textContent = text;
-      setTimeout(function () { label.textContent = "Save view"; }, 2200);
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(url).then(function () { done("Link copied"); }, function () { done("Copy the address bar"); });
-    } else {
-      done("Copy the address bar");
-    }
-  });
 
   fetch(DATA_URL, { cache: "no-cache" })
     .then(function (res) {
