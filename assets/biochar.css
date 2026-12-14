@@ -1,0 +1,330 @@
+/* Biochar 3D model (portfolio/biochar.html). Builds on the variables in site.css.
+   The scene itself is drawn by assets/biochar/main.js. */
+
+.biochar { margin-top: 0.4rem; }
+
+.biochar-head { margin-bottom: 1rem; }
+
+.biochar-head h2 { margin-bottom: 0.4rem; }
+
+.biochar-lede {
+  max-width: none;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Controls */
+
+.biochar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--paper-2);
+}
+
+.biochar-stages {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.biochar-stages button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  background: none;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.biochar-stages button span {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.biochar-stages button:hover { background: #f3ecdf; }
+
+.biochar-stages button[aria-pressed="true"] {
+  background: var(--pine);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.biochar-stages button[aria-pressed="true"] span { color: inherit; }
+
+.biochar-stages button:focus-visible { outline-offset: -3px; }
+
+.biochar-actions { display: flex; gap: 0.5rem; }
+
+.biochar-play { gap: 0.4rem; }
+
+.biochar-play svg { width: 1rem; height: 1rem; }
+
+.biochar-play .i-stop,
+.biochar-play[aria-pressed="true"] .i-play { display: none; }
+
+.biochar-play[aria-pressed="true"] .i-stop { display: inline; }
+
+.biochar-play[aria-pressed="true"] { background: var(--pine); color: var(--paper); }
+
+/* Stage */
+
+.biochar-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0 0 0.75rem 0.75rem;
+  overflow: hidden;
+  background: #62788c;
+}
+
+.biochar-view {
+  position: relative;
+  height: clamp(460px, 74vh, 780px);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.biochar-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.biochar-view canvas:active { cursor: grabbing; }
+
+/* The wooden signs are placed by the script, one over each stage. */
+
+.biochar-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.biochar-sign {
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+
+.biochar-sign span {
+  display: block;
+  padding: 0.3rem 0.75rem 0.34rem;
+  border: 1px solid #8a5a2b;
+  border-bottom-width: 3px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(2deg, rgba(120, 72, 28, 0) 0 5px, rgba(120, 72, 28, 0.13) 5px 6px),
+    #e2b877;
+  box-shadow: 0 6px 14px rgba(20, 14, 8, 0.28);
+  color: #3a2410;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.biochar-sign:hover span,
+.biochar-sign.is-hover span {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px rgba(20, 14, 8, 0.34);
+}
+
+.biochar-sign.is-active span {
+  background-color: #f4cf8d;
+  box-shadow: 0 0 0 2px #fff6e4, 0 10px 18px rgba(20, 14, 8, 0.34);
+}
+
+.biochar-hint,
+.biochar-status { z-index: 3; }
+
+.biochar-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  transform: translateX(-50%);
+  background: rgba(13, 31, 25, 0.8);
+  color: #f6efe3;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.biochar-hint.is-hidden { opacity: 0; }
+
+/* Covers the scene while it is built and tuned to the device, then fades away. */
+
+.biochar-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1.5rem;
+  background: #62788c;
+  color: #fffaf2;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.biochar-status.is-hidden { opacity: 0; pointer-events: none; }
+
+.biochar-status.is-error {
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+/* Detail panel */
+
+.biochar-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 21rem;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 0.9rem 1rem 1rem;
+  background: rgba(255, 250, 242, 0.97);
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+
+.bp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bp-head .kicker { margin-bottom: 0.1rem; }
+
+.bp-head h3 { font-size: 1.55rem; line-height: 1.1; }
+
+.bp-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -0.4rem -0.5rem 0 0;
+  border: 0;
+  background: none;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.bp-close:hover { color: var(--clay-deep); }
+
+.bp-lead { margin: 0.6rem 0 0; }
+
+.bp-facts { margin: 0.8rem 0 0; }
+
+.bp-facts div {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.bp-facts dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.bp-facts dd { margin: 0; font-size: 0.97rem; }
+
+.bp-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.bp-nav .button { flex: 1; }
+
+/* About */
+
+.biochar-about {
+  margin-top: 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.biochar-about summary {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.biochar-about-body { padding: 0 1rem 0.6rem; max-width: 75ch; }
+
+.biochar-about a { color: var(--pine); }
+
+.biochar-caveat { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* Below this width the panel sits under the scene instead of over it.
+   main.js reads the same width to decide where to aim the camera. */
+
+@media (max-width: 900px) {
+  .biochar-stage { overflow: visible; background: none; }
+
+  .biochar-view { height: clamp(360px, 62vh, 560px); }
+
+  .biochar-panel {
+    position: static;
+    width: auto;
+    max-height: none;
+    padding: 1rem 1rem 1.1rem;
+    border-top: 1px solid var(--line);
+    background: var(--paper-2);
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .biochar-controls { padding: 0.7rem; gap: 0.5rem; }
+
+  .biochar-stages {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex: 1 1 100%;
+  }
+
+  .biochar-stages button { justify-content: center; }
+
+  .biochar-actions { flex: 1 1 100%; }
+
+  .biochar-actions .button { flex: 1; }
+
+  .biochar-sign span { padding: 0.24rem 0.55rem 0.28rem; font-size: 0.78rem; }
+
+  .biochar-hint { max-width: 92%; font-size: 0.8rem; white-space: normal; text-align: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .biochar-sign span { transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s; }
+
+  .biochar-hint { transition: opacity 0.4s; }
+
+  .biochar-status { transition: opacity 0.6s; }
+}
