@@ -204,14 +204,15 @@ def build(xlsx: Path, version: str, url: str) -> dict:
             "reversals not covered by buffer", "first year of project (vintage)", "verifier", "pers",
             "certifications", "registry documents", "poa / vpa status"]
     missing = [n for n in need if n not in cols]
-    if missing or len(year_groups) < 3:
+    if missing or len(year_groups) < 4:
         sys.exit(f"Unexpected PROJECTS layout; missing columns {missing}, year groups {len(year_groups)}")
-    issued_v, retired_y, remaining_v = year_groups[0], year_groups[1], year_groups[2]
+    issued_v, retired_y, remaining_v, issued_y = year_groups[:4]
     years = [y for _, y in issued_v]
     if years != [y for _, y in remaining_v]:
         sys.exit("Vintage columns for issued and remaining credits do not line up")
     y0 = years[0]
     ry0 = retired_y[0][1]
+    iy0 = issued_y[0][1]
 
     def g(row, name):
         return row.get(cols[name])
@@ -229,6 +230,7 @@ def build(xlsx: Path, version: str, url: str) -> dict:
         remaining = [round(num(row.get(i))) for i, _ in remaining_v]
         retired = [max(0, a - b) for a, b in zip(issued, remaining)]
         retired_by_year = [round(num(row.get(i))) for i, _ in retired_y]
+        issued_by_year = [round(num(row.get(i))) for i, _ in issued_y]
         certs_raw = clean(g(row, "certifications"))
         certs = [tag for tag, rx in CERT_TAGS if rx.search(certs_raw)]
         link = clean(g(row, "registry documents"))
@@ -272,6 +274,7 @@ def build(xlsx: Path, version: str, url: str) -> dict:
             vint[1] if vint else [],
             rvint or [],
             sparse(retired_by_year, ry0) or [],
+            sparse(issued_by_year, iy0) or [],
         ])
 
     rr = {"Reduction": "R", "Impermanent Removal": "I", "Long-Duration Removal": "L", "Mixed": "M"}
@@ -295,7 +298,7 @@ def build(xlsx: Path, version: str, url: str) -> dict:
                        "verifier", "issued", "retired", "buffer", "reversals_buffer",
                        "reversals_uncovered", "pers", "arb_wa", "poa", "certifications",
                        "link_override", "first_vintage", "issued_by_vintage",
-                       "retired_by_vintage", "retired_by_year"],
+                       "retired_by_vintage", "retired_by_year", "issued_by_year"],
         },
         "statuses": statuses.items,
         "scopes": scopes.items,

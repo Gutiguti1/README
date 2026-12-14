@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261212l">
-  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214g">
+  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214i">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -109,9 +109,15 @@
 
       <div class="cx-charts">
         <figure class="cx-chart">
-          <figcaption>
-            <span class="cx-chart-title">Credits retired per year</span>
-            <span class="cx-legend"><i class="is-retired"></i>Retired or cancelled <i class="is-partial"></i>Partial year</span>
+          <figcaption class="cx-annual-head">
+            <span class="cx-chart-title" id="cx-chart-title">Credits retired per year</span>
+            <fieldset class="cx-seg" id="cx-mode">
+              <legend class="sr-only">Measure shown in the annual chart and top project types</legend>
+              <label><input type="radio" name="chart" value="retired" checked><span>Retired</span></label>
+              <label><input type="radio" name="chart" value="issued"><span>Issued</span></label>
+              <label><input type="radio" name="chart" value="both"><span>Both</span></label>
+            </fieldset>
+            <span class="cx-legend" id="cx-legend"><i class="is-retired"></i>Retired or cancelled <i class="is-partial"></i>Partial year</span>
           </figcaption>
           <div id="cx-retire-chart"></div>
           <p class="cx-chart-foot" id="cx-partial-note"></p>
@@ -119,7 +125,7 @@
         </figure>
         <figure class="cx-chart">
           <figcaption>
-            <span class="cx-chart-title">Top project types by credits issued</span>
+            <span class="cx-chart-title" id="cx-types-title">Top project types by credits retired</span>
             <span class="cx-chart-note">Select a type to filter</span>
           </figcaption>
           <ol class="cx-types" id="cx-types"></ol>
@@ -182,6 +188,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/carbon-explorer.js?v=20261214g" defer></script>
+  <script src="../assets/carbon-explorer.js?v=20261214i" defer></script>
 </body>
 </html>
