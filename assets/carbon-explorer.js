@@ -193,6 +193,7 @@
     chartTitle: document.getElementById("cx-chart-title"),
     legend: document.getElementById("cx-legend"),
     typesTitle: document.getElementById("cx-types-title"),
+    typesCap: document.getElementById("cx-types-cap"),
     modes: document.getElementById("cx-mode"),
     yearBox: document.getElementById("cx-year"),
     yearText: document.getElementById("cx-year-text"),
@@ -506,7 +507,7 @@
   var MODES = {
     retired: { title: "Credits retired per year", types: "Top project types by credits retired", kinds: ["retired"] },
     issued: { title: "Credits issued per year", types: "Top project types by credits issued", kinds: ["issued"] },
-    both: { title: "Credits issued and retired per year", types: "Top project types by credits issued, with retired share", kinds: ["issued", "retired"] }
+    both: { title: "Credits issued and retired per year", types: "Top project types by credits issued and retired", kinds: ["issued", "retired"] }
   };
   var KIND_LABELS = { issued: "Issued", retired: "Retired or cancelled" };
 
@@ -730,44 +731,66 @@
       a.retired += gr(p);
       a.n++;
     });
-    var rows = Object.keys(agg).map(function (k) { return agg[k]; })
-      .filter(function (r) { return r[key] > 0; })
+    var all = Object.keys(agg).map(function (k) { return agg[k]; });
+    var total = all.reduce(function (t, r) { return t + r[key]; }, 0);
+    var rows = all.filter(function (r) { return r[key] > 0; })
       .sort(function (a, b) { return b[key] - a[key]; }).slice(0, 8);
+    var inYear = selYear ? " in " + selYear : "";
     els.typesTitle.textContent = !selYear ? MODES[mode].types
-      : "Top project types by credits " + (mode === "both" ? "issued and retired" : mode) + " in " + selYear;
+      : "Top project types by credits " + (mode === "both" ? "issued and retired" : mode) + inYear;
+    els.typesCap.textContent = "";
+    if (mode === "both") {
+      els.typesCap.appendChild(document.createTextNode("Bars = share of all credits issued" + inYear + " "));
+      var lg = el("span", "cx-legend");
+      lg.appendChild(el("i", "is-issued"));
+      lg.appendChild(document.createTextNode("Issued "));
+      lg.appendChild(el("i", "is-retired"));
+      lg.appendChild(document.createTextNode("Retired"));
+      els.typesCap.appendChild(lg);
+    } else {
+      els.typesCap.textContent = "Bar = share of all credits " + mode + inYear;
+    }
     els.types.textContent = "";
     if (!rows.length) {
       els.types.appendChild(el("li", "cx-empty", mode === "retired" ? "No retirements in this view." : "No issuances in this view."));
       return;
     }
-    var max = rows[0][key];
     rows.forEach(function (r) {
       var li = el("li");
       var b = el("button", "cx-type is-" + mode);
       b.type = "button";
       var active = s.cat === "t:" + r.type;
-      var share = r.issued ? pct(Math.min(1, r.retired / r.issued)) : "–";
-      var value = selYear
-        ? (mode === "retired" ? short(r.retired) + " retired" : mode === "issued" ? short(r.issued) + " issued" : short(r.issued) + " issued · " + short(r.retired) + " retired")
-        : mode === "retired" ? short(r.retired) + " retired · " + share + " of issued"
-        : mode === "issued" ? short(r.issued) + " issued"
-        : short(r.issued) + " · " + share + " retired";
+      var share = total ? pct(r[key] / total) : "–";
+      var value = mode === "both"
+        ? short(r.issued) + " issued · " + short(r.retired) + " retired"
+        : short(r[key]) + " · " + share;
       b.setAttribute("aria-pressed", active ? "true" : "false");
-      b.setAttribute("aria-label", typeLabel(r.type) + (selYear ? " in " + selYear : "") + ": " + fmt(r.issued) + " credits issued, " + fmt(r.retired) + " retired, " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
+      b.setAttribute("aria-label", typeLabel(r.type) + inYear + ": " +
+        (mode === "both" ? fmt(r.issued) + " credits issued (" + share + " of all issued), " + fmt(r.retired) + " retired"
+          : fmt(r[key]) + " credits " + mode + ", " + share + " of all credits " + mode) +
+        ", " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
       var top = el("span", "cx-type-top");
       top.appendChild(el("span", "cx-type-name", typeLabel(r.type)));
       top.appendChild(el("span", "cx-type-val", value));
       var bar = el("span", "cx-type-bar");
       var fill = el("span", "cx-type-fill");
-      fill.style.width = (r[key] / max) * 100 + "%";
-      if (mode === "both" && r.issued) {
-        var ret = el("span", "cx-type-ret");
-        ret.style.width = Math.min(1, r.retired / r.issued) * 100 + "%";
-        fill.appendChild(ret);
+      fill.style.width = (total ? Math.min(1, r[key] / total) * 100 : 0) + "%";
+      if (mode === "both") {
+        var bar2 = el("span", "cx-type-bar");
+        var ret = el("span", "cx-type-fill is-ret");
+        ret.style.width = (total ? Math.min(1, r.retired / total) * 100 : 0) + "%";
+        bar2.appendChild(ret);
+        bar.appendChild(fill);
+        b.appendChild(top);
+        var stack = el("span", "cx-type-stack");
+        stack.appendChild(bar);
+        stack.appendChild(bar2);
+        b.appendChild(stack);
+      } else {
+        bar.appendChild(fill);
+        b.appendChild(top);
+        b.appendChild(bar);
       }
-      bar.appendChild(fill);
-      b.appendChild(top);
-      b.appendChild(bar);
       b.addEventListener("click", function () {
         els.cat.value = active ? "" : "t:" + r.type;
         update(true);

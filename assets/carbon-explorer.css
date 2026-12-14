@@ -221,9 +221,15 @@
 
 .cx-type-bar { display: block; height: 0.5rem; margin-top: 0.25rem; border-radius: 999px; background: #f1ebe0; overflow: hidden; }
 .cx-type-fill { display: block; height: 100%; background: #c9d9cc; }
-.cx-type-ret { display: block; height: 100%; background: var(--pine); }
 .cx-type.is-retired .cx-type-fill { background: var(--pine); }
-.cx-type.is-issued .cx-type-fill { background: #2f4f7a; }
+.cx-type.is-issued .cx-type-fill,
+.cx-type.is-both .cx-type-fill { background: #2f4f7a; }
+.cx-type.is-both .cx-type-fill.is-ret { background: var(--pine); }
+.cx-type-stack { display: grid; gap: 2px; margin-top: 0.25rem; }
+.cx-type-stack .cx-type-bar { height: 0.3rem; margin-top: 0; }
+.cx-types-cap { flex-basis: 100%; font-size: 0.78rem; color: var(--ink-soft); }
+.cx-types-cap .cx-legend { margin-left: 0.4rem; font-size: inherit; white-space: nowrap; }
+.cx-types-cap .cx-legend i { width: 0.6rem; height: 0.6rem; }
 
 .cx-annual-head { align-items: center; }
 .cx-annual-head .cx-legend { flex-basis: 100%; }
