@@ -18,15 +18,9 @@
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 0.35rem;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.9rem;
   padding: 0;
   list-style: none;
-}
-
-.coral-data {
-  margin: 0 0 0.9rem;
-  font-size: 0.85rem;
-  color: var(--ink-soft);
 }
 
 .coral-levels li {

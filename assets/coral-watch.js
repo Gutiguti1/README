@@ -34,7 +34,6 @@
     dayOut: $("coral-day-out"),
     play: $("coral-play"),
     station: $("coral-station"),
-    dataLine: $("coral-data"),
     levels: $("coral-levels"),
     panel: $("coral-panel-body"),
     rows: $("coral-level-rows"),
@@ -531,7 +530,6 @@
       state.data = data;
       data.stations.forEach((s) => byId.set(s.id, s));
       el.day.max = String(data.days - 1);
-      el.dataLine.textContent = `Data: NOAA Coral Reef Watch, ${fmtDate(new Date(`${data.latest}T00:00:00Z`))}`;
       populateStations();
       renderStatic();
       bindUi();
