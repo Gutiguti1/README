@@ -421,6 +421,7 @@
 .forest-about-body { padding: 0 1rem 0.6rem; max-width: 75ch; }
 
 .forest-about a { color: var(--pine); }
+.forest-about code { overflow-wrap: anywhere; }
 
 .forest-sources { margin: 0 0 0.8rem; padding-left: 1.15rem; }
 

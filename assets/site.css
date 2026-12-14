@@ -356,8 +356,16 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .tab-switch a:focus-visible { outline: 3px solid var(--clay); outline-offset: 1px; }
 
 @media (max-width: 560px) {
-  .tab-switch { display: flex; }
-  .tab-switch a { flex: 1 1 auto; padding: 0 0.5rem; }
+  .tab-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .tab-switch a {
+    padding: 0.45rem 0.5rem;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 .cards {
