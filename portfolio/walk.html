@@ -10,7 +10,7 @@
   <link rel="preload" href="/README/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/README/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/README/assets/site.css?v=20261212l">
-  <link rel="stylesheet" href="/README/assets/dive-game.css?v=20261213a">
+  <link rel="stylesheet" href="/README/assets/dive-game.css?v=20261213b">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -46,13 +46,14 @@
       <div class="dive-head">
         <p class="kicker">Ocean literacy game</p>
         <h2 id="dive-title">Reef dive</h2>
-        <p class="dive-lede">Swim a coral reef, identify the real species you meet and learn how each one is faring, before your air runs out.</p>
+        <p class="dive-lede">Explore open water, a coral reef and a dark cave, identify the real species you meet and learn how each one is faring, before your air runs out.</p>
       </div>
 
       <div class="dive-game" id="dive-game">
         <div class="dive-hud">
           <div class="dive-stat"><span>Score</span><strong id="dive-score">0</strong></div>
           <div class="dive-stat"><span>Best</span><strong id="dive-best">0</strong></div>
+          <div class="dive-stat dive-zone"><span>Zone</span><strong id="dive-zone" aria-live="off">Open water</strong></div>
           <div class="dive-air">
             <span class="dive-air-label" id="dive-air-label">Air</span>
             <div class="dive-air-track" id="dive-air" role="meter" aria-labelledby="dive-air-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% air">
@@ -66,7 +67,7 @@
         </div>
 
         <div class="dive-stage" id="dive-stage">
-          <canvas id="dive-canvas" tabindex="0" role="img" aria-label="Underwater reef. Use the arrow keys or W A S D to swim, hold Shift to swim fast, Space to identify a nearby species, P to pause and R to restart." width="960" height="560"></canvas>
+          <canvas id="dive-canvas" tabindex="0" role="img" aria-label="Underwater world with open water, a coral reef and a cave. Use the arrow keys or W A S D to swim, hold Shift to swim fast, Space to identify a nearby species, P to pause and R to restart." width="960" height="560"></canvas>
 
           <button type="button" class="dive-identify" id="dive-identify" hidden>Identify</button>
 
@@ -76,7 +77,8 @@
               <ul class="dive-rules">
                 <li><strong>Swim</strong> with the arrow keys or WASD; hold Shift to go fast. On a phone, drag anywhere to steer or tap to swim to a spot.</li>
                 <li><strong>Identify</strong> species by swimming close and pressing Space, or tapping them. Pick the right name of three.</li>
-                <li><strong>Watch your air.</strong> It drains faster when you swim fast. Surface or catch a rare silver bubble to refill.</li>
+                <li><strong>Explore east</strong> from open water to the coral reef and the cave. Each zone has its own species; the map in the corner shows where you are.</li>
+                <li><strong>Watch your air.</strong> It drains faster when you swim fast. Surface or catch a rare silver bubble to refill. You can’t surface in the cave, but there is an air pocket deep inside.</li>
               </ul>
               <p class="dive-keys">P pauses · R restarts</p>
               <button type="button" class="button" id="dive-go">Start dive</button>
@@ -126,7 +128,7 @@
           <h3>Species logbook</h3>
           <p id="dive-log-count"></p>
         </div>
-        <ol class="dive-log-list" id="dive-log-list"></ol>
+        <div class="dive-log-groups" id="dive-log-groups"></div>
         <p class="dive-note">Conservation status is each species’ global category on the IUCN Red List. All art is drawn in code.</p>
       </div>
     </section>
@@ -137,6 +139,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="/README/assets/dive-game.js?v=20261213a" defer></script>
+  <script src="/README/assets/dive-game.js?v=20261213b" defer></script>
 </body>
 </html>
