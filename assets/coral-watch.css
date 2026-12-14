@@ -12,39 +12,36 @@
   color: var(--ink-soft);
 }
 
-/* Level counts, doubling as the map legend, over the top-left of the globe */
+/* Level counts, doubling as the map legend */
 
 .coral-levels {
-  position: absolute;
-  top: 10px;
-  left: 52px;
-  z-index: 3;
-  min-width: 8.6rem;
-  margin: 0;
-  padding: 0.35rem 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
   list-style: none;
-  background: rgba(11, 29, 36, 0.82);
-  color: #f6efe3;
-  font-size: 0.8rem;
-  line-height: 1.2;
-  pointer-events: none;
 }
 
 .coral-levels li {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.1rem 0;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  font-size: 0.82rem;
+  line-height: 1.15;
 }
 
 .coral-levels strong {
   margin-left: auto;
-  padding-left: 0.75rem;
-  font-weight: 600;
+  font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
 }
 
-.coral-levels .sw { width: 0.75rem; height: 0.75rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.coral-level-name { min-width: 0; }
 
 .sw {
   width: 0.85rem;
@@ -424,6 +421,10 @@
 
 .coral-map .maplibregl-ctrl-attrib { font-size: 11px; }
 
+@media (max-width: 1000px) {
+  .coral-levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
   .coral-stage { overflow: visible; background: none; }
 
@@ -441,17 +442,7 @@
 }
 
 @media (max-width: 560px) {
-  .coral-levels {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    column-gap: 0.9rem;
-    top: 8px;
-    left: 50px;
-    padding: 0.3rem 0.5rem;
-    font-size: 0.74rem;
-  }
-
-  .coral-levels strong { padding-left: 0.5rem; }
+  .coral-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .coral-controls { padding: 0.7rem; gap: 0.5rem; }
 

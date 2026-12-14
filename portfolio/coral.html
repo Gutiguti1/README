@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
   <link rel="stylesheet" href="../assets/site.css?v=20261212l">
-  <link rel="stylesheet" href="../assets/coral-watch.css?v=20261214h">
+  <link rel="stylesheet" href="../assets/coral-watch.css?v=20261214i">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -53,6 +53,8 @@
         <p class="coral-lede">Each dot is one of NOAA Coral Reef Watch’s regional virtual stations, a reef region watched by satellite every day. Its colour is the bleaching alert level: how much heat the corals there have soaked up. Scrub back through the last 90 days, or open a station to compare this year with the last three.</p>
       </div>
 
+      <ul class="coral-levels" id="coral-levels" aria-label="Stations at each alert level on the selected day"></ul>
+
       <div class="coral-controls" id="coral-controls">
         <div class="coral-days">
           <label class="coral-day-label" for="coral-day">
@@ -76,7 +78,6 @@
       <div class="coral-stage">
         <div class="coral-map" id="coral-map" role="region" aria-label="Globe of coral reef stations coloured by bleaching alert level. Drag or use the arrow keys to move, plus and minus to zoom. Click a station for its heat stress chart, or choose one from the list above the map."></div>
         <p class="coral-status" id="coral-status" role="status">Loading the globe…</p>
-        <ul class="coral-levels" id="coral-levels" aria-label="Stations at each alert level on the selected day"></ul>
         <aside class="coral-panel" id="coral-panel" aria-labelledby="coral-panel-title" aria-live="polite">
           <div id="coral-panel-body"></div>
         </aside>
@@ -110,6 +111,6 @@
     </nav>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
-  <script src="../assets/coral-watch.js?v=20261214g" defer></script>
+  <script src="../assets/coral-watch.js?v=20261214i" defer></script>
 </body>
 </html>
