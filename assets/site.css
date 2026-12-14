@@ -327,6 +327,16 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   color: var(--paper);
 }
 
+.portfolio-empty {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper-2);
+}
+
+.portfolio-empty h2 { margin: 0 0 0.45rem; }
+.portfolio-empty p { margin: 0; color: var(--ink-soft); }
+
 .tab-switch {
   display: inline-flex;
   max-width: 100%;
