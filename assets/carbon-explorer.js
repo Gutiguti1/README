@@ -476,7 +476,7 @@
       var gy = m.t + ih - (ih * g) / 4;
       svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: gy, y2: gy, class: "cx-grid" }));
       var tl = svgEl("text", { x: m.l - 6, y: gy + 4, class: "cx-axis", "text-anchor": "end" });
-      tl.textContent = share ? g * 25 + "%" : short((max * g) / 4);
+      tl.textContent = short((max * g) / 4);
       svg.appendChild(tl);
     }
     var every = Math.max(1, [1, 2, 5, 10].filter(function (n) { return bw * n >= 34; })[0] || 10);
@@ -506,9 +506,9 @@
   var MODES = {
     retired: { title: "Credits retired per year", types: "Top project types by credits retired", kinds: ["retired"] },
     issued: { title: "Credits issued per year", types: "Top project types by credits issued", kinds: ["issued"] },
-    both: { title: "Share of credits retired vs. issued per year", types: "Top project types by credits issued, with share retired", kinds: ["issued", "retired"] }
+    both: { title: "Credits issued and retired per year", types: "Top project types by credits issued and retired", kinds: ["issued", "retired"] }
   };
-  var KIND_LABELS = { issued: "Issued", retired: "Retired or cancelled", unretired: "Not yet retired" };
+  var KIND_LABELS = { issued: "Issued", retired: "Retired or cancelled" };
 
   function yearVal(start, values, y) {
     var i = y - start;
@@ -547,7 +547,7 @@
     return pat;
   }
 
-  // rows: [{ year, issued, retired, partial }], kinds: one series, or issued + retired drawn as a 100% stacked share.
+  // rows: [{ year, issued, retired, partial }], kinds: one series, or issued with retired nested inside it.
   function annualChart(container, rows, kinds, opts) {
     container.textContent = "";
     if (!rows.length) {
@@ -557,14 +557,14 @@
     var W = Math.max(280, Math.round(container.clientWidth || 640));
     var H = opts.height;
     var m = { t: 10, r: 8, b: 24, l: 44 };
-    var share = kinds.length > 1;
-    var max = share ? 1 : niceMax(Math.max.apply(null, rows.map(function (d) {
+    var max = niceMax(Math.max.apply(null, rows.map(function (d) {
       return Math.max.apply(null, kinds.map(function (k) { return d[k]; }));
     })));
     var iw = W - m.l - m.r;
     var ih = H - m.t - m.b;
     var bw = iw / rows.length;
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg" + (share ? " is-share" : ""), role: "img", "aria-label": opts.label });
+    var nested = kinds.length > 1;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg" + (nested ? " is-nested" : ""), role: "img", "aria-label": opts.label });
     if (rows.some(function (d) { return d.partial; })) {
       var defs = svgEl("defs", {});
       kinds.forEach(function (k) { defs.appendChild(hatch("cx-hatch-" + k, k)); });
@@ -574,7 +574,7 @@
       var gy = m.t + ih - (ih * g) / 4;
       svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: gy, y2: gy, class: "cx-grid" }));
       var tl = svgEl("text", { x: m.l - 6, y: gy + 4, class: "cx-axis", "text-anchor": "end" });
-      tl.textContent = share ? g * 25 + "%" : short((max * g) / 4);
+      tl.textContent = short((max * g) / 4);
       svg.appendChild(tl);
     }
     var every = Math.max(1, [1, 2, 5, 10].filter(function (n) { return bw * n >= 34; })[0] || 10);
@@ -595,19 +595,14 @@
       title.textContent = opts.tip(d) + (sel ? " · click to clear" : " · click to filter by this year");
       group.appendChild(title);
       group.appendChild(svgEl("rect", { x: m.l + i * bw, y: m.t, width: bw, height: ih + 2, class: "cx-hit" }));
-      var pt = d.partial ? " is-partial" : "";
-      if (share) {
-        if (d.issued > 0 || d.retired > 0) {
-          var rh = retiredShare(d) * ih;
-          group.appendChild(svgEl("rect", { x: x0, y: m.t, width: span, height: ih - rh, class: "cx-bar-unretired" + pt }));
-          group.appendChild(svgEl("rect", { x: x0, y: m.t + ih - rh, width: span, height: rh, class: "cx-bar-retired" + pt }));
-        }
-      } else {
-        kinds.forEach(function (k) {
-          var h = (d[k] / max) * ih;
-          group.appendChild(svgEl("rect", { x: x0, y: m.t + ih - h, width: span, height: h, class: "cx-bar-" + k + pt }));
-        });
-      }
+      kinds.forEach(function (k, j) {
+        var h = (d[k] / max) * ih;
+        var w = nested && j > 0 ? Math.max(1, span * 0.5) : span;
+        group.appendChild(svgEl("rect", {
+          x: x0 + (span - w) / 2, y: m.t + ih - h, width: w, height: h,
+          class: "cx-bar-" + k + (d.partial ? " is-partial" : "")
+        }));
+      });
       svg.appendChild(group);
       var crowdsPartial = lastPartial && !d.partial && rows.length - 1 - i < every;
       if (((d.year % every === 0 || rows.length <= 6) && !crowdsPartial) || (d.partial && i === rows.length - 1)) {
@@ -639,10 +634,6 @@
       all[next].focus();
     });
     container.appendChild(svg);
-  }
-
-  function retiredShare(d) {
-    return d.issued > 0 ? Math.min(1, d.retired / d.issued) : d.retired > 0 ? 1 : 0;
   }
 
   function selectYear(y) {
@@ -683,9 +674,9 @@
     }
     els.chartTitle.textContent = cfg.title;
     els.legend.textContent = "";
-    (mode === "both" ? ["retired", "unretired"] : cfg.kinds).forEach(function (k) {
+    cfg.kinds.forEach(function (k) {
       els.legend.appendChild(el("i", "is-" + k));
-      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + " "));
+      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + (mode === "both" && k === "retired" ? " (inner bar) " : " ")));
     });
     if (meta.fullYear === false) {
       els.legend.appendChild(el("i", "is-partial"));
@@ -710,12 +701,7 @@
           (rows[rows.length - 1].partial ? "; " + meta.year + " is partial, through " + meta.through + "." : ".") : ""),
       tip: function (d) {
         var parts = cfg.kinds.map(function (k) { return fmt(d[k]) + (k === "issued" ? " issued" : " retired or cancelled"); });
-        var note = "";
-        if (mode === "both") {
-          note = d.retired > d.issued ? " (retirements exceed issuance this year; shown as 100% retired)"
-            : d.issued > 0 ? " (" + pct(d.retired / d.issued) + " retired)" : "";
-        }
-        return d.year + ": " + parts.join(", ") + note + (d.partial ? " (partial year, through " + meta.through + ")" : "");
+        return d.year + ": " + parts.join(", ") + (d.partial ? " (partial year, through " + meta.through + ")" : "");
       }
     });
   }
@@ -751,15 +737,15 @@
       .sort(function (a, b) { return b[key] - a[key]; }).slice(0, 8);
     var inYear = selYear ? " in " + selYear : "";
     els.typesTitle.textContent = !selYear ? MODES[mode].types
-      : "Top project types by credits " + (mode === "both" ? "issued" + inYear + ", with share retired" : mode + inYear);
+      : "Top project types by credits " + (mode === "both" ? "issued and retired" : mode) + inYear;
     els.typesCap.textContent = "";
     if (mode === "both") {
-      els.typesCap.appendChild(document.createTextNode("Bar = each type's issued credits" + inYear + " "));
+      els.typesCap.appendChild(document.createTextNode("Bar = share of all credits issued" + inYear + " "));
       var lg = el("span", "cx-legend");
+      lg.appendChild(el("i", "is-issued"));
+      lg.appendChild(document.createTextNode("Issued "));
       lg.appendChild(el("i", "is-retired"));
-      lg.appendChild(document.createTextNode("Retired "));
-      lg.appendChild(el("i", "is-unretired"));
-      lg.appendChild(document.createTextNode("Not yet retired"));
+      lg.appendChild(document.createTextNode("Retired (inner bar)"));
       els.typesCap.appendChild(lg);
     } else {
       els.typesCap.textContent = "Bar = share of all credits " + mode + inYear;
@@ -775,13 +761,12 @@
       b.type = "button";
       var active = s.cat === "t:" + r.type;
       var share = total ? pct(r[key] / total) : "–";
-      var rs = retiredShare(r);
       var value = mode === "both"
-        ? short(r.issued) + " issued · " + pct(rs) + " retired"
+        ? short(r.issued) + " issued · " + short(r.retired) + " retired"
         : short(r[key]) + " · " + share;
       b.setAttribute("aria-pressed", active ? "true" : "false");
       b.setAttribute("aria-label", typeLabel(r.type) + inYear + ": " +
-        (mode === "both" ? fmt(r.issued) + " credits issued, " + fmt(r.retired) + " retired (" + (r.retired > r.issued ? "more than issued; shown as 100%" : pct(rs)) + ")"
+        (mode === "both" ? fmt(r.issued) + " credits issued (" + share + " of all issued), " + fmt(r.retired) + " retired"
           : fmt(r[key]) + " credits " + mode + ", " + share + " of all credits " + mode) +
         ", " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
       var top = el("span", "cx-type-top");
@@ -789,8 +774,13 @@
       top.appendChild(el("span", "cx-type-val", value));
       var bar = el("span", "cx-type-bar");
       var fill = el("span", "cx-type-fill");
-      fill.style.width = (mode === "both" ? rs : total ? Math.min(1, r[key] / total) : 0) * 100 + "%";
+      fill.style.width = (total ? Math.min(1, r[key] / total) * 100 : 0) + "%";
       bar.appendChild(fill);
+      if (mode === "both") {
+        var ret = el("span", "cx-type-ret");
+        ret.style.width = (total ? Math.min(1, r.retired / total) * 100 : 0) + "%";
+        bar.appendChild(ret);
+      }
       b.appendChild(top);
       b.appendChild(bar);
       b.addEventListener("click", function () {
