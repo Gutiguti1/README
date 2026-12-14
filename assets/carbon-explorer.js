@@ -175,7 +175,6 @@
   var LEVEL_LABELS = { caution: "Caution", context: "Context", label: "Label" };
 
   var els = {
-    meta: document.getElementById("cx-meta"),
     stats: document.getElementById("cx-stats"),
     form: document.getElementById("cx-filters"),
     reg: document.getElementById("f-reg"),
@@ -1184,7 +1183,8 @@
     var m = /(\d{4})/.exec(meta.through || "");
     meta.year = m ? +m[1] : new Date().getFullYear();
     meta.fullYear = /^December 31/.test(meta.through || "");
-    els.partialNote.textContent = meta.fullYear ? "" : "* " + meta.year + " is partial: data through " + meta.through + ".";
+    els.partialNote.textContent = (meta.fullYear ? "Data through " : "* " + meta.year + " is partial: data through ") + meta.through +
+      ". Source: Berkeley Carbon Trading Project, VROD " + meta.version + " (CC BY 4.0).";
     projects = json.projects.map(hydrate);
     var lo = 9999;
     var hi = 0;
@@ -1199,8 +1199,6 @@
     fillOptions();
     renderRules();
     renderSources();
-    var regs = Object.keys(meta.registries).map(function (r) { return REGISTRIES[r] ? REGISTRIES[r].name : r; });
-    els.meta.textContent = "Berkeley Carbon Trading Project VROD " + meta.version + " · data through " + meta.through + " · " + fmt(projects.length) + " projects from " + regs.join(", ") + ".";
     var openId = readParams();
     update(false);
     if (openId && byId[openId]) openDetail(openId, null);
@@ -1276,6 +1274,7 @@
     .then(init)
     .catch(function (err) {
       if (window.console) console.error(err);
-      els.meta.textContent = "The registry data could not be loaded. Please try again later.";
+      els.stats.textContent = "";
+      els.stats.appendChild(el("p", "cx-loading", "The registry data could not be loaded. Please try again later."));
     });
 })();

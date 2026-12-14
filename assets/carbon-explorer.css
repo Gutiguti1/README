@@ -4,9 +4,9 @@
 
 .cx-head { margin-bottom: 1.1rem; }
 
-.cx-head h2 { margin-bottom: 0.3rem; }
+.cx-head h2 { margin-bottom: 0; }
 
-.cx-meta { max-width: none; margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.cx-loading { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 
 .cx-stats {
   display: grid;
