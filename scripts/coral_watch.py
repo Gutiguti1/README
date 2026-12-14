@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the data for the coral bleaching watch on portfolio/coral.html.
 
-Reads NOAA Coral Reef Watch's daily 5km Regional Virtual Stations, which summarise the 5km
+Reads NOAA Coral Reef Watch's daily 5km Regional Virtual Stations, which summarize the 5km
 satellite products (SST, HotSpots, Degree Heating Weeks and the 7-day maximum Bleaching Alert
 Area) over each reef region:
 

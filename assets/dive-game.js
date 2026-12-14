@@ -80,11 +80,11 @@
       fact: 'It gathers in huge spawning crowds at the same sites every year, which made it easy to overfish; seasonal closures now protect them.' },
 
     { id: 'cavefish', zone: 'cave', move: 'swim', name: 'Blind cave fish', sci: 'Astyanax mexicanus', status: 'LC', r: 32, speed: [30, 44], band: [0.2, 0.8], weight: 3,
-      fact: 'Cave populations in Mexico lost their eyes and colour over generations; they depend on clean, untouched groundwater.' },
+      fact: 'Cave populations in Mexico lost their eyes and color over generations; they depend on clean, untouched groundwater.' },
     { id: 'lobster', zone: 'cave', move: 'home', wander: [6, 0], name: 'Caribbean spiny lobster', sci: 'Panulirus argus', status: 'DD', r: 36,
       fact: 'It hides in crevices by day and migrates in single-file lines; it supports one of the Caribbean’s most valuable fisheries.' },
     { id: 'moray', zone: 'cave', move: 'fixed', name: 'Green moray', sci: 'Gymnothorax funebris', status: 'LC', r: 36,
-      fact: 'Its green colour is yellow mucus over blue skin, and it gapes to pump water over its gills, not to threaten you.' },
+      fact: 'Its green color is yellow mucus over blue skin, and it gapes to pump water over its gills, not to threaten you.' },
     { id: 'nurseshark', zone: 'cave', move: 'swim', name: 'Nurse shark', sci: 'Ginglymostoma cirratum', status: 'VU', r: 58, speed: [16, 26], band: [0.7, 0.9], weight: 2,
       fact: 'It rests in caves and under ledges by day; slow and easy to approach, it is heavily fished in coastal waters.' },
     { id: 'shrimp', zone: 'cave', move: 'home', wander: [5, 2], name: 'Banded coral shrimp', sci: 'Stenopus hispidus', status: 'NE', r: 26,

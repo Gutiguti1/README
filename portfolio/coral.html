@@ -50,7 +50,7 @@
     <section class="coral" aria-labelledby="coral-title">
       <div class="coral-head">
         <h2 id="coral-title">Where coral reefs are under heat stress</h2>
-        <p class="coral-lede">Each dot is one of NOAA Coral Reef Watch’s regional virtual stations, a reef region watched by satellite every day. Its colour is the bleaching alert level: how much heat the corals there have soaked up. Scrub back through the last 90 days, or open a station to compare this year with the last three.</p>
+        <p class="coral-lede">Each dot is one of NOAA Coral Reef Watch’s regional virtual stations, a reef region watched by satellite every day. Its color is the bleaching alert level: how much heat the corals there have soaked up. Scrub back through the last 90 days, or open a station to compare this year with the last three.</p>
       </div>
 
       <div class="coral-controls" id="coral-controls">
@@ -75,7 +75,7 @@
       </div>
 
       <div class="coral-stage">
-        <div class="coral-map" id="coral-map" role="region" aria-label="Globe of coral reef stations coloured by bleaching alert level. Drag or use the arrow keys to move, plus and minus to zoom. Click a station for its heat stress chart, or choose one from the list above the map."></div>
+        <div class="coral-map" id="coral-map" role="region" aria-label="Globe of coral reef stations colored by bleaching alert level. Drag or use the arrow keys to move, plus and minus to zoom. Click a station for its heat stress chart, or choose one from the list above the map."></div>
         <p class="coral-status" id="coral-status" role="status">Loading the globe…</p>
         <aside class="coral-panel" id="coral-panel" aria-labelledby="coral-panel-title" aria-live="polite">
           <div id="coral-panel-body"></div>
@@ -96,7 +96,7 @@
       <details class="coral-about">
         <summary>About the data, refresh and sources</summary>
         <div class="coral-about-body">
-          <p>The page uses NOAA Coral Reef Watch’s <a href="https://coralreefwatch.noaa.gov/product/vs/map.php">Daily 5km Regional Virtual Stations</a>. Each station summarises the <a href="https://coralreefwatch.noaa.gov/product/5km/">daily global 5km satellite products</a> (sea surface temperature, HotSpots, Degree Heating Weeks and the 7-day maximum Bleaching Alert Area) over the reef pixels of one region. NOAA’s servers do not allow browsers on other sites to read their data, so a script on GitHub Actions, <a href="https://github.com/Gutiguti1/README/blob/main/scripts/coral_watch.py">scripts/coral_watch.py</a>, reads the station list and the end of each station’s time series twice a day, and commits compact JSON files only when NOAA has published something new.</p>
+          <p>The page uses NOAA Coral Reef Watch’s <a href="https://coralreefwatch.noaa.gov/product/vs/map.php">Daily 5km Regional Virtual Stations</a>. Each station summarizes the <a href="https://coralreefwatch.noaa.gov/product/5km/">daily global 5km satellite products</a> (sea surface temperature, HotSpots, Degree Heating Weeks and the 7-day maximum Bleaching Alert Area) over the reef pixels of one region. NOAA’s servers do not allow browsers on other sites to read their data, so a script on GitHub Actions, <a href="https://github.com/Gutiguti1/README/blob/main/scripts/coral_watch.py">scripts/coral_watch.py</a>, reads the station list and the end of each station’s time series twice a day, and commits compact JSON files only when NOAA has published something new.</p>
           <ul class="coral-sources" id="coral-sources"></ul>
           <p class="coral-caveat">Shares and counts are of stations, not reef area: each station stands for one region, whatever its size, and NOAA’s global figures are by reef area, so the two differ. A station reports the 90th percentile of heat stress across the reef pixels in its region, so most of a region can be cooler than its station value. Heat stress predicts bleaching; it does not confirm it, which needs observations in the water. Satellite data for a day is published the following day, so the latest day here is usually yesterday or the day before.</p>
         </div>

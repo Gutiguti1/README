@@ -2,7 +2,7 @@
 """Build portfolio/carbon-credits.json for the carbon credit explorer on portfolio/carbon.html.
 
 Source: the Berkeley Carbon Trading Project's Voluntary Registry Offsets Database (VROD), which
-harmonises project, issuance, retirement and buffer data from Verra (VCS), Gold Standard, ACR,
+harmonizes project, issuance, retirement and buffer data from Verra (VCS), Gold Standard, ACR,
 Climate Action Reserve, ART and Isometric. Released under CC BY 4.0.
 
 The script finds the newest VROD workbook linked from the Berkeley page, downloads it and reads the

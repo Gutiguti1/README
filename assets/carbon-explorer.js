@@ -25,7 +25,7 @@
     ccb: "CCB (Climate, Community & Biodiversity)",
     sdvista: "SD VISta",
     social: "Social Carbon",
-    art6: "Article 6 authorisation"
+    art6: "Article 6 authorization"
   };
   var GRID_RE = /ACM0002|AMS-I\.D|VMR0017|AM0026|AMS-I\.F/i;
   var LEGACY_REDD = /VM0006|VM0007|VM0009|VM0011|VM0015|VM0037/i;
@@ -55,7 +55,7 @@
     },
     {
       id: "grid-re", level: "caution", label: "Grid-connected renewables",
-      rule: "Non-hydro renewable energy project using a grid-connected methodology (ACM0002, AMS-I.D, AMS-I.F, AM0026, VMR0017), or a centralised wind or solar project.",
+      rule: "Non-hydro renewable energy project using a grid-connected methodology (ACM0002, AMS-I.D, AMS-I.F, AM0026, VMR0017), or a centralized wind or solar project.",
       why: "Wind and solar are often profitable without carbon revenue, so credits may not be additional; Verra and Gold Standard stopped registering most new ones outside least developed countries, and ICVCM declined to approve these methodologies in 2024.",
       test: function (p) {
         return p.scope === "Renewable Energy" && p.type !== "Hydropower" &&
@@ -99,16 +99,16 @@
       why: "A large unretired stock can signal weak buyer demand or doubts about quality, though intermediaries holding inventory can cause it too, so it is a prompt to investigate rather than a verdict.",
       test: function (p, meta) { return p.issued >= 10000 && p.share < 0.25 && p.first && p.first <= meta.year - 4; },
       text: function (p) {
-        return "Only " + pct(p.share) + " of the " + fmt(p.issued) + " credits issued have been retired or cancelled. A large unretired stock can mean weak demand for the credits, but also intermediaries holding inventory or buyers that haven't retired yet, so treat it as a question rather than a verdict.";
+        return "Only " + pct(p.share) + " of the " + fmt(p.issued) + " credits issued have been retired or canceled. A large unretired stock can mean weak demand for the credits, but also intermediaries holding inventory or buyers that haven't retired yet, so treat it as a question rather than a verdict.";
       }
     },
     {
       id: "data-inconsistency", level: "caution", label: "Registry data inconsistency",
       rule: "The source records more credits retired than issued; the retirement share is shown capped at 100% in the table.",
-      why: "Real retirements can never exceed issuance, so the mismatch points to a reporting or harmonisation error, and either figure may be wrong until checked against the registry.",
+      why: "Real retirements can never exceed issuance, so the mismatch points to a reporting or harmonization error, and either figure may be wrong until checked against the registry.",
       test: function (p) { return p.issued > 0 && p.retired > p.issued; },
       text: function (p) {
-        return "The source records " + fmt(p.retired) + " credits retired or cancelled against " + fmt(p.issued) + " issued (" + pct(p.retired / p.issued) + "). That can't happen for real credits, so it points to a reporting difference: cancellations or buffer and conversion transactions counted as retirements, issuance and retirement tables that disagree, or quantities attributed to the wrong vintage. The table caps this project's retirement share at 100%; check the registry before relying on either figure.";
+        return "The source records " + fmt(p.retired) + " credits retired or canceled against " + fmt(p.issued) + " issued (" + pct(p.retired / p.issued) + "). That can't happen for real credits, so it points to a reporting difference: cancellations or buffer and conversion transactions counted as retirements, issuance and retirement tables that disagree, or quantities attributed to the wrong vintage. The table caps this project's retirement share at 100%; check the registry before relying on either figure.";
       }
     },
     {
@@ -121,7 +121,7 @@
     {
       id: "reversal", level: "caution", label: "Reversal recorded",
       rule: "The registry records reversals, covered by the buffer pool or not.",
-      why: "A recorded reversal means stored carbon was actually released, for example by fire or logging, so the project's permanence risk has already materialised at least once.",
+      why: "A recorded reversal means stored carbon was actually released, for example by fire or logging, so the project's permanence risk has already materialized at least once.",
       test: function (p) { return p.revBuffer + p.revOther > 0; },
       text: function (p) {
         return "Reversals of " + fmt(p.revBuffer + p.revOther) + " tCO₂e are recorded: " + fmt(p.revBuffer) + " compensated from the buffer pool and " + fmt(p.revOther) + " that had to be replaced from issued credits (usually intentional or avoidable losses).";
@@ -143,7 +143,7 @@
     {
       id: "ex-ante", level: "context", label: "Ex-ante credits issued",
       rule: "Gold Standard planned emission reductions (PERs) have been issued.",
-      why: "Ex-ante credits are issued before the reductions happen, so they may never materialise; the ICVCM's Core Carbon Principles only cover verified, ex-post credits.",
+      why: "Ex-ante credits are issued before the reductions happen, so they may never materialize; the ICVCM's Core Carbon Principles only cover verified, ex-post credits.",
       test: function (p) { return p.pers > 0; },
       text: function (p) {
         return fmt(p.pers) + " planned emission reductions (PERs) have been issued ahead of the removals they represent. They can't be retired against emissions until verified, and they are not counted in the issuance totals here.";
@@ -151,29 +151,29 @@
     },
     {
       id: "compliance", level: "context", label: "Compliance-linked",
-      rule: "Also listed under California's (ARB) or Washington's compliance offset programme.",
+      rule: "Also listed under California's (ARB) or Washington's compliance offset program.",
       why: "Compliance surrenders by regulated emitters dominate these projects' retirements, so their retirement totals and timing reflect regulatory deadlines rather than voluntary market demand.",
       test: function (p) { return !!p.arb; },
       text: function (p) {
-        return "This project is also part of a compliance programme (" + p.arb + "). Its retirements include compliance surrenders by regulated emitters, so its retirement share says little about voluntary demand.";
+        return "This project is also part of a compliance program (" + p.arb + "). Its retirements include compliance surrenders by regulated emitters, so its retirement share says little about voluntary demand.";
       }
     },
     {
       id: "ccp", level: "label", label: "CCP label",
-      rule: "Registry reports ICVCM Core Carbon Principles (CCP) labelled issuances.",
+      rule: "Registry reports ICVCM Core Carbon Principles (CCP) labeled issuances.",
       why: "The label means the ICVCM, an independent governance body, judged the methodology to meet its integrity thresholds; it is a positive signal about the method, not a check of each project's performance.",
       test: function (p) { return p.certs.indexOf("ccp") !== -1; },
       text: function () {
-        return "The registry reports CCP-labelled credits for this project, meaning the methodology was approved by the Integrity Council for the Voluntary Carbon Market. Labels attach to specific issuances, so not every credit from the project necessarily carries one.";
+        return "The registry reports CCP-labeled credits for this project, meaning the methodology was approved by the Integrity Council for the Voluntary Carbon Market. Labels attach to specific issuances, so not every credit from the project necessarily carries one.";
       }
     },
     {
       id: "corsia", level: "label", label: "CORSIA eligible",
       rule: "Registry reports CORSIA eligibility for some issuances.",
-      why: "CORSIA eligibility means ICAO approved the programme and vintage for airline offsetting, an external quality screen, though first-phase use also needs host-country authorisation and corresponding adjustments.",
+      why: "CORSIA eligibility means ICAO approved the program and vintage for airline offsetting, an external quality screen, though first-phase use also needs host-country authorization and corresponding adjustments.",
       test: function (p) { return p.certs.indexOf("corsia") !== -1; },
       text: function () {
-        return "The registry reports CORSIA-eligible issuances, usable by airlines under ICAO's offsetting scheme for the phase noted on the registry. First-phase (2024–2026) eligibility also needs a host-country letter of authorisation and corresponding adjustment.";
+        return "The registry reports CORSIA-eligible issuances, usable by airlines under ICAO's offsetting scheme for the phase noted on the registry. First-phase (2024–2026) eligibility also needs a host-country letter of authorization and corresponding adjustment.";
       }
     },
     {
@@ -447,7 +447,7 @@
     els.stats.textContent = "";
     els.stats.appendChild(stat("projects", fmt(list.length), "Projects", fmt(issuing) + " with issuances"));
     els.stats.appendChild(stat("issued", short(issued), "Credits issued", "tCO₂e" + range));
-    els.stats.appendChild(stat("retired", short(retired), "Retired or cancelled", short(Math.max(0, issued - retired)) + " not yet retired"));
+    els.stats.appendChild(stat("retired", short(retired), "Retired or canceled", short(Math.max(0, issued - retired)) + " not yet retired"));
     els.stats.appendChild(stat("share", issued > 0 ? pct(retired / issued) : "–", "Retirement share", "of credits issued"));
   }
 
@@ -524,7 +524,7 @@
     issued: { title: "Credits issued per year", types: "Top project types by credits issued", kinds: ["issued"] },
     both: { title: "Credits issued and retired per year", types: "Top project types by credits issued and retired", kinds: ["issued", "retired"] }
   };
-  var KIND_LABELS = { issued: "Issued", retired: "Retired or cancelled" };
+  var KIND_LABELS = { issued: "Issued", retired: "Retired or canceled" };
 
   function yearVal(start, values, y) {
     var i = y - start;
@@ -707,7 +707,7 @@
       : "";
     els.retireNote.hidden = !(s.from || s.to);
     var totals = cfg.kinds.map(function (k) {
-      return short(rows.reduce(function (sum, d) { return sum + d[k]; }, 0)) + " " + (k === "issued" ? "issued" : "retired or cancelled");
+      return short(rows.reduce(function (sum, d) { return sum + d[k]; }, 0)) + " " + (k === "issued" ? "issued" : "retired or canceled");
     }).join(" and ");
     renderYearReadout(rows, mode);
     annualChart(els.retire, rows, cfg.kinds, {
@@ -719,7 +719,7 @@
         (rows.length ? totals + " from " + rows[0].year + " to " + rows[rows.length - 1].year +
           (rows[rows.length - 1].partial ? "; " + meta.year + " is partial, through " + meta.through + "." : ".") : ""),
       tip: function (d) {
-        var parts = cfg.kinds.map(function (k) { return fmt(d[k]) + (k === "issued" ? " issued" : " retired or cancelled"); });
+        var parts = cfg.kinds.map(function (k) { return fmt(d[k]) + (k === "issued" ? " issued" : " retired or canceled"); });
         return d.year + ": " + parts.join(", ") + (d.partial ? " (partial year, through " + meta.through + ")" : "");
       }
     });
@@ -730,9 +730,9 @@
     els.yearBox.hidden = !selYear;
     if (!selYear) return;
     var d = rows.filter(function (row) { return row.year === selYear; })[0] || { issued: 0, retired: 0 };
-    var parts = mode === "retired" ? [short(d.retired) + " retired or cancelled"]
+    var parts = mode === "retired" ? [short(d.retired) + " retired or canceled"]
       : mode === "issued" ? [short(d.issued) + " issued"]
-      : [short(d.issued) + " issued", short(d.retired) + " retired or cancelled"];
+      : [short(d.issued) + " issued", short(d.retired) + " retired or canceled"];
     els.yearText.textContent = selYear + (d.partial ? " (through " + meta.through.replace(/, \d{4}$/, "") + ")" : "") + ": " +
       parts.join(" · ") + " · " + fmt(tableList.length) + (tableList.length === 1 ? " project" : " projects");
   }
@@ -1000,7 +1000,7 @@
     }
 
     var nums = el("div", "cx-d-nums");
-    [["Issued", fmt(p.issued)], ["Retired or cancelled", fmt(p.retired)], ["Not yet retired", fmt(Math.max(0, p.issued - p.retired))], [p.rawShare > 1 ? "Retirement share (raw; table shows 100%)" : "Retirement share", pct(p.rawShare)]]
+    [["Issued", fmt(p.issued)], ["Retired or canceled", fmt(p.retired)], ["Not yet retired", fmt(Math.max(0, p.issued - p.retired))], [p.rawShare > 1 ? "Retirement share (raw; table shows 100%)" : "Retirement share", pct(p.rawShare)]]
       .forEach(function (pair) {
         var d = el("div", "cx-d-num");
         d.appendChild(el("span", "cx-d-num-v", pair[1]));
@@ -1041,8 +1041,8 @@
       var s2 = p.ryValues.map(function (v, i) { return { year: p.ryStart + i, a: Math.max(0, v), b: 0 }; });
       barChart(box2, s2, {
         height: 160,
-        label: "Credits retired or cancelled per calendar year for " + p.name + ".",
-        tip: function (d) { return d.year + ": " + fmt(d.a) + " retired or cancelled"; }
+        label: "Credits retired or canceled per calendar year for " + p.name + ".",
+        tip: function (d) { return d.year + ": " + fmt(d.a) + " retired or canceled"; }
       });
     }
 
@@ -1077,12 +1077,12 @@
     dlRow(dl, "Vintages", p.first ? (p.first === p.last ? String(p.first) : p.first + "–" + p.last) : "No issuances yet");
     dlRow(dl, "Developer", p.developer);
     dlRow(dl, "Verifier", p.verifier);
-    dlRow(dl, "Programme structure", p.poa);
+    dlRow(dl, "Program structure", p.poa);
     dlRow(dl, "Labels", p.certs.map(function (c) { return CERT_LABELS[c] || c; }).join(", "));
     dlRow(dl, "Buffer pool deposits", p.buffer ? fmt(p.buffer) : "");
     dlRow(dl, "Reversals", (p.revBuffer + p.revOther) ? fmt(p.revBuffer + p.revOther) : "");
     dlRow(dl, "Ex-ante PERs issued", p.pers ? fmt(p.pers) : "");
-    dlRow(dl, "Compliance programme", p.arb);
+    dlRow(dl, "Compliance program", p.arb);
     body.appendChild(dl);
     body.appendChild(el("p", "cx-d-hint", "Source: Berkeley Carbon Trading Project VROD " + meta.version + ", data through " + meta.through + "."));
 
@@ -1167,7 +1167,7 @@
     a.href = meta.source_page;
     a.rel = "noopener";
     p1.appendChild(a);
-    p1.appendChild(document.createTextNode(" by the Berkeley Carbon Trading Project at UC Berkeley, covering all projects, issuances and retirements through " + meta.through + ". It harmonises the public records of six registries into common project types, and is released under "));
+    p1.appendChild(document.createTextNode(" by the Berkeley Carbon Trading Project at UC Berkeley, covering all projects, issuances and retirements through " + meta.through + ". It harmonizes the public records of six registries into common project types, and is released under "));
     var lic = el("a", null, "CC BY 4.0");
     lic.href = "https://creativecommons.org/licenses/by/4.0/";
     lic.rel = "noopener";
@@ -1190,8 +1190,8 @@
     box.appendChild(el("h3", null, "How it's built"));
     [
       "A Python script (standard library only) checks the Berkeley page every week on GitHub Actions, downloads the newest workbook, and writes a compact JSON file that this page filters in your browser. The file only changes, and is only committed, when Berkeley publishes a new release, which happens every few months.",
-      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or cancelled. The stat cards and table work by vintage (retired = issued minus remaining per vintage), so a vintage filter restricts them to those vintages. The annual chart uses the calendar year of each issuance or retirement, which Berkeley reports for every registry; it isn't split by vintage. The top-types panel follows the same toggle but, like the cards, works from vintage totals. California compliance surrenders cluster in 2014, 2017 and 2020, the end of each compliance period, so exclude compliance projects to see voluntary demand alone.",
-      "Verra's and ACR's registries were checked directly: Verra's now runs as a client-side application without a documented public API, and ACR's exports sit behind a login on ICE GreenTrace. Gold Standard's public API works, but mixing raw registry feeds with Berkeley's harmonised categories would double-count or mislabel projects, so this explorer uses one consistent source."
+      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or canceled. The stat cards and table work by vintage (retired = issued minus remaining per vintage), so a vintage filter restricts them to those vintages. The annual chart uses the calendar year of each issuance or retirement, which Berkeley reports for every registry; it isn't split by vintage. The top-types panel follows the same toggle but, like the cards, works from vintage totals. California compliance surrenders cluster in 2014, 2017 and 2020, the end of each compliance period, so exclude compliance projects to see voluntary demand alone.",
+      "Verra's and ACR's registries were checked directly: Verra's now runs as a client-side application without a documented public API, and ACR's exports sit behind a login on ICE GreenTrace. Gold Standard's public API works, but mixing raw registry feeds with Berkeley's harmonized categories would double-count or mislabel projects, so this explorer uses one consistent source."
     ].forEach(function (t) { box.appendChild(el("p", null, t)); });
   }
 
