@@ -96,6 +96,14 @@
       }
     },
     {
+      id: "data-inconsistency", level: "caution", label: "Registry data inconsistency",
+      rule: "The source records more credits retired than issued; the retirement share is shown capped at 100% in the table.",
+      test: function (p) { return p.issued > 0 && p.retired > p.issued; },
+      text: function (p) {
+        return "The source records " + fmt(p.retired) + " credits retired or cancelled against " + fmt(p.issued) + " issued (" + pct(p.retired / p.issued) + "). That can't happen for real credits, so it points to a reporting difference: cancellations or buffer and conversion transactions counted as retirements, issuance and retirement tables that disagree, or quantities attributed to the wrong vintage. The table caps this project's retirement share at 100%; check the registry before relying on either figure.";
+      }
+    },
+    {
       id: "status", level: "caution", label: "Registry status warning",
       rule: "Registry status is late to verify, inactive, withdrawn, on hold, rejected or similar.",
       test: function (p) { return STATUS_WARN.test(p.status); },
@@ -251,7 +259,8 @@
       ryStart: row[26].length ? row[26][0] : 0, ryValues: row[26].length ? row[26][1] : []
     };
     p.last = p.vIssued.length ? p.first + p.vIssued.length - 1 : 0;
-    p.share = p.issued > 0 ? p.retired / p.issued : NaN;
+    p.share = p.issued > 0 ? Math.min(1, p.retired / p.issued) : NaN;
+    p.rawShare = p.issued > 0 ? p.retired / p.issued : NaN;
     p.preParis = 0;
     p.preParisLeft = 0;
     for (var i = 0; i < p.vIssued.length; i++) {
@@ -363,7 +372,7 @@
       if ((ranged || s.issuing) && t.issued <= 0) return;
       p.vIss = t.issued;
       p.vRet = t.retired;
-      p.vShare = t.issued > 0 ? t.retired / t.issued : NaN;
+      p.vShare = t.issued > 0 ? Math.min(1, t.retired / t.issued) : NaN;
       out.push(p);
     });
     return out;
@@ -725,7 +734,7 @@
     }
 
     var nums = el("div", "cx-d-nums");
-    [["Issued", fmt(p.issued)], ["Retired or cancelled", fmt(p.retired)], ["Not yet retired", fmt(Math.max(0, p.issued - p.retired))], ["Retirement share", pct(p.share)]]
+    [["Issued", fmt(p.issued)], ["Retired or cancelled", fmt(p.retired)], ["Not yet retired", fmt(Math.max(0, p.issued - p.retired))], [p.rawShare > 1 ? "Retirement share (raw; table shows 100%)" : "Retirement share", pct(p.rawShare)]]
       .forEach(function (pair) {
         var d = el("div", "cx-d-num");
         d.appendChild(el("span", "cx-d-num-v", pair[1]));
