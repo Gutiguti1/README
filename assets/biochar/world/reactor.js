@@ -70,8 +70,9 @@ function buildKiln(mats) {
     return g;
   };
 
-  // --- rotating drum
+  // --- reactor drum
   const drum = new THREE.Group();
+  drum.name = 'Reactor drum';
   drum.position.x = cx;
   drum.add(mesh(alongX(new THREE.CylinderGeometry(r, r, length, 72, 1)), mats.stainless));
 
@@ -179,7 +180,7 @@ function buildKiln(mats) {
   );
   kiln.add(mesh(pipe, mats.copper));
 
-  return { kiln, drum, stackTop: KILN.y + stackTop, stackX: outletX };
+  return { kiln, stackTop: KILN.y + stackTop, stackX: outletX };
 }
 
 function buildFlame(mats, x, y, z) {
@@ -280,7 +281,7 @@ export function buildReactor(mats) {
   group.add(mesh(rod(augerFrom, augerTo, 0.3, 24), mats.steelDark));
   group.add(mesh(rod([HOPPER.x - 0.75, PAD.top + 0.42, HOPPER.z], [HOPPER.x - 0.1, PAD.top + 0.66, HOPPER.z], 0.24, 20), mats.yellow));
 
-  const { kiln, drum, stackTop, stackX } = buildKiln(mats);
+  const { kiln, stackTop, stackX } = buildKiln(mats);
   group.add(kiln);
 
   const { flame, layers, light, glow } = buildFlame(mats, stackX, stackTop - 0.05, KILN.z);
@@ -324,7 +325,6 @@ export function buildReactor(mats) {
   group.add(cabinet);
 
   function update(dt, time) {
-    drum.rotation.x += dt * 0.3;
     conveyor.update(dt, time);
     const a = Math.sin(time * 17.0) * 0.5 + Math.sin(time * 29.3 + 1.7) * 0.3 + Math.sin(time * 7.1) * 0.2;
     layers.forEach((m, i) => {

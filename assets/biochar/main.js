@@ -18,10 +18,9 @@ import { wind } from './util.js';
 import { buildIsland } from './world/island.js';
 import { buildCropland, buildScenery } from './world/cropland.js';
 import { buildProcessing } from './world/processing.js';
-import { buildReactor } from './world/reactor.js';
+import { buildReactor } from './world/reactor.js?v=20261214d';
 import { buildSoil } from './world/soil.js';
 import { buildCloud } from './world/sky.js';
-import { buildAlexander } from './world/alexander.js?v=20261214b';
 
 const params = new URLSearchParams(location.search);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -124,7 +123,6 @@ const pickTargets = [];
 const island = buildIsland(mats, { grassCount: params.get('quality') === 'low' ? 9000 : 22000 });
 scene.add(island.group);
 scene.add(buildScenery(mats).group);
-scene.add(buildAlexander());
 
 // The water tone maps its reflection itself, so the reflection is drawn with the untouched sky colour.
 function renderReflection(time) {
