@@ -38,6 +38,7 @@
     {
       id: "legacy-redd", level: "caution", label: "Legacy REDD+ baseline",
       rule: "Project-level REDD+ using Verra's VM0006, VM0007, VM0009, VM0011, VM0015 or VM0037 without VM0048.",
+      why: "Studies such as West et al. (Science, 2023) found these project-drawn baselines often overstated avoided deforestation; Verra replaced them with VM0048 in 2023, and ICVCM did not approve them.",
       test: function (p) { return p.type === "REDD+" && LEGACY_REDD.test(p.method) && !/VM0048/i.test(p.method); },
       text: function () {
         return "Avoided-deforestation credits under these older Verra methodologies rely on project-drawn counterfactual baselines, which independent studies (e.g. West et al., Science 2023) found often overstated the deforestation that would have happened. Verra replaced them with the consolidated VM0048 methodology in 2023, and the ICVCM did not approve the legacy methods for its Core Carbon Principles label.";
@@ -46,6 +47,7 @@
     {
       id: "hydro", level: "caution", label: "Hydropower additionality",
       rule: "Project type is hydropower.",
+      why: "Many hydro plants are viable or policy-driven without carbon revenue, so credits may not be additional; large reservoirs can emit methane, and the EU only accepted large-hydro credits meeting World Commission on Dams guidelines.",
       test: function (p) { return p.type === "Hydropower"; },
       text: function () {
         return "Hydropower, and large dams in particular, has long-standing additionality concerns: many plants are financially viable or policy-driven without carbon revenue, and large reservoirs can emit methane and carry social impacts. The dataset doesn't record installed capacity, so this flag applies to all hydro projects; check the project documents for size and the World Commission on Dams safeguards.";
@@ -54,6 +56,7 @@
     {
       id: "grid-re", level: "caution", label: "Grid-connected renewables",
       rule: "Non-hydro renewable energy project using a grid-connected methodology (ACM0002, AMS-I.D, AMS-I.F, AM0026, VMR0017), or a centralised wind or solar project.",
+      why: "Wind and solar are often profitable without carbon revenue, so credits may not be additional; Verra and Gold Standard stopped registering most new ones outside least developed countries, and ICVCM declined to approve these methodologies in 2024.",
       test: function (p) {
         return p.scope === "Renewable Energy" && p.type !== "Hydropower" &&
           (GRID_RE.test(p.method) || /^(Wind|Solar - Centralized)$/i.test(p.type));
@@ -65,6 +68,7 @@
     {
       id: "industrial-gas", level: "caution", label: "Industrial gas destruction",
       rule: "HFC-23 destruction or N₂O destruction in adipic acid production.",
+      why: "HFC-23 credits created an incentive to produce more of the gas just to destroy it, and the EU banned these credits in 2013; adipic-acid N₂O credits raised similar over-production concerns.",
       test: function (p) { return p.type === "HFC23 Destruction" || p.type === "N2O Destruction in Adipic Acid Production"; },
       text: function () {
         return "HFC-23 and adipic-acid N₂O credits created perverse incentives under the CDM, where crediting could be worth more than the product, encouraging extra production of the waste gas. The EU barred these credits from its Emissions Trading System from 2013.";
@@ -73,6 +77,7 @@
     {
       id: "cookstove-method", level: "caution", label: "Cookstove over-crediting risk",
       rule: "Cookstove project not using a metered-usage methodology (Gold Standard Metered & Measured, VM0050 or CLEAR).",
+      why: "A 2024 Nature Sustainability study by Gill-Wiehl, Kammen and Haya estimated older cookstove methodologies over-credit about ninefold, mainly through survey-based usage and inflated fuel-savings and non-renewable biomass assumptions.",
       test: function (p) { return p.type === "Cookstoves" && !MODERN_COOKSTOVE.test(p.method); },
       text: function () {
         return "Gill-Wiehl, Kammen and Haya (Nature Sustainability, 2024) estimated that cookstove projects under the main older methodologies were over-credited by roughly nine times on average, mostly through survey-based usage, default fuel-savings and fraction of non-renewable biomass (fNRB) assumptions. Newer metered approaches address several of these issues.";
@@ -81,6 +86,7 @@
     {
       id: "old-vintage", level: "caution", label: "Mostly pre-2016 vintages",
       rule: "At least half of issued credits have vintages before 2016.",
+      why: "Pre-2016 credits often come from projects that no longer depend on carbon finance and predate the Paris Agreement; they are ineligible for CORSIA, and many buyers' policies exclude older vintages.",
       test: function (p) { return p.issued > 0 && p.preParis / p.issued >= 0.5; },
       text: function (p) {
         return pct(p.preParis / p.issued) + " of this project's issued credits are from vintages before 2016, before the Paris Agreement took effect. These vintages are ineligible for CORSIA (its pilot phase took 2016–2020 vintages and its first phase takes 2021–2026), and many buyers' policies cap vintage age. " +
@@ -90,6 +96,7 @@
     {
       id: "low-retirement", level: "caution", label: "Low retirement ratio",
       rule: "At least 10,000 credits issued, less than 25% retired, and a first vintage at least four years before the data cut-off.",
+      why: "A large unretired stock can signal weak buyer demand or doubts about quality, though intermediaries holding inventory can cause it too, so it is a prompt to investigate rather than a verdict.",
       test: function (p, meta) { return p.issued >= 10000 && p.share < 0.25 && p.first && p.first <= meta.year - 4; },
       text: function (p) {
         return "Only " + pct(p.share) + " of the " + fmt(p.issued) + " credits issued have been retired or cancelled. A large unretired stock can mean weak demand for the credits, but also intermediaries holding inventory or buyers that haven't retired yet, so treat it as a question rather than a verdict.";
@@ -98,6 +105,7 @@
     {
       id: "data-inconsistency", level: "caution", label: "Registry data inconsistency",
       rule: "The source records more credits retired than issued; the retirement share is shown capped at 100% in the table.",
+      why: "Real retirements can never exceed issuance, so the mismatch points to a reporting or harmonisation error, and either figure may be wrong until checked against the registry.",
       test: function (p) { return p.issued > 0 && p.retired > p.issued; },
       text: function (p) {
         return "The source records " + fmt(p.retired) + " credits retired or cancelled against " + fmt(p.issued) + " issued (" + pct(p.retired / p.issued) + "). That can't happen for real credits, so it points to a reporting difference: cancellations or buffer and conversion transactions counted as retirements, issuance and retirement tables that disagree, or quantities attributed to the wrong vintage. The table caps this project's retirement share at 100%; check the registry before relying on either figure.";
@@ -106,12 +114,14 @@
     {
       id: "status", level: "caution", label: "Registry status warning",
       rule: "Registry status is late to verify, inactive, withdrawn, on hold, rejected or similar.",
+      why: "Registries mark projects late to verify, on hold or withdrawn when monitoring lapses or problems arise, so issuance may stop and existing credits may come under review.",
       test: function (p) { return STATUS_WARN.test(p.status); },
       text: function (p) { return "The registry lists this project as “" + p.status + "”. Check the registry page for notices before relying on its credits."; }
     },
     {
       id: "reversal", level: "caution", label: "Reversal recorded",
       rule: "The registry records reversals, covered by the buffer pool or not.",
+      why: "A recorded reversal means stored carbon was actually released, for example by fire or logging, so the project's permanence risk has already materialised at least once.",
       test: function (p) { return p.revBuffer + p.revOther > 0; },
       text: function (p) {
         return "Reversals of " + fmt(p.revBuffer + p.revOther) + " tCO₂e are recorded: " + fmt(p.revBuffer) + " compensated from the buffer pool and " + fmt(p.revOther) + " that had to be replaced from issued credits (usually intentional or avoidable losses).";
@@ -120,6 +130,7 @@
     {
       id: "reversal-risk", level: "context", label: "Reversal risk (buffer)",
       rule: "Forestry & land use, soil or wetland project, or credits classed as impermanent removals.",
+      why: "Carbon in trees, soils and wetlands can be released by fire, drought or land-use change, and Badgley et al. (2022) found California's forest offset buffer pool undersized for wildfire risk.",
       test: function (p) { return p.scope === "Forestry & Land Use" || p.kind === "I" || SOIL_TYPES.indexOf(p.type) !== -1; },
       text: function (p) {
         var base = "Carbon stored in trees, soils and wetlands can be released by fire, drought, pests, logging or land-use change. Registries insure against this with a pooled buffer of non-tradable credits.";
@@ -132,6 +143,7 @@
     {
       id: "ex-ante", level: "context", label: "Ex-ante credits issued",
       rule: "Gold Standard planned emission reductions (PERs) have been issued.",
+      why: "Ex-ante credits are issued before the reductions happen, so they may never materialise; the ICVCM's Core Carbon Principles only cover verified, ex-post credits.",
       test: function (p) { return p.pers > 0; },
       text: function (p) {
         return fmt(p.pers) + " planned emission reductions (PERs) have been issued ahead of the removals they represent. They can't be retired against emissions until verified, and they are not counted in the issuance totals here.";
@@ -140,6 +152,7 @@
     {
       id: "compliance", level: "context", label: "Compliance-linked",
       rule: "Also listed under California's (ARB) or Washington's compliance offset programme.",
+      why: "Compliance surrenders by regulated emitters dominate these projects' retirements, so their retirement totals and timing reflect regulatory deadlines rather than voluntary market demand.",
       test: function (p) { return !!p.arb; },
       text: function (p) {
         return "This project is also part of a compliance programme (" + p.arb + "). Its retirements include compliance surrenders by regulated emitters, so its retirement share says little about voluntary demand.";
@@ -148,6 +161,7 @@
     {
       id: "ccp", level: "label", label: "CCP label",
       rule: "Registry reports ICVCM Core Carbon Principles (CCP) labelled issuances.",
+      why: "The label means the ICVCM, an independent governance body, judged the methodology to meet its integrity thresholds; it is a positive signal about the method, not a check of each project's performance.",
       test: function (p) { return p.certs.indexOf("ccp") !== -1; },
       text: function () {
         return "The registry reports CCP-labelled credits for this project, meaning the methodology was approved by the Integrity Council for the Voluntary Carbon Market. Labels attach to specific issuances, so not every credit from the project necessarily carries one.";
@@ -156,6 +170,7 @@
     {
       id: "corsia", level: "label", label: "CORSIA eligible",
       rule: "Registry reports CORSIA eligibility for some issuances.",
+      why: "CORSIA eligibility means ICAO approved the programme and vintage for airline offsetting, an external quality screen, though first-phase use also needs host-country authorisation and corresponding adjustments.",
       test: function (p) { return p.certs.indexOf("corsia") !== -1; },
       text: function () {
         return "The registry reports CORSIA-eligible issuances, usable by airlines under ICAO's offsetting scheme for the phase noted on the registry. First-phase (2024–2026) eligibility also needs a host-country letter of authorisation and corresponding adjustment.";
@@ -164,6 +179,7 @@
     {
       id: "cobenefit", level: "label", label: "Co-benefit label",
       rule: "Registry reports a CCB, SD VISta or Social Carbon label.",
+      why: "These labels audit community and biodiversity safeguards, which help avoid harm to local people and ecosystems, but they don't verify the carbon accounting itself.",
       test: function (p) { return p.certs.some(function (c) { return c === "ccb" || c === "sdvista" || c === "social"; }); },
       text: function (p) {
         return "The registry reports " + p.certs.filter(function (c) { return c === "ccb" || c === "sdvista" || c === "social"; }).map(function (c) { return CERT_LABELS[c]; }).join(", ") + ". These certify community and biodiversity safeguards or benefits, not the carbon accounting.";
@@ -1138,6 +1154,7 @@
       dt.appendChild(document.createTextNode(" " + f.label));
       els.rules.appendChild(dt);
       els.rules.appendChild(el("dd", null, "Rule: " + f.rule));
+      els.rules.appendChild(el("dd", null, "Why: " + f.why));
     });
   }
 
