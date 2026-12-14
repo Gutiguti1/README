@@ -12,13 +12,14 @@
   color: var(--ink-soft);
 }
 
-/* Level counts, doubling as the map legend */
+/* Level counts, doubling as the map legend, as the last row of the controls card */
 
 .coral-levels {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  flex: 1 1 100%;
   gap: 0.35rem;
-  margin: 0 0 0.9rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -30,7 +31,7 @@
   min-width: 0;
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--line);
-  background: var(--paper-2);
+  background: #fff;
   font-size: 0.82rem;
   line-height: 1.15;
 }
