@@ -66,17 +66,6 @@
 
 .biochar-actions { display: flex; gap: 0.5rem; }
 
-.biochar-play { gap: 0.4rem; }
-
-.biochar-play svg { width: 1rem; height: 1rem; }
-
-.biochar-play .i-stop,
-.biochar-play[aria-pressed="true"] .i-play { display: none; }
-
-.biochar-play[aria-pressed="true"] .i-stop { display: inline; }
-
-.biochar-play[aria-pressed="true"] { background: var(--pine); color: var(--paper); }
-
 /* Stage */
 
 .biochar-stage {

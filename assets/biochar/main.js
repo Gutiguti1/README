@@ -21,7 +21,6 @@ import { buildProcessing } from './world/processing.js';
 import { buildReactor } from './world/reactor.js';
 import { buildSoil } from './world/soil.js';
 import { buildCloud } from './world/sky.js';
-import { buildFlow } from './world/flow.js';
 
 const params = new URLSearchParams(location.search);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -168,10 +167,6 @@ for (const stage of STAGES) {
     pickTargets.push(zone);
   }
 }
-
-const flow = buildFlow(mats);
-scene.add(flow.group);
-updaters.push(flow.update);
 
 /* -------------------------------------------------------------------- labels */
 
@@ -395,8 +390,6 @@ const panelStep = document.getElementById('biochar-panel-step');
 const panelTitle = document.getElementById('biochar-panel-title');
 const panelLead = document.getElementById('biochar-panel-lead');
 const panelFacts = document.getElementById('biochar-panel-facts');
-const playBtn = document.getElementById('biochar-play');
-const playLabel = playBtn.querySelector('span');
 const hint = document.getElementById('biochar-hint');
 if (window.matchMedia('(pointer: coarse)').matches) {
   hint.textContent = 'Drag to turn · Pinch to zoom · Tap a stage';
@@ -405,14 +398,10 @@ const navButtons = [...app.querySelectorAll('.biochar-stages button')];
 const order = STAGES.map((s) => s.id);
 
 let activeId = null;
-let playing = false;
-let playClock = 0;
-const PLAY_STEP = 7;
 
-function select(id, { fromPlay = false } = {}) {
+function select(id) {
   const stage = STAGES.find((s) => s.id === id);
   if (!stage) return;
-  if (!fromPlay && playing) stopCycle();
   activeId = id;
 
   navButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stage === id)));
@@ -438,7 +427,6 @@ function select(id, { fromPlay = false } = {}) {
 }
 
 function closePanel() {
-  if (playing) stopCycle();
   activeId = null;
   panel.hidden = true;
   navButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
@@ -451,28 +439,11 @@ function step(direction) {
   select(order[(i + direction + order.length) % order.length]);
 }
 
-function startCycle() {
-  playing = true;
-  playClock = 0;
-  playBtn.setAttribute('aria-pressed', 'true');
-  playLabel.textContent = 'Stop cycle';
-  flow.setActive(true);
-  select(order[0], { fromPlay: true });
-}
-
-function stopCycle() {
-  playing = false;
-  playBtn.setAttribute('aria-pressed', 'false');
-  playLabel.textContent = 'Play cycle';
-  flow.setActive(false);
-}
-
 navButtons.forEach((b) => b.addEventListener('click', () => select(b.dataset.stage)));
 document.getElementById('biochar-panel-close').addEventListener('click', closePanel);
 document.getElementById('biochar-panel-next').addEventListener('click', () => step(1));
 document.getElementById('biochar-panel-prev').addEventListener('click', () => step(-1));
 document.getElementById('biochar-overview').addEventListener('click', closePanel);
-playBtn.addEventListener('click', () => (playing ? stopCycle() : startCycle()));
 // keys work while the focus is on the model's buttons or panel, so they never hijack the rest of the page
 app.addEventListener('keydown', (e) => {
   if (!activeId) return;
@@ -632,14 +603,6 @@ function frame() {
 
   for (const update of updaters) update(dt, time);
 
-  if (playing) {
-    playClock += dt;
-    if (playClock >= PLAY_STEP) {
-      playClock = 0;
-      select(order[(order.indexOf(activeId) + 1) % order.length], { fromPlay: true });
-    }
-  }
-
   stepTween(dt);
   controls.target.clamp(targetMin, targetMax);
   controls.update();
@@ -678,8 +641,6 @@ window.biochar = {
   controls,
   select,
   closePanel,
-  startCycle,
-  stopCycle,
   quality: () => ({
     phase: pace.phase,
     pixelBudget: PIXEL_BUDGETS[budget],
