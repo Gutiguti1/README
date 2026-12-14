@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261212l">
-  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214i">
+  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214j">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -120,6 +120,11 @@
             <span class="cx-legend" id="cx-legend"><i class="is-retired"></i>Retired or cancelled <i class="is-partial"></i>Partial year</span>
           </figcaption>
           <div id="cx-retire-chart"></div>
+          <p class="cx-chart-foot" id="cx-year-hint">Select a year to filter the project types and table.</p>
+          <div class="cx-year-box" id="cx-year" aria-live="polite" hidden>
+            <span id="cx-year-text"></span>
+            <button type="button" class="cx-year-clear" id="cx-year-clear">Clear year <span aria-hidden="true">×</span></button>
+          </div>
           <p class="cx-chart-foot" id="cx-partial-note"></p>
           <p class="cx-chart-foot" id="cx-retire-note" hidden></p>
         </figure>
@@ -147,7 +152,8 @@
               <th scope="col" data-key="vintage" class="cx-hide-md" aria-sort="none"><button type="button">Vintages</button></th>
               <th scope="col" data-key="issued" class="is-num" aria-sort="none"><button type="button">Issued</button></th>
               <th scope="col" data-key="retired" class="is-num cx-hide-sm" aria-sort="none"><button type="button">Retired</button></th>
-              <th scope="col" data-key="share" class="is-num" aria-sort="none"><button type="button">Retired&nbsp;%</button></th>
+              <th scope="col" data-key="share" class="is-num cx-share" aria-sort="none"><button type="button">Retired&nbsp;%</button></th>
+              <th scope="col" data-key="yearvol" class="is-num cx-yearcol" aria-sort="none"><button type="button" id="cx-year-head">Year</button></th>
               <th scope="col" data-key="flags" aria-sort="none"><button type="button">Flags</button></th>
             </tr>
           </thead>
@@ -188,6 +194,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/carbon-explorer.js?v=20261214i" defer></script>
+  <script src="../assets/carbon-explorer.js?v=20261214j" defer></script>
 </body>
 </html>

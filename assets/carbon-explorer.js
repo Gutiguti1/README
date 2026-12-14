@@ -194,6 +194,11 @@
     legend: document.getElementById("cx-legend"),
     typesTitle: document.getElementById("cx-types-title"),
     modes: document.getElementById("cx-mode"),
+    yearBox: document.getElementById("cx-year"),
+    yearText: document.getElementById("cx-year-text"),
+    yearClear: document.getElementById("cx-year-clear"),
+    yearHint: document.getElementById("cx-year-hint"),
+    yearHead: document.getElementById("cx-year-head"),
     partialNote: document.getElementById("cx-partial-note"),
     types: document.getElementById("cx-types"),
     count: document.getElementById("cx-count"),
@@ -218,6 +223,8 @@
   var shown = FIRST;
   var sortText = "";
   var current = [];
+  var tableList = [];
+  var selYear = 0;
   var lastTrigger = null;
 
   var compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
@@ -310,7 +317,10 @@
     var chart = params.get("chart");
     if (chart && MODES[chart]) els.modes.querySelector('input[value="' + chart + '"]').checked = true;
     var sort = params.get("sort");
-    if (sort && /^(name|registry|type|country|vintage|issued|retired|share|flags)$/.test(sort)) sortKey = sort;
+    var year = parseInt(params.get("year"), 10);
+    if (year >= 1990 && year <= 2100) selYear = year;
+    sortKey = defaultSort();
+    if (sort && /^(name|registry|type|country|vintage|issued|retired|share|flags|yearvol)$/.test(sort)) sortKey = sort;
     if (params.get("dir") === "asc") sortDir = 1;
     else if (params.get("dir") === "desc") sortDir = -1;
     return params.get("project");
@@ -329,7 +339,8 @@
     if (s.issuing) params.set("issuing", "1");
     if (s.noarb) params.set("compliance", "exclude");
     if (chartMode() !== "retired") params.set("chart", chartMode());
-    if (sortKey !== "issued" || sortDir !== -1) {
+    if (selYear) params.set("year", selYear);
+    if (sortKey !== defaultSort() || sortDir !== -1) {
       params.set("sort", sortKey);
       params.set("dir", sortDir === 1 ? "asc" : "desc");
     }
@@ -499,6 +510,31 @@
   };
   var KIND_LABELS = { issued: "Issued", retired: "Retired or cancelled" };
 
+  function yearVal(start, values, y) {
+    var i = y - start;
+    return i >= 0 && i < values.length ? Math.max(0, values[i]) : 0;
+  }
+
+  function defaultSort() { return selYear ? "yearvol" : "issued"; }
+
+  function yearMeasure(mode) {
+    return mode === "retired" ? "retired" : mode === "issued" ? "issued" : "activity";
+  }
+
+  function applyYear() {
+    var mode = chartMode();
+    if (!selYear) {
+      tableList = current.slice();
+      return;
+    }
+    tableList = current.filter(function (p) {
+      p.yIss = yearVal(p.iyStart, p.iyValues, selYear);
+      p.yRet = yearVal(p.ryStart, p.ryValues, selYear);
+      p.yVol = mode === "retired" ? p.yRet : mode === "issued" ? p.yIss : p.yIss + p.yRet;
+      return p.yVol > 0;
+    });
+  }
+
   function chartMode() {
     var checked = els.modes.querySelector("input:checked");
     return checked && MODES[checked.value] ? checked.value : "retired";
@@ -546,10 +582,19 @@
       var x0 = m.l + i * bw + bw * 0.12;
       var span = Math.max(1, bw * 0.76);
       var w = span / kinds.length;
-      var group = svgEl("g", {});
+      var sel = opts.selected === d.year;
+      var group = svgEl("g", {
+        class: "cx-year" + (sel ? " is-sel" : opts.selected ? " is-dim" : ""),
+        role: "button",
+        tabindex: (opts.selected ? sel : i === rows.length - 1) ? "0" : "-1",
+        "aria-pressed": sel ? "true" : "false",
+        "aria-label": opts.tip(d) + ". " + (sel ? "Selected; press to clear the year filter." : "Press to filter by " + d.year + "."),
+        "data-year": d.year
+      });
       var title = svgEl("title", {});
-      title.textContent = opts.tip(d);
+      title.textContent = opts.tip(d) + (sel ? " · click to clear" : " · click to filter by this year");
       group.appendChild(title);
+      group.appendChild(svgEl("rect", { x: m.l + i * bw, y: m.t, width: bw, height: ih + 2, class: "cx-hit" }));
       kinds.forEach(function (k, j) {
         var h = (d[k] / max) * ih;
         group.appendChild(svgEl("rect", {
@@ -565,7 +610,41 @@
         svg.appendChild(t);
       }
     });
+    svg.addEventListener("click", function (e) {
+      var g = e.target.closest(".cx-year");
+      if (g) opts.onSelect(+g.getAttribute("data-year"));
+    });
+    svg.addEventListener("keydown", function (e) {
+      var g = e.target.closest(".cx-year");
+      if (!g) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        opts.onSelect(+g.getAttribute("data-year"));
+        return;
+      }
+      var all = Array.prototype.slice.call(svg.querySelectorAll(".cx-year"));
+      var idx = all.indexOf(g);
+      var next = e.key === "ArrowRight" ? idx + 1 : e.key === "ArrowLeft" ? idx - 1 : e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : -2;
+      if (next === -2) return;
+      e.preventDefault();
+      next = Math.max(0, Math.min(all.length - 1, next));
+      all.forEach(function (n) { n.setAttribute("tabindex", "-1"); });
+      all[next].setAttribute("tabindex", "0");
+      all[next].focus();
+    });
     container.appendChild(svg);
+  }
+
+  function selectYear(y) {
+    var prevDefault = defaultSort();
+    selYear = selYear === y ? 0 : y;
+    if (sortKey === prevDefault || sortKey === "yearvol") {
+      sortKey = defaultSort();
+      sortDir = -1;
+    }
+    update(true);
+    var g = els.retire.querySelector('.cx-year[data-year="' + y + '"]');
+    if (g) g.focus();
   }
 
   function addByYear(target, start, values) {
@@ -610,8 +689,11 @@
     var totals = cfg.kinds.map(function (k) {
       return short(rows.reduce(function (sum, d) { return sum + d[k]; }, 0)) + " " + (k === "issued" ? "issued" : "retired or cancelled");
     }).join(" and ");
+    renderYearReadout(rows, mode);
     annualChart(els.retire, rows, cfg.kinds, {
       height: els.retire.clientWidth < 480 ? 210 : 270,
+      selected: selYear,
+      onSelect: selectYear,
       empty: mode === "issued" ? "No issuances in this view." : "No retirements in this view.",
       label: "Bar chart: " + cfg.title.toLowerCase() + ". " +
         (rows.length ? totals + " from " + rows[0].year + " to " + rows[rows.length - 1].year +
@@ -623,21 +705,36 @@
     });
   }
 
+  function renderYearReadout(rows, mode) {
+    els.yearHint.hidden = !!selYear;
+    els.yearBox.hidden = !selYear;
+    if (!selYear) return;
+    var d = rows.filter(function (row) { return row.year === selYear; })[0] || { issued: 0, retired: 0 };
+    var parts = mode === "retired" ? [short(d.retired) + " retired or cancelled"]
+      : mode === "issued" ? [short(d.issued) + " issued"]
+      : [short(d.issued) + " issued", short(d.retired) + " retired or cancelled"];
+    els.yearText.textContent = selYear + (d.partial ? " (through " + meta.through.replace(/, \d{4}$/, "") + ")" : "") + ": " +
+      parts.join(" · ") + " · " + fmt(tableList.length) + (tableList.length === 1 ? " project" : " projects");
+  }
+
   function renderTypes(list, s) {
     var mode = chartMode();
     var key = mode === "retired" ? "retired" : "issued";
+    var gi = selYear ? function (p) { return p.yIss; } : function (p) { return p.vIss; };
+    var gr = selYear ? function (p) { return p.yRet; } : function (p) { return p.vRet; };
     var agg = {};
     list.forEach(function (p) {
-      if (!p.vIss) return;
+      if (!selYear && !p.vIss) return;
       var a = agg[p.type] || (agg[p.type] = { type: p.type, issued: 0, retired: 0, n: 0 });
-      a.issued += p.vIss;
-      a.retired += p.vRet;
+      a.issued += gi(p);
+      a.retired += gr(p);
       a.n++;
     });
     var rows = Object.keys(agg).map(function (k) { return agg[k]; })
       .filter(function (r) { return r[key] > 0; })
       .sort(function (a, b) { return b[key] - a[key]; }).slice(0, 8);
-    els.typesTitle.textContent = MODES[mode].types;
+    els.typesTitle.textContent = !selYear ? MODES[mode].types
+      : "Top project types by credits " + (mode === "both" ? "issued and retired" : mode) + " in " + selYear;
     els.types.textContent = "";
     if (!rows.length) {
       els.types.appendChild(el("li", "cx-empty", mode === "retired" ? "No retirements in this view." : "No issuances in this view."));
@@ -649,19 +746,21 @@
       var b = el("button", "cx-type is-" + mode);
       b.type = "button";
       var active = s.cat === "t:" + r.type;
-      var share = pct(Math.min(1, r.retired / r.issued));
-      var value = mode === "retired" ? short(r.retired) + " retired · " + share + " of issued"
+      var share = r.issued ? pct(Math.min(1, r.retired / r.issued)) : "–";
+      var value = selYear
+        ? (mode === "retired" ? short(r.retired) + " retired" : mode === "issued" ? short(r.issued) + " issued" : short(r.issued) + " issued · " + short(r.retired) + " retired")
+        : mode === "retired" ? short(r.retired) + " retired · " + share + " of issued"
         : mode === "issued" ? short(r.issued) + " issued"
         : short(r.issued) + " · " + share + " retired";
       b.setAttribute("aria-pressed", active ? "true" : "false");
-      b.setAttribute("aria-label", typeLabel(r.type) + ": " + fmt(r.issued) + " credits issued, " + fmt(r.retired) + " retired (" + share + "), " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
+      b.setAttribute("aria-label", typeLabel(r.type) + (selYear ? " in " + selYear : "") + ": " + fmt(r.issued) + " credits issued, " + fmt(r.retired) + " retired, " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
       var top = el("span", "cx-type-top");
       top.appendChild(el("span", "cx-type-name", typeLabel(r.type)));
       top.appendChild(el("span", "cx-type-val", value));
       var bar = el("span", "cx-type-bar");
       var fill = el("span", "cx-type-fill");
       fill.style.width = (r[key] / max) * 100 + "%";
-      if (mode === "both") {
+      if (mode === "both" && r.issued) {
         var ret = el("span", "cx-type-ret");
         ret.style.width = Math.min(1, r.retired / r.issued) * 100 + "%";
         fill.appendChild(ret);
@@ -689,6 +788,7 @@
       case "retired": return p.vRet;
       case "share": return isNaN(p.vShare) ? -1 : p.vShare;
       case "flags": return p.cautions * 100 + p.flags.length;
+      case "yearvol": return p.yVol || 0;
     }
     return 0;
   }
@@ -728,7 +828,7 @@
   function renderRows() {
     els.rows.textContent = "";
     var frag = document.createDocumentFragment();
-    current.slice(0, shown).forEach(function (p) {
+    tableList.slice(0, shown).forEach(function (p) {
       var tr = el("tr");
       var tdName = el("td", "cx-name");
       var btn = el("button", "cx-open", p.name);
@@ -753,25 +853,31 @@
       }
       tr.appendChild(tdIss);
       tr.appendChild(el("td", "is-num cx-hide-sm", p.vIss ? fmt(p.vRet) : "–"));
-      tr.appendChild(el("td", "is-num", isNaN(p.vShare) ? "–" : pct(p.vShare)));
+      tr.appendChild(el("td", "is-num cx-share", isNaN(p.vShare) ? "–" : pct(p.vShare)));
+      var tdYear = el("td", "is-num cx-yearcol");
+      if (selYear) {
+        tdYear.appendChild(el("span", "cx-hide-sm", fmt(p.yVol)));
+        tdYear.appendChild(el("span", "cx-show-sm", short(p.yVol)));
+      }
+      tr.appendChild(tdYear);
       var tdFlags = el("td");
       tdFlags.appendChild(flagDots(p));
       tr.appendChild(tdFlags);
       frag.appendChild(tr);
     });
     els.rows.appendChild(frag);
-    if (!current.length) {
+    if (!tableList.length) {
       var empty = el("tr");
       var td = el("td", "cx-empty", "No projects match these filters.");
-      td.colSpan = 9;
+      td.colSpan = 10;
       empty.appendChild(td);
       els.rows.appendChild(empty);
     }
-    var visible = Math.min(shown, current.length);
-    els.count.textContent = (current.length ? "Showing " + fmt(visible) + " of " + fmt(current.length) : "0") +
-      (current.length === 1 ? " project" : " projects") + sortText;
-    els.more.hidden = current.length <= shown;
-    els.more.textContent = "Show " + Math.min(STEP, current.length - shown) + " more";
+    var visible = Math.min(shown, tableList.length);
+    els.count.textContent = (tableList.length ? "Showing " + fmt(visible) + " of " + fmt(tableList.length) : "0") +
+      (tableList.length === 1 ? " project" : " projects") + sortText;
+    els.more.hidden = tableList.length <= shown;
+    els.more.textContent = "Show " + Math.min(STEP, tableList.length - shown) + " more";
   }
 
   function update(resetPage) {
@@ -784,11 +890,17 @@
     }
     if (resetPage) shown = FIRST;
     current = filtered(s);
-    sortList(current);
+    applyYear();
+    var measure = yearMeasure(chartMode());
+    els.table.classList.toggle("has-year", !!selYear);
+    els.yearHead.textContent = selYear ? selYear + " " + measure : "Year";
+    if (!selYear && sortKey === "yearvol") sortKey = "issued";
+    sortList(tableList);
     renderStats(current, s);
     renderAnnualChart(current, s);
-    renderTypes(current, s);
-    sortText = ((s.from || s.to) ? " with credits in the selected vintages" : "") + ", sorted by " +
+    renderTypes(selYear ? tableList : current, s);
+    sortText = ((s.from || s.to) ? " with credits in the selected vintages" : "") +
+      (selYear ? " with " + (measure === "activity" ? "issuances or retirements" : measure === "issued" ? "issuances" : "retirements") + " in " + selYear : "") + ", sorted by " +
       els.table.querySelector('th[data-key="' + sortKey + '"] button').textContent.replace(/\u00a0/g, " ").toLowerCase() +
       (sortDir === 1 ? " (ascending)" : " (descending)") + ".";
     renderRows();
@@ -1080,11 +1192,9 @@
     resizeTimer = setTimeout(function () { renderAnnualChart(current, state()); }, 150);
   });
 
-  els.modes.addEventListener("change", function () {
-    var s = state();
-    renderAnnualChart(current, s);
-    renderTypes(current, s);
-    writeParams(els.dialog.open ? els.dialog.dataset.id : "");
+  els.modes.addEventListener("change", function () { update(true); });
+  els.yearClear.addEventListener("click", function () {
+    if (selYear) selectYear(selYear);
   });
 
   els.form.addEventListener("submit", function (e) { e.preventDefault(); });
@@ -1098,6 +1208,7 @@
   });
   els.reset.addEventListener("click", function () {
     els.form.reset();
+    selYear = 0;
     sortKey = "issued";
     sortDir = -1;
     update(true);

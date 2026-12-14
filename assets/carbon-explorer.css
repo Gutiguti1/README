@@ -182,8 +182,10 @@
 .cx-svg .cx-bar-issued { fill: #2f4f7a; }
 .cx-svg .is-partial.cx-bar-retired { fill: url(#cx-hatch-retired); stroke: #6f9a7d; stroke-width: 1; }
 .cx-svg .is-partial.cx-bar-issued { fill: url(#cx-hatch-issued); stroke: #7f98bd; stroke-width: 1; }
+@media (hover: hover) {
 .cx-svg g:hover .cx-bar-retired:not(.is-partial),
 .cx-svg g:hover .cx-bar-issued:not(.is-partial) { fill: var(--clay); }
+}
 .cx-svg .cx-hatch-bg.is-retired { fill: #eef4ec; }
 .cx-svg .cx-hatch-line.is-retired { stroke: #6f9a7d; stroke-width: 2.5; }
 .cx-svg .cx-hatch-bg.is-issued { fill: #edf1f7; }
@@ -563,4 +565,53 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
 
 @media print {
   .cx-filters, .cx-more, .cx-dialog { display: none; }
+}
+
+/* Selectable years in the annual chart */
+.cx-svg .cx-year { cursor: pointer; outline: none; }
+.cx-svg .cx-hit { fill: transparent; }
+@media (hover: hover) {
+.cx-svg .cx-year:hover .cx-hit { fill: rgba(28, 25, 21, 0.05); }
+}
+.cx-svg .cx-year.is-sel .cx-hit { fill: rgba(163, 59, 36, 0.09); }
+.cx-svg .cx-year:focus-visible .cx-hit { stroke: var(--clay); stroke-width: 2; }
+.cx-svg .cx-year.is-dim rect:not(.cx-hit) { opacity: 0.32; }
+
+.cx-year-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.7rem;
+  border: 1px solid #e0b2a4;
+  border-radius: 0.55rem;
+  background: #f8ebe4;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cx-year-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 0.7rem;
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--clay-deep);
+  cursor: pointer;
+}
+
+.cx-year-clear:hover { background: var(--clay); color: #fffaf2; }
+
+.cx-yearcol { display: none; }
+.cx-table.has-year .cx-yearcol { display: table-cell; }
+
+@media (max-width: 560px) {
+  .cx-table.has-year .cx-share { display: none; }
 }
