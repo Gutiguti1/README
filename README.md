@@ -16,7 +16,7 @@ The AI Portfolio has five projects, in tab order:
 
 1. [Coral bleaching watch](https://aguti.xyz/portfolio/coral.html), where the Portfolio tab opens. Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
 2. [Deforestation globe](https://aguti.xyz/portfolio/forest.html)
-3. [EU climate policy tracker](https://aguti.xyz/portfolio/map.html)
+3. [EU policy tracker](https://aguti.xyz/portfolio/map.html)
 4. [Carbon credit explorer](https://aguti.xyz/portfolio/carbon.html), with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 5. [Reef dive game](https://aguti.xyz/portfolio/walk.html)
 
