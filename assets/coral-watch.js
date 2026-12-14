@@ -34,7 +34,7 @@
     dayOut: $("coral-day-out"),
     play: $("coral-play"),
     station: $("coral-station"),
-    stats: $("coral-stats"),
+    dataLine: $("coral-data"),
     levels: $("coral-levels"),
     panel: $("coral-panel-body"),
     rows: $("coral-level-rows"),
@@ -72,33 +72,15 @@
 
   function counts(i) {
     const n = new Array(LEVELS.length).fill(0);
-    let valid = 0;
     state.data.stations.forEach((s) => {
       const l = levelAt(s, i);
-      if (l == null) return;
-      n[l] += 1;
-      valid += 1;
+      if (l != null) n[l] += 1;
     });
-    return { n, valid };
+    return n;
   }
 
-  function renderStats() {
-    const i = state.day;
-    const { n, valid } = counts(i);
-    const alert = n.slice(ALERT1).reduce((a, b) => a + b, 0);
-    const severe = n.slice(ALERT1 + 1).reduce((a, b) => a + b, 0);
-    const share = valid ? (alert / valid) * 100 : 0;
-    const day = fmtDate(dateAt(i), { day: "numeric", month: "short" });
-    const latest = new Date(`${state.data.latest}T00:00:00Z`);
-    const cards = [
-      { value: `${share.toFixed(share < 10 ? 1 : 0)}%`, label: "of stations at bleaching-level heat stress", note: `${alert} of ${valid} at Alert Level 1 or higher, ${day}`, tone: "hot" },
-      { value: String(severe), label: "stations at Alert Level 2 or higher", note: "Severe bleaching and mortality likely" },
-      { value: String(n[1] + n[2]), label: "on Bleaching Watch or Warning", note: "Heat building, below Alert Level 1" },
-      { value: fmtDate(latest, { day: "numeric", month: "short" }), label: "latest NOAA data", note: `${latest.getUTCFullYear()} · 7-day maximum alert` },
-    ];
-    el.stats.innerHTML = cards
-      .map((c) => `<div class="coral-stat${c.tone ? ` is-${c.tone}` : ""}"><span class="coral-stat-value">${esc(c.value)}</span><span class="coral-stat-label">${esc(c.label)}</span><span class="coral-stat-note">${esc(c.note)}</span></div>`)
-      .join("");
+  function renderLevels() {
+    const n = counts(state.day);
     el.levels.innerHTML = LEVELS.map(
       (L, k) =>
         `<li><span class="sw" style="background:${L.color}" aria-hidden="true"></span><span class="coral-level-name"><span aria-hidden="true">${esc(L.short)}</span><span class="sr-only">${esc(L.name)}</span></span><strong>${n[k]}</strong></li>`
@@ -268,7 +250,7 @@
     el.dayOut.textContent = fmtDate(d);
     el.day.setAttribute("aria-valuetext", `${fmtDate(d)}${state.day === state.data.days - 1 ? ", latest day" : ""}`);
     paintDay();
-    renderStats();
+    renderLevels();
     renderPanel();
   }
 
@@ -549,6 +531,7 @@
       state.data = data;
       data.stations.forEach((s) => byId.set(s.id, s));
       el.day.max = String(data.days - 1);
+      el.dataLine.textContent = `Data: NOAA Coral Reef Watch, ${fmtDate(new Date(`${data.latest}T00:00:00Z`))}`;
       populateStations();
       renderStatic();
       bindUi();
