@@ -232,6 +232,9 @@
 .cx-types-cap .cx-legend i { width: 0.6rem; height: 0.6rem; }
 
 .cx-annual-head { align-items: center; }
+.cx-annual { display: flex; flex-direction: column; }
+.cx-plot { position: relative; flex: 1 1 auto; min-height: 270px; }
+.cx-plot > .cx-svg { position: absolute; inset: 0; height: 100%; }
 .cx-annual-head .cx-legend { flex-basis: 100%; }
 
 .cx-seg {
@@ -538,6 +541,7 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
   .cx-checks { grid-column: span 2; }
   .cx-reset { justify-self: start; }
   .cx-charts { grid-template-columns: 1fr; }
+  .cx-plot { flex: none; height: 270px; min-height: 0; }
   .cx-hide-md { display: none; }
 }
 
@@ -554,6 +558,7 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
   .cx-search,
   .cx-checks { grid-column: auto; }
   .cx-chart { padding: 0.7rem 0.7rem 0.5rem; }
+  .cx-plot { height: 220px; }
   .cx-hide-sm { display: none; }
   .cx-show-sm { display: block; }
   .cx-name { min-width: 0; }

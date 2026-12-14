@@ -691,7 +691,7 @@
     }).join(" and ");
     renderYearReadout(rows, mode);
     annualChart(els.retire, rows, cfg.kinds, {
-      height: els.retire.clientWidth < 480 ? 210 : 270,
+      height: Math.max(180, Math.round(els.retire.clientHeight || 270)),
       selected: selYear,
       onSelect: selectYear,
       empty: mode === "issued" ? "No issuances in this view." : "No retirements in this view.",
@@ -1205,13 +1205,22 @@
   }
 
   var resizeTimer = null;
-  var lastWidth = window.innerWidth;
-  window.addEventListener("resize", function () {
-    if (!data || window.innerWidth === lastWidth) return;
-    lastWidth = window.innerWidth;
+  var plotSize = "";
+  function plotResized() {
+    var size = els.retire.clientWidth + "x" + els.retire.clientHeight;
+    if (!data || size === plotSize) return;
+    plotSize = size;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { renderAnnualChart(current, state()); }, 150);
-  });
+    resizeTimer = setTimeout(function () {
+      var f = document.activeElement;
+      var y = f && els.retire.contains(f) ? f.getAttribute("data-year") : null;
+      renderAnnualChart(current, state());
+      var g = y && els.retire.querySelector('.cx-year[data-year="' + y + '"]');
+      if (g) g.focus();
+    }, 60);
+  }
+  if (window.ResizeObserver) new ResizeObserver(plotResized).observe(els.retire);
+  else window.addEventListener("resize", plotResized);
 
   els.modes.addEventListener("change", function () { update(true); });
   els.yearClear.addEventListener("click", function () {
