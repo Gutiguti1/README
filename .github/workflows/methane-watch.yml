@@ -1,0 +1,66 @@
+name: Methane watch
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "What to rebuild"
+        type: choice
+        options: [plumes, background, all]
+        default: all
+  schedule:
+    # MARS regenerates its plume files nightly around 03:00 UTC; refresh the plumes weekly.
+    - cron: "15 6 * * 1"
+    # S5P-PAL publishes each monthly methane grid a few days after the month ends.
+    - cron: "45 6 8 * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/methane-watch.yml
+      - scripts/methane_watch.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: methane-watch
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Choose what to rebuild
+        id: step
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "step=${{ inputs.step }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "45 6 8 * *" ]; then
+            echo "step=background" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            echo "step=all" >> "$GITHUB_OUTPUT"
+          else
+            echo "step=plumes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install background dependencies
+        if: steps.step.outputs.step != 'plumes'
+        run: pip install numpy h5py pillow
+      - name: Build methane data
+        run: python3 scripts/methane_watch.py ${{ steps.step.outputs.step }}
+      - name: Commit methane data
+        run: |
+          git add -A -- portfolio/methane-plumes.json portfolio/methane-background.png portfolio/methane-background.json
+          if git diff --cached --quiet; then
+            echo "Methane data is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update methane watch data."
+          git pull --rebase origin main
+          git push

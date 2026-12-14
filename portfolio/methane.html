@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methane Watch · Alexander Gutierrez</title>
+  <meta name="description" content="A globe of methane plumes caught by satellites at oil and gas sites, coal mines and landfills, from the UNEP IMEO Methane Alert and Response System, over a year of Sentinel-5P methane readings.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/site.css?v=20261212l">
+  <link rel="stylesheet" href="../assets/methane-watch.css?v=20261214a">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../portfolio/coral.html" aria-current="page">AI Portfolio</a>
+      <a href="../photography.html">Photography</a>
+      <a href="../books.html">Books</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="../portfolio/coral.html">Coral Bleaching Watch</a>
+      <a href="../portfolio/forest.html">Deforestation Watch</a>
+      <a href="../portfolio/methane.html" aria-current="page">Methane Watch</a>
+      <a href="../portfolio/map.html">EU Policy Tracker</a>
+      <a href="../portfolio/carbon.html">Carbon Credit Tracker</a>
+      <a href="../portfolio/walk.html">Reef Dive Game</a>
+    </nav>
+
+    <section class="methane" aria-labelledby="methane-title">
+      <div class="methane-head">
+        <h2 id="methane-title">Where satellites catch methane escaping</h2>
+        <p class="methane-lede">Each dot is a methane plume that a satellite saw leaking from an oil and gas site, a coal mine or a landfill, sized by how fast it was escaping. Scrub through the years, switch to one dot per source, or open a plume to see when and how it was measured. Underneath, a year of Sentinel-5P readings shows where methane builds up in the air.</p>
+      </div>
+
+      <div class="methane-controls" id="methane-controls">
+        <div class="methane-years">
+          <label class="methane-year-label" for="methane-year">
+            <span id="methane-range-label">Plumes through</span>
+            <output id="methane-year-out" for="methane-year">2026</output>
+          </label>
+          <input type="range" id="methane-year" min="2020" max="2026" step="1" value="2026">
+        </div>
+        <fieldset class="methane-mode">
+          <legend class="sr-only">Years shown</legend>
+          <label><input type="radio" name="methane-mode" value="cumulative" checked><span>All years</span></label>
+          <label><input type="radio" name="methane-mode" value="single"><span>That year only</span></label>
+        </fieldset>
+        <button type="button" class="button secondary methane-play" id="methane-play" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
+          <span>Play years</span>
+        </button>
+        <fieldset class="methane-mode methane-view">
+          <legend class="sr-only">Show on the map</legend>
+          <label><input type="radio" name="methane-view" value="plumes" checked><span>Plumes</span></label>
+          <label><input type="radio" name="methane-view" value="sources"><span>Sources</span></label>
+        </fieldset>
+        <div class="methane-legend-row">
+          <fieldset class="methane-sectors" id="methane-sectors">
+            <legend class="sr-only">Sectors shown</legend>
+          </fieldset>
+          <label class="methane-bg-toggle">
+            <input type="checkbox" id="methane-bg" checked>
+            <span>Methane in the air</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="methane-stage">
+        <div class="methane-map" id="methane-map" role="region" aria-label="Globe of methane plumes. Drag or use the arrow keys to move, plus and minus to zoom. Click a plume or source for its details."></div>
+        <p class="methane-status" id="methane-status" role="status">Loading the globe…</p>
+
+        <div class="methane-legend" aria-label="Legend">
+          <p class="ml-title">Emission rate</p>
+          <div class="ml-sizes" id="methane-sizes"></div>
+          <div class="ml-bg" id="methane-bg-legend">
+            <p class="ml-title">Methane in the air, <span id="methane-bg-period"></span></p>
+            <div class="ml-ramp" id="methane-ramp"></div>
+            <p class="ml-ends"><span id="methane-bg-min"></span><span id="methane-bg-max"></span></p>
+          </div>
+        </div>
+
+        <aside class="methane-panel" id="methane-panel" aria-labelledby="methane-panel-title" aria-live="polite">
+          <div id="methane-panel-body"></div>
+        </aside>
+      </div>
+
+      <details class="methane-about">
+        <summary>About the data, versions and sources</summary>
+        <div class="methane-about-body">
+          <p>Plumes come from the United Nations Environment Programme’s International Methane Emissions Observatory (UNEP IMEO) and its Methane Alert and Response System (MARS). MARS scans images from about ten satellites, confirms each plume, estimates how many kilograms of methane per hour it was releasing, and ties repeat plumes to a source. Where the evidence is strong, it alerts the government and operator. The background is the average methane concentration in the whole column of air, measured by the TROPOMI instrument on Sentinel-5P. <code>scripts/methane_watch.py</code> rebuilds the plumes weekly and the background monthly.</p>
+          <ul class="methane-sources" id="methane-sources"></ul>
+          <p class="methane-caveat">Caveats: satellites only see large leaks, typically above a few hundred kg/h for the sharpest instruments and several tonnes an hour for TROPOMI, whose 7 km pixels place a plume only roughly. A plume is a snapshot of one moment, so its rate is not an annual total, and coverage is uneven: clouds, snow, dark water and where each satellite looks all shape what gets seen. MARS publishes plumes 30 days after detection and revised its rates in February 2026, so figures can change between updates. The background is a column average that changes by only a few percent, so it shows regional build-up, not individual leaks. Retrievals over polar ice and most oceans are left out.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Contact">
+      <a href="mailto:alex.gutrrz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
+    </nav>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
+  <script src="../assets/methane-watch.js?v=20261214a" defer></script>
+</body>
+</html>
