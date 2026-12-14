@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T22:43:58Z",
+ "generated_at": "2026-12-14T23:06:27Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -72,7 +72,7 @@
    "name": "European Commission: DG CLIMA newsroom",
    "url": "https://ec.europa.eu/newsroom/clima/",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "key": "news-env",
@@ -86,14 +86,14 @@
    "name": "ESMA news",
    "url": "https://www.esma.europa.eu/rss.xml",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "key": "efrag",
    "name": "EFRAG sustainability reporting news",
    "url": "https://www.efrag.org/en/news-and-calendar/news",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "key": "de-bgbl",
@@ -166,6 +166,24 @@
   }
  ],
  "items": [
+  {
+   "id": "hys:19792",
+   "title": "EU emissions trading system (ETS2) - verification simplification for regulated entities with low emissions",
+   "summary": "Under the ETS Directive, Annual Emission Reports are verified. This delegated act simplifies verification requirements for regulated entities with low emissions under ETS2 via an amendment of Annex V (Criteria for verification) of the Directive.",
+   "source": "European Commission · Have Your Say",
+   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19792_en",
+   "date": "2026-12-14",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-13T22:36:54Z",
+   "last_changed": "2026-12-14T23:06:27Z",
+   "change": "new",
+   "hash": "3d8edd1b2b2edd17",
+   "source_key": "hys"
+  },
   {
    "id": "press:69d0c0428ffe",
    "title": "Commission will add two ship recycling facilities in India to the European List",
@@ -836,24 +854,6 @@
    "change": "new",
    "hash": "c5730ac3cb8ac111",
    "source_key": "es-boe"
-  },
-  {
-   "id": "hys:19792",
-   "title": "EU emissions trading system (ETS2) - verification simplification for regulated entities with low emissions",
-   "summary": "Under the ETS Directive, Annual Emission Reports are verified. This delegated act simplifies verification requirements for regulated entities with low emissions under ETS2 via an amendment of Annex V (Criteria for verification) of the Directive.",
-   "source": "European Commission · Have Your Say",
-   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19792_en",
-   "date": "2026-11-17",
-   "jurisdiction": "EU",
-   "topic": "emissions",
-   "status": "proposed",
-   "tags": [],
-   "procedure_url": null,
-   "first_seen": "2026-12-13T22:36:54Z",
-   "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
-   "hash": "41313c34c2ffe1af",
-   "source_key": "hys"
   },
   {
    "id": "boe:BOE-A-2026-23896",
