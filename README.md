@@ -14,11 +14,11 @@ The photography page links to https://www.instagram.com/alexguti_nature/ and rea
 
 The AI Portfolio has five projects, in tab order:
 
-1. [Coral bleaching watch](https://aguti.xyz/portfolio/coral.html), where the Portfolio tab opens. Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
-2. [Deforestation globe](https://aguti.xyz/portfolio/forest.html)
-3. [EU policy tracker](https://aguti.xyz/portfolio/map.html)
-4. [Carbon credit explorer](https://aguti.xyz/portfolio/carbon.html), with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-5. [Reef dive game](https://aguti.xyz/portfolio/walk.html)
+1. [Coral Bleaching Watch](https://aguti.xyz/portfolio/coral.html), where the Portfolio tab opens. Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
+2. [Deforestation Watch](https://aguti.xyz/portfolio/forest.html)
+3. [EU Policy Tracker](https://aguti.xyz/portfolio/map.html)
+4. [Carbon Credit Tracker](https://aguti.xyz/portfolio/carbon.html), with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
+5. [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
 
 The [EU climate policy tracker](https://aguti.xyz/portfolio/map.html) reads `portfolio/eu-climate-tracker.json`. The GitHub Action in `.github/workflows/eu-climate-tracker.yml` runs `scripts/eu_climate_tracker.py` every day at 05:30 UTC. The script collects climate and sustainability updates from official sources only: EUR-Lex and the Publications Office SPARQL endpoint, the European Parliament’s open data API, the Commission’s Have Your Say, press corner and DG CLIMA/ENV newsrooms, ESMA, EFRAG, and national gazettes and government feeds for Germany, France, the Netherlands, Spain and Italy. It needs no secrets. Each run compares items with the previous file by id and content hash to set the New and Updated badges.
 
