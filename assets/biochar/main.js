@@ -21,7 +21,7 @@ import { buildProcessing } from './world/processing.js';
 import { buildReactor } from './world/reactor.js';
 import { buildSoil } from './world/soil.js';
 import { buildCloud } from './world/sky.js';
-import { buildAlexander } from './world/alexander.js';
+import { buildAlexander } from './world/alexander.js?v=20261214b';
 
 const params = new URLSearchParams(location.search);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

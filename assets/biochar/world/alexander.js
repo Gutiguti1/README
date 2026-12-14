@@ -143,8 +143,10 @@ export function buildAlexander() {
   });
   person.add(smile);
 
-  // Stand in the open grass at the island's center, turned toward the default camera.
-  person.position.set(-0.75, 0.02, 1.15);
+  // Stand in the open foreground grass, turned toward the default camera. The slight
+  // exaggeration keeps the face and suit readable in the whole-island view.
+  person.position.set(-0.35, 0.02, 2.15);
   person.rotation.y = Math.PI / 4;
+  person.scale.setScalar(1.18);
   return person;
 }
