@@ -1,6 +1,7 @@
 (function () {
   var DATA_URL = new URL("../portfolio/carbon-credits.json", document.currentScript.src).href;
-  var PAGE = 50;
+  var FIRST = 8;
+  var STEP = 20;
   var PARIS = 2016;
 
   var REGISTRIES = {
@@ -203,7 +204,8 @@
   var years = [];
   var sortKey = "issued";
   var sortDir = -1;
-  var shown = PAGE;
+  var shown = FIRST;
+  var sortText = "";
   var current = [];
   var lastTrigger = null;
 
@@ -641,8 +643,11 @@
       empty.appendChild(td);
       els.rows.appendChild(empty);
     }
+    var visible = Math.min(shown, current.length);
+    els.count.textContent = (current.length ? "Showing " + fmt(visible) + " of " + fmt(current.length) : "0") +
+      (current.length === 1 ? " project" : " projects") + sortText;
     els.more.hidden = current.length <= shown;
-    els.more.textContent = "Show " + Math.min(PAGE, current.length - shown) + " more";
+    els.more.textContent = "Show " + Math.min(STEP, current.length - shown) + " more";
   }
 
   function update(resetPage) {
@@ -653,14 +658,13 @@
       els.to.value = tmp;
       s = state();
     }
-    if (resetPage) shown = PAGE;
+    if (resetPage) shown = FIRST;
     current = filtered(s);
     sortList(current);
     renderStats(current, s);
     renderRetirementChart(current, s);
     renderTypes(current, s);
-    els.count.textContent = fmt(current.length) + (current.length === 1 ? " project" : " projects") +
-      ((s.from || s.to) ? " with credits in the selected vintages" : "") + ", sorted by " +
+    sortText = ((s.from || s.to) ? " with credits in the selected vintages" : "") + ", sorted by " +
       els.table.querySelector('th[data-key="' + sortKey + '"] button').textContent.replace(/\u00a0/g, " ").toLowerCase() +
       (sortDir === 1 ? " (ascending)" : " (descending)") + ".";
     renderRows();
@@ -969,7 +973,7 @@
   });
   els.more.addEventListener("click", function () {
     var next = els.rows.children.length;
-    shown += PAGE;
+    shown += STEP;
     renderRows();
     var row = els.rows.children[next];
     if (row) row.querySelector("button").focus();
@@ -983,7 +987,7 @@
       sortKey = key;
       sortDir = /^(name|registry|type|country|vintage)$/.test(key) ? 1 : -1;
     }
-    update(false);
+    update(true);
   });
   els.rows.addEventListener("click", function (e) {
     var b = e.target.closest("button.cx-open");
