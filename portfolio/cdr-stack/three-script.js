@@ -1093,20 +1093,33 @@ function resize() {
   camera.aspect = width / height;
   const stacked = isStackedLayout();
   const threeCol = isThreeColumnLayout();
-  const baseFov = 33;
-  if (stacked || threeCol) {
-    const minAspect = stacked ? 1.25 : 1.38;
+  if (threeCol) {
+    const baseFov = 29;
+    const minAspect = 1.12;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
     const neededTan = camera.aspect < minAspect
       ? baseTan * (minAspect / camera.aspect)
       : baseTan;
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
-      stacked ? 36 : 33,
-      stacked ? 48 : 50
+      29,
+      44
+    );
+  } else if (stacked) {
+    const baseFov = 30;
+    const minAspect = 1.15;
+    const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
+    const neededTan = camera.aspect < minAspect
+      ? baseTan * (minAspect / camera.aspect)
+      : baseTan;
+    camera.fov = THREE.MathUtils.clamp(
+      THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
+      31,
+      44
     );
   } else {
-    camera.fov = camera.aspect < 0.82 ? 41 : baseFov;
+    const baseFov = 31;
+    camera.fov = camera.aspect < 0.82 ? 38 : baseFov;
   }
   camera.updateProjectionMatrix();
   if (stacked !== lastStackedState || threeCol !== lastThreeColState) {
@@ -1179,7 +1192,7 @@ function animate(now) {
   const compositionTarget = state.lift
     ? stacked || threeCol
       ? 0
-      : -1.85
+      : -2.15
     : 0;
   compositionShift = THREE.MathUtils.lerp(compositionShift, compositionTarget, 0.08);
   stackGroup.position.x = compositionShift;
