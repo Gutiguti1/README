@@ -12,28 +12,36 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261216-5" />
+    <link rel="stylesheet" href="./styles.css?v=20261216-7" />
   </head>
   <body>
     <main class="experience" id="experience">
       <section class="stage" aria-live="polite">
-        <div class="detail detail--left" data-detail>
-          <div class="detail-header">
-            <p class="eyebrow">Layer <span data-layer-number>1</span> of <span data-layer-count>5</span></p>
-            <button class="detail-close" type="button" data-close-detail aria-label="Close pathway details">Close</button>
-          </div>
-          <h2 data-detail-title>Layout</h2>
-          <p data-detail-intro>
-            Layout decides what people see first and what they can safely skip.
+        <div class="detail-column">
+          <p class="detail-resting" aria-hidden="true">
+            Select a layer to inspect its permanence, cost, and maturity.
           </p>
-          <ul class="method-meta" data-method-meta></ul>
-          <ol class="callout-list" data-callouts></ol>
+          <div class="detail detail--left" data-detail>
+            <div class="detail-header">
+              <p class="eyebrow">Layer <span data-layer-number>1</span> of <span data-layer-count>5</span></p>
+              <button class="detail-close" type="button" data-close-detail aria-label="Close pathway details">Close</button>
+            </div>
+            <h2 data-detail-title>Layout</h2>
+            <p data-detail-intro>
+              Layout decides what people see first and what they can safely skip.
+            </p>
+            <ul class="method-meta" data-method-meta></ul>
+            <ol class="callout-list" data-callouts></ol>
+          </div>
         </div>
 
         <div class="stack-scene" data-stack-scene>
           <div class="ambient ambient--top"></div>
           <div class="ambient ambient--bottom"></div>
           <div class="card-stack" data-card-stack></div>
+          <button class="view-toggle" type="button" data-toggle="face" aria-pressed="false">
+            Front view
+          </button>
         </div>
 
         <nav class="pathway-bar" aria-label="Carbon removal pathways" data-pathway-bar></nav>
@@ -53,10 +61,6 @@
       </section>
     </main>
 
-    <button class="view-toggle" type="button" data-toggle="face" aria-pressed="false">
-      Front view
-    </button>
-
-    <script type="module" src="./three-script.js?v=20261216-10"></script>
+    <script type="module" src="./three-script.js?v=20261216-11"></script>
   </body>
 </html>
