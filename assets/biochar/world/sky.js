@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { fuse, mesh } from '../util.js';
 
-/** One soft cumulus cloud that drifts and bobs. */
+/** One soft cumulus cloud that drifts and bobs (original geometry, matte polymer-clay shading). */
 export function buildCloud(mats) {
   const puffs = [
     [0, 0, 0, 2.2],
@@ -16,7 +16,7 @@ export function buildCloud(mats) {
     [2.2, 0.9, -0.6, 1.2],
   ];
   const parts = puffs.map(([x, y, z, r]) => new THREE.SphereGeometry(r, 36, 24).translate(x, y, z));
-  const cloud = mesh(fuse(parts), mats.cloud, { cast: false, receive: false });
+  const cloud = mesh(fuse(parts), mats.cloud, { cast: true, receive: true });
   const home = new THREE.Vector3(-23, 12, 4);
   cloud.position.copy(home);
   cloud.rotation.y = Math.PI / 4;

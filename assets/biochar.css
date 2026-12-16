@@ -73,7 +73,7 @@
   border: 1px solid var(--line);
   border-radius: 0 0 0.75rem 0.75rem;
   overflow: hidden;
-  background: #62788c;
+  background: radial-gradient(ellipse at 50% 44%, #7d838f 0%, #707682 56%, #606672 100%);
 }
 
 .biochar-view {
@@ -122,7 +122,7 @@
   place-items: center;
   margin: 0;
   padding: 1.5rem;
-  background: #62788c;
+  background: radial-gradient(ellipse at 50% 44%, #7d838f 0%, #707682 56%, #606672 100%);
   color: #fffaf2;
   font-family: var(--serif);
   font-size: 1.2rem;

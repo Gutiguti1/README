@@ -1,6 +1,7 @@
 /* Biochar 3D model for portfolio/biochar.html. Draws the scene into #biochar-canvas, sized to its
    frame (#biochar-view), and wires up the stage buttons and the detail panel.
-   three.js is bundled under assets/vendor/three and mapped in by the page's import map. */
+   Preserves all original geometry and layout while applying handcrafted polymer-clay skins,
+   diffused studio lighting, soft grounded shadows, and a cool slate-gray studio backdrop. */
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -12,19 +13,19 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 import { STAGES, OVERVIEW } from './stages.js?v=20261216a';
 import { HALF, DETAIL_LAYER } from './layout.js';
-import { createMaterials } from './materials.js';
+import { createMaterials } from './materials.js?v=20261216c';
 import { wind } from './util.js';
 import { buildIsland } from './world/island.js';
 import { buildCropland, buildScenery } from './world/cropland.js';
 import { buildProcessing } from './world/processing.js';
 import { buildReactor } from './world/reactor.js?v=20261214d';
 import { buildSoil } from './world/soil.js';
-import { buildCloud } from './world/sky.js';
+import { buildCloud } from './world/sky.js?v=20261216c';
 
 const params = new URLSearchParams(location.search);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BACKGROUND = '#62788c';
 const rad = THREE.MathUtils.degToRad;
+const STUDIO_FLOOR_Y = -6.52;
 
 /* ------------------------------------------------------------------ renderer */
 
@@ -32,25 +33,6 @@ const app = document.getElementById('biochar-app');
 const view = document.getElementById('biochar-view');
 const canvas = document.getElementById('biochar-canvas');
 const status = document.getElementById('biochar-status');
-// three's soft shadow filter reads the shadow map 16 times for every pixel on screen. This swaps
-// its plain one-read mode for a four-read bilinear filter: edges stay crisp and anti-aliased at a
-// quarter of the reads.
-{
-  const plain = 'shadow = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );';
-  const bilinear = /* glsl */ `
-    vec2 st = shadowCoord.xy * shadowMapSize - 0.5;
-    vec2 f = fract( st );
-    vec2 px = 1.0 / shadowMapSize;
-    vec2 uv = ( floor( st ) + 0.5 ) * px;
-    shadow = mix(
-      mix( texture2DCompare( shadowMap, uv, shadowCoord.z ), texture2DCompare( shadowMap, uv + vec2( px.x, 0.0 ), shadowCoord.z ), f.x ),
-      mix( texture2DCompare( shadowMap, uv + vec2( 0.0, px.y ), shadowCoord.z ), texture2DCompare( shadowMap, uv + px, shadowCoord.z ), f.x ),
-      f.y
-    );`;
-  const chunk = THREE.ShaderChunk.shadowmap_pars_fragment;
-  if (!chunk.includes(plain)) throw new Error('shadow filter: three.js shader chunk has changed');
-  THREE.ShaderChunk.shadowmap_pars_fragment = chunk.replace(plain, bilinear);
-}
 
 let renderer;
 try {
@@ -60,76 +42,84 @@ try {
   throw error;
 }
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.BasicShadowMap; // the mode patched above
-// Nothing that casts a shadow moves quickly, so the shadow map is redrawn every third frame (see frame()).
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.05;
-
-/** What the renderer's neutral tone mapping does to a colour, for colours that bypass it. */
-function neutralToneMapped(color, exposure) {
-  const c = color.clone().multiplyScalar(exposure);
-  const start = 0.8 - 0.04;
-  const low = Math.min(c.r, c.g, c.b);
-  const offset = low < 0.08 ? low - 6.25 * low * low : 0.04;
-  c.r -= offset;
-  c.g -= offset;
-  c.b -= offset;
-  const peak = Math.max(c.r, c.g, c.b);
-  if (peak < start) return c;
-  const d = 1 - start;
-  const newPeak = 1 - (d * d) / (peak + d - start);
-  c.multiplyScalar(newPeak / peak);
-  const grey = 1 - 1 / (0.15 * (peak - newPeak) + 1);
-  return c.lerp(new THREE.Color(newPeak, newPeak, newPeak), grey);
-}
-
-const background = new THREE.Color(BACKGROUND);
-// Drawn straight to the screen, the sky skips tone mapping while everything else gets it.
-// This is the sky colour with the tone mapping already applied, so sky and distant water still meet.
-const backgroundDirect = neutralToneMapped(background, renderer.toneMappingExposure);
+renderer.toneMappingExposure = 1.03;
 
 const scene = new THREE.Scene();
-scene.background = background;
-scene.fog = new THREE.Fog(BACKGROUND, 150, 420);
-// reflections for metal, paint and glass; handed to those materials only (see materials.js)
-const environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// Soft studio environment map for subtle matte-to-satin clay rolloff
+const pmrem = new THREE.PMREMGenerator(renderer);
+const environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+pmrem.dispose();
 
 const camera = new THREE.PerspectiveCamera(24, view.clientWidth / view.clientHeight, 2, 900);
 camera.layers.enable(DETAIL_LAYER);
 
-scene.add(new THREE.HemisphereLight('#e4eefa', '#a08c6c', 1.75));
-const sun = new THREE.DirectionalLight('#fff2dc', 3.1);
-sun.position.set(-18, 48, 34);
-sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
-sun.shadow.camera.left = -31;
-sun.shadow.camera.right = 31;
-sun.shadow.camera.top = 31;
-sun.shadow.camera.bottom = -31;
-sun.shadow.camera.near = 10;
-sun.shadow.camera.far = 130;
-sun.shadow.bias = -0.0004;
-sun.shadow.normalBias = 0.04;
-scene.add(sun);
+/* ----------------------------------------------------------- studio lighting */
+
+// Diffused overhead studio hemisphere light (cool studio ceiling + warm terracotta clay bounce)
+scene.add(new THREE.HemisphereLight('#e5ecf8', '#7d624e', 1.32));
+
+// Soft overhead-left key softbox casting creamy PCFSoftShadowMap contact shadows
+const keyLight = new THREE.DirectionalLight('#fff6ea', 2.3);
+keyLight.position.set(-22, 48, 24);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -32;
+keyLight.shadow.camera.right = 32;
+keyLight.shadow.camera.top = 32;
+keyLight.shadow.camera.bottom = -32;
+keyLight.shadow.camera.near = 10;
+keyLight.shadow.camera.far = 130;
+keyLight.shadow.bias = -0.0004;
+keyLight.shadow.normalBias = 0.045;
+scene.add(keyLight);
+
+// Gentle cool studio fill light from the right to soften shadows across sculpted clay forms
+const fillLight = new THREE.DirectionalLight('#cad8f0', 0.75);
+fillLight.position.set(32, 24, -10);
+scene.add(fillLight);
+
+// Subtle back-rim light separating clay silhouettes from the cool slate studio backdrop
+const rimLight = new THREE.DirectionalLight('#dce5f5', 0.38);
+rimLight.position.set(-10, 22, -36);
+scene.add(rimLight);
 
 /* --------------------------------------------------------------------- world */
 
 const mats = createMaterials(environment);
+scene.background = mats.tex.backdrop;
+
 const updaters = [];
 const pickTargets = [];
 
 const island = buildIsland(mats, { grassCount: params.get('quality') === 'low' ? 9000 : 22000 });
+// Replace the ocean mirror with a seamless cool slate-gray studio tabletop shadow under the island slab
+if (island.water) island.water.visible = false;
+island.group.traverse((o) => {
+  if (o.isMesh && o.material && o.material.isShadowMaterial) {
+    o.position.y = STUDIO_FLOOR_Y;
+    o.material.color.set('#1a202b');
+    o.material.opacity = 0.25;
+  }
+});
+const studioAoDecal = new THREE.Mesh(
+  new THREE.PlaneGeometry(HALF * 2 + 12, HALF * 2 + 12),
+  new THREE.MeshBasicMaterial({
+    map: mats.tex.slabShadow,
+    transparent: true,
+    opacity: 0.56,
+    depthWrite: false,
+  })
+);
+studioAoDecal.rotation.x = -Math.PI / 2;
+studioAoDecal.position.set(0.8, STUDIO_FLOOR_Y + 0.02, -0.6);
+island.group.add(studioAoDecal);
+
 scene.add(island.group);
 scene.add(buildScenery(mats).group);
-
-// The water tone maps its reflection itself, so the reflection is drawn with the untouched sky colour.
-function renderReflection(time) {
-  const current = scene.background;
-  scene.background = background;
-  island.water.userData.renderReflection(renderer, scene, camera, time);
-  scene.background = current;
-}
 
 const cloud = buildCloud(mats);
 scene.add(cloud.group);
@@ -153,6 +143,19 @@ for (const stage of STAGES) {
   });
 }
 
+// Ensure inline MeshStandardMaterials inside unmodified world modules also pick up the clay micro-grain
+scene.traverse((o) => {
+  if (!o.isMesh || !o.material) return;
+  const list = Array.isArray(o.material) ? o.material : [o.material];
+  for (const m of list) {
+    if (m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial && !m.bumpMap && !m.emissiveIntensity && !m.vertexColors) {
+      m.bumpMap = mats.tex.clayBump;
+      m.bumpScale = 0.035;
+      m.roughness = Math.max(m.roughness, 0.86);
+    }
+  }
+});
+
 // each quarter of the lawn also counts as its stage, so near-misses still select something
 {
   const hidden = new THREE.MeshBasicMaterial({ visible: false });
@@ -169,12 +172,9 @@ for (const stage of STAGES) {
 
 /* ----------------------------------------------------------- post-processing */
 
-// Picture quality. The scene renders at the display's own resolution up to a pixel budget, and
-// contact shading (ambient occlusion, a second pass over the whole scene) is added on machines
-// with speed to spare. Both are chosen in watchPace() below; ?ao=0 or ?ao=1 fixes contact shading.
 const PIXEL_BUDGETS = [5.5e6, 3.6e6, 2.4e6, 1.6e6];
 const aoParam = params.get('ao');
-let budget = 0; // index into PIXEL_BUDGETS
+let budget = 0;
 let contactShading = aoParam === '1';
 let pixelRatio = 1;
 let composer = null;
@@ -189,7 +189,7 @@ function buildComposer() {
   ao = new GTAOPass(scene, camera, 1, 1);
   ao.updateGtaoMaterial({ radius: 1.0, distanceExponent: 1.5, thickness: 1.3, scale: 1.15, samples: 16 });
   ao.updatePdMaterial({ radius: 6 });
-  ao.blendIntensity = 0.85;
+  ao.blendIntensity = 0.78;
   composer.addPass(ao);
   composer.addPass(new OutputPass());
 }
@@ -204,7 +204,6 @@ const pixelRatioFor = (index) =>
     )
   );
 
-/** Step down to the next budget that actually lowers the resolution; false if there is none. */
 function lowerResolution() {
   for (let i = budget + 1; i < PIXEL_BUDGETS.length; i++) {
     if (pixelRatioFor(i) < pixelRatio - 0.01) {
@@ -227,17 +226,12 @@ function applyQuality() {
     if (!composer) buildComposer();
     composer.setPixelRatio(pixelRatio);
     composer.setSize(w, h);
-    // contact shading is soft by nature, so it is worked out at half resolution
     ao.setSize(Math.ceil((w * pixelRatio) / 2), Math.ceil((h * pixelRatio) / 2));
-    scene.background = background;
-  } else {
-    if (composer) {
-      ao.dispose();
-      composer.dispose();
-      composer = null;
-      ao = null;
-    }
-    scene.background = backgroundDirect;
+  } else if (composer) {
+    ao.dispose();
+    composer.dispose();
+    composer = null;
+    ao = null;
   }
 }
 
@@ -259,24 +253,21 @@ controls.minPolarAngle = 0.12;
 controls.maxPolarAngle = 1.38;
 controls.zoomToCursor = true;
 controls.screenSpacePanning = false;
-const targetMin = new THREE.Vector3(-HALF, 0, -HALF);
+const targetMin = new THREE.Vector3(-HALF, -2, -HALF);
 const targetMax = new THREE.Vector3(HALF, 8, HALF);
 
 const UP = new THREE.Vector3(0, 1, 0);
 const tanV = () => Math.tan(rad(camera.fov) / 2);
-// Same width as in biochar.css: below it the panel sits under the scene instead of over it.
 const panelBelow = window.matchMedia('(max-width: 900px)');
 
-/** How much of the scene the open panel covers: [fraction of width, fraction of height]. */
 function panelCover() {
   if (panel.hidden || panelBelow.matches) return [0, 0];
   return [Math.min(0.45, (panel.offsetWidth + 24) / view.clientWidth), 0];
 }
 
-/** Camera distance at which the whole island fits in the part of the screen the panel leaves free. */
 function overviewDistance(coverX = 0, coverY = 0) {
-  const fitV = 25 / (tanV() * (1 - coverY));
-  const fitH = 31 / (tanV() * camera.aspect * (1 - coverX));
+  const fitV = 28.5 / (tanV() * (1 - coverY));
+  const fitH = 33.5 / (tanV() * camera.aspect * (1 - coverX));
   return Math.min(Math.max(fitV, fitH), 380);
 }
 
@@ -287,14 +278,9 @@ function overviewView() {
   );
 }
 
-/** The zoom limit and the haze follow the overview distance, which is far larger on tall, narrow screens. */
 function fitRange() {
   const distance = overviewDistance();
   controls.maxDistance = Math.max(190, distance * 1.15);
-  scene.fog.near = distance + 45;
-  scene.fog.far = distance + 310;
-  island.water.material.uniforms.uFogNear.value = scene.fog.near;
-  island.water.material.uniforms.uFogFar.value = scene.fog.far;
 }
 
 function stageView(stage) {
@@ -308,7 +294,6 @@ function stageView(stage) {
   );
 }
 
-/** Slide the view sideways (or up) so the subject sits in the part of the screen the panel leaves free. */
 function shifted(target, spherical) {
   const [coverX, coverY] = panelCover();
   const toCamera = new THREE.Vector3().setFromSpherical(spherical).normalize();
@@ -420,7 +405,6 @@ document.getElementById('biochar-panel-close').addEventListener('click', closePa
 document.getElementById('biochar-panel-next').addEventListener('click', () => step(1));
 document.getElementById('biochar-panel-prev').addEventListener('click', () => step(-1));
 document.getElementById('biochar-overview').addEventListener('click', closePanel);
-// keys work while the focus is on the model's buttons or panel, so they never hijack the rest of the page
 app.addEventListener('keydown', (e) => {
   if (!activeId) return;
   if (e.key === 'Escape') closePanel();
@@ -471,7 +455,6 @@ canvas.addEventListener('pointerup', (e) => {
 
 /* ---------------------------------------------------------------------- loop */
 
-// While the loader is up the camera sits on the overview, which is what the pace check measures.
 {
   fitRange();
   const home = overviewView();
@@ -480,10 +463,8 @@ canvas.addEventListener('pointerup', (e) => {
   camera.lookAt(home.target);
 }
 
-/** Reveal the scene, opening on a slow push-in from a wider, slightly rotated view. */
 function reveal() {
   status.classList.add('is-hidden');
-  // a stage picked while the loader was still up keeps its own view
   if (reducedMotion || activeId) return;
   const home = overviewView();
   const from = home.spherical.clone();
@@ -498,17 +479,12 @@ const clock = new THREE.Clock();
 let time = 0;
 let frames = 0;
 
-// Frame pacing, in three phases:
-//   fit     behind the loader, lower the pixel budget until the overview holds about 54 frames a second
-//   shading if the full budget ran with room to spare, try contact shading and keep it if it holds up
-//   watch   after the reveal, give up more quality only if the scene stays well below that
-// The first two together are capped at four seconds.
 const pace = { phase: 'fit', skip: 12, samples: [], startedAt: 0 };
 
 function setQuality(change) {
   change();
   applyQuality();
-  pace.skip = 12; // let the new setting settle before timing it
+  pace.skip = 12;
 }
 
 function startWatching() {
@@ -524,7 +500,7 @@ function watchPace(raw) {
     startWatching();
     return;
   }
-  if (raw > 0.25) return; // the tab was in the background
+  if (raw > 0.25) return;
   if (pace.skip > 0) {
     pace.skip--;
     return;
@@ -532,13 +508,10 @@ function watchPace(raw) {
   pace.samples.push(raw);
   if (pace.samples.length < (pace.phase === 'watch' ? 150 : 36)) return;
 
-  // average frame time, ignoring the odd hitch
   const kept = pace.samples.sort((a, b) => a - b).slice(0, -2);
   const average = kept.reduce((sum, v) => sum + v, 0) / kept.length;
   pace.samples.length = 0;
 
-  // The overview is the lightest view; close-ups that fill the screen with grass and crops run
-  // about 15% slower, so the overview has to clear the bar with some room.
   const canLower = canLowerResolution();
   if (pace.phase === 'fit') {
     if (average > 1 / 54 && canLower) {
@@ -558,7 +531,6 @@ function watchPace(raw) {
   }
 }
 
-// Nothing is drawn while the model is scrolled out of view.
 let onScreen = true;
 new IntersectionObserver((entries) => {
   onScreen = entries[entries.length - 1].isIntersecting;
@@ -584,7 +556,6 @@ function frame() {
   }
 
   if (frames % 3 === 0) renderer.shadowMap.needsUpdate = true;
-  renderReflection(time);
   if (composer) composer.render();
   else renderer.render(scene, camera);
 
@@ -592,7 +563,6 @@ function frame() {
   watchPace(raw);
 }
 
-// The frame changes size with the window, and when the panel moves between beside and below the scene.
 let sized = `${view.clientWidth}x${view.clientHeight}`;
 new ResizeObserver(() => {
   const now = `${view.clientWidth}x${view.clientHeight}`;
@@ -603,7 +573,6 @@ new ResizeObserver(() => {
   if (!tween.active) flyTo(activeId ? stageView(STAGES.find((s) => s.id === activeId)) : overviewView(), 0.6);
 }).observe(view);
 
-// handle for debugging from the console
 window.biochar = {
   scene,
   camera,
