@@ -1,33 +1,17 @@
 .cdr-project {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.85rem;
-  background: #f8f8f6;
+  margin-top: 0.4rem;
 }
 
 .cdr-project-head {
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper-2);
-}
-
-.cdr-project-kicker {
-  margin: 0 0 0.35rem;
-  color: var(--clay);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  margin-bottom: 1rem;
 }
 
 .cdr-project-head h2 {
-  margin: 0 0 0.45rem;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1;
+  margin-bottom: 0.4rem;
 }
 
-.cdr-project-head > p:last-child {
-  max-width: 46rem;
+.cdr-project-lede {
+  max-width: none;
   margin: 0;
   color: var(--ink-soft);
 }
