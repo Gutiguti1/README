@@ -1094,7 +1094,7 @@ function resize() {
   const stacked = isStackedLayout();
   const threeCol = isThreeColumnLayout();
   if (threeCol) {
-    const baseFov = 29;
+    const baseFov = 31.5;
     const minAspect = 1.12;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
     const neededTan = camera.aspect < minAspect
@@ -1102,24 +1102,24 @@ function resize() {
       : baseTan;
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
-      29,
+      31.5,
       44
     );
   } else if (stacked) {
-    const baseFov = 30;
-    const minAspect = 1.15;
+    const baseFov = 32;
+    const minAspect = 1.14;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
     const neededTan = camera.aspect < minAspect
       ? baseTan * (minAspect / camera.aspect)
       : baseTan;
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
-      31,
+      32,
       44
     );
   } else {
-    const baseFov = 31;
-    camera.fov = camera.aspect < 0.82 ? 38 : baseFov;
+    const baseFov = 34.5;
+    camera.fov = camera.aspect < 0.82 ? 40 : baseFov;
   }
   camera.updateProjectionMatrix();
   if (stacked !== lastStackedState || threeCol !== lastThreeColState) {
@@ -1135,8 +1135,9 @@ new ResizeObserver(notifyParentHeight).observe(experience);
 window.addEventListener("load", notifyParentHeight);
 document.fonts?.ready.then(notifyParentHeight);
 
+let lookAtZ = 1.35;
 camera.position.copy(cameraTarget());
-camera.lookAt(0, 0, 1.4);
+camera.lookAt(0, 0, lookAtZ);
 renderPathwayBar();
 updateDetails();
 updateClasses();
@@ -1192,14 +1193,15 @@ function animate(now) {
   const compositionTarget = state.lift
     ? stacked || threeCol
       ? 0
-      : -2.15
+      : -2.5
     : 0;
   compositionShift = THREE.MathUtils.lerp(compositionShift, compositionTarget, 0.08);
   stackGroup.position.x = compositionShift;
   stackGroup.rotation.x = tiltCurrent.x + faceViewTilt;
   stackGroup.rotation.y = tiltCurrent.y;
   stackGroup.rotation.z = viewYaw;
-  camera.lookAt(0, 0, 1.4);
+  lookAtZ = THREE.MathUtils.lerp(lookAtZ, state.spread ? 1.9 : 1.35, 0.08);
+  camera.lookAt(0, 0, lookAtZ);
 
   let panelTargetY = panelAlignY;
   if (state.lift && !stacked && !threeCol) {
