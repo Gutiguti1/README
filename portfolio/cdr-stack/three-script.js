@@ -65,6 +65,7 @@ const state = {
   selected: 2,
   animating: false,
   lift: false,
+  detailOpen: false,
   spread: false,
   face: false,
   depth: false,
@@ -86,7 +87,37 @@ const methodMeta = document.querySelector("[data-method-meta]");
 const detailPanel = document.querySelector(".detail--left");
 const stageElement = document.querySelector(".stage");
 const introSection = document.querySelector(".intro");
+const pathwayBar = document.querySelector("[data-pathway-bar]");
+const closeDetailButton = document.querySelector("[data-close-detail]");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+const stackedMediaQuery = window.matchMedia("(max-width: 679px)");
+
+function isStackedLayout() {
+  return stackedMediaQuery.matches;
+}
+
+let lastReportedHeight = 0;
+let lastReportedStacked = null;
+
+function notifyParentHeight() {
+  if (window.parent === window) return;
+  const stacked = isStackedLayout();
+  const height = stacked
+    ? Math.ceil(experience.getBoundingClientRect().height)
+    : 0;
+  if (stacked === lastReportedStacked && height === lastReportedHeight) return;
+  lastReportedStacked = stacked;
+  lastReportedHeight = height;
+  const targetOrigin =
+    window.location.origin && window.location.origin !== "null"
+      ? window.location.origin
+      : "*";
+  window.parent.postMessage(
+    { type: "cdr-stack:height", stacked, height },
+    targetOrigin
+  );
+}
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 100);
@@ -660,12 +691,12 @@ function stackPosition(cardIndex, lifted = false) {
   const spacing = state.spread ? 0.92 : 0.62;
   const baseZ = position * spacing;
   if (lifted) {
-    const compactCanvas = host.clientWidth < 420;
+    const stacked = isStackedLayout();
     const stackTop = new THREE.Vector3(0, 0, ((indices.length - 1) * spacing) / 2);
     const towardViewer = cameraTarget()
       .sub(stackTop)
       .normalize()
-      .multiplyScalar(compactCanvas ? 1.35 : 2.35);
+      .multiplyScalar(stacked ? 1.15 : 2.35);
     return stackTop.add(towardViewer);
   }
   return new THREE.Vector3(
@@ -709,7 +740,7 @@ function layoutCards(duration = 700, accordion = null) {
       motionEase,
       delay
     );
-    const scale = lifted ? (host.clientWidth < 420 ? 1.1 : 1.18) : 1;
+    const scale = lifted ? (isStackedLayout() ? 1.08 : 1.18) : 1;
     tweenVector(
       object.scale,
       new THREE.Vector3(scale, scale, scale),
@@ -802,8 +833,44 @@ function updateDetails() {
   renderCallouts(card);
 }
 
+function renderPathwayBar() {
+  if (!pathwayBar) return;
+  pathwayBar.replaceChildren();
+  visibleIndices().forEach((cardIndex) => {
+    const card = cards[cardIndex];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pathway-pill";
+    button.dataset.pathwayIndex = String(cardIndex);
+    button.setAttribute("aria-pressed", "false");
+    button.style.setProperty("--pill-color", card.color);
+
+    const dot = document.createElement("span");
+    dot.className = "pathway-pill__dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("span");
+    label.textContent = card.label ?? card.title;
+
+    button.append(dot, label);
+    button.addEventListener("click", () => selectCard(cardIndex));
+    pathwayBar.appendChild(button);
+  });
+}
+
+function updatePathwayBar() {
+  if (!pathwayBar) return;
+  pathwayBar.querySelectorAll("[data-pathway-index]").forEach((button) => {
+    const cardIndex = Number(button.dataset.pathwayIndex);
+    const active = state.detailOpen && cardIndex === state.selected;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function updateClasses() {
   experience.classList.toggle("has-lift", state.lift);
+  experience.classList.toggle("has-detail", state.detailOpen);
   experience.classList.toggle("is-face-on", state.face);
   experience.classList.toggle("has-depth", state.depth);
   experience.classList.toggle("is-aside", state.aside);
@@ -811,6 +878,8 @@ function updateClasses() {
   experience.classList.toggle("has-callouts", state.callouts);
   document.body.classList.toggle("is-dark", state.theme);
   themeMeta.content = state.theme ? "#11110f" : "#f7f7f5";
+  updatePathwayBar();
+  requestAnimationFrame(notifyParentHeight);
 }
 
 function updateControls() {
@@ -846,6 +915,7 @@ async function selectCard(cardIndex) {
 
     // Return the foreground slab to its open slot before closing the stack.
     state.lift = false;
+    state.detailOpen = false;
     updateClasses();
     layoutCards(340);
     await wait(365);
@@ -856,6 +926,7 @@ async function selectCard(cardIndex) {
 
     experience.classList.remove("is-switching");
     state.animating = false;
+    notifyParentHeight();
     return;
   }
 
@@ -876,11 +947,13 @@ async function selectCard(cardIndex) {
   // Keep the slab in its layer and make it feel closer by scaling it toward
   // the camera while the surrounding slabs dim.
   state.lift = true;
+  state.detailOpen = true;
   updateClasses();
   layoutCards(400);
   await wait(425);
   experience.classList.remove("is-switching");
   state.animating = false;
+  notifyParentHeight();
 }
 
 async function changeCardCount(count) {
@@ -888,18 +961,27 @@ async function changeCardCount(count) {
   state.animating = true;
   experience.classList.add("is-switching");
   state.lift = false;
+  state.detailOpen = false;
   updateClasses();
   layoutCards(430);
   await wait(450);
 
   state.count = count;
   if (!visibleIndices().includes(state.selected)) state.selected = visibleIndices()[0];
+  renderPathwayBar();
   updateDetails();
   updateControls();
   layoutCards(620);
   await wait(640);
   experience.classList.remove("is-switching");
   state.animating = false;
+  notifyParentHeight();
+}
+
+if (closeDetailButton) {
+  closeDetailButton.addEventListener("click", () => {
+    if (state.lift && !state.animating) selectCard(state.selected);
+  });
 }
 
 document.querySelectorAll("[data-count]").forEach((button) => {
@@ -921,7 +1003,26 @@ document.querySelectorAll("[data-toggle]").forEach((button) => {
   });
 });
 
+let pointerDownState = null;
+
 renderer.domElement.addEventListener("pointerdown", (event) => {
+  if (event.isPrimary === false) return;
+  pointerDownState = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY
+  };
+});
+
+renderer.domElement.addEventListener("pointerup", (event) => {
+  if (!pointerDownState || pointerDownState.id !== event.pointerId) return;
+  const moved = Math.hypot(
+    event.clientX - pointerDownState.x,
+    event.clientY - pointerDownState.y
+  );
+  pointerDownState = null;
+  if (moved > 10) return;
+
   const rect = renderer.domElement.getBoundingClientRect();
   const clickX = event.clientX - rect.left;
   const clickY = event.clientY - rect.top;
@@ -934,7 +1035,12 @@ renderer.domElement.addEventListener("pointerdown", (event) => {
   if (directHit) selectCard(directHit.object.userData.cardIndex);
 });
 
+renderer.domElement.addEventListener("pointercancel", () => {
+  pointerDownState = null;
+});
+
 renderer.domElement.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch") return;
   const rect = renderer.domElement.getBoundingClientRect();
   const normalizedX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
   const normalizedY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
@@ -968,19 +1074,45 @@ document.addEventListener("keydown", (event) => {
   selectCard(indices[(current + direction + indices.length) % indices.length]);
 });
 
+let lastStackedState = isStackedLayout();
+
 function resize() {
   const width = Math.max(1, host.clientWidth);
   const height = Math.max(1, host.clientHeight);
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
-  camera.fov = camera.aspect < 0.82 ? 41 : 33;
+  const stacked = isStackedLayout();
+  const baseFov = 33;
+  if (stacked) {
+    const minAspect = 1.25;
+    const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
+    const neededTan = camera.aspect < minAspect
+      ? baseTan * (minAspect / camera.aspect)
+      : baseTan;
+    camera.fov = THREE.MathUtils.clamp(
+      THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
+      36,
+      48
+    );
+  } else {
+    camera.fov = camera.aspect < 0.82 ? 41 : baseFov;
+  }
   camera.updateProjectionMatrix();
+  if (stacked !== lastStackedState) {
+    lastStackedState = stacked;
+    layoutCards(0);
+  }
+  notifyParentHeight();
 }
 
 new ResizeObserver(resize).observe(host);
+new ResizeObserver(notifyParentHeight).observe(experience);
+window.addEventListener("load", notifyParentHeight);
+document.fonts?.ready.then(notifyParentHeight);
 
 camera.position.copy(cameraTarget());
 camera.lookAt(0, 0, 1.4);
+renderPathwayBar();
 updateDetails();
 updateClasses();
 updateControls();
@@ -1030,10 +1162,13 @@ function animate(now) {
   );
   faceViewTilt = THREE.MathUtils.lerp(faceViewTilt, state.face ? 0.34 : 0, 0.08);
   viewYaw = THREE.MathUtils.lerp(viewYaw, state.face ? 0 : -0.08, 0.08);
+  const stacked = isStackedLayout();
   const compositionTarget = state.lift
-    ? host.clientWidth < 600
-      ? -1.75
-      : -2.45
+    ? stacked
+      ? 0
+      : host.clientWidth < 860
+        ? -1.95
+        : -2.45
     : 0;
   compositionShift = THREE.MathUtils.lerp(compositionShift, compositionTarget, 0.08);
   stackGroup.position.x = compositionShift;
@@ -1043,7 +1178,7 @@ function animate(now) {
   camera.lookAt(0, 0, 1.4);
 
   let panelTargetY = panelAlignY;
-  if (state.lift) {
+  if (state.lift && !stacked) {
     camera.updateMatrixWorld();
     stackGroup.updateMatrixWorld(true);
     const selectedWorldPosition = new THREE.Vector3();

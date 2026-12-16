@@ -25,9 +25,9 @@
   background: #f8f8f6;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .cdr-project-frame {
-    height: 720px;
+    height: 520px;
     min-height: 0;
   }
 }

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f7f5" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <title>The CDR Stack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,13 +12,16 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261216-2" />
+    <link rel="stylesheet" href="./styles.css?v=20261216-3" />
   </head>
   <body>
     <main class="experience" id="experience">
       <section class="stage" aria-live="polite">
         <div class="detail detail--left" data-detail>
-          <p class="eyebrow">Layer <span data-layer-number>1</span> of <span data-layer-count>5</span></p>
+          <div class="detail-header">
+            <p class="eyebrow">Layer <span data-layer-number>1</span> of <span data-layer-count>5</span></p>
+            <button class="detail-close" type="button" data-close-detail aria-label="Close pathway details">Close</button>
+          </div>
           <h2 data-detail-title>Layout</h2>
           <p data-detail-intro>
             Layout decides what people see first and what they can safely skip.
@@ -31,6 +35,8 @@
           <div class="ambient ambient--bottom"></div>
           <div class="card-stack" data-card-stack></div>
         </div>
+
+        <nav class="pathway-bar" aria-label="Carbon removal pathways" data-pathway-bar></nav>
 
         <div class="detail detail--right" data-detail-right>
           <ol class="callout-list" data-callouts-right></ol>
@@ -51,6 +57,6 @@
       Front view
     </button>
 
-    <script type="module" src="./three-script.js?v=20261216-8"></script>
+    <script type="module" src="./three-script.js?v=20261216-9"></script>
   </body>
 </html>
