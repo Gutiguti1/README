@@ -59,14 +59,14 @@ button {
   z-index: 1;
   grid-column: 2;
   grid-row: 1;
-  height: clamp(284px, 88svh, 560px);
+  height: clamp(460px, 90svh, 560px);
   perspective: 1200px;
   isolation: isolate;
 }
 
 .card-stack {
   position: absolute;
-  inset: 0 0 34px 0;
+  inset: 0 0 42px 0;
   transform-style: preserve-3d;
 }
 
@@ -771,7 +771,7 @@ body.is-dark .theme-control.is-active {
   .stack-scene {
     grid-column: 1 / -1;
     grid-row: 1;
-    height: clamp(320px, 47vh, 420px);
+    height: clamp(360px, 52vh, 440px);
   }
 
   .card-stack {
@@ -877,7 +877,7 @@ body.is-dark .theme-control.is-active {
     grid-column: auto;
     grid-row: auto;
     width: 100%;
-    height: clamp(255px, 74vw, 325px);
+    height: clamp(285px, 80vw, 350px);
   }
 
   .card-stack {

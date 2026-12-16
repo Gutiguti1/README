@@ -5,93 +5,26 @@
 .cdr-project-frame {
   display: block;
   width: 100%;
-  height: clamp(485px, 55svh, 540px);
-  min-height: 485px;
+  height: clamp(540px, 66svh, 600px);
+  min-height: 540px;
   border: 0;
   background: #ffffff;
 }
 
 @media (min-width: 900px) {
-  body {
-    display: flex;
-    flex-direction: column;
-    height: 100svh;
-    min-height: 660px;
-  }
-
-  .site-header,
-  .site-footer {
-    width: 100%;
-    flex: 0 0 auto;
-  }
-
-  main {
-    width: 100%;
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding-top: 0.9rem;
-    padding-bottom: 0.65rem;
-  }
-
-  .intro-card.resume-card {
-    margin-bottom: 0.75rem;
-  }
-
-  .intro-card.resume-card .intro-copy {
-    padding: 0.95rem 1.4rem 0.85rem;
-  }
-
-  .intro-card.resume-card h1 {
-    margin-bottom: 0.35rem;
-    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-  }
-
-  .intro-card.resume-card p {
-    margin-bottom: 0;
-  }
-
-  .subtabs {
-    margin-bottom: 0.65rem;
-  }
-
-  .subtabs a {
-    min-height: 40px;
-    padding: 0.3rem 0.75rem;
-  }
-
   .tab-switch {
-    align-self: flex-start;
     margin-bottom: 0.5rem;
   }
 
-  .tab-switch a {
-    min-height: 36px;
-  }
-
-  .cdr-project {
-    flex: 1 1 auto;
-    min-height: 300px;
-    display: flex;
-    margin-top: 0;
-  }
-
   .cdr-project-frame {
-    flex: 1 1 auto;
-    height: 100%;
-    min-height: 300px;
-  }
-
-  .site-footer {
-    padding-top: 0.65rem;
-    padding-bottom: 0.85rem;
+    height: clamp(500px, 60svh, 548px);
+    min-height: 500px;
   }
 }
 
 @media (max-width: 720px) {
   .cdr-project-frame {
-    height: 500px;
+    height: 540px;
     min-height: 0;
   }
 }
