@@ -12,18 +12,17 @@ Live site: https://aguti.xyz/
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The AI Portfolio has four primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
+The AI Portfolio has four primary sections, in order, with each populated section opening directly on its first sub-tab with a segmented switch at the top:
 
 1. Business Intelligence, where the Portfolio tab opens:
    - [Coral Reef Risk Monitor](https://aguti.xyz/portfolio/coral.html). Data comes from NOAA Coral Reef Watch, rebuilt by `scripts/coral_watch.py` via `.github/workflows/coral-watch.yml`.
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-2. [Marketing](https://aguti.xyz/portfolio/marketing.html):
-   - Animations:
-     - The CDR Stack, an interactive guide to five carbon dioxide removal pathways.
+2. [Marketing](https://aguti.xyz/portfolio/marketing.html): projects coming soon.
 3. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
+   - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.
 4. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
 
