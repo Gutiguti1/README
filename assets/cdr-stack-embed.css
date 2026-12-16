@@ -5,8 +5,8 @@
 .cdr-project-frame {
   display: block;
   width: 100%;
-  height: clamp(540px, 66svh, 600px);
-  min-height: 540px;
+  height: clamp(640px, 72svh, 680px);
+  min-height: 640px;
   border: 0;
   background: #ffffff;
 }
@@ -17,14 +17,14 @@
   }
 
   .cdr-project-frame {
-    height: clamp(500px, 60svh, 548px);
-    min-height: 500px;
+    height: clamp(580px, 68svh, 640px);
+    min-height: 580px;
   }
 }
 
 @media (max-width: 720px) {
   .cdr-project-frame {
-    height: 540px;
+    height: 580px;
     min-height: 0;
   }
 }
