@@ -1,0 +1,49 @@
+.cdr-project {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: #f8f8f6;
+}
+
+.cdr-project-head {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.cdr-project-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--clay);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cdr-project-head h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+}
+
+.cdr-project-head > p:last-child {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.cdr-project-frame {
+  display: block;
+  width: 100%;
+  height: min(840px, 88svh);
+  min-height: 650px;
+  border: 0;
+  background: #f8f8f6;
+}
+
+@media (max-width: 700px) {
+  .cdr-project-frame {
+    height: 720px;
+    min-height: 0;
+  }
+}

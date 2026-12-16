@@ -10,6 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214g">
+  <link rel="stylesheet" href="../assets/cdr-stack-embed.css?v=20261216a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -43,9 +44,18 @@
       <a href="../portfolio/just-for-fun.html">Just For Fun</a>
     </nav>
 
-    <section class="portfolio-empty" aria-labelledby="marketing-title">
-      <h2 id="marketing-title">Marketing projects</h2>
-      <p><strong>Projects coming soon.</strong> New work will appear here as it is ready.</p>
+    <section class="cdr-project" aria-labelledby="marketing-title">
+      <header class="cdr-project-head">
+        <p class="cdr-project-kicker">Interactive explainer</p>
+        <h2 id="marketing-title">The CDR Stack</h2>
+        <p>An interactive field guide to five pathways for removing carbon from the atmosphere, compared by durability, cost, and readiness.</p>
+      </header>
+      <iframe
+        class="cdr-project-frame"
+        src="./cdr-stack/index.html"
+        title="The CDR Stack interactive experience"
+        loading="eager"
+      ></iframe>
     </section>
   </main>
   <footer class="site-footer">

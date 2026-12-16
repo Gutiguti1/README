@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <title>The CDR Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261216-2" />
+  </head>
+  <body>
+    <main class="experience" id="experience">
+      <section class="stage" aria-live="polite">
+        <div class="detail detail--left" data-detail>
+          <p class="eyebrow">Layer <span data-layer-number>1</span> of <span data-layer-count>5</span></p>
+          <h2 data-detail-title>Layout</h2>
+          <p data-detail-intro>
+            Layout decides what people see first and what they can safely skip.
+          </p>
+          <div class="method-meta" data-method-meta></div>
+          <ol class="callout-list" data-callouts></ol>
+        </div>
+
+        <div class="stack-scene" data-stack-scene>
+          <div class="ambient ambient--top"></div>
+          <div class="ambient ambient--bottom"></div>
+          <div class="card-stack" data-card-stack></div>
+        </div>
+
+        <div class="detail detail--right" data-detail-right>
+          <ol class="callout-list" data-callouts-right></ol>
+        </div>
+      </section>
+
+      <section class="intro">
+        <h1>The CDR Stack</h1>
+        <p>Five pathways for removing carbon from the atmosphere—<br />compared by durability, cost, and readiness.</p>
+        <div class="author">
+          <span class="author-mark" aria-hidden="true"></span>
+          <span>An interactive field guide</span>
+        </div>
+      </section>
+    </main>
+
+    <button class="view-toggle" type="button" data-toggle="face" aria-pressed="false">
+      Front view
+    </button>
+
+    <script type="module" src="./three-script.js?v=20261216-8"></script>
+  </body>
+</html>
