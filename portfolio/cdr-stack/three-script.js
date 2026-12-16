@@ -824,9 +824,12 @@ function updateDetails() {
   methodMeta.replaceChildren();
   if (card.meta) {
     Object.entries(card.meta).forEach(([label, value]) => {
-      const item = document.createElement("div");
-      item.className = "meta-chip";
-      item.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+      const item = document.createElement("li");
+      item.className = "meta-point";
+      const strong = document.createElement("strong");
+      const formattedLabel = label.charAt(0).toUpperCase() + label.slice(1);
+      strong.textContent = `${formattedLabel}.`;
+      item.append(strong, document.createTextNode(` ${value}`));
       methodMeta.appendChild(item);
     });
   }
@@ -877,7 +880,7 @@ function updateClasses() {
   experience.classList.toggle("has-headline", state.headline);
   experience.classList.toggle("has-callouts", state.callouts);
   document.body.classList.toggle("is-dark", state.theme);
-  themeMeta.content = state.theme ? "#11110f" : "#f7f7f5";
+  themeMeta.content = state.theme ? "#11110f" : "#ffffff";
   updatePathwayBar();
   requestAnimationFrame(notifyParentHeight);
 }
@@ -1167,8 +1170,8 @@ function animate(now) {
     ? stacked
       ? 0
       : host.clientWidth < 860
-        ? -1.95
-        : -2.45
+        ? -1.85
+        : -2.25
     : 0;
   compositionShift = THREE.MathUtils.lerp(compositionShift, compositionTarget, 0.08);
   stackGroup.position.x = compositionShift;
@@ -1187,8 +1190,8 @@ function animate(now) {
     const selectedScreenY = ((1 - projectedPosition.y) / 2) * host.clientHeight;
     panelTargetY = THREE.MathUtils.clamp(
       selectedScreenY - host.clientHeight / 2,
-      -90,
-      90
+      -36,
+      36
     );
 
     const stageRect = stageElement.getBoundingClientRect();

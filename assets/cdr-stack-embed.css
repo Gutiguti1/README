@@ -1,33 +1,19 @@
 .cdr-project {
-  margin-top: 0.4rem;
-}
-
-.cdr-project-head {
-  margin-bottom: 1rem;
-}
-
-.cdr-project-head h2 {
-  margin-bottom: 0.4rem;
-}
-
-.cdr-project-lede {
-  max-width: none;
-  margin: 0;
-  color: var(--ink-soft);
+  margin-top: 0;
 }
 
 .cdr-project-frame {
   display: block;
   width: 100%;
-  height: min(840px, 88svh);
-  min-height: 650px;
+  height: clamp(485px, 55svh, 540px);
+  min-height: 485px;
   border: 0;
-  background: #f8f8f6;
+  background: #ffffff;
 }
 
 @media (max-width: 720px) {
   .cdr-project-frame {
-    height: 520px;
+    height: 500px;
     min-height: 0;
   }
 }
