@@ -1,5 +1,5 @@
 /* Biochar 3D model for portfolio/biochar.html. Draws the scene into #biochar-canvas, sized to its
-   frame (#biochar-view), and wires up the stage buttons, the wooden signs and the detail panel.
+   frame (#biochar-view), and wires up the stage buttons and the detail panel.
    three.js is bundled under assets/vendor/three and mapped in by the page's import map. */
 
 import * as THREE from 'three';
@@ -8,10 +8,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-import { STAGES, OVERVIEW } from './stages.js';
+import { STAGES, OVERVIEW } from './stages.js?v=20261216a';
 import { HALF, DETAIL_LAYER } from './layout.js';
 import { createMaterials } from './materials.js';
 import { wind } from './util.js';
@@ -168,26 +167,6 @@ for (const stage of STAGES) {
   }
 }
 
-/* -------------------------------------------------------------------- labels */
-
-const labelRenderer = new CSS2DRenderer({ element: document.getElementById('biochar-labels') });
-const signs = new Map();
-for (const stage of STAGES) {
-  const el = document.createElement('button');
-  el.type = 'button';
-  el.className = 'biochar-sign';
-  el.tabIndex = -1; // the stage buttons above the scene do the same job for keyboards
-  el.dataset.stage = stage.id;
-  const plank = document.createElement('span');
-  plank.textContent = stage.sign;
-  el.append(plank);
-  el.addEventListener('click', () => select(stage.id));
-  const label = new CSS2DObject(el);
-  label.position.set(...stage.anchor);
-  scene.add(label);
-  signs.set(stage.id, el);
-}
-
 /* ----------------------------------------------------------- post-processing */
 
 // Picture quality. The scene renders at the display's own resolution up to a pixel budget, and
@@ -264,7 +243,6 @@ function applyQuality() {
 
 function resize() {
   applyQuality();
-  labelRenderer.setSize(view.clientWidth, view.clientHeight);
   camera.aspect = view.clientWidth / view.clientHeight;
   camera.updateProjectionMatrix();
 }
@@ -405,7 +383,6 @@ function select(id) {
   activeId = id;
 
   navButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stage === id)));
-  signs.forEach((el, key) => el.classList.toggle('is-active', key === id));
 
   panelStep.textContent = stage.step;
   panelTitle.textContent = stage.title;
@@ -430,7 +407,6 @@ function closePanel() {
   activeId = null;
   panel.hidden = true;
   navButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-  signs.forEach((el) => el.classList.remove('is-active'));
   flyTo(overviewView());
 }
 
@@ -472,7 +448,6 @@ function setHover(id) {
   if (id === hoverId) return;
   hoverId = id;
   canvas.style.cursor = id ? 'pointer' : 'grab';
-  signs.forEach((el, key) => el.classList.toggle('is-hover', key === id));
 }
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -492,10 +467,6 @@ canvas.addEventListener('pointerup', (e) => {
   if (moved > 6) return;
   const id = stageAt(e.clientX, e.clientY);
   if (id) select(id);
-});
-signs.forEach((el, key) => {
-  el.addEventListener('pointerenter', () => setHover(key));
-  el.addEventListener('pointerleave', () => setHover(null));
 });
 
 /* ---------------------------------------------------------------------- loop */
@@ -616,7 +587,6 @@ function frame() {
   renderReflection(time);
   if (composer) composer.render();
   else renderer.render(scene, camera);
-  labelRenderer.render(scene, camera);
 
   frames++;
   watchPace(raw);
