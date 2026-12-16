@@ -1,339 +1,267 @@
 import * as THREE from 'three';
-import { PAD, HOPPER, KILN, CHAR_CONVEYOR, CHAR_PILE, SACKS, TROUGH, DETAIL_LAYER } from '../layout.js';
-import { beam, rod, mesh, fuse, faceted } from '../util.js';
-import { makePile, makeSack, makeCabinet, chunkGeometry, chipGeometry } from './props.js';
-import { makeConveyor } from './conveyor.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { PAD, REACTOR, REACTOR_CHUTE, CHAR_MOUND, DETAIL_LAYER } from '../layout.js?v=20261216b';
+import { makeRng, range, pick, mesh, fuse, randomQuat, boxProjectUVs } from '../util.js?v=20261216b';
+import { makeCharcoalMound, nuggetGeometry } from './props.js?v=20261216b';
 
-const CHAR_COLORS = ['#1b1a19', '#262422', '#121110', '#2e2b28'];
+const CHAR_COLORS = ['#252423', '#2f2e2d', '#1f1e1d', '#3a3937'];
 
-function buildHopper(mats) {
-  const hopper = new THREE.Group();
-  hopper.position.set(HOPPER.x, PAD.top, HOPPER.z);
-
-  const bin = new THREE.CylinderGeometry(1.5, 0.42, 1.25, 4, 1, true);
-  bin.rotateY(Math.PI / 4);
-  bin.translate(0, 1.4, 0);
-  const collar = new THREE.CylinderGeometry(1.5, 1.5, 0.36, 4, 1, true);
-  collar.rotateY(Math.PI / 4);
-  collar.translate(0, 2.205, 0);
-  hopper.add(mesh(fuse([faceted(bin), faceted(collar)]), mats.steel));
-
-  const h = 1.06; // half the side of the square bin
-  const rimY = 2.4;
-  const legY = 2.03;
-  const frame = [
-    beam([-h, rimY, -h], [h, rimY, -h], 0.1),
-    beam([-h, rimY, h], [h, rimY, h], 0.1),
-    beam([-h, rimY, -h], [-h, rimY, h], 0.1),
-    beam([h, rimY, -h], [h, rimY, h], 0.1),
-  ];
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      frame.push(beam([sx * h, 0, sz * h], [sx * h, legY, sz * h], 0.12));
-    }
-    frame.push(beam([sx * h, 0.25, -h], [sx * h, 1.2, h], 0.06));
-    frame.push(beam([-h, 0.9, sx * h], [h, 0.9, sx * h], 0.07));
-  }
-  hopper.add(mesh(fuse(frame), mats.frame));
-
-  const heap = makePile({
-    radius: 0.98,
-    height: 0.36,
-    seed: 6,
-    detail: 3,
-    scatter: false,
-    moundMaterial: mats.biomass,
-    pieceMaterial: mats.pieces,
-    pieces: {
-      geometry: chipGeometry(),
-      count: 150,
-      colors: ['#b9853a', '#9a682a', '#cf9d4b', '#7d5522'],
-      size: [0.09, 0.17],
-    },
-  });
-  heap.position.y = 1.98;
-  hopper.add(heap);
-
-  return hopper;
-}
-
-function buildKiln(mats) {
-  const kiln = new THREE.Group();
-  kiln.position.set(0, KILN.y, KILN.z);
-  const r = KILN.r;
-  const length = KILN.x1 - KILN.x0;
-  const cx = (KILN.x0 + KILN.x1) / 2;
-  const floor = PAD.top - KILN.y;
-  const alongX = (g, x = 0) => {
-    g.rotateZ(Math.PI / 2);
-    g.translate(x, 0, 0);
-    return g;
-  };
-
-  // --- reactor drum
+/**
+ * Chunky stationary satin silver-gray clay cylindrical biochar reactor.
+ * Axis runs along Z: front circular end (+z) faces down-left toward camera with glowing amber firebox.
+ * Sloped discharge chute exits the +x side (down-right) into a dark charcoal nugget mound.
+ */
+function buildStationaryDrum(mats) {
   const drum = new THREE.Group();
-  drum.name = 'Reactor drum';
-  drum.position.x = cx;
-  drum.add(mesh(alongX(new THREE.CylinderGeometry(r, r, length, 72, 1)), mats.stainless));
+  drum.name = 'Biochar reactor drum (stationary)';
+  drum.position.set(REACTOR.x, REACTOR.y, REACTOR.z);
 
-  const dark = [];
-  for (const x of [-2.8, 0.35, 2.8]) {
-    dark.push(alongX(new THREE.CylinderGeometry(r + 0.13, r + 0.13, 0.3, 72), x));
+  const R = REACTOR.radius;
+  const L = REACTOR.length;
+  const floor = PAD.top - REACTOR.y;
+
+  // Main smooth horizontal silver-gray clay cylinder (axis along Z)
+  const bodyGeo = new THREE.CylinderGeometry(R, R, L, 56, 1);
+  bodyGeo.rotateX(Math.PI / 2);
+  boxProjectUVs(bodyGeo, 0.18);
+  drum.add(mesh(bodyGeo, mats.silverClay));
+
+  // Thick raised rounded end rings & central band (TorusGeometry for true rolled-clay softness)
+  const ringParts = [];
+  for (const [rz, tubeR] of [
+    [L / 2 - 0.1, 0.24],
+    [-L / 2 + 0.1, 0.24],
+    [0, 0.11],
+  ]) {
+    const ring = new THREE.TorusGeometry(R + 0.04, tubeR, 16, 56);
+    ring.translate(0, 0, rz);
+    ringParts.push(ring);
   }
-  const gearX = -1.5;
-  dark.push(alongX(new THREE.CylinderGeometry(r + 0.1, r + 0.1, 0.26, 72), gearX));
-  const teeth = 52;
-  for (let i = 0; i < teeth; i++) {
-    const tooth = new THREE.BoxGeometry(0.26, 0.14, 0.1);
-    tooth.translate(gearX, r + 0.19, 0);
-    tooth.rotateX((i / teeth) * Math.PI * 2);
-    dark.push(tooth);
-  }
-  drum.add(mesh(fuse(dark), mats.steelDark));
+  drum.add(mesh(fuse(ringParts), mats.silverClay));
 
-  const seams = [];
-  for (let i = 0; i < 8; i++) {
-    const seam = new THREE.BoxGeometry(length - 0.3, 0.035, 0.09);
-    seam.translate(0, r + 0.006, 0);
-    seam.rotateX((i / 8) * Math.PI * 2);
-    seams.push(seam);
-  }
-  drum.add(mesh(fuse(seams), mats.steel, { cast: false }));
-  kiln.add(drum);
+  // Recessed circular end plates (+z front and -z back)
+  const frontCapGeo = new THREE.CylinderGeometry(R - 0.22, R - 0.18, 0.26, 48);
+  frontCapGeo.rotateX(Math.PI / 2);
+  const frontCap = mesh(frontCapGeo, mats.silverClay);
+  frontCap.position.z = L / 2 - 0.04;
+  drum.add(frontCap);
 
-  // --- fixed hoods at each end
-  const inletX = KILN.x0 - 0.15;
-  const outletX = KILN.x1 + 0.3;
-  kiln.add(
-    mesh(
-      fuse([
-        alongX(new THREE.CylinderGeometry(r + 0.24, r + 0.24, 0.7, 64), inletX),
-        alongX(new THREE.CylinderGeometry(r + 0.26, r + 0.26, 1.0, 64), outletX),
-        // discharge spout under the outlet hood
-        beam([outletX - 0.1, -1.05, 1.0], [outletX - 0.1, -0.85, 1.75], 0.7, 0.5),
-      ]),
-      mats.frame
-    )
-  );
+  const backCap = mesh(frontCapGeo.clone(), mats.silverClay);
+  backCap.position.z = -L / 2 + 0.04;
+  drum.add(backCap);
 
-  // --- chimney
-  const stackTop = r + 3.05;
-  kiln.add(
-    mesh(
-      fuse([
-        rod([outletX, r, 0], [outletX, stackTop, 0], 0.27, 28),
-        rod([outletX, r + 0.2, 0], [outletX, r + 0.42, 0], 0.4, 28),
-        rod([outletX, stackTop - 0.12, 0], [outletX, stackTop, 0], 0.33, 28),
-      ]),
-      mats.stainless
-    )
-  );
+  // Subtle recessed ring groove around the front door plate
+  const innerRim = new THREE.TorusGeometry(R * 0.68, 0.09, 12, 44);
+  innerRim.translate(0, 0, L / 2 + 0.08);
+  drum.add(mesh(innerRim, mats.silverClayDark));
 
-  // --- saddle stands with support rollers
-  const stands = [];
-  const rollers = [];
-  const reach = r + 0.13 + 0.28;
-  const ang = (40 * Math.PI) / 180;
-  for (const x of [cx - 2.8, cx + 2.8]) {
-    stands.push(beam([x, floor, 0], [x, floor + 0.5, 0], 0.7, 3.3));
-    for (const side of [-1, 1]) {
-      const y = -reach * Math.cos(ang);
-      const z = side * reach * Math.sin(ang);
-      rollers.push(alongX(new THREE.CylinderGeometry(0.28, 0.28, 0.42, 24), 0).translate(x, y, z));
-      stands.push(beam([x, floor + 0.4, z], [x, y - 0.05, z], 0.5, 0.34));
-    }
-  }
-  // drive motor base
-  stands.push(beam([cx + gearX + 0.55, floor, 1.5], [cx + gearX + 0.55, floor + 0.45, 1.5], 1.5, 0.8));
-  kiln.add(mesh(fuse(stands), mats.frame));
+  // Raised beveled firebox door frame on the +z circular front face
+  const doorOuter = mesh(new RoundedBoxGeometry(1.52, 1.62, 0.24, 4, 0.1), mats.silverClay);
+  doorOuter.position.set(0, -0.05, L / 2 + 0.1);
+  drum.add(doorOuter);
 
-  const pinionY = -(r + 0.26 + 0.24) * Math.cos((50 * Math.PI) / 180);
-  const pinionZ = (r + 0.26 + 0.24) * Math.sin((50 * Math.PI) / 180);
-  rollers.push(alongX(new THREE.CylinderGeometry(0.24, 0.24, 0.3, 20), 0).translate(cx + gearX, pinionY, pinionZ));
-  kiln.add(mesh(fuse(rollers), mats.steelDark));
-  kiln.add(
-    mesh(
-      alongX(new THREE.CylinderGeometry(0.3, 0.3, 0.95, 24), 0).translate(cx + gearX + 0.75, pinionY, pinionZ),
-      mats.yellow
-    )
-  );
+  const doorTrim = mesh(new RoundedBoxGeometry(1.02, 1.02, 0.22, 4, 0.08), mats.silverClayDark);
+  doorTrim.position.set(0, -0.05, L / 2 + 0.16);
+  drum.add(doorTrim);
 
-  // --- syngas line running back along the drum to the inlet
-  const pipeY = r + 0.48;
-  const pipe = new THREE.TubeGeometry(
-    new THREE.CatmullRomCurve3(
-      [
-        [outletX - 0.25, r + 0.15, 0.5],
-        [outletX - 0.45, pipeY - 0.05, 0.62],
-        [outletX - 1.2, pipeY, 0.65],
-        [inletX + 1.2, pipeY, 0.65],
-        [inletX + 0.3, pipeY - 0.05, 0.62],
-        [inletX + 0.1, r + 0.15, 0.5],
-      ].map((p) => new THREE.Vector3(...p)),
-      false,
-      'catmullrom',
-      0.2
-    ),
-    120,
-    0.07,
-    12
-  );
-  kiln.add(mesh(pipe, mats.copper));
+  // Warm glowing amber/orange firebox window (animated ember flicker)
+  const emberMat = mats.emberWindow.clone();
+  const firebox = mesh(new RoundedBoxGeometry(0.68, 0.68, 0.14, 3, 0.06), emberMat, {
+    cast: false,
+    receive: false,
+  });
+  firebox.position.set(0, -0.05, L / 2 + 0.23);
+  drum.add(firebox);
 
-  return { kiln, stackTop: KILN.y + stackTop, stackX: outletX };
-}
-
-function buildFlame(mats, x, y, z) {
-  const flame = new THREE.Group();
-  flame.position.set(x, y, z);
-
-  // teardrop: narrow at the pipe, swelling, then drawn out to a point
-  const layer = (radius, height, color, opacity) => {
-    const profile = [];
-    for (let i = 0; i <= 18; i++) {
-      const t = i / 18;
-      const r = radius * Math.sin(Math.PI * Math.pow(t, 0.55)) * (1 - 0.3 * t) + 0.001;
-      profile.push(new THREE.Vector2(r, t * height));
-    }
-    const m = new THREE.Mesh(
-      new THREE.LatheGeometry(profile, 24),
-      new THREE.MeshBasicMaterial({
-        color,
-        transparent: true,
-        opacity,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      })
-    );
-    flame.add(m);
-    return m;
-  };
-  const layers = [
-    layer(0.3, 1.15, '#ff5a0c', 0.55),
-    layer(0.21, 0.82, '#ff9a1f', 0.8),
-    layer(0.12, 0.5, '#ffe48a', 0.95),
-  ];
-
-  // soft halo: a single point sprite (points are skipped by the contact-shading pass)
+  // Subtle soft warm glow sprite right over the firebox window
   const glow = new THREE.Points(
-    new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0.45, 0], 3)),
+    new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, -0.05, L / 2 + 0.34], 3)),
     new THREE.PointsMaterial({
       map: mats.tex.glow,
-      color: '#ff8a2a',
-      size: 12,
+      color: '#ff962a',
+      size: 1.45,
       sizeAttenuation: true,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.24,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     })
   );
-  glow.frustumCulled = false;
-  glow.layers.set(DETAIL_LAYER); // mirrored in the water it reads as an orange smudge
-  flame.add(glow);
+  glow.layers.set(DETAIL_LAYER);
+  drum.add(glow);
 
-  const light = new THREE.PointLight('#ff9440', 24, 10, 2);
-  light.position.y = 0.5;
-  flame.add(light);
-  return { flame, layers, light, glow };
+  // Soft warm point light casting gentle amber light only onto the inner firebox bezel
+  const emberLight = new THREE.PointLight('#ff8b1f', 2.4, 4.2, 2);
+  emberLight.position.set(0, -0.05, L / 2 + 0.56);
+  drum.add(emberLight);
+
+  // Sturdy rounded clay cradle saddles holding the cylindrical drum onto the pad
+  const saddles = [];
+  for (const sz of [-L * 0.34, L * 0.34]) {
+    const base = new RoundedBoxGeometry(R * 1.85, 0.65, 0.72, 4, 0.14);
+    base.translate(0, floor + 0.3, sz);
+    saddles.push(base);
+    for (const sx of [-1, 1]) {
+      const cheek = new RoundedBoxGeometry(0.75, 1.35, 0.62, 4, 0.14);
+      cheek.translate(sx * (R * 0.62), floor + 0.85, sz);
+      saddles.push(cheek);
+    }
+  }
+  drum.add(mesh(fuse(saddles), mats.silverClayDark));
+
+  // Chunky rectangular chute housing jutting out of the +x (down-right) side of the reactor
+  const housing = mesh(new RoundedBoxGeometry(1.55, 1.55, 1.62, 4, 0.14), mats.silverClay);
+  housing.position.set(R - 0.15, -0.1, 0.2);
+  drum.add(housing);
+
+  const housingDark = mesh(new RoundedBoxGeometry(0.45, 0.96, 1.15, 3, 0.08), mats.interiorDark, { cast: false });
+  housingDark.position.set(R + 0.48, -0.22, 0.2);
+  drum.add(housingDark);
+
+  return { drum, emberMat, emberLight, glow };
 }
 
-function buildTrough(mats) {
-  const { w, d } = TROUGH;
-  const h = 0.62;
-  const t = 0.16;
-  const trough = new THREE.Group();
-  trough.position.set(TROUGH.x, 0, TROUGH.z);
-  trough.add(
-    mesh(
-      fuse([
-        beam([-w / 2, h / 2, -d / 2 + t / 2], [w / 2, h / 2, -d / 2 + t / 2], h, t),
-        beam([-w / 2, h / 2, d / 2 - t / 2], [w / 2, h / 2, d / 2 - t / 2], h, t),
-        beam([-w / 2 + t / 2, h / 2, -d / 2], [-w / 2 + t / 2, h / 2, d / 2], t, h),
-        beam([w / 2 - t / 2, h / 2, -d / 2], [w / 2 - t / 2, h / 2, d / 2], t, h),
-        new THREE.BoxGeometry(w - 0.1, 0.1, d - 0.1).translate(0, 0.05, 0),
-      ]),
-      mats.concrete
-    )
-  );
-  const water = mesh(new THREE.BoxGeometry(w - t * 2, 0.04, d - t * 2), mats.troughWater, { cast: false });
-  water.position.y = h - 0.12;
-  trough.add(water);
-  return trough;
+/** Sloped dark-gray clay discharge chute spilling animated rounded charcoal nuggets into the mound. */
+function buildCharChute(mats) {
+  const group = new THREE.Group();
+  const A = new THREE.Vector3(...REACTOR_CHUTE.from);
+  const B = new THREE.Vector3(...REACTOR_CHUTE.to);
+  const length = A.distanceTo(B);
+  const width = 1.15;
+
+  const xAxis = B.clone().sub(A).normalize();
+  const zAxis = new THREE.Vector3().crossVectors(xAxis, new THREE.Vector3(0, 1, 0)).normalize();
+  const yAxis = new THREE.Vector3().crossVectors(zAxis, xAxis).normalize();
+
+  const tilted = new THREE.Group();
+  tilted.position.copy(A);
+  tilted.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis));
+  group.add(tilted);
+
+  // Chute floor + raised chunky rounded clay side walls
+  const floor = new RoundedBoxGeometry(length, 0.14, width, 3, 0.05);
+  floor.translate(length / 2, -0.04, 0);
+  const sideL = new RoundedBoxGeometry(length + 0.12, 0.42, 0.16, 3, 0.06);
+  sideL.translate(length / 2, 0.12, width / 2 + 0.06);
+  const sideR = new RoundedBoxGeometry(length + 0.12, 0.42, 0.16, 3, 0.06);
+  sideR.translate(length / 2, 0.12, -(width / 2 + 0.06));
+  tilted.add(mesh(fuse([floor, sideL, sideR]), mats.silverClayDark));
+
+  // Chunky dark trough liner
+  const liner = mesh(new RoundedBoxGeometry(length - 0.06, 0.08, width - 0.08, 2, 0.03), mats.chuteDark);
+  liner.position.set(length / 2, 0.03, 0);
+  tilted.add(liner);
+
+  // Animated rounded charcoal clay nuggets tumbling gently down the chute into the mound
+  const rng = makeRng(314);
+  const count = 64;
+  const nuggetMesh = new THREE.InstancedMesh(nuggetGeometry(14), mats.charPieces, count);
+  nuggetMesh.castShadow = true;
+  nuggetMesh.receiveShadow = true;
+  nuggetMesh.frustumCulled = false;
+
+  const c = new THREE.Color();
+  const data = [];
+  for (let i = 0; i < count; i++) {
+    data.push({
+      offset: (i / count) * (length + 0.7),
+      side: range(rng, -1, 1) * (width * 0.34),
+      size: range(rng, 0.11, 0.18),
+      layer: range(rng, 0.05, 0.19),
+      q: randomQuat(rng),
+      spin: new THREE.Vector3(range(rng, -1, 1), range(rng, -1, 1), range(rng, -1, 1)).normalize(),
+    });
+    nuggetMesh.setColorAt(i, c.set(pick(rng, CHAR_COLORS)).multiplyScalar(range(rng, 0.9, 1.15)));
+  }
+  nuggetMesh.instanceColor.needsUpdate = true;
+  group.add(nuggetMesh);
+
+  const m = new THREE.Matrix4();
+  const p = new THREE.Vector3();
+  const q = new THREE.Quaternion();
+  const dq = new THREE.Quaternion();
+  const s = new THREE.Vector3();
+  const speed = 0.62;
+  const cycle = length + 0.7;
+
+  function update(dt, time) {
+    for (let i = 0; i < count; i++) {
+      const d = data[i];
+      const along = (((d.offset + time * speed) % cycle) + cycle) % cycle;
+      let scale = d.size;
+      q.copy(d.q);
+      if (along <= length) {
+        p.copy(A)
+          .addScaledVector(xAxis, along)
+          .addScaledVector(yAxis, d.layer + d.size * 0.45)
+          .addScaledVector(zAxis, d.side);
+        scale *= Math.min(1, along / 0.35);
+      } else {
+        const t = (along - length) / 0.7;
+        p.copy(B)
+          .addScaledVector(xAxis, t * 0.55)
+          .addScaledVector(yAxis, d.layer)
+          .addScaledVector(zAxis, d.side * (1 + t * 0.35));
+        p.y -= t * t * 0.55;
+        dq.setFromAxisAngle(d.spin, t * 2.5);
+        q.premultiply(dq);
+        scale *= 1 - Math.max(0, (t - 0.65) / 0.35);
+      }
+      s.setScalar(Math.max(0.001, scale));
+      m.compose(p, q, s);
+      nuggetMesh.setMatrixAt(i, m);
+    }
+    nuggetMesh.instanceMatrix.needsUpdate = true;
+  }
+  update(0, 0);
+
+  return { group, update };
 }
 
 export function buildReactor(mats) {
   const group = new THREE.Group();
 
-  const pad = mesh(
-    new THREE.BoxGeometry(PAD.x1 - PAD.x0, PAD.top + 0.1, PAD.z1 - PAD.z0),
-    mats.concrete,
-    { cast: false }
-  );
-  pad.position.set((PAD.x0 + PAD.x1) / 2, PAD.top / 2 - 0.05, (PAD.z0 + PAD.z1) / 2);
+  // Smooth rounded stone/concrete clay pad
+  const padW = PAD.x1 - PAD.x0;
+  const padD = PAD.z1 - PAD.z0;
+  const pad = mesh(new RoundedBoxGeometry(padW, PAD.top + 0.24, padD, 5, 0.2), mats.pad, {
+    cast: true,
+    receive: true,
+  });
+  pad.position.set((PAD.x0 + PAD.x1) / 2, PAD.top / 2 - 0.12, (PAD.z0 + PAD.z1) / 2);
   group.add(pad);
 
-  group.add(buildHopper(mats));
+  // Stationary satin silver-gray clay cylindrical reactor with glowing ember window
+  const { drum, emberMat, emberLight, glow } = buildStationaryDrum(mats);
+  group.add(drum);
 
-  // inclined feed auger from the hopper into the kiln, with its motor
-  const augerFrom = [HOPPER.x, PAD.top + 0.7, HOPPER.z];
-  const augerTo = [KILN.x0 + 0.05, KILN.y - 0.35, KILN.z];
-  group.add(mesh(rod(augerFrom, augerTo, 0.3, 24), mats.steelDark));
-  group.add(mesh(rod([HOPPER.x - 0.75, PAD.top + 0.42, HOPPER.z], [HOPPER.x - 0.1, PAD.top + 0.66, HOPPER.z], 0.24, 20), mats.yellow));
+  // Sloped charcoal discharge chute with gentle animated nugget flow
+  const chute = buildCharChute(mats);
+  group.add(chute.group);
 
-  const { kiln, stackTop, stackX } = buildKiln(mats);
-  group.add(kiln);
-
-  const { flame, layers, light, glow } = buildFlame(mats, stackX, stackTop - 0.05, KILN.z);
-  group.add(flame);
-
-  const conveyor = makeConveyor({
-    from: CHAR_CONVEYOR.from,
-    to: CHAR_CONVEYOR.to,
-    width: 0.75,
-    mats,
-    legs: [0.5, 0.93],
-    speed: 0.9,
-    drop: 0.95,
-    seed: 8,
-    lumps: { count: 44, colors: CHAR_COLORS, size: [0.07, 0.13] },
+  // Rich matte dark charcoal nugget mound spilling onto the grass at the base of the chute
+  const mound = makeCharcoalMound(mats, {
+    radius: CHAR_MOUND.r,
+    height: 1.08,
+    count: 270,
+    nuggetSize: [0.14, 0.26],
+    scatter: 1.75,
+    seed: 19,
   });
-  group.add(conveyor.group);
-
-  const pile = makePile({
-    radius: CHAR_PILE.r,
-    height: 1.0,
-    seed: 9,
-    moundMaterial: mats.char,
-    pieceMaterial: mats.pieces,
-    pieces: { geometry: chunkGeometry(5), count: 420, colors: CHAR_COLORS, size: [0.07, 0.15] },
-  });
-  pile.position.set(CHAR_PILE.x, 0, CHAR_PILE.z);
-  group.add(pile);
-
-  SACKS.forEach((s, i) => {
-    const sack = makeSack(mats, i + 1);
-    sack.position.set(s.x, 0, s.z);
-    sack.rotation.y = s.r;
-    group.add(sack);
-  });
-
-  group.add(buildTrough(mats));
-
-  const cabinet = makeCabinet(mats);
-  cabinet.position.set(10.6, PAD.top, -7.75);
-  group.add(cabinet);
+  mound.position.set(CHAR_MOUND.x, 0, CHAR_MOUND.z);
+  group.add(mound);
 
   function update(dt, time) {
-    conveyor.update(dt, time);
-    const a = Math.sin(time * 17.0) * 0.5 + Math.sin(time * 29.3 + 1.7) * 0.3 + Math.sin(time * 7.1) * 0.2;
-    layers.forEach((m, i) => {
-      const k = 1 + a * (0.16 + i * 0.05);
-      m.scale.set(1 + Math.sin(time * 23 + i) * 0.07, k, 1 + Math.cos(time * 19 + i) * 0.07);
-      m.rotation.y = time * (1.5 + i);
-    });
-    light.intensity = 22 + a * 9;
-    glow.material.size = 12 + a * 1.6;
+    chute.update(dt, time);
+    // Subtle warm firebox ember/flame pulse (reactor drum stays completely stationary)
+    const flicker =
+      Math.sin(time * 5.8) * 0.45 +
+      Math.sin(time * 11.3 + 1.4) * 0.32 +
+      Math.sin(time * 2.9 + 0.7) * 0.23;
+    emberMat.emissiveIntensity = 1.42 + flicker * 0.28;
+    emberLight.intensity = 2.3 + flicker * 0.7;
+    glow.material.opacity = 0.22 + flicker * 0.06;
+    glow.material.size = 1.45 + flicker * 0.14;
   }
 
   return { group, update };

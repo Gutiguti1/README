@@ -1,58 +1,103 @@
 /*
- * World layout. The island is 40 x 40 units, centred on the origin, grass top at y = 0.
- * The default camera looks from (+x, +z), so on screen:
- *   back  (-x, -z)  Processing        right (+x, -z)  Biochar reactor
- *   left  (-x, +z)  Cropland          front (+x, +z)  Biochar returns to soil
+ * World layout for the polymer-clay biochar diorama.
+ * The slab is 40 x 40 units, centered on the origin, main grass top at y = 0.
+ * Default camera looks from (+x, +z), so on screen:
+ *   top/back (-x, -z)  Processing plateau   right (+x, -z)  Biochar reactor
+ *   left     (-x, +z)  Cropland             front (+x, +z)  Biochar returns to soil
  */
 
 export const HALF = 20;
-export const WATER_Y = -3.8;
+export const SLAB_BOTTOM = -2.85;
+export const PLATEAU_Y = 3.1;
 
-/** Render layer for fine detail and glows: the main camera draws it, the water reflection skips it. */
+/** Rounded rectangle footprint of the raised Processing plateau. */
+export const PLATEAU = {
+  x0: -18.3,
+  x1: 2.0,
+  z0: -18.9,
+  z1: -1.8,
+  radius: 3.1,
+  top: PLATEAU_Y,
+};
+
+/** Three tilled cropland beds in the (-x, +z) quadrant. */
+export const CROP_BEDS = [
+  { id: 'corn', x0: -16.4, x1: -12.3, z0: 1.6, z1: 17.6 },
+  { id: 'tall', x0: -11.4, x1: -7.2, z0: 1.6, z1: 17.6 },
+  { id: 'bush', x0: -6.3, x1: -1.4, z0: 1.6, z1: 17.6 },
+];
+
+/** Processing barn seated on the raised plateau, barrel axis along +x, doorway facing +x. */
+export const BARN = {
+  x: -8.8,
+  y: PLATEAU_Y,
+  z: -11.2,
+  radius: 2.95,
+  wall: 1.2,
+  length: 6.8,
+};
+
+/** Sloped biomass conveyor emerging from the barn's +z side wall down onto the plateau grass. */
+export const CONVEYOR = {
+  from: [-10.7, PLATEAU_Y + 0.34, -3.0],
+  to: [-10.7, PLATEAU_Y + 2.1, -8.3],
+};
+
+/** Biochar reactor pad and stationary horizontal drum in the (+x, -z) quadrant. */
+export const PAD = {
+  x0: 7.9,
+  x1: 14.8,
+  z0: -12.9,
+  z1: -5.3,
+  top: 0.42,
+};
+
+export const REACTOR = {
+  x: 11.1,
+  y: PAD.top + 2.25,
+  z: -9.1,
+  radius: 2.15,
+  length: 5.5,
+};
+
+export const REACTOR_CHUTE = {
+  from: [13.25, PAD.top + 1.85, -8.8],
+  to: [15.85, 0.36, -6.55],
+};
+
+export const CHAR_MOUND = {
+  x: 16.4,
+  z: -5.6,
+  r: 2.1,
+};
+
+/** Foreground soil return beds in the (+x, +z) quadrant. */
+export const SOIL_BEDS = {
+  frontCrops: { x0: 1.8, x1: 12.2, z0: 11.4, z1: 18.5 },
+  midCrops: { x0: 1.0, x1: 7.4, z0: 5.8, z1: 10.6 },
+  sidePatch: { x0: 8.6, x1: 12.4, z0: 8.2, z1: 10.4 },
+  charStrip: { x0: 14.0, x1: 19.65, z0: 9.2, z1: 19.55 },
+};
+
+/** Winding sandy-tan clay dirt path centerline [x, y, z] from bottom-right edge up to the plateau. */
+export const PATH_POINTS = [
+  [19.75, 0.05, 7.6],
+  [14.8, 0.05, 7.1],
+  [9.2, 0.05, 5.7],
+  [4.0, 0.05, 3.6],
+  [1.9, 0.05, 0.3],
+  [3.6, 0.05, -3.5],
+  [5.4, 0.14, -7.2],
+  [4.6, 1.4, -10.8],
+  [2.5, PLATEAU_Y + 0.04, -13.0],
+  [-0.2, PLATEAU_Y + 0.05, -13.1],
+];
+
+/** Short dirt spur connecting the main path to the front-left of the reactor pad. */
+export const PATH_BRANCH = [
+  [5.0, 0.05, -6.6],
+  [6.6, 0.05, -7.5],
+  [8.0, 0.05, -8.0],
+];
+
 export const DETAIL_LAYER = 1;
-
-export const CORN = { x0: -17, x1: -2.2, z0: 2.4, z1: 18.6 };
-export const FIELD = { x0: 2, x1: 19.2, z0: 2.2, z1: 19.2, split: 10 };
-
-export const BARN = { x: -10, z: -11.5, radius: 4, wall: 1.4, length: 10 };
-export const BALES = [
-  { x: -8.3, z: -3.6, r: 0.3 },
-  { x: -6.1, z: -4.5, r: -0.25 },
-];
-export const HARVEST_PILE = { x: -11.7, z: -3.2, r: 1.5 };
-export const CONVEYOR = { from: [-6.9, 3.55, -10.5], to: [4.55, 2.85, -10.5] };
-
-export const PAD = { x0: 3.2, x1: 17.4, z0: -13.3, z1: -7.3, top: 0.1 };
-export const HOPPER = { x: 5.2, z: -10.5 };
-export const KILN = { x0: 7.2, x1: 15.2, y: 2.1, z: -10.5, r: 1.45 };
-export const CHAR_CONVEYOR = { from: [15.4, 0.8, -9.2], to: [15.4, 1.8, -5.9] };
-export const CHAR_PILE = { x: 15.4, z: -4.8, r: 1.45 };
-export const SACKS = [
-  { x: 12.6, z: -5.8, r: 0.15 },
-  { x: 11.1, z: -4.4, r: -0.3 },
-];
-export const TROUGH = { x: 7.2, z: -4.5, w: 3.4, d: 2.2 };
-
-const inRect = (x, z, r, pad = 0) =>
-  x > r.x0 - pad && x < r.x1 + pad && z > r.z0 - pad && z < r.z1 + pad;
-const inCircle = (x, z, c, r) => (x - c.x) ** 2 + (z - c.z) ** 2 < r * r;
-
-/** Where loose grass tufts are allowed to grow. */
-export function grassAllowed(x, z) {
-  if (inRect(x, z, CORN, 0.25)) return false;
-  if (inRect(x, z, FIELD, 0.2)) return false;
-  if (inRect(x, z, PAD, 0.1)) return false;
-  // barn footprint + concrete apron
-  if (x > BARN.x - 4.25 && x < BARN.x + 4.25 && z > BARN.z - 5.2 && z < BARN.z + 6.8) return false;
-  if (
-    Math.abs(x - TROUGH.x) < TROUGH.w / 2 + 0.15 &&
-    Math.abs(z - TROUGH.z) < TROUGH.d / 2 + 0.15
-  ) {
-    return false;
-  }
-  if (inCircle(x, z, CHAR_PILE, CHAR_PILE.r + 0.2)) return false;
-  if (inCircle(x, z, HARVEST_PILE, HARVEST_PILE.r)) return false;
-  for (const s of SACKS) if (inCircle(x, z, s, 0.75)) return false;
-  for (const b of BALES) if (inCircle(x, z, b, 0.9)) return false;
-  return true;
-}

@@ -99,8 +99,8 @@ export function paint(geometry, bottom, top) {
   return geometry;
 }
 
-/** Break up even vertex colour with soft noise, so foliage is not one flat tone. */
-export function dapple(geometry, amount = 0.3, freq = 2.5, seed = 0) {
+/** Break up even vertex color with soft noise so clay foliage feels hand-blended. */
+export function dapple(geometry, amount = 0.22, freq = 2.2, seed = 0) {
   const pos = geometry.attributes.position;
   const col = geometry.attributes.color;
   for (let i = 0; i < pos.count; i++) {
@@ -111,7 +111,7 @@ export function dapple(geometry, amount = 0.3, freq = 2.5, seed = 0) {
   return geometry;
 }
 
-/** Merge geometries into one, normalising them to position/normal/uv/color first. */
+/** Merge geometries into one, normalizing them to position/normal/uv/color first. */
 export function fuse(geometries) {
   const keep = ['position', 'normal', 'uv', 'color'];
   const list = geometries.map((g) => {
@@ -133,9 +133,9 @@ export function fuse(geometries) {
   return mergeGeometries(list, false);
 }
 
-/** Surface point of a noisy blob in a given (unit) direction. */
+/** Surface point of a noisy organic clay blob in a given (unit) direction. */
 export function blobPoint(dir, o = {}) {
-  const { radius = 1, amp = 0.15, freq = 1.5, seed = 0, squash = [1, 1, 1] } = o;
+  const { radius = 1, amp = 0.14, freq = 1.5, seed = 0, squash = [1, 1, 1] } = o;
   const n = fbm3(
     dir.x * radius * freq + seed * 13.13,
     dir.y * radius * freq + seed * 7.71,
@@ -145,7 +145,7 @@ export function blobPoint(dir, o = {}) {
   return new THREE.Vector3(dir.x * r * squash[0], dir.y * r * squash[1], dir.z * r * squash[2]);
 }
 
-/** Smooth organic lump: a subdivided sphere pushed around by noise. */
+/** Smooth organic clay lump: a subdivided sphere softly displaced by noise with smooth normals. */
 export function blob(o = {}) {
   const { radius = 1, detail = 3 } = o;
   let g = new THREE.IcosahedronGeometry(radius, detail);
@@ -154,19 +154,77 @@ export function blob(o = {}) {
   g = mergeVertices(g, 1e-4);
   const pos = g.attributes.position;
   const v = new THREE.Vector3();
+  const uvs = new Float32Array(pos.count * 2);
   for (let i = 0; i < pos.count; i++) {
     v.fromBufferAttribute(pos, i).normalize();
     const p = blobPoint(v, o);
     pos.setXYZ(i, p.x, p.y, p.z);
+    uvs[i * 2] = 0.5 + Math.atan2(v.z, v.x) / (Math.PI * 2);
+    uvs[i * 2 + 1] = 0.5 - Math.asin(clamp(v.y, -1, 1)) / Math.PI;
   }
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   g.computeVertexNormals();
   return g;
 }
 
-/** Give a geometry flat, per-face shading (for sheet-metal shapes with hard edges). */
-export function faceted(geometry) {
-  const g = geometry.index ? geometry.toNonIndexed() : geometry;
-  g.computeVertexNormals();
+/** Rounded 2D rectangle Shape centered on (0, 0) for extruded clay slabs and pads. */
+export function roundedRectShape(width, depth, radius) {
+  const hw = width / 2;
+  const hd = depth / 2;
+  const r = Math.min(radius, hw - 0.01, hd - 0.01);
+  const s = new THREE.Shape();
+  s.moveTo(-hw + r, -hd);
+  s.lineTo(hw - r, -hd);
+  s.absarc(hw - r, -hd + r, r, -Math.PI / 2, 0, false);
+  s.lineTo(hw, hd - r);
+  s.absarc(hw - r, hd - r, r, 0, Math.PI / 2, false);
+  s.lineTo(-hw + r, hd);
+  s.absarc(-hw + r, hd - r, r, Math.PI / 2, Math.PI, false);
+  s.lineTo(-hw, -hd + r);
+  s.absarc(-hw + r, -hd + r, r, Math.PI, Math.PI * 1.5, false);
+  return s;
+}
+
+/** Planar top-down / tri-scaled UVs in world-like units so clay grain tiles evenly without stretching. */
+export function boxProjectUVs(geometry, scale = 0.14) {
+  const pos = geometry.attributes.position;
+  const norm = geometry.attributes.normal;
+  const uvs = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const nx = Math.abs(norm.getX(i));
+    const ny = Math.abs(norm.getY(i));
+    const nz = Math.abs(norm.getZ(i));
+    if (ny >= nx && ny >= nz) {
+      uvs[i * 2] = x * scale;
+      uvs[i * 2 + 1] = z * scale;
+    } else if (nx >= nz) {
+      uvs[i * 2] = z * scale;
+      uvs[i * 2 + 1] = y * scale;
+    } else {
+      uvs[i * 2] = x * scale;
+      uvs[i * 2 + 1] = y * scale;
+    }
+  }
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  return geometry;
+}
+
+/** Smooth rounded capsule rod running from point a to point b. */
+export function clayRod(a, b, radius = 0.06, radialSegments = 12) {
+  const A = v3(a);
+  const B = v3(b);
+  const len = Math.max(0.01, A.distanceTo(B) - radius * 2);
+  const g = new THREE.CapsuleGeometry(radius, len, 5, radialSegments);
+  const q = new THREE.Quaternion().setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    B.clone().sub(A).normalize()
+  );
+  g.applyMatrix4(
+    new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1))
+  );
   return g;
 }
 
@@ -186,7 +244,7 @@ export function beam(a, b, width = 0.1, depth = width) {
 }
 
 /** Cylinder running from point a to point b. */
-export function rod(a, b, radius = 0.05, segments = 12, radiusB = radius) {
+export function rod(a, b, radius = 0.05, segments = 14, radiusB = radius) {
   const A = v3(a);
   const B = v3(b);
   const g = new THREE.CylinderGeometry(radiusB, radius, A.distanceTo(B), segments);
@@ -240,8 +298,8 @@ export const yaw = (angle) => new THREE.Quaternion().setFromAxisAngle(new THREE.
 
 export const wind = { uTime: { value: 0 } };
 
-/** Make a material sway with height, phased per instance. */
-export function addWind(material, strength = 0.008) {
+/** Subtle miniature clay-plant sway with height, phased per instance. */
+export function addWind(material, strength = 0.004) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = wind.uTime;
     shader.vertexShader =
@@ -254,12 +312,12 @@ export function addWind(material, strength = 0.008) {
         #else
           float windPhase = 0.0;
         #endif
-        float windAmt = (sin(uTime * 1.3 + windPhase) + 0.5 * sin(uTime * 2.9 + windPhase * 1.7))
+        float windAmt = (sin(uTime * 1.15 + windPhase) + 0.45 * sin(uTime * 2.4 + windPhase * 1.7))
           * ${strength.toFixed(4)} * transformed.y * transformed.y;
         transformed.x += windAmt;
         transformed.z += windAmt * 0.6;`
       );
   };
-  material.customProgramCacheKey = () => `wind-${strength}`;
+  material.customProgramCacheKey = () => `clay-wind-${strength}`;
   return material;
 }
