@@ -1,5 +1,5 @@
 /*
- * Content and camera framing for each stage of the polymer-clay biochar diorama.
+ * Content and camera framing for each stage.
  * focus: where the camera settles when the stage is opened
  * (azimuth is measured from +z toward +x, elevation up from the ground, both in degrees).
  */
@@ -20,7 +20,7 @@ export const STAGES = [
         text: 'Residue and harvest leftovers become durable carbon only if they are processed, not left to fully decompose.',
       },
     ],
-    focus: { target: [-9.2, 3.2, 8.6], distance: 44, azimuth: 38, elevation: 28 },
+    focus: { target: [-9.6, 1.2, 10.4], distance: 46, azimuth: 30, elevation: 30 },
   },
   {
     id: 'processing',
@@ -38,7 +38,7 @@ export const STAGES = [
         text: 'Drier feedstock means cleaner heat control and higher char yield in the next stage.',
       },
     ],
-    focus: { target: [-6.8, 4.6, -9.8], distance: 42, azimuth: 38, elevation: 28 },
+    focus: { target: [-7.6, 2.2, -8.2], distance: 46, azimuth: 36, elevation: 28 },
   },
   {
     id: 'reactor',
@@ -56,7 +56,7 @@ export const STAGES = [
         text: 'Biochar, plus usable heat or syngas from the reactor’s energy balance.',
       },
     ],
-    focus: { target: [12.2, 2.0, -7.8], distance: 38, azimuth: 46, elevation: 29 },
+    focus: { target: [10.8, 1.8, -8.2], distance: 42, azimuth: 48, elevation: 29 },
   },
   {
     id: 'soil',
@@ -74,8 +74,8 @@ export const STAGES = [
         text: 'Porous char can boost nutrient retention and resilience in working cropland.',
       },
     ],
-    focus: { target: [10.6, 0.8, 12.8], distance: 40, azimuth: 48, elevation: 33 },
+    focus: { target: [11.6, 0.8, 10.6], distance: 42, azimuth: 50, elevation: 33 },
   },
 ];
 
-export const OVERVIEW = { target: [-0.4, 0.4, -0.4], azimuth: 45, elevation: 32 };
+export const OVERVIEW = { target: [0, 0.6, 0], azimuth: 45, elevation: 34 };

@@ -1,133 +1,160 @@
 import * as THREE from 'three';
-import { makeRng, range, pick, blob, mesh, instanced, randomQuat, fuse, clayRod } from '../util.js?v=20261216b';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeRng, range, pick, blob, blobPoint, beam, mesh, instanced, randomQuat, fuse } from '../util.js';
 
 /**
- * Smooth rounded polymer-clay charcoal nugget (never sharp low-poly!).
- * Used for the reactor chute, reactor mound, and foreground soil mounds.
+ * A heap of loose material: a smooth mound with individual pieces scattered over it.
+ * `pieces` = { geometry, count, colors, size: [min, max] }
  */
-export function nuggetGeometry(seed = 1, squash = [1.05, 0.82, 0.94]) {
-  return blob({ radius: 1, detail: 2, amp: 0.18, freq: 1.5, seed, squash });
+export function makePile({
+  radius = 1.5,
+  height = 0.8,
+  seed = 1,
+  moundMaterial,
+  pieceMaterial,
+  pieces,
+  detail = 4,
+  scatter = true, // spill a few pieces onto the ground around the heap
+}) {
+  const group = new THREE.Group();
+  const shape = { radius, detail, amp: 0.16, freq: 1.3 / radius, seed, squash: [1, height / radius, 1] };
+  group.add(mesh(blob(shape), moundMaterial));
+
+  if (pieces) {
+    const rng = makeRng(seed * 97 + 5);
+    const items = [];
+    const dir = new THREE.Vector3();
+    for (let i = 0; i < pieces.count; i++) {
+      const onGround = scatter && i > pieces.count * 0.86;
+      let p;
+      if (onGround) {
+        const a = rng() * Math.PI * 2;
+        const r = radius * range(rng, 0.95, 1.3);
+        p = new THREE.Vector3(Math.cos(a) * r, 0.03, Math.sin(a) * r);
+      } else {
+        const y = Math.pow(rng(), 0.7) * 0.97 + 0.03;
+        const a = rng() * Math.PI * 2;
+        const s = Math.sqrt(1 - y * y);
+        dir.set(Math.cos(a) * s, y, Math.sin(a) * s);
+        p = blobPoint(dir, shape);
+        p.y += 0.01;
+      }
+      items.push({
+        p,
+        q: randomQuat(rng),
+        s: range(rng, pieces.size[0], pieces.size[1]),
+        color: pick(rng, pieces.colors),
+        tint: range(rng, 0.8, 1.15),
+      });
+    }
+    group.add(instanced(pieces.geometry, pieceMaterial, items));
+  }
+  return group;
 }
 
-/**
- * Plump handcrafted clay round straw bale lying on its side, axis along +x
- * (so circular coiled spiral ends face +x and -x).
- */
-export function makeClayBale(mats, { radius = 0.72, length = 1.62 } = {}) {
+/** Irregular chunk used for biochar, biomass lumps and wood chips. */
+export function chunkGeometry(seed = 1, squash = [1, 0.75, 0.85]) {
+  return blob({ radius: 1, detail: 1, amp: 0.32, freq: 1.4, seed, squash });
+}
+
+export function chipGeometry() {
+  return new THREE.BoxGeometry(1, 0.28, 0.55);
+}
+
+/** Round hay bale lying on its side, axis along x. */
+export function makeBale(mats, radius = 0.95, width = 1.25) {
   const group = new THREE.Group();
-  const half = length / 2;
-  const bevel = 0.11;
+  const g = new THREE.CylinderGeometry(radius, radius, width, 48, 1);
+  g.rotateZ(Math.PI / 2);
+  const bale = mesh(g, [mats.strawSide, mats.strawEnd, mats.strawEnd]);
+  bale.position.y = radius - 0.03;
+  group.add(bale);
 
-  // Rounded-shoulder cylindrical side using LatheGeometry so ends feel softly rolled in clay
-  const sideProfile = [
-    [radius - bevel, -half],
-    [radius - bevel * 0.35, -half + bevel * 0.2],
-    [radius, -half + bevel],
-    [radius * 1.02, 0],
-    [radius, half - bevel],
-    [radius - bevel * 0.35, half - bevel * 0.2],
-    [radius - bevel, half],
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-
-  const sideGeo = new THREE.LatheGeometry(sideProfile, 36);
-  sideGeo.rotateZ(-Math.PI / 2);
-  const sideMesh = mesh(sideGeo, mats.strawSide);
-  sideMesh.position.y = radius - 0.04;
-  group.add(sideMesh);
-
-  // Gently domed circular spiral ends
-  const endGeo = new THREE.CircleGeometry(radius - bevel + 0.02, 36);
-  const endPos = mesh(endGeo, mats.strawEnd);
-  endPos.rotation.y = Math.PI / 2;
-  endPos.position.set(half + 0.002, radius - 0.04, 0);
-  group.add(endPos);
-
-  const endNeg = mesh(endGeo.clone(), mats.strawEnd);
-  endNeg.rotation.y = -Math.PI / 2;
-  endNeg.position.set(-half - 0.002, radius - 0.04, 0);
-  group.add(endNeg);
-
-  // Subtle sculpted binding twine loops
+  // net wrap bands
   const bands = [];
-  for (const x of [-length * 0.28, length * 0.28]) {
-    const t = new THREE.TorusGeometry(radius + 0.012, 0.022, 8, 36);
+  for (const x of [-width * 0.3, 0, width * 0.3]) {
+    const t = new THREE.TorusGeometry(radius + 0.004, 0.012, 6, 48);
     t.rotateY(Math.PI / 2);
-    t.translate(x, radius - 0.04, 0);
+    t.translate(x, radius - 0.03, 0);
     bands.push(t);
   }
-  group.add(mesh(fuse(bands), mats.twine, { cast: false, receive: true }));
-
+  group.add(mesh(fuse(bands), mats.cream, { cast: false }));
   return group;
 }
 
-/**
- * Mound of plump rounded matte dark charcoal clay nuggets.
- * Includes a sculpted core lump plus instanced smooth nuggets heaped over & around it.
- */
-export function makeCharcoalMound(mats, {
-  radius = 1.6,
-  height = 0.85,
-  count = 160,
-  nuggetSize = [0.11, 0.21],
-  scatter = 1.45,
-  seed = 1,
-} = {}) {
+/** White bulk bag filled with biochar. */
+export function makeSack(mats, seed = 1) {
   const group = new THREE.Group();
-  const rng = makeRng(seed * 73 + 11);
-  const colors = ['#242423', '#2e2d2c', '#1e1e1d', '#383735', '#292827'];
-
-  // Subtle recessed clay core so individual plump nuggets define the lumpy silhouette
-  const core = mesh(
-    blob({ radius: radius * 0.68, detail: 3, amp: 0.18, freq: 1.6, seed, squash: [1, (height * 0.76) / (radius * 0.68), 1] }),
-    mats.charcoal
-  );
-  core.position.y = height * 0.14;
-  group.add(core);
-
-  const items = [];
-  for (let i = 0; i < count; i++) {
-    const stray = i > count * 0.72;
-    let p;
-    const s = range(rng, nuggetSize[0], nuggetSize[1]);
-    if (stray) {
-      const a = rng() * Math.PI * 2;
-      const r = radius * range(rng, 0.85, scatter);
-      p = new THREE.Vector3(Math.cos(a) * r, s * 0.55, Math.sin(a) * r);
-    } else {
-      const u = Math.pow(rng(), 0.72);
-      const r = radius * 0.94 * u;
-      const a = rng() * Math.PI * 2;
-      const yMax = height * Math.cos(u * Math.PI * 0.48);
-      p = new THREE.Vector3(
-        Math.cos(a) * r,
-        Math.max(s * 0.55, yMax * range(rng, 0.65, 1.06)),
-        Math.sin(a) * r
-      );
-    }
-    items.push({
-      p,
-      q: randomQuat(rng),
-      s,
-      color: pick(rng, colors),
-      tint: range(rng, 0.88, 1.14),
-    });
+  const size = 1.15;
+  const g = new RoundedBoxGeometry(size, size, size, 6, 0.17);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    const bulge = 1 + 0.07 * Math.sin((Math.PI * (y + size / 2)) / size);
+    pos.setX(i, pos.getX(i) * bulge);
+    pos.setZ(i, pos.getZ(i) * bulge);
   }
+  g.computeVertexNormals();
+  const bag = mesh(g, mats.fabric);
+  bag.position.y = size / 2;
+  group.add(bag);
 
-  group.add(instanced(nuggetGeometry(seed + 5), mats.charPieces, items));
+  // lifting loops at the four corners
+  const loops = [];
+  for (const [sx, sz] of [
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ]) {
+    const loop = new THREE.TorusGeometry(0.15, 0.028, 6, 14, Math.PI);
+    loop.rotateY(Math.atan2(sz, sx) + Math.PI / 2);
+    loop.translate(sx * 0.42, size - 0.03, sz * 0.42);
+    loops.push(loop);
+  }
+  group.add(mesh(fuse(loops), mats.cream));
+
+  // char showing at the open top
+  const fill = makePile({
+    radius: 0.5,
+    height: 0.2,
+    seed: seed + 40,
+    detail: 3,
+    scatter: false,
+    moundMaterial: mats.char,
+    pieceMaterial: mats.pieces,
+    pieces: { geometry: chunkGeometry(seed), count: 46, colors: ['#1b1a19', '#262422', '#121110'], size: [0.05, 0.1] },
+  });
+  fill.position.y = size - 0.06;
+  group.add(fill);
   return group;
 }
 
-/** Rustic low handcrafted polymer-clay post-and-rail wooden fence along a polyline. */
-export function makeClayFence(mats, posts, { height = 0.78, postRadius = 0.08, railRadius = 0.048 } = {}) {
-  const parts = [];
-  for (let i = 0; i < posts.length; i++) {
-    const [x, y, z] = posts[i];
-    parts.push(clayRod([x, y - 0.06, z], [x, y + height, z], postRadius, 10));
-    if (i > 0) {
-      const [px, py, pz] = posts[i - 1];
-      parts.push(clayRod([px, py + height * 0.72, pz], [x, y + height * 0.72, z], railRadius, 10));
-      parts.push(clayRod([px, py + height * 0.36, pz], [x, y + height * 0.36, z], railRadius, 10));
-    }
+/** Small grey cabinet with a screen and buttons. */
+export function makeCabinet(mats) {
+  const group = new THREE.Group();
+  const body = mesh(new RoundedBoxGeometry(0.8, 1.35, 0.42, 3, 0.04), mats.cabinet);
+  body.position.y = 0.78;
+  group.add(body);
+  group.add(mesh(fuse([beam([-0.3, 0, 0], [-0.3, 0.12, 0], 0.08), beam([0.3, 0, 0], [0.3, 0.12, 0], 0.08)]), mats.steelDark));
+  const screen = mesh(
+    new THREE.BoxGeometry(0.46, 0.3, 0.02),
+    new THREE.MeshStandardMaterial({ color: '#0f2b3a', emissive: '#2aa7c9', emissiveIntensity: 0.55, roughness: 0.3 }),
+    { cast: false }
+  );
+  screen.position.set(0, 1.12, 0.215);
+  group.add(screen);
+  const buttons = [
+    ['#39c26b', -0.18],
+    ['#f2b91d', 0],
+    ['#e2493b', 0.18],
+  ];
+  for (const [color, x] of buttons) {
+    const b = new THREE.CylinderGeometry(0.045, 0.045, 0.04, 14);
+    b.rotateX(Math.PI / 2);
+    const button = mesh(b, new THREE.MeshStandardMaterial({ color, roughness: 0.4 }), { cast: false });
+    button.position.set(x, 0.72, 0.225);
+    group.add(button);
   }
-  return mesh(fuse(parts), mats.wood);
+  return group;
 }

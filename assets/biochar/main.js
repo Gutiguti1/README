@@ -1,6 +1,7 @@
-/* Biochar 3D polymer-clay diorama for portfolio/biochar.html.
-   Draws the scene into #biochar-canvas, sized to its frame (#biochar-view),
-   and wires up the stage buttons, orbit controls, and detail panel. */
+/* Biochar 3D model for portfolio/biochar.html. Draws the scene into #biochar-canvas, sized to its
+   frame (#biochar-view), and wires up the stage buttons and the detail panel.
+   Preserves all original geometry and layout while applying handcrafted polymer-clay skins,
+   diffused studio lighting, soft grounded shadows, and a cool slate-gray studio backdrop. */
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -10,20 +11,21 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-import { STAGES, OVERVIEW } from './stages.js?v=20261216b';
-import { HALF, PLATEAU_Y, DETAIL_LAYER } from './layout.js?v=20261216b';
-import { createMaterials } from './materials.js?v=20261216b';
-import { wind } from './util.js?v=20261216b';
-import { buildIsland } from './world/island.js?v=20261216b';
-import { buildCropland, buildScenery } from './world/cropland.js?v=20261216b';
-import { buildProcessing } from './world/processing.js?v=20261216b';
-import { buildReactor } from './world/reactor.js?v=20261216b';
-import { buildSoil } from './world/soil.js?v=20261216b';
-import { buildCloud } from './world/sky.js?v=20261216b';
+import { STAGES, OVERVIEW } from './stages.js?v=20261216a';
+import { HALF, DETAIL_LAYER } from './layout.js';
+import { createMaterials } from './materials.js?v=20261216c';
+import { wind } from './util.js';
+import { buildIsland } from './world/island.js';
+import { buildCropland, buildScenery } from './world/cropland.js';
+import { buildProcessing } from './world/processing.js';
+import { buildReactor } from './world/reactor.js?v=20261214d';
+import { buildSoil } from './world/soil.js';
+import { buildCloud } from './world/sky.js?v=20261216c';
 
 const params = new URLSearchParams(location.search);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rad = THREE.MathUtils.degToRad;
+const STUDIO_FLOOR_Y = -6.52;
 
 /* ------------------------------------------------------------------ renderer */
 
@@ -43,46 +45,46 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.02;
+renderer.toneMappingExposure = 1.03;
 
 const scene = new THREE.Scene();
 
-// Soft studio reflection environment (subtle on matte clay, gentle sheen on satin silver clay)
+// Soft studio environment map for subtle matte-to-satin clay rolloff
 const pmrem = new THREE.PMREMGenerator(renderer);
 const environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
 pmrem.dispose();
 
-const camera = new THREE.PerspectiveCamera(24, view.clientWidth / view.clientHeight, 2, 600);
+const camera = new THREE.PerspectiveCamera(24, view.clientWidth / view.clientHeight, 2, 900);
 camera.layers.enable(DETAIL_LAYER);
 
 /* ----------------------------------------------------------- studio lighting */
 
 // Diffused overhead studio hemisphere light (cool studio ceiling + warm terracotta clay bounce)
-scene.add(new THREE.HemisphereLight('#e6ecf8', '#7d614d', 1.25));
+scene.add(new THREE.HemisphereLight('#e5ecf8', '#7d624e', 1.32));
 
 // Soft overhead-left key softbox casting creamy PCFSoftShadowMap contact shadows
-const keyLight = new THREE.DirectionalLight('#fff7eb', 2.25);
-keyLight.position.set(-24, 46, 20);
+const keyLight = new THREE.DirectionalLight('#fff6ea', 2.3);
+keyLight.position.set(-22, 48, 24);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(2048, 2048);
-keyLight.shadow.camera.left = -30;
-keyLight.shadow.camera.right = 30;
-keyLight.shadow.camera.top = 30;
-keyLight.shadow.camera.bottom = -30;
+keyLight.shadow.camera.left = -32;
+keyLight.shadow.camera.right = 32;
+keyLight.shadow.camera.top = 32;
+keyLight.shadow.camera.bottom = -32;
 keyLight.shadow.camera.near = 10;
-keyLight.shadow.camera.far = 120;
+keyLight.shadow.camera.far = 130;
 keyLight.shadow.bias = -0.0004;
 keyLight.shadow.normalBias = 0.045;
 scene.add(keyLight);
 
-// Gentle cool studio fill light from the right to soften shadows on the clay forms
-const fillLight = new THREE.DirectionalLight('#cbd9f0', 0.72);
-fillLight.position.set(32, 24, -8);
+// Gentle cool studio fill light from the right to soften shadows across sculpted clay forms
+const fillLight = new THREE.DirectionalLight('#cad8f0', 0.75);
+fillLight.position.set(32, 24, -10);
 scene.add(fillLight);
 
-// Subtle back-rim light to separate rounded clay silhouettes from the cool slate sweep
-const rimLight = new THREE.DirectionalLight('#dde6f5', 0.36);
-rimLight.position.set(-10, 20, -36);
+// Subtle back-rim light separating clay silhouettes from the cool slate studio backdrop
+const rimLight = new THREE.DirectionalLight('#dce5f5', 0.38);
+rimLight.position.set(-10, 22, -36);
 scene.add(rimLight);
 
 /* --------------------------------------------------------------------- world */
@@ -93,7 +95,29 @@ scene.background = mats.tex.backdrop;
 const updaters = [];
 const pickTargets = [];
 
-const island = buildIsland(mats);
+const island = buildIsland(mats, { grassCount: params.get('quality') === 'low' ? 9000 : 22000 });
+// Replace the ocean mirror with a seamless cool slate-gray studio tabletop shadow under the island slab
+if (island.water) island.water.visible = false;
+island.group.traverse((o) => {
+  if (o.isMesh && o.material && o.material.isShadowMaterial) {
+    o.position.y = STUDIO_FLOOR_Y;
+    o.material.color.set('#1a202b');
+    o.material.opacity = 0.25;
+  }
+});
+const studioAoDecal = new THREE.Mesh(
+  new THREE.PlaneGeometry(HALF * 2 + 12, HALF * 2 + 12),
+  new THREE.MeshBasicMaterial({
+    map: mats.tex.slabShadow,
+    transparent: true,
+    opacity: 0.56,
+    depthWrite: false,
+  })
+);
+studioAoDecal.rotation.x = -Math.PI / 2;
+studioAoDecal.position.set(0.8, STUDIO_FLOOR_Y + 0.02, -0.6);
+island.group.add(studioAoDecal);
+
 scene.add(island.group);
 scene.add(buildScenery(mats).group);
 
@@ -107,7 +131,6 @@ const builders = {
   reactor: buildReactor,
   soil: buildSoil,
 };
-
 for (const stage of STAGES) {
   const built = builders[stage.id](mats);
   scene.add(built.group);
@@ -120,19 +143,27 @@ for (const stage of STAGES) {
   });
 }
 
-// Each quarter of the diorama also counts as its stage, so near-misses still select cleanly
+// Ensure inline MeshStandardMaterials inside unmodified world modules also pick up the clay micro-grain
+scene.traverse((o) => {
+  if (!o.isMesh || !o.material) return;
+  const list = Array.isArray(o.material) ? o.material : [o.material];
+  for (const m of list) {
+    if (m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial && !m.bumpMap && !m.emissiveIntensity && !m.vertexColors) {
+      m.bumpMap = mats.tex.clayBump;
+      m.bumpScale = 0.035;
+      m.roughness = Math.max(m.roughness, 0.86);
+    }
+  }
+});
+
+// each quarter of the lawn also counts as its stage, so near-misses still select something
 {
   const hidden = new THREE.MeshBasicMaterial({ visible: false });
   const quarter = new THREE.PlaneGeometry(HALF, HALF).rotateX(-Math.PI / 2);
-  const zones = {
-    cropland: [-1, 1, 0.04],
-    processing: [-1, -1, PLATEAU_Y + 0.04],
-    reactor: [1, -1, 0.04],
-    soil: [1, 1, 0.04],
-  };
-  for (const [id, [sx, sz, y]] of Object.entries(zones)) {
+  const zones = { cropland: [-1, 1], processing: [-1, -1], reactor: [1, -1], soil: [1, 1] };
+  for (const [id, [sx, sz]] of Object.entries(zones)) {
     const zone = new THREE.Mesh(quarter, hidden);
-    zone.position.set((sx * HALF) / 2, y, (sz * HALF) / 2);
+    zone.position.set((sx * HALF) / 2, 0.02, (sz * HALF) / 2);
     zone.userData.stage = id;
     scene.add(zone);
     pickTargets.push(zone);
@@ -156,9 +187,9 @@ function buildComposer() {
   );
   composer.addPass(new RenderPass(scene, camera));
   ao = new GTAOPass(scene, camera, 1, 1);
-  ao.updateGtaoMaterial({ radius: 1.15, distanceExponent: 1.4, thickness: 1.4, scale: 1.1, samples: 16 });
+  ao.updateGtaoMaterial({ radius: 1.0, distanceExponent: 1.5, thickness: 1.3, scale: 1.15, samples: 16 });
   ao.updatePdMaterial({ radius: 6 });
-  ao.blendIntensity = 0.72;
+  ao.blendIntensity = 0.78;
   composer.addPass(ao);
   composer.addPass(new OutputPass());
 }
@@ -216,14 +247,14 @@ resize();
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.minDistance = 14;
-controls.maxDistance = 180;
-controls.minPolarAngle = 0.14;
+controls.minDistance = 12;
+controls.maxDistance = 190;
+controls.minPolarAngle = 0.12;
 controls.maxPolarAngle = 1.38;
 controls.zoomToCursor = true;
 controls.screenSpacePanning = false;
-const targetMin = new THREE.Vector3(-HALF, 0, -HALF);
-const targetMax = new THREE.Vector3(HALF, 10, HALF);
+const targetMin = new THREE.Vector3(-HALF, -2, -HALF);
+const targetMax = new THREE.Vector3(HALF, 8, HALF);
 
 const UP = new THREE.Vector3(0, 1, 0);
 const tanV = () => Math.tan(rad(camera.fov) / 2);
@@ -235,9 +266,9 @@ function panelCover() {
 }
 
 function overviewDistance(coverX = 0, coverY = 0) {
-  const fitV = 24.8 / (tanV() * (1 - coverY));
-  const fitH = 33.0 / (tanV() * camera.aspect * (1 - coverX));
-  return Math.min(Math.max(fitV, fitH), 340);
+  const fitV = 28.5 / (tanV() * (1 - coverY));
+  const fitH = 33.5 / (tanV() * camera.aspect * (1 - coverX));
+  return Math.min(Math.max(fitV, fitH), 380);
 }
 
 function overviewView() {
@@ -249,7 +280,7 @@ function overviewView() {
 
 function fitRange() {
   const distance = overviewDistance();
-  controls.maxDistance = Math.max(180, distance * 1.18);
+  controls.maxDistance = Math.max(190, distance * 1.15);
 }
 
 function stageView(stage) {
@@ -276,7 +307,7 @@ function shifted(target, spherical) {
 const tween = {
   active: false,
   t: 0,
-  duration: 1.35,
+  duration: 1.4,
   fromTarget: new THREE.Vector3(),
   toTarget: new THREE.Vector3(),
   from: new THREE.Spherical(),
@@ -285,7 +316,7 @@ const tween = {
 const scratch = new THREE.Spherical();
 const scratchV = new THREE.Vector3();
 
-function flyTo({ target, spherical }, duration = 1.35) {
+function flyTo({ target, spherical }, duration = 1.4) {
   if (reducedMotion) duration = 0.01;
   tween.fromTarget.copy(controls.target);
   tween.toTarget.copy(target);
@@ -437,23 +468,23 @@ function reveal() {
   if (reducedMotion || activeId) return;
   const home = overviewView();
   const from = home.spherical.clone();
-  from.radius *= 1.24;
-  from.theta += 0.36;
-  from.phi -= 0.1;
+  from.radius *= 1.3;
+  from.theta += 0.45;
+  from.phi -= 0.12;
   camera.position.setFromSpherical(from).add(home.target);
-  flyTo(home, 2.2);
+  flyTo(home, 2.6);
 }
 
 const clock = new THREE.Clock();
 let time = 0;
 let frames = 0;
 
-const pace = { phase: 'fit', skip: 10, samples: [], startedAt: 0 };
+const pace = { phase: 'fit', skip: 12, samples: [], startedAt: 0 };
 
 function setQuality(change) {
   change();
   applyQuality();
-  pace.skip = 10;
+  pace.skip = 12;
 }
 
 function startWatching() {
@@ -464,7 +495,7 @@ function startWatching() {
 
 function watchPace(raw) {
   if (!pace.startedAt) pace.startedAt = performance.now();
-  if (pace.phase !== 'watch' && performance.now() - pace.startedAt > 3200) {
+  if (pace.phase !== 'watch' && performance.now() - pace.startedAt > 4000) {
     if (pace.phase === 'shading') setQuality(() => (contactShading = false));
     startWatching();
     return;
@@ -475,7 +506,7 @@ function watchPace(raw) {
     return;
   }
   pace.samples.push(raw);
-  if (pace.samples.length < (pace.phase === 'watch' ? 150 : 30)) return;
+  if (pace.samples.length < (pace.phase === 'watch' ? 150 : 36)) return;
 
   const kept = pace.samples.sort((a, b) => a - b).slice(0, -2);
   const average = kept.reduce((sum, v) => sum + v, 0) / kept.length;

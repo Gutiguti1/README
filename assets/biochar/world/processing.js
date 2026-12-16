@@ -1,12 +1,65 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { BARN, CONVEYOR, PLATEAU_Y } from '../layout.js?v=20261216b';
-import { makeRng, range, pick, mesh, fuse, instanced, boxProjectUVs } from '../util.js?v=20261216b';
-import { makeClayBale, makeClayFence } from './props.js?v=20261216b';
-import { makeBiomassConveyor } from './conveyor.js?v=20261216b';
+import { BARN, BALES, HARVEST_PILE, CONVEYOR } from '../layout.js';
+import { beam, mesh, fuse, faceted } from '../util.js';
+import { makePile, makeBale, chipGeometry } from './props.js';
+import { makeConveyor } from './conveyor.js';
 
-/** 2D Quonset arch outline in XY plane (centered on x=0, resting at y=floor). */
-function archShape(target, radius, wall, floor = 0) {
+/** Cross-section of the barn: short straight walls with a half-round roof. */
+function archProfile(radius, wall, arcSteps = 48, wallSteps = 4) {
+  const pts = [];
+  for (let i = 0; i < wallSteps; i++) {
+    pts.push({ x: -radius, y: (wall * i) / wallSteps, nx: -1, ny: 0 });
+  }
+  for (let i = 0; i <= arcSteps; i++) {
+    const a = Math.PI - (Math.PI * i) / arcSteps;
+    pts.push({ x: Math.cos(a) * radius, y: wall + Math.sin(a) * radius, nx: Math.cos(a), ny: Math.sin(a) });
+  }
+  for (let i = wallSteps - 1; i >= 0; i--) {
+    pts.push({ x: radius, y: (wall * i) / wallSteps, nx: 1, ny: 0 });
+  }
+  let s = 0;
+  pts.forEach((p, i) => {
+    if (i > 0) s += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+    p.s = s;
+  });
+  return pts;
+}
+
+/** Corrugated sheet-metal shell: the profile swept along z with ribs running over the arch. */
+function corrugatedShell(radius, wall, length, period = 0.3, depth = 0.05) {
+  const profile = archProfile(radius, wall);
+  const rows = Math.round(length / period) * 8;
+  const pos = [];
+  const uv = [];
+  const idx = [];
+  for (let j = 0; j <= rows; j++) {
+    const z = -length / 2 + (length * j) / rows;
+    const k = depth * Math.cos((z / period) * Math.PI * 2);
+    for (const p of profile) {
+      pos.push(p.x + p.nx * k, p.y + p.ny * k, z);
+      uv.push(p.s, j / rows);
+    }
+  }
+  const m = profile.length;
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < m - 1; i++) {
+      const a = j * m + i;
+      const b = a + 1;
+      const c = a + m;
+      const d = c + 1;
+      idx.push(a, b, c, b, d, c);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+function archOutline(target, radius, wall, floor = 0) {
   target.moveTo(-radius, floor);
   target.lineTo(-radius, wall);
   target.absarc(0, wall, radius, Math.PI, 0, true);
@@ -15,207 +68,166 @@ function archShape(target, radius, wall, floor = 0) {
   return target;
 }
 
-/**
- * Handcrafted satin silver-gray clay Quonset hut barn.
- * Local coordinates: barrel axis runs along +x (from -length/2 to +length/2),
- * open dark arched doorway faces +x, conveyor & window sit on the +z side wall.
- */
-function buildClayBarn(mats) {
+function buildBarn(mats) {
   const { radius: R, wall, length } = BARN;
   const barn = new THREE.Group();
-  barn.position.set(BARN.x, BARN.y, BARN.z);
+  barn.position.set(BARN.x, 0, BARN.z);
 
-  const extrudeAlongX = (shape, depth, bevel = 0.16) => {
-    const g = new THREE.ExtrudeGeometry(shape, {
-      depth,
-      bevelEnabled: bevel > 0,
-      bevelThickness: bevel,
-      bevelSize: bevel,
-      bevelSegments: 6,
-      curveSegments: 36,
-    });
-    // ExtrudeGeometry extrudes along +z -> rotateY(PI/2) maps local +z to +x and local +x to -z
-    g.rotateY(Math.PI / 2);
-    g.computeVertexNormals();
-    return boxProjectUVs(g, 0.16);
-  };
+  barn.add(mesh(corrugatedShell(R, wall, length), mats.barn));
 
-  // Smooth rounded stone foundation plinth underneath the barn
-  const plinth = mesh(
-    new RoundedBoxGeometry(length + 0.55, 0.34, R * 2 + 0.55, 4, 0.12),
-    mats.pad,
-    { cast: true, receive: true }
+  const door = { half: 2.7, straight: 1.5 };
+  const extrude = (shape, depth) =>
+    new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 40 });
+
+  // front wall with the big arched doorway
+  const front = archOutline(new THREE.Shape(), R - 0.03, wall, -0.2);
+  front.holes.push(archOutline(new THREE.Path(), door.half, door.straight, 0));
+  const frontWall = mesh(extrude(front, 0.14), mats.barnFlat);
+  frontWall.position.z = length / 2 - 0.16;
+  barn.add(frontWall);
+
+  // back wall
+  const backWall = mesh(extrude(archOutline(new THREE.Shape(), R - 0.03, wall, -0.2), 0.14), mats.barnFlat);
+  backWall.position.z = -length / 2 + 0.02;
+  barn.add(backWall);
+
+  // light trim: door surround and the roof edge at both ends
+  const surround = archOutline(new THREE.Shape(), door.half + 0.24, door.straight, -0.2);
+  surround.holes.push(archOutline(new THREE.Path(), door.half, door.straight, 0));
+  const surroundGeo = extrude(surround, 0.26);
+  surroundGeo.translate(0, 0, length / 2 - 0.18);
+
+  const edge = archOutline(new THREE.Shape(), R + 0.12, wall, -0.2);
+  edge.holes.push(archOutline(new THREE.Path(), R - 0.1, wall, 0));
+  const edgeFront = extrude(edge, 0.22);
+  edgeFront.translate(0, 0, length / 2 - 0.12);
+  const edgeBack = extrude(edge, 0.22);
+  edgeBack.translate(0, 0, -length / 2 - 0.1);
+  barn.add(mesh(fuse([surroundGeo, edgeFront, edgeBack]), mats.trim));
+
+  // floor slab and apron in front of the door
+  const floor = mesh(new THREE.BoxGeometry(R * 2 - 0.1, 0.12, length), mats.concrete, { cast: false });
+  floor.position.y = 0;
+  barn.add(floor);
+  const apron = mesh(new THREE.BoxGeometry(6.6, 0.1, 1.9), mats.concrete, { cast: false });
+  apron.position.set(0, 0, length / 2 + 0.85);
+  barn.add(apron);
+
+  // shredder inside, visible through the doorway
+  const shredder = new THREE.Group();
+  shredder.position.set(-0.7, 0.06, 0.6);
+  const body = mesh(new RoundedBoxGeometry(2.1, 1.45, 1.5, 4, 0.1), mats.machine);
+  body.position.y = 1.05;
+  shredder.add(body);
+  const funnel = new THREE.CylinderGeometry(1.05, 0.5, 0.85, 4, 1, true);
+  funnel.rotateY(Math.PI / 4);
+  const funnelMesh = mesh(faceted(funnel), mats.steel);
+  funnelMesh.position.y = 2.2;
+  shredder.add(funnelMesh);
+  const motor = new THREE.CylinderGeometry(0.34, 0.34, 0.9, 20);
+  motor.rotateZ(Math.PI / 2);
+  const motorMesh = mesh(motor, mats.yellow);
+  motorMesh.position.set(-1.45, 0.7, 0.2);
+  shredder.add(motorMesh);
+  shredder.add(
+    mesh(
+      fuse([
+        beam([-0.9, 0, -0.6], [-0.9, 0.35, -0.6], 0.14),
+        beam([0.9, 0, -0.6], [0.9, 0.35, -0.6], 0.14),
+        beam([-0.9, 0, 0.6], [-0.9, 0.35, 0.6], 0.14),
+        beam([0.9, 0, 0.6], [0.9, 0.35, 0.6], 0.14),
+        // chute from the shredder up to the conveyor that leaves through the wall
+        beam([0.9, 1.6, 0.4], [3.8, 3.35, 0.4], 0.5, 0.7),
+      ]),
+      mats.steelDark
+    )
   );
-  plinth.position.set(0, 0.05, 0);
-  barn.add(plinth);
+  barn.add(shredder);
 
-  // Main outer satin silver-gray clay barrel shell (hollow arched tube so interior is deeply recessed)
-  const shellThickness = 0.42;
-  const outerShellShape = archShape(new THREE.Shape(), R, wall, 0);
-  outerShellShape.holes.push(archShape(new THREE.Path(), R - shellThickness, wall, 0.08));
-  const shellGeo = extrudeAlongX(outerShellShape, length - 0.36, 0.18);
-  shellGeo.translate(-(length - 0.36) / 2, 0.08, 0);
-  barn.add(mesh(shellGeo, mats.silverClay));
+  const chips = makePile({
+    radius: 1.3,
+    height: 0.75,
+    seed: 4,
+    moundMaterial: mats.biomass,
+    pieceMaterial: mats.pieces,
+    pieces: {
+      geometry: chipGeometry(),
+      count: 240,
+      colors: ['#b9853a', '#9a682a', '#cf9d4b', '#7d5522'],
+      size: [0.1, 0.2],
+    },
+  });
+  chips.position.set(1.7, 0.06, 2.6);
+  barn.add(chips);
 
-  // Solid rounded back wall (-x end)
-  const backShape = archShape(new THREE.Shape(), R - 0.06, wall, 0);
-  const backGeo = extrudeAlongX(backShape, 0.45, 0.16);
-  backGeo.translate(-length / 2, 0.08, 0);
-  barn.add(mesh(backGeo, mats.silverClay));
-
-  // Deep dark recessed interior lining so the open doorway reads rich and dramatic
-  const innerBackingShape = archShape(new THREE.Shape(), R - shellThickness + 0.04, wall, 0);
-  const innerGeo = extrudeAlongX(innerBackingShape, 0.3, 0);
-  innerGeo.translate(-length / 2 + 0.65, 0.08, 0);
-  barn.add(mesh(innerGeo, mats.interiorDark, { cast: false, receive: false }));
-
-  // Dark arched inner tunnel walls just behind the doorway
-  const tunnelShape = archShape(new THREE.Shape(), R - shellThickness + 0.03, wall, 0);
-  tunnelShape.holes.push(archShape(new THREE.Path(), R - shellThickness - 0.06, wall, 0.08));
-  const tunnelGeo = extrudeAlongX(tunnelShape, length - 1.1, 0);
-  tunnelGeo.translate(-length / 2 + 0.75, 0.08, 0);
-  barn.add(mesh(tunnelGeo, mats.interiorDark, { cast: false, receive: false }));
-
-  // Dark interior floor inside the doorway
-  const darkFloor = mesh(
-    new THREE.BoxGeometry(length - 0.8, 0.1, (R - shellThickness) * 2),
-    mats.interiorDark,
-    { cast: false, receive: false }
-  );
-  darkFloor.position.set(0.1, 0.21, 0);
-  barn.add(darkFloor);
-
-  // Two plump raised structural clay ribs arching over the Quonset barrel + front doorway lip
-  const ribParts = [];
-  for (const rx of [-0.95, 1.35]) {
-    const ribShape = archShape(new THREE.Shape(), R + 0.13, wall, 0);
-    ribShape.holes.push(archShape(new THREE.Path(), R - 0.08, wall, 0.08));
-    const rib = extrudeAlongX(ribShape, 0.28, 0.1);
-    rib.translate(rx - 0.14, 0.08, 0);
-    ribParts.push(rib);
-  }
-  // Thick rounded front arch surround lip at +x
-  const frontLipShape = archShape(new THREE.Shape(), R + 0.15, wall, 0);
-  frontLipShape.holes.push(archShape(new THREE.Path(), R - shellThickness - 0.02, wall, 0.08));
-  const frontLip = extrudeAlongX(frontLipShape, 0.26, 0.12);
-  frontLip.translate(length / 2 - 0.24, 0.08, 0);
-  ribParts.push(frontLip);
-  barn.add(mesh(fuse(ribParts), mats.silverClay));
-
-  // Small recessed square side window/vent on the +z wall (facing down-left toward viewer)
-  const winX = 1.05;
-  const winY = 1.55;
-  const winFrame = mesh(new RoundedBoxGeometry(1.05, 1.05, 0.28, 4, 0.09), mats.silverClay);
-  winFrame.position.set(winX, winY, R + 0.14);
-  barn.add(winFrame);
-
-  const winPane = mesh(new RoundedBoxGeometry(0.68, 0.68, 0.18, 3, 0.05), mats.interiorDark, { cast: false });
-  winPane.position.set(winX, winY, R + 0.24);
-  barn.add(winPane);
-
-  // Side conveyor intake collar/hood on the +z wall where the biomass ramp enters
-  const chuteX = CONVEYOR.to[0] - BARN.x;
-  const chuteY = CONVEYOR.to[1] - BARN.y;
-  const hood = mesh(new RoundedBoxGeometry(1.65, 1.25, 0.62, 4, 0.12), mats.silverClay);
-  hood.position.set(chuteX, chuteY + 0.1, R - 0.12);
-  barn.add(hood);
-
-  const mouth = mesh(new RoundedBoxGeometry(1.22, 0.78, 0.2, 3, 0.06), mats.interiorDark, { cast: false });
-  mouth.position.set(chuteX, chuteY + 0.06, R + 0.15);
+  // housing where the conveyor comes out through the roof
+  const exitZ = CONVEYOR.from[2] - BARN.z;
+  const housing = mesh(new RoundedBoxGeometry(1.5, 1.3, 1.8, 3, 0.06), mats.barnFlat);
+  housing.position.set(R - 0.55, CONVEYOR.from[1] - 0.05, exitZ);
+  barn.add(housing);
+  const mouth = mesh(new THREE.BoxGeometry(0.04, 0.72, 1.36), mats.dark, { cast: false });
+  mouth.position.set(R + 0.2, CONVEYOR.from[1] + 0.12, exitZ);
   barn.add(mouth);
 
   return barn;
 }
 
-/** Loose heap of clay straw/twigs sitting beside the foreground bales on the plateau. */
-function buildLooseTwigs(mats, cx, cy, cz) {
-  const rng = makeRng(88);
-  const count = 48;
-  const geo = new THREE.CapsuleGeometry(0.048, 0.5, 4, 7);
-  geo.rotateZ(Math.PI / 2);
-  const colors = ['#8b6233', '#a67b3d', '#6e4b25', '#c19448'];
-  const items = [];
-  for (let i = 0; i < count; i++) {
-    const a = rng() * Math.PI * 2;
-    const r = Math.sqrt(rng()) * 1.15;
-    items.push({
-      p: new THREE.Vector3(cx + Math.cos(a) * r, cy + range(rng, 0.04, 0.28) * (1 - r / 1.4), cz + Math.sin(a) * r),
-      q: new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(range(rng, -0.35, 0.35), rng() * Math.PI * 2, range(rng, -0.3, 0.3))
-      ),
-      s: new THREE.Vector3(range(rng, 0.75, 1.45), range(rng, 0.8, 1.2), range(rng, 0.8, 1.2)),
-      color: pick(rng, colors),
-    });
-  }
-  return instanced(geo, mats.twigPieces, items);
-}
-
 export function buildProcessing(mats) {
   const group = new THREE.Group();
-  group.add(buildClayBarn(mats));
+  group.add(buildBarn(mats));
 
-  // Animated sloped biomass conveyor ramp on the +z side of the barn
-  const conveyor = makeBiomassConveyor({
-    from: CONVEYOR.from,
-    to: CONVEYOR.to,
-    width: 1.24,
-    ground: PLATEAU_Y,
-    speed: 0.9,
-    mats,
-    seed: 3,
+  // harvested residue waiting outside the door
+  const harvest = makePile({
+    radius: HARVEST_PILE.r,
+    height: 0.95,
+    seed: 2,
+    moundMaterial: mats.harvest,
+    pieceMaterial: mats.pieces,
+    pieces: {
+      geometry: new THREE.CapsuleGeometry(0.32, 1.1, 3, 8),
+      count: 300,
+      colors: ['#e9c545', '#d9a92f', '#f2d867', '#c7b24a', '#b8c35a'],
+      size: [0.14, 0.2],
+    },
   });
-  group.add(conveyor.group);
+  harvest.position.set(HARVEST_PILE.x, 0, HARVEST_PILE.z);
+  group.add(harvest);
 
-  // Stacked pyramid of plump clay round straw bales right outside the barn's +x open doorway.
-  // Bales lie along +x (spiral circular ends face +x down-right), lined up along z.
-  const R = 0.68;
-  const L = 1.62;
-  const stackBaseX = -2.7;
-  const stackCenterZ = -10.8;
-  const rowZStep = R * 2.02;
-  const tierY = R * 1.68;
-
-  // Bottom tier: 3 bales side-by-side along z (2 columns deep along x -> 6 bales on bottom, 4 on top)
-  for (const colX of [stackBaseX - L * 0.54, stackBaseX + L * 0.54]) {
-    for (let i = -1; i <= 1; i++) {
-      const bale = makeClayBale(mats, { radius: R, length: L });
-      bale.position.set(colX, PLATEAU_Y, stackCenterZ + i * rowZStep);
-      group.add(bale);
-    }
-    // Second tier: 2 bales nestled in the valleys on top
-    for (const zi of [-0.5, 0.5]) {
-      const bale = makeClayBale(mats, { radius: R, length: L });
-      bale.position.set(colX, PLATEAU_Y + tierY, stackCenterZ + zi * rowZStep);
-      group.add(bale);
-    }
-    // Top crest bale completing the classic 3-2-1 pyramid
-    const crest = makeClayBale(mats, { radius: R, length: L });
-    crest.position.set(colX, PLATEAU_Y + tierY * 2, stackCenterZ);
-    group.add(crest);
-  }
-
-  // Two extra plump clay straw bales resting near the front-left of the plateau yard
-  for (const [bx, bz, rot] of [
-    [-7.4, -5.6, 0.06],
-    [-6.1, -4.75, -0.05],
-  ]) {
-    const bale = makeClayBale(mats, { radius: 0.72, length: 1.75 });
-    bale.position.set(bx, PLATEAU_Y, bz);
-    bale.rotation.y = rot;
+  for (const b of BALES) {
+    const bale = makeBale(mats);
+    bale.position.set(b.x, 0, b.z);
+    bale.rotation.y = b.r;
     group.add(bale);
   }
 
-  // Loose straw/twig scatter beside the front bales
-  group.add(buildLooseTwigs(mats, -5.0, PLATEAU_Y, -5.3));
+  // small stack of pallets beside the yard
+  const pallets = [];
+  for (let i = 0; i < 3; i++) {
+    const y = 0.05 + i * 0.16;
+    for (let k = -2; k <= 2; k++) pallets.push(beam([-0.55, y + 0.1, k * 0.24], [0.55, y + 0.1, k * 0.24], 0.03, 0.18));
+    for (const z of [-0.5, 0, 0.5]) pallets.push(beam([-0.55, y + 0.04, z], [0.55, y + 0.04, z], 0.09, 0.09));
+  }
+  const palletMesh = mesh(fuse(pallets), new THREE.MeshStandardMaterial({ color: '#b98b55', roughness: 0.9 }));
+  palletMesh.position.set(-14.6, 0, -4.4);
+  palletMesh.rotation.y = 0.3;
+  group.add(palletMesh);
 
-  // Low rustic handcrafted clay wooden fence along the back-right rim of the plateau
-  const fencePosts = [
-    [-4.8, PLATEAU_Y, -17.3],
-    [-3.1, PLATEAU_Y, -17.3],
-    [-1.4, PLATEAU_Y, -17.3],
-    [0.2, PLATEAU_Y, -16.9],
-  ];
-  group.add(makeClayFence(mats, fencePosts, { height: 0.78 }));
+  const conveyor = makeConveyor({
+    from: CONVEYOR.from,
+    to: CONVEYOR.to,
+    width: 1.15,
+    mats,
+    legs: [0.22, 0.52, 0.84],
+    speed: 1.5,
+    drop: 0.85,
+    seed: 3,
+    lumps: {
+      count: 110,
+      colors: ['#a8732c', '#8c5d22', '#c08a3a', '#7a4f1d'],
+      size: [0.09, 0.19],
+    },
+  });
+  group.add(conveyor.group);
 
   return { group, update: conveyor.update };
 }
