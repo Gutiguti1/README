@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T01:26:38Z",
+ "generated_at": "2026-12-16T16:12:39Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -37,14 +37,14 @@
    "name": "EUR-Lex RSS: Parliament and Council legislation",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "key": "eurlex-ojl",
    "name": "EUR-Lex RSS: Official Journal L acts",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165",
    "ok": true,
-   "count": 1
+   "count": 3
   },
   {
    "key": "eurlex-com",
@@ -65,7 +65,7 @@
    "name": "European Commission: Press corner",
    "url": "https://ec.europa.eu/commission/presscorner/",
    "ok": true,
-   "count": 6
+   "count": 8
   },
   {
    "key": "news-clima",
@@ -79,7 +79,7 @@
    "name": "European Commission: DG ENV newsroom",
    "url": "https://ec.europa.eu/newsroom/env/",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "key": "esma",
@@ -167,6 +167,98 @@
  ],
  "items": [
   {
+   "id": "press:ad9693332335",
+   "title": "Commission adopts first list of non-OECD countries that can receive certain non-hazardous waste from the EU under Waste Shipment Regulation",
+   "summary": "The European Commission has adopted the first list of non-OECD countries authorised to receive certain non-hazardous waste from the EU after May 2027.",
+   "source": "European Commission · Press corner",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2848",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-16T16:12:39Z",
+   "last_changed": "2026-12-16T16:12:39Z",
+   "change": "new",
+   "hash": "b4960488ec3a0a42",
+   "source_key": "press"
+  },
+  {
+   "id": "hys:20136",
+   "title": "Ecodesign requirements for sustainable and circular furniture",
+   "summary": "EU rules on ecodesign for sustainable products (ESPR) aim to make sustainable products the norm in the EU. Furniture was included in the first ESPR working plan due to its high impact and strong improvement potential.",
+   "source": "European Commission · Have Your Say",
+   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/20136_en",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-16T16:12:39Z",
+   "last_changed": "2026-12-16T16:12:39Z",
+   "change": "new",
+   "hash": "20a7806ac252be9c",
+   "source_key": "hys"
+  },
+  {
+   "id": "eurlex:52025PC0943",
+   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
+   "official_title": "COM(2025) 943",
+   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011… Parliament stage: first reading; latest step plenary endorse committee interinstitutional negotiations on 16 December 2026.",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "finance",
+   "status": "proposed",
+   "tags": [],
+   "procedure": "2025/0383(COD)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-16T16:12:39Z",
+   "change": "updated",
+   "hash": "00b4947b678f3bf2",
+   "source_key": "eurlex-proposals"
+  },
+  {
+   "id": "eurlex:32026R2737",
+   "title": "Commission Implementing Regulation (EU) 2026/2737",
+   "summary": "laying down rules for the application of Directive 2008/98/EC of the European Parliament and of the Council as regards criteria to determine when plastic waste ceases to be waste",
+   "source": "EUR-Lex (Official Journal feed)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2737",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-16T16:12:39Z",
+   "last_changed": "2026-12-16T16:12:39Z",
+   "change": "new",
+   "hash": "b4596c1aed79f81c",
+   "source_key": "eurlex-ojl"
+  },
+  {
+   "id": "eurlex:32026D2788",
+   "title": "Council Decision (EU) 2026/2788",
+   "summary": "on the position to be taken on behalf of the European Union within the Permanent High-Level Group of the Energy Community and within the Ministerial Council of the Energy Community",
+   "source": "EUR-Lex (Official Journal feed)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2788",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "energy",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-16T16:12:39Z",
+   "last_changed": "2026-12-16T16:12:39Z",
+   "change": "new",
+   "hash": "67ed173c221fbde9",
+   "source_key": "eurlex-oj"
+  },
+  {
    "id": "press:83caf3980f2d",
    "title": "Speech by Commissioner Hoekstra in the European Parliament Plenary debate on the Automotive Package",
    "summary": "One year ago, the Commission adopted the automotive package. It has set an ambitious yet pragmatic policy framework to ensure 2050 climate neutrality and strate...",
@@ -182,6 +274,24 @@
    "last_changed": "2026-12-16T01:26:38Z",
    "change": "new",
    "hash": "97a3a43fd4d5449d",
+   "source_key": "press"
+  },
+  {
+   "id": "press:7c31342e04de",
+   "title": "Commission decides to refer Portugal to the Court of Justice of the European Union for failing to ensure adequate treatment of waste",
+   "summary": "Today, the European Commission decided to refer Portugal (INFR(2021)2258) to the Court of Justice of the European Union for failing to correctly apply the Landfill Directive (Directive 1999/31/EC on the landfill of waste as amended by Directive (EU) 2018/850) and the Waste…",
+   "source": "European Commission · Press corner",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2626",
+   "date": "2026-12-15",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-16T16:12:39Z",
+   "last_changed": "2026-12-16T16:12:39Z",
+   "change": "new",
+   "hash": "ff3172a06dada1cf",
    "source_key": "press"
   },
   {
@@ -399,26 +509,6 @@
    "change": "updated",
    "hash": "bb567401357021e1",
    "source_key": "hys"
-  },
-  {
-   "id": "eurlex:52025PC0943",
-   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
-   "official_title": "COM(2025) 943",
-   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011… Parliament stage: first reading; latest step tabling plenary on 10 December 2026.",
-   "source": "EUR-Lex (Commission proposals)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
-   "date": "2026-12-10",
-   "jurisdiction": "EU",
-   "topic": "finance",
-   "status": "proposed",
-   "tags": [],
-   "procedure": "2025/0383(COD)",
-   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-12-13T22:36:54Z",
-   "change": "updated",
-   "hash": "841b399d83d2bb07",
-   "source_key": "eurlex-proposals"
   },
   {
    "id": "bmukn:ca4eaf869e05",
@@ -1597,24 +1687,6 @@
    "last_changed": "2026-11-13T06:00:00Z",
    "change": null,
    "hash": "c5a6d1d2db4c3253",
-   "source_key": "hys"
-  },
-  {
-   "id": "hys:14861",
-   "title": "List of non-OECD countries that are authorized to import certain non-hazardous waste from the EU",
-   "summary": "The new Waste Shipment Regulation bans export of non-hazardous waste to non-OECD countries from 21 May 2027.",
-   "source": "European Commission · Have Your Say",
-   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14861_en",
-   "date": "2026-09-18",
-   "jurisdiction": "EU",
-   "topic": "circular",
-   "status": "proposed",
-   "tags": [],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "eea0325fdc6ec7ee",
    "source_key": "hys"
   },
   {
