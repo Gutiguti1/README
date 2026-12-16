@@ -19,7 +19,9 @@ The AI Portfolio has four primary sections, in order. Business Intelligence has 
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-2. [Marketing](https://aguti.xyz/portfolio/marketing.html), with projects coming soon.
+2. [Marketing](https://aguti.xyz/portfolio/marketing.html):
+   - Animations:
+     - The CDR Stack, an interactive guide to five carbon dioxide removal pathways.
 3. [Research & Education](https://aguti.xyz/portfolio/research.html):
    - [Biochar 3D Model](https://aguti.xyz/portfolio/biochar.html)
 4. [Just For Fun](https://aguti.xyz/portfolio/just-for-fun.html):
