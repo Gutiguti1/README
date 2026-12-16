@@ -701,7 +701,7 @@ function stackPosition(cardIndex, lifted = false) {
     const towardViewer = cameraTarget()
       .sub(stackTop)
       .normalize()
-      .multiplyScalar(compactScene ? 1.25 : 2.1);
+      .multiplyScalar(compactScene ? 1.25 : 1.55);
     return stackTop.add(towardViewer);
   }
   return new THREE.Vector3(
@@ -746,7 +746,7 @@ function layoutCards(duration = 700, accordion = null) {
       delay
     );
     const compactScene = isStackedLayout() || isThreeColumnLayout();
-    const scale = lifted ? (compactScene ? 1.08 : 1.16) : 1;
+    const scale = lifted ? (compactScene ? 1.08 : 1.1) : 1;
     tweenVector(
       object.scale,
       new THREE.Vector3(scale, scale, scale),
@@ -1094,32 +1094,32 @@ function resize() {
   const stacked = isStackedLayout();
   const threeCol = isThreeColumnLayout();
   if (threeCol) {
-    const baseFov = 31.5;
-    const minAspect = 1.12;
+    const baseFov = 36.5;
+    const minAspect = 0.96;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
     const neededTan = camera.aspect < minAspect
       ? baseTan * (minAspect / camera.aspect)
       : baseTan;
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
-      31.5,
-      44
+      36.5,
+      46
     );
   } else if (stacked) {
-    const baseFov = 32;
-    const minAspect = 1.14;
+    const baseFov = 36.5;
+    const minAspect = 0.96;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
     const neededTan = camera.aspect < minAspect
       ? baseTan * (minAspect / camera.aspect)
       : baseTan;
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
-      32,
-      44
+      36.5,
+      46
     );
   } else {
-    const baseFov = 34.5;
-    camera.fov = camera.aspect < 0.82 ? 40 : baseFov;
+    const baseFov = 39;
+    camera.fov = camera.aspect < 0.82 ? 43 : baseFov;
   }
   camera.updateProjectionMatrix();
   if (stacked !== lastStackedState || threeCol !== lastThreeColState) {
@@ -1135,7 +1135,7 @@ new ResizeObserver(notifyParentHeight).observe(experience);
 window.addEventListener("load", notifyParentHeight);
 document.fonts?.ready.then(notifyParentHeight);
 
-let lookAtZ = 1.35;
+let lookAtZ = 1.45;
 camera.position.copy(cameraTarget());
 camera.lookAt(0, 0, lookAtZ);
 renderPathwayBar();
@@ -1200,7 +1200,7 @@ function animate(now) {
   stackGroup.rotation.x = tiltCurrent.x + faceViewTilt;
   stackGroup.rotation.y = tiltCurrent.y;
   stackGroup.rotation.z = viewYaw;
-  lookAtZ = THREE.MathUtils.lerp(lookAtZ, state.spread ? 1.9 : 1.35, 0.08);
+  lookAtZ = THREE.MathUtils.lerp(lookAtZ, state.spread ? 1.98 : 1.45, 0.22);
   camera.lookAt(0, 0, lookAtZ);
 
   let panelTargetY = panelAlignY;
