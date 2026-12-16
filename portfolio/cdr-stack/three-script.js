@@ -92,9 +92,14 @@ const closeDetailButton = document.querySelector("[data-close-detail]");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 const stackedMediaQuery = window.matchMedia("(max-width: 679px)");
+const threeColumnMediaQuery = window.matchMedia("(min-width: 900px)");
 
 function isStackedLayout() {
   return stackedMediaQuery.matches;
+}
+
+function isThreeColumnLayout() {
+  return threeColumnMediaQuery.matches;
 }
 
 let lastReportedHeight = 0;
@@ -691,12 +696,12 @@ function stackPosition(cardIndex, lifted = false) {
   const spacing = state.spread ? 0.92 : 0.62;
   const baseZ = position * spacing;
   if (lifted) {
-    const stacked = isStackedLayout();
+    const compactScene = isStackedLayout() || isThreeColumnLayout();
     const stackTop = new THREE.Vector3(0, 0, ((indices.length - 1) * spacing) / 2);
     const towardViewer = cameraTarget()
       .sub(stackTop)
       .normalize()
-      .multiplyScalar(stacked ? 1.15 : 2.35);
+      .multiplyScalar(compactScene ? 1.25 : 2.1);
     return stackTop.add(towardViewer);
   }
   return new THREE.Vector3(
@@ -740,7 +745,8 @@ function layoutCards(duration = 700, accordion = null) {
       motionEase,
       delay
     );
-    const scale = lifted ? (isStackedLayout() ? 1.08 : 1.18) : 1;
+    const compactScene = isStackedLayout() || isThreeColumnLayout();
+    const scale = lifted ? (compactScene ? 1.08 : 1.16) : 1;
     tweenVector(
       object.scale,
       new THREE.Vector3(scale, scale, scale),
@@ -1078,6 +1084,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 let lastStackedState = isStackedLayout();
+let lastThreeColState = isThreeColumnLayout();
 
 function resize() {
   const width = Math.max(1, host.clientWidth);
@@ -1085,24 +1092,26 @@ function resize() {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   const stacked = isStackedLayout();
+  const threeCol = isThreeColumnLayout();
   const baseFov = 33;
-  if (stacked) {
-    const minAspect = 1.25;
+  if (stacked || threeCol) {
+    const minAspect = stacked ? 1.25 : 1.38;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
     const neededTan = camera.aspect < minAspect
       ? baseTan * (minAspect / camera.aspect)
       : baseTan;
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(2 * Math.atan(neededTan)),
-      36,
-      48
+      stacked ? 36 : 33,
+      stacked ? 48 : 50
     );
   } else {
     camera.fov = camera.aspect < 0.82 ? 41 : baseFov;
   }
   camera.updateProjectionMatrix();
-  if (stacked !== lastStackedState) {
+  if (stacked !== lastStackedState || threeCol !== lastThreeColState) {
     lastStackedState = stacked;
+    lastThreeColState = threeCol;
     layoutCards(0);
   }
   notifyParentHeight();
@@ -1166,12 +1175,11 @@ function animate(now) {
   faceViewTilt = THREE.MathUtils.lerp(faceViewTilt, state.face ? 0.34 : 0, 0.08);
   viewYaw = THREE.MathUtils.lerp(viewYaw, state.face ? 0 : -0.08, 0.08);
   const stacked = isStackedLayout();
+  const threeCol = isThreeColumnLayout();
   const compositionTarget = state.lift
-    ? stacked
+    ? stacked || threeCol
       ? 0
-      : host.clientWidth < 860
-        ? -1.85
-        : -2.25
+      : -1.85
     : 0;
   compositionShift = THREE.MathUtils.lerp(compositionShift, compositionTarget, 0.08);
   stackGroup.position.x = compositionShift;
@@ -1181,7 +1189,7 @@ function animate(now) {
   camera.lookAt(0, 0, 1.4);
 
   let panelTargetY = panelAlignY;
-  if (state.lift && !stacked) {
+  if (state.lift && !stacked && !threeCol) {
     camera.updateMatrixWorld();
     stackGroup.updateMatrixWorld(true);
     const selectedWorldPosition = new THREE.Vector3();
