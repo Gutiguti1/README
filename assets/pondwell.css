@@ -188,14 +188,16 @@
 
 /* Flip business card. Class names stay off .pondwell-card so the lightbox tiles are unchanged. */
 .pw-flip {
-  max-width: 920px;
-  margin: 0 0 1.75rem;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
 }
 
 .pw-flip-hint {
-  margin: 0 0 0.75rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -203,7 +205,7 @@
 .pw-scene {
   width: 100%;
   aspect-ratio: 3.5 / 2;
-  perspective: 1600px;
+  perspective: 900px;
 }
 
 .pw-flip-card {
@@ -213,7 +215,7 @@
   transform-style: preserve-3d;
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   cursor: pointer;
-  border-radius: 18px;
+  border-radius: clamp(5px, 2.2cqw, 7px);
 }
 
 .pw-flip-card.is-flipped { transform: rotateY(180deg); }
@@ -221,13 +223,13 @@
 .pw-face {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
+  border-radius: clamp(5px, 2.2cqw, 7px);
   background: #0a0a0a;
   color: #fff;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -235,14 +237,16 @@
 
 .pw-face-front {
   display: grid;
-  grid-template-columns: 1.15fr 1.4fr;
+  grid-template-columns: 1.1fr 1.45fr;
   align-items: center;
-  padding: 7% 6% 7% 7%;
+  padding: 7% 6% 7% 6.5%;
   gap: 4%;
 }
 
 .pw-mark {
-  width: min(96%, 360px);
+  display: block;
+  width: 96%;
+  height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
@@ -252,10 +256,11 @@
 .pw-identity {
   position: relative;
   height: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 8% 12% 8% 4%;
+  padding: 6% 10% 6% 3%;
 }
 
 .pw-identity::after {
@@ -263,7 +268,7 @@
   position: absolute;
   top: 12%;
   right: 0;
-  width: 3px;
+  width: clamp(1px, 0.55cqw, 2px);
   height: 76%;
   background: #f4f4f4;
 }
@@ -271,29 +276,30 @@
 .pw-word {
   margin: 0;
   font-weight: 760;
-  font-size: clamp(28px, 4.6vw, 54px);
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  font-size: 6.4cqw;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
 }
 
 .pw-word span { display: block; }
 
 .pw-role,
 .pw-contact {
-  margin: 18px 0 0;
+  margin: 2.6cqw 0 0;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.05;
+  white-space: nowrap;
 }
 
 .pw-role {
-  font-size: clamp(15px, 1.8vw, 22px);
+  font-size: 3.6cqw;
   letter-spacing: -0.02em;
   color: #d7d7d7;
 }
 
 .pw-contact {
-  font-size: clamp(11px, 1.05vw, 14px);
-  letter-spacing: 0.01em;
+  font-size: 2.95cqw;
+  letter-spacing: 0.005em;
   color: #cfcfcf;
 }
 
@@ -303,11 +309,6 @@
   object-fit: contain;
   object-position: center;
   display: block;
-}
-
-@media (max-width: 640px) {
-  .pw-face-front { grid-template-columns: 0.9fr 1.2fr; padding: 6%; }
-  .pw-identity { padding: 4% 10% 4% 2%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
