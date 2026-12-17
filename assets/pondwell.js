@@ -24,7 +24,8 @@
   var views = {
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
-    "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon")
+    "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon"),
+    pond: document.getElementById("pondwell-dialog-pond")
   };
   var activeIndex = -1;
 
