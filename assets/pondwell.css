@@ -39,10 +39,17 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  aspect-ratio: 806 / 1024;
   padding: 10% 7.5% 9%;
   overflow: hidden;
   background: #000;
   color: #fff;
+}
+
+.pondwell-poster {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .pondwell-stack {
