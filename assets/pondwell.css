@@ -122,7 +122,7 @@
 
 .pondwell-dialog-body {
   position: relative;
-  width: min(806px, calc(100vw - 2rem), calc((100vh - 2rem) * 806 / 1024));
+  width: min(var(--dialog-width, 806px), calc(100vw - 2rem), calc((100vh - 2rem) * var(--dialog-ratio, 0.787109375)));
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 2rem);
 }

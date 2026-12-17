@@ -4,10 +4,12 @@
   var dialog = document.getElementById("pondwell-dialog");
   if (!grid || !dialog) return;
 
+  var dialogBody = dialog.querySelector(".pondwell-dialog-body");
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".pondwell-card"));
   var views = {
     diatom: document.getElementById("pondwell-dialog-diatom"),
-    poster: document.getElementById("pondwell-dialog-poster")
+    poster: document.getElementById("pondwell-dialog-poster"),
+    grid: document.getElementById("pondwell-dialog-grid")
   };
   var closeBtn = document.getElementById("pondwell-dialog-close");
   var activeIndex = -1;
@@ -22,6 +24,12 @@
     var card = cards[index];
     if (!card) return;
     var key = card.getAttribute("data-pondwell-view");
+    var fullWidth = Number(card.getAttribute("data-pondwell-width")) || 806;
+    var fullHeight = Number(card.getAttribute("data-pondwell-height")) || 1024;
+    if (dialogBody) {
+      dialogBody.style.setProperty("--dialog-width", fullWidth + "px");
+      dialogBody.style.setProperty("--dialog-ratio", String(fullWidth / fullHeight));
+    }
     Object.keys(views).forEach(function (name) {
       if (views[name]) views[name].hidden = name !== key;
     });
