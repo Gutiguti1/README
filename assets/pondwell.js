@@ -1,5 +1,20 @@
 /* Pondwell Carbon lightbox (portfolio/pondwell.html). Matches the Photography tab dialog behavior. */
 (function () {
+  var flipCard = document.getElementById("pw-flip-card");
+  if (flipCard) {
+    function flip() {
+      var flipped = flipCard.classList.toggle("is-flipped");
+      flipCard.setAttribute("aria-pressed", flipped ? "true" : "false");
+    }
+    flipCard.addEventListener("click", flip);
+    flipCard.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flip();
+      }
+    });
+  }
+
   var grid = document.getElementById("pondwell-grid");
   var dialog = document.getElementById("pondwell-dialog");
   if (!grid || !dialog) return;
