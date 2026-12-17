@@ -1,0 +1,80 @@
+/* Pondwell Carbon lightbox (portfolio/pondwell.html). Matches the Photography tab dialog behavior. */
+(function () {
+  var grid = document.getElementById("pondwell-grid");
+  var dialog = document.getElementById("pondwell-dialog");
+  if (!grid || !dialog) return;
+
+  var dialogBody = dialog.querySelector(".pondwell-dialog-body");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".pondwell-card"));
+  var views = {
+    diatom: document.getElementById("pondwell-dialog-diatom"),
+    poster: document.getElementById("pondwell-dialog-poster"),
+    grid: document.getElementById("pondwell-dialog-grid"),
+    "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon")
+  };
+  var closeBtn = document.getElementById("pondwell-dialog-close");
+  var activeIndex = -1;
+
+  function clearPressed() {
+    cards.forEach(function (card) {
+      card.setAttribute("aria-pressed", "false");
+    });
+  }
+
+  function showCard(index) {
+    var card = cards[index];
+    if (!card) return;
+    var key = card.getAttribute("data-pondwell-view");
+    var fullWidth = Number(card.getAttribute("data-pondwell-width")) || 806;
+    var fullHeight = Number(card.getAttribute("data-pondwell-height")) || 1024;
+    if (dialogBody) {
+      dialogBody.style.setProperty("--dialog-width", fullWidth + "px");
+      dialogBody.style.setProperty("--dialog-ratio", String(fullWidth / fullHeight));
+    }
+    Object.keys(views).forEach(function (name) {
+      if (views[name]) views[name].hidden = name !== key;
+    });
+    dialog.setAttribute("aria-label", card.getAttribute("data-pondwell-label") || "Pondwell Carbon visual");
+    clearPressed();
+    card.setAttribute("aria-pressed", "true");
+    activeIndex = index;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  cards.forEach(function (card, index) {
+    card.setAttribute("aria-pressed", "false");
+    card.addEventListener("click", function () {
+      showCard(index);
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
+      dialog.close();
+    });
+  }
+
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("keydown", function (event) {
+    if (cards.length < 2) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showCard((activeIndex + 1) % cards.length);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showCard((activeIndex - 1 + cards.length) % cards.length);
+    }
+  });
+
+  dialog.addEventListener("close", function () {
+    if (dialog.open) return;
+    activeIndex = -1;
+    clearPressed();
+    Object.keys(views).forEach(function (name) {
+      if (views[name]) views[name].hidden = true;
+    });
+  });
+})();

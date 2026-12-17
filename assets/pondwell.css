@@ -34,6 +34,26 @@
   }
 }
 
+.pondwell-card {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pondwell-card > * {
+  pointer-events: none;
+}
+
+.pondwell-card[aria-pressed="true"] {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+}
+
 .pondwell-stage {
   display: flex;
   align-items: center;
@@ -83,8 +103,88 @@
   animation: spin 180s linear infinite;
 }
 
+/* Lightbox matching .photo-dialog in site.css */
+.pondwell-dialog {
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+}
+
+.pondwell-dialog::backdrop {
+  background: rgba(12, 10, 8, 0.82);
+}
+
+.pondwell-dialog-body {
+  position: relative;
+  width: min(var(--dialog-width, 806px), calc(100vw - 2rem), calc((100vh - 2rem) * var(--dialog-ratio, 0.787109375)));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+}
+
+.pondwell-dialog .pondwell-stack {
+  gap: clamp(10px, 2vw, 16px);
+}
+
+.pondwell-dialog .pondwell-name {
+  width: 88.5714%;
+  height: auto;
+  background: transparent;
+}
+
+.pondwell-dialog .pondwell-diatom {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.pondwell-dialog .pondwell-poster {
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+.pondwell-dialog-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(12, 10, 8, 0.65);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.pondwell-dialog-close:hover {
+  background: rgba(12, 10, 8, 0.9);
+}
+
 @keyframes spin {
   to { transform: rotate(-360deg); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pondwell-card .pondwell-stage,
+  .pondwell-card .pondwell-poster {
+    transition: opacity 0.18s ease;
+  }
+
+  .pondwell-card:hover .pondwell-stage,
+  .pondwell-card:hover .pondwell-poster {
+    opacity: 0.92;
+  }
 }
 
 @media (max-width: 560px) {
