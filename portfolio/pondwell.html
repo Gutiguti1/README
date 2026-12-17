@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214g">
-  <link rel="stylesheet" href="../assets/pondwell.css?v=20261217c">
+  <link rel="stylesheet" href="../assets/pondwell.css?v=20261217d">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -53,8 +53,27 @@
         <p class="pondwell-lede">Brand visuals for Pondwell Carbon, including an animated rotating diatom graphic and a carbon capture poster.</p>
       </div>
 
-      <div class="pondwell-grid">
-        <div class="pondwell-stage">
+      <div class="pondwell-grid" id="pondwell-grid">
+        <button type="button" class="pondwell-card" data-pondwell-view="diatom" data-pondwell-label="Pondwell Carbon rotating diatom graphic" aria-label="Enlarge Pondwell Carbon rotating diatom graphic">
+          <div class="pondwell-stage">
+            <div class="pondwell-stack">
+              <img class="pondwell-name" src="../assets/pondwell/pondwell-carbon-name.jpg" width="760" height="106" alt="/pondwell carbon">
+              <div class="pondwell-frame">
+                <img class="pondwell-diatom" src="../assets/pondwell/diatom-circle.jpg" width="800" height="800" alt="Spinning diatom circle">
+              </div>
+            </div>
+          </div>
+        </button>
+        <button type="button" class="pondwell-card" data-pondwell-view="poster" data-pondwell-label="Pondwell Carbon capture poster" aria-label="Enlarge Pondwell Carbon capture poster">
+          <img class="pondwell-poster" src="../assets/pondwell/pondwell-carbon-capture-poster.jpg" width="806" height="1024" alt="/pondwell poster showing olive-green glass-like microalgae spheres and the text: carbon capture using nature's smallest machine">
+        </button>
+      </div>
+    </section>
+
+    <dialog class="pondwell-dialog" id="pondwell-dialog" aria-label="Pondwell Carbon visual">
+      <div class="pondwell-dialog-body">
+        <button type="button" class="pondwell-dialog-close" id="pondwell-dialog-close" aria-label="Close enlarged view">×</button>
+        <div class="pondwell-stage" id="pondwell-dialog-diatom" hidden>
           <div class="pondwell-stack">
             <img class="pondwell-name" src="../assets/pondwell/pondwell-carbon-name.jpg" width="760" height="106" alt="/pondwell carbon">
             <div class="pondwell-frame">
@@ -62,9 +81,9 @@
             </div>
           </div>
         </div>
-        <img class="pondwell-poster" src="../assets/pondwell/pondwell-carbon-capture-poster.jpg" width="806" height="1024" alt="/pondwell poster showing olive-green glass-like microalgae spheres and the text: carbon capture using nature's smallest machine">
+        <img class="pondwell-poster" id="pondwell-dialog-poster" src="../assets/pondwell/pondwell-carbon-capture-poster.jpg" width="806" height="1024" alt="/pondwell poster showing olive-green glass-like microalgae spheres and the text: carbon capture using nature's smallest machine" hidden>
       </div>
-    </section>
+    </dialog>
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">
@@ -72,5 +91,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
+  <script src="../assets/pondwell.js?v=20261217a" defer></script>
 </body>
 </html>
