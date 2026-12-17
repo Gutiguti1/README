@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:12:39Z",
+ "generated_at": "2026-12-17T11:50:41Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -65,7 +65,7 @@
    "name": "European Commission: Press corner",
    "url": "https://ec.europa.eu/commission/presscorner/",
    "ok": true,
-   "count": 8
+   "count": 9
   },
   {
    "key": "news-clima",
@@ -79,7 +79,7 @@
    "name": "European Commission: DG ENV newsroom",
    "url": "https://ec.europa.eu/newsroom/env/",
    "ok": true,
-   "count": 5
+   "count": 3
   },
   {
    "key": "esma",
@@ -92,8 +92,9 @@
    "key": "efrag",
    "name": "EFRAG sustainability reporting news",
    "url": "https://www.efrag.org/en/news-and-calendar/news",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "https://www.efrag.org/en/news-and-calendar/news?page=0: <urlopen error timed out>"
   },
   {
    "key": "de-bgbl",
@@ -113,8 +114,9 @@
    "key": "fr-senat",
    "name": "France: Sénat bills",
    "url": "https://www.senat.fr/rss/textes.rss",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "count": 0,
+   "error": "https://www.senat.fr/rss/textes.rss: <urlopen error [Errno 101] Network is unreachable>"
   },
   {
    "key": "nl-stb",
@@ -128,7 +130,7 @@
    "name": "Spain: Boletín Oficial del Estado",
    "url": "https://www.boe.es/",
    "ok": true,
-   "count": 1
+   "count": 0
   },
   {
    "key": "it-governo",
@@ -167,6 +169,42 @@
  ],
  "items": [
   {
+   "id": "hys:20156",
+   "title": "Guidelines for implementing the rules on restrictions of packaging formats",
+   "summary": "The guidelines provide clarification on the implementation of the rules in relation to restrictions of packaging formats, aiming at their consistent application in practice.",
+   "source": "European Commission · Have Your Say",
+   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/20156_en",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-17T11:50:41Z",
+   "last_changed": "2026-12-17T11:50:41Z",
+   "change": "new",
+   "hash": "aba2500f8d7bf32f",
+   "source_key": "hys"
+  },
+  {
+   "id": "eurlex:32026R2751",
+   "title": "Commission Implementing Regulation (EU) 2026/2751",
+   "summary": "laying down rules for the application of Regulation (EU) 2019/1242 of the European Parliament and of the Council as regards setting the reference CO2 emissions for reporting period of the year 2021 and their adjusted values",
+   "source": "EUR-Lex (Official Journal feed)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2751",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-17T11:50:41Z",
+   "last_changed": "2026-12-17T11:50:41Z",
+   "change": "new",
+   "hash": "3fa06a1145f38e93",
+   "source_key": "eurlex-ojl"
+  },
+  {
    "id": "press:ad9693332335",
    "title": "Commission adopts first list of non-OECD countries that can receive certain non-hazardous waste from the EU under Waste Shipment Regulation",
    "summary": "The European Commission has adopted the first list of non-OECD countries authorised to receive certain non-hazardous waste from the EU after May 2027.",
@@ -182,6 +220,24 @@
    "last_changed": "2026-12-16T16:12:39Z",
    "change": "new",
    "hash": "b4960488ec3a0a42",
+   "source_key": "press"
+  },
+  {
+   "id": "press:1665a5dcab15",
+   "title": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
+   "summary": "European Commission Joint press release Brussels, 17 Dec 2026 Today, the European Commission and the European Investment Bank announced the disbursement of €2.72 billion in EU Emissions Trading System (EU ETS) revenues via the Modernisation Fund.",
+   "source": "European Commission · Press corner",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2862",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-17T11:50:41Z",
+   "last_changed": "2026-12-17T11:50:41Z",
+   "change": "new",
+   "hash": "3e18fd88a0d0f24a",
    "source_key": "press"
   },
   {
@@ -2774,24 +2830,6 @@
    "last_changed": "2026-11-13T06:00:00Z",
    "change": null,
    "hash": "70336a23abe958df",
-   "source_key": "hys"
-  },
-  {
-   "id": "hys:17472",
-   "title": "New reporting obligations for used textiles and textile waste stemming from the 2025 amendment of the WFD.",
-   "summary": "Implementing Decision amending Commission Implementing Decisions (EU) 2019/1004 and (EU) 2021/19 to adapt them to the new reporting obligations for used textiles and textile waste stemming from the 2025 amendment of the WFD.",
-   "source": "European Commission · Have Your Say",
-   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17472_en",
-   "date": "2026-03-27",
-   "jurisdiction": "EU",
-   "topic": "circular",
-   "status": "proposed",
-   "tags": [],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "586195086a596173",
    "source_key": "hys"
   },
   {
