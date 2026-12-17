@@ -12,7 +12,6 @@
     grid: document.getElementById("pondwell-dialog-grid"),
     "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon")
   };
-  var closeBtn = document.getElementById("pondwell-dialog-close");
   var activeIndex = -1;
 
   function clearPressed() {
@@ -47,12 +46,6 @@
       showCard(index);
     });
   });
-
-  if (closeBtn) {
-    closeBtn.addEventListener("click", function () {
-      dialog.close();
-    });
-  }
 
   dialog.addEventListener("click", function (event) {
     if (event.target === dialog) dialog.close();
