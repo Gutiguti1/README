@@ -9,7 +9,8 @@
   var views = {
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
-    grid: document.getElementById("pondwell-dialog-grid")
+    grid: document.getElementById("pondwell-dialog-grid"),
+    "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon")
   };
   var closeBtn = document.getElementById("pondwell-dialog-close");
   var activeIndex = -1;
