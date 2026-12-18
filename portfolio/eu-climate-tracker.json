@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T11:50:41Z",
+ "generated_at": "2026-12-18T11:30:37Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -9,7 +9,7 @@
    "name": "EUR-Lex / Cellar SPARQL: key acts and amendments",
    "url": "https://publications.europa.eu/webapi/rdf/sparql",
    "ok": true,
-   "count": 76
+   "count": 77
   },
   {
    "key": "eurlex-proposals",
@@ -44,7 +44,7 @@
    "name": "EUR-Lex RSS: Official Journal L acts",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "key": "eurlex-com",
@@ -79,7 +79,7 @@
    "name": "European Commission: DG ENV newsroom",
    "url": "https://ec.europa.eu/newsroom/env/",
    "ok": true,
-   "count": 3
+   "count": 7
   },
   {
    "key": "esma",
@@ -92,9 +92,8 @@
    "key": "efrag",
    "name": "EFRAG sustainability reporting news",
    "url": "https://www.efrag.org/en/news-and-calendar/news",
-   "ok": false,
-   "count": 0,
-   "error": "https://www.efrag.org/en/news-and-calendar/news?page=0: <urlopen error timed out>"
+   "ok": true,
+   "count": 0
   },
   {
    "key": "de-bgbl",
@@ -114,9 +113,8 @@
    "key": "fr-senat",
    "name": "France: Sénat bills",
    "url": "https://www.senat.fr/rss/textes.rss",
-   "ok": false,
-   "count": 0,
-   "error": "https://www.senat.fr/rss/textes.rss: <urlopen error [Errno 101] Network is unreachable>"
+   "ok": true,
+   "count": 0
   },
   {
    "key": "nl-stb",
@@ -130,7 +128,7 @@
    "name": "Spain: Boletín Oficial del Estado",
    "url": "https://www.boe.es/",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "key": "it-governo",
@@ -169,6 +167,78 @@
  ],
  "items": [
   {
+   "id": "news-env:774ec4b86b37",
+   "title": "Clean air gains",
+   "summary": "According to a new EU report, air is getting cleaner, and marine plastic litter is dropping, but PFAS and microplastic pollution are still falling short of 2030 targets. See the full report.",
+   "source": "European Commission · DG ENV",
+   "source_url": "https://environment.ec.europa.eu/news/eu-makes-progress-towards-2030-zero-pollution-targets-2026-12-07_en",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-18T11:30:37Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "new",
+   "hash": "74a2413af7909cec",
+   "source_key": "news-env"
+  },
+  {
+   "id": "news-env:4a4896094331",
+   "title": "Circular economy unveiling",
+   "summary": "The EU's new Circular Economy Act is finally upon us. Get all the details, and more, below.",
+   "source": "European Commission · DG ENV",
+   "source_url": "https://environment.ec.europa.eu/news/commission-adopts-circular-economy-act-proposal-2026-12-15_en",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-18T11:30:37Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "new",
+   "hash": "9f010265d56b5d2b",
+   "source_key": "news-env"
+  },
+  {
+   "id": "news-env:4115b39de56d",
+   "title": "Did you know?",
+   "summary": "700 million smartphones lie unused in drawers The Circular Economy Act will create 500,000 new remanufacturing jobs Europe imports 90% of rare earths and 60% of critical raw materials",
+   "source": "European Commission · DG ENV",
+   "source_url": "https://ec.europa.eu/newsroom/env/redirection/item/972764/en",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-18T11:30:37Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "new",
+   "hash": "f56dd002aa0c1cab",
+   "source_key": "news-env"
+  },
+  {
+   "id": "news-env:24495de029be",
+   "title": "Circular fashion feedback",
+   "summary": "The Commission is collecting public feedback on rules to make clothes and textiles more durable and recyclable, cutting the heavy toll fashion takes on water, land, and the environment. Have your say.",
+   "source": "European Commission · DG ENV",
+   "source_url": "https://environment.ec.europa.eu/news/commission-seeks-input-build-more-circular-textile-sector-2026-12-15_en",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-18T11:30:37Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "new",
+   "hash": "3af6d7d879aa8e4e",
+   "source_key": "news-env"
+  },
+  {
    "id": "hys:20156",
    "title": "Guidelines for implementing the rules on restrictions of packaging formats",
    "summary": "The guidelines provide clarification on the implementation of the rules in relation to restrictions of packaging formats, aiming at their consistent application in practice.",
@@ -185,6 +255,26 @@
    "change": "new",
    "hash": "aba2500f8d7bf32f",
    "source_key": "hys"
+  },
+  {
+   "id": "eurlex:52025PC0943",
+   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
+   "official_title": "COM(2025) 943",
+   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011… Parliament stage: first reading; latest step interinstitutional negotiation on 17 December 2026.",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
+   "date": "2026-12-17",
+   "jurisdiction": "EU",
+   "topic": "finance",
+   "status": "proposed",
+   "tags": [],
+   "procedure": "2025/0383(COD)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "updated",
+   "hash": "1f119a264f2c1246",
+   "source_key": "eurlex-proposals"
   },
   {
    "id": "eurlex:32026R2751",
@@ -259,24 +349,22 @@
    "source_key": "hys"
   },
   {
-   "id": "eurlex:52025PC0943",
-   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
-   "official_title": "COM(2025) 943",
-   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011… Parliament stage: first reading; latest step plenary endorse committee interinstitutional negotiations on 16 December 2026.",
-   "source": "EUR-Lex (Commission proposals)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
+   "id": "eurlex:32026R2825",
+   "title": "Regulation (EU) 2026/2825",
+   "summary": "Amending Regulation (EU) 2024/1787 on the reduction of methane emissions in the energy sector as regards the postponement of certain obligations. Changes the Methane Emissions Regulation.",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2825",
    "date": "2026-12-16",
    "jurisdiction": "EU",
-   "topic": "finance",
-   "status": "proposed",
+   "topic": "emissions",
+   "status": "amended",
    "tags": [],
-   "procedure": "2025/0383(COD)",
-   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-12-16T16:12:39Z",
-   "change": "updated",
-   "hash": "00b4947b678f3bf2",
-   "source_key": "eurlex-proposals"
+   "procedure_url": null,
+   "first_seen": "2026-12-18T11:30:37Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "new",
+   "hash": "efcc1d7528646147",
+   "source_key": "eurlex-acts"
   },
   {
    "id": "eurlex:32026R2737",
@@ -313,6 +401,27 @@
    "change": "new",
    "hash": "67ed173c221fbde9",
    "source_key": "eurlex-oj"
+  },
+  {
+   "id": "eurlex:32024R1787",
+   "title": "Methane Emissions Regulation",
+   "official_title": "Regulation (EU) 2024/1787",
+   "summary": "Regulation (EU) 2024/1787 on the reduction of methane emissions in the energy sector and amending Regulation (EU) 2019/942. Amended once, most recently by Regulation (EU) 2026/2825 of 16 December 2026.",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1787",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "amended",
+   "tags": [
+    "Key regulation"
+   ],
+   "procedure_url": null,
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-18T11:30:37Z",
+   "change": "updated",
+   "hash": "1138e5cd14db38e4",
+   "source_key": "eurlex-acts"
   },
   {
    "id": "press:83caf3980f2d",
@@ -4071,27 +4180,6 @@
    "last_changed": "2026-11-13T06:00:00Z",
    "change": null,
    "hash": "85387a06c8483557",
-   "source_key": "eurlex-acts"
-  },
-  {
-   "id": "eurlex:32024R1787",
-   "title": "Methane Emissions Regulation",
-   "official_title": "Regulation (EU) 2024/1787",
-   "summary": "Regulation (EU) 2024/1787 on the reduction of methane emissions in the energy sector and amending Regulation (EU) 2019/942. In force.",
-   "source": "EUR-Lex (Publications Office)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1787",
-   "date": "2024-06-13",
-   "jurisdiction": "EU",
-   "topic": "emissions",
-   "status": "enacted",
-   "tags": [
-    "Key regulation"
-   ],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "d74836880ee6a2a9",
    "source_key": "eurlex-acts"
   },
   {
