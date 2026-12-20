@@ -30,7 +30,8 @@
     "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon"),
     pond: document.getElementById("pondwell-dialog-pond"),
     reforestation: document.getElementById("pondwell-dialog-reforestation"),
-    agriculture: document.getElementById("pondwell-dialog-agriculture")
+    agriculture: document.getElementById("pondwell-dialog-agriculture"),
+    "algae-capture": document.getElementById("pondwell-dialog-algae-capture")
   };
   var activeIndex = -1;
 
