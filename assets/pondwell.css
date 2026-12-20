@@ -186,14 +186,16 @@
   .pondwell-stage { print-color-adjust: exact; }
 }
 
-/* Keep the interactive sliders and Earth together across all gallery columns. */
+/* Keep the Earth controls usable without stretching the piece across the page. */
 .earth-stretch {
   grid-column: 1 / -1;
   display: block;
-  width: 100%;
+  width: min(100%, 580px);
   aspect-ratio: 3 / 2;
-  min-height: 420px;
+  min-height: 368px;
   border: 0;
+  border-radius: 7px;
+  background: #000;
 }
 
 /* Flip business card. Class names stay off .pondwell-card so the lightbox tiles are unchanged. */

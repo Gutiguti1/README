@@ -11,11 +11,11 @@ mask.width=mask.height=64;
 const thumbnail=mask.getContext('2d',{willReadFrequently:true});
 let pixels;
 function hasContent([l,t,r,b]) {
-  // White margins don't need a grid or labels.
+  // Skip tiles that only contain the black background.
   for(let y=Math.floor(t*64);y<b*64;y++) {
     for(let x=Math.floor(l*64);x<r*64;x++) {
       const p=(y*64+x)*4;
-      if(pixels[p]+pixels[p+1]+pixels[p+2]<720)return true;
+      if(pixels[p]+pixels[p+1]+pixels[p+2]>45)return true;
     }
   }
   return false;
@@ -135,7 +135,7 @@ function draw([scale,coverage,strength,vertical,grid,text],complexity=100) {
   const [ox,oy,W,H,tiles]=layout(scale,coverage,complexity);
   const side=Math.round(size*scale/100), origin=Math.round((size-side)/2);
   const X=x=>Math.round((x-ox)/W*side), Y=y=>Math.round((y-oy)/H*side);
-  ctx.fillStyle='white';
+  ctx.fillStyle='#000';
   ctx.fillRect(0,0,size,size);
   ctx.save();
   ctx.translate(origin,origin);
@@ -158,7 +158,7 @@ function draw([scale,coverage,strength,vertical,grid,text],complexity=100) {
   ctx.imageSmoothingEnabled=true;
   boxes.forEach(({x,y,w,h,mark},i)=>{
     if(grid) {
-      ctx.strokeStyle='rgba(0,0,0,.26)';
+      ctx.strokeStyle='rgba(255,255,255,.42)';
       ctx.lineWidth=size/840;
       ctx.strokeRect(x,y,w,h);
     }
@@ -166,7 +166,9 @@ function draw([scale,coverage,strength,vertical,grid,text],complexity=100) {
     const u=size/760;
     ctx.save();
     ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-    ctx.fillStyle='rgba(0,0,0,.94)';
+    ctx.fillStyle='#fff';
+    ctx.shadowColor='#000';
+    ctx.shadowBlur=2*u;
     const font=(i%7===2||i%11===4)?10:8;
     ctx.font=`bold ${font*u}px Menlo,monospace`;
     ctx.fillText(words[i%words.length],x+4*u,y+(font+3)*u);
@@ -307,7 +309,7 @@ if('IntersectionObserver' in window){
 const image=new Image();
 image.onload=()=>{
   plate.width=plate.height=size;
-  photo.fillStyle='white';photo.fillRect(0,0,size,size);
+  photo.fillStyle='#000';photo.fillRect(0,0,size,size);
   const scale=size/Math.max(image.width,image.height);
   const w=image.width*scale,h=image.height*scale;
   photo.imageSmoothingQuality='high';
@@ -319,4 +321,4 @@ image.onload=()=>{
   show(0);setPlaying(!motion.matches);
 };
 image.onerror=()=>{$('error').textContent='Earth image could not load.'};
-image.src='earth.jpg';
+image.src='earth.jpg?v=2';
