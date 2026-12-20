@@ -31,7 +31,8 @@
     pond: document.getElementById("pondwell-dialog-pond"),
     reforestation: document.getElementById("pondwell-dialog-reforestation"),
     agriculture: document.getElementById("pondwell-dialog-agriculture"),
-    "algae-capture": document.getElementById("pondwell-dialog-algae-capture")
+    "algae-capture": document.getElementById("pondwell-dialog-algae-capture"),
+    "algae-billboard": document.getElementById("pondwell-dialog-algae-billboard")
   };
   var activeIndex = -1;
 
