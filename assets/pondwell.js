@@ -27,7 +27,6 @@
     "algae-farm": document.getElementById("pondwell-dialog-algae-farm"),
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
-    "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon"),
     pond: document.getElementById("pondwell-dialog-pond"),
     reforestation: document.getElementById("pondwell-dialog-reforestation"),
     agriculture: document.getElementById("pondwell-dialog-agriculture"),
@@ -119,8 +118,8 @@
     if (event.target === dialog) dialog.close();
   });
 
-  dialog.addEventListener("keydown", function (event) {
-    if (cards.length < 2) return;
+  document.addEventListener("keydown", function (event) {
+    if (!dialog.open || cards.length < 2) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
       showCard((activeIndex + 1) % cards.length);

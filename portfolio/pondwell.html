@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design · Marketing · Alexander Gutierrez</title>
-  <meta name="description" content="Explore brand design for carbon removal, including Pondwell Carbon’s animated ocean and algae farm visuals, an Algae Carbon Capture poster, a rotating diatom, and campaign artwork.">
+  <meta name="description" content="Explore brand design for carbon removal, including Pondwell Carbon’s animated ocean poster, an Algae Carbon Capture poster, a rotating diatom, and campaign artwork.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214g">
-  <link rel="stylesheet" href="../assets/pondwell.css?v=20261220q">
+  <link rel="stylesheet" href="../assets/pondwell.css?v=20261220r">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -59,9 +59,6 @@
         <button type="button" id="ocean-carbon" class="pondwell-card" data-pondwell-view="ocean-carbon" data-pondwell-width="1080" data-pondwell-height="1350" data-pondwell-label="Pondwell Carbon ocean carbon removal animation" aria-label="Enlarge Pondwell Carbon’s animated algae poster">
           <video class="pondwell-poster" src="../assets/pondwell/ocean-carbon.mp4" poster="../assets/pondwell/ocean-carbon.jpg" width="1080" height="1350" muted loop playsinline preload="none" aria-hidden="true"></video>
         </button>
-        <button type="button" id="algae-farm" class="pondwell-card" data-pondwell-view="algae-farm" data-pondwell-width="1664" data-pondwell-height="1248" data-pondwell-label="Pondwell Carbon algae farm animation" aria-label="Enlarge Pondwell Carbon algae farm animation">
-          <video class="pondwell-poster" src="../assets/pondwell/algae-farm.mp4" poster="../assets/pondwell/algae-farm.jpg" width="1664" height="1248" muted playsinline preload="none" aria-hidden="true"></video>
-        </button>
         <button type="button" class="pondwell-card" data-pondwell-view="diatom" data-pondwell-width="806" data-pondwell-height="1024" data-pondwell-label="Pondwell Carbon rotating diatom graphic" aria-label="Enlarge Pondwell Carbon rotating diatom graphic">
           <div class="pondwell-stage">
             <div class="pondwell-stack">
@@ -74,9 +71,6 @@
         </button>
         <button type="button" class="pondwell-card" data-pondwell-view="poster" data-pondwell-width="806" data-pondwell-height="1024" data-pondwell-label="Pondwell Carbon capture poster" aria-label="Enlarge Pondwell Carbon capture poster">
           <img class="pondwell-poster" src="../assets/pondwell/pondwell-carbon-capture-poster.jpg" width="806" height="1024" alt="/pondwell poster showing olive-green glass-like microalgae spheres and the text: carbon capture using nature's smallest machine">
-        </button>
-        <button type="button" class="pondwell-card" data-pondwell-view="fixed-carbon" data-pondwell-width="722" data-pondwell-height="852" data-pondwell-label="Fixed Carbon poster" aria-label="Enlarge Fixed Carbon poster">
-          <img class="pondwell-poster" src="../assets/pondwell/fixed-carbon-poster.png" width="722" height="852" alt="Fixed Carbon wordmark and bar logo over dark porous biochar electron-microscopy texture">
         </button>
         <button type="button" class="pondwell-card" data-pondwell-view="pond" data-pondwell-width="1024" data-pondwell-height="731" data-pondwell-label="Pondwell Carbon painted algae pond visual" aria-label="Enlarge Pondwell Carbon painted algae pond visual">
           <img class="pondwell-poster" src="../assets/pondwell/pondwell-impasto-pond.jpg" width="1024" height="731" alt="Impasto painting of a swirling green algae pond with a central clarifier walkway bridge on cream canvas and the pondwell carbon logo in the upper left">
@@ -102,10 +96,6 @@
           <video class="pondwell-poster" src="../assets/pondwell/ocean-carbon.mp4" poster="../assets/pondwell/ocean-carbon.jpg" width="1080" height="1350" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span id="ocean-carbon-copy" hidden>Pondwell Carbon: We harness the power of algae to remove carbon from the ocean and store it for the long term.</span>
         </button>
-        <button type="button" class="pondwell-playback" id="pondwell-dialog-algae-farm" aria-label="Play animation" aria-describedby="algae-farm-copy" hidden>
-          <video class="pondwell-poster" src="../assets/pondwell/algae-farm.mp4" poster="../assets/pondwell/algae-farm.jpg" width="1664" height="1248" muted playsinline preload="none" aria-hidden="true"></video>
-          <span id="algae-farm-copy" hidden>Pondwell Carbon algae farm animation: an isometric coastal site with circular ponds and paddlewheels, solar panels, vehicles, and an ocean cutaway, ending on the pondwell carbon logo.</span>
-        </button>
         <div class="pondwell-stage" id="pondwell-dialog-diatom" hidden>
           <div class="pondwell-stack">
             <img class="pondwell-name" src="../assets/pondwell/pondwell-carbon-name.jpg" width="760" height="106" alt="/pondwell carbon">
@@ -115,7 +105,6 @@
           </div>
         </div>
         <img class="pondwell-poster" id="pondwell-dialog-poster" src="../assets/pondwell/pondwell-carbon-capture-poster.jpg" width="806" height="1024" alt="/pondwell poster showing olive-green glass-like microalgae spheres and the text: carbon capture using nature's smallest machine" hidden>
-        <img class="pondwell-poster" id="pondwell-dialog-fixed-carbon" src="../assets/pondwell/fixed-carbon-poster.png" width="722" height="852" alt="Fixed Carbon wordmark and bar logo over dark porous biochar electron-microscopy texture" hidden>
         <img class="pondwell-poster" id="pondwell-dialog-pond" src="../assets/pondwell/pondwell-impasto-pond.jpg" width="1024" height="731" alt="Impasto painting of a swirling green algae pond with a central clarifier walkway bridge on cream canvas and the pondwell carbon logo in the upper left" hidden>
         <img class="pondwell-poster" id="pondwell-dialog-reforestation" src="../assets/pondwell/reforestation-carbon-credits-poster.jpg" width="819" height="1024" alt="Reforestation Carbon Credits webinar poster over a misty evergreen forest with a white hairline grid, curved corner cutouts, and the copy: Carbon is the metric. Nature is the mission." hidden>
         <img class="pondwell-poster" id="pondwell-dialog-agriculture" src="../assets/pondwell/new-kind-of-agriculture-poster.jpg" width="768" height="1024" alt="Pondwell Carbon poster with the headline A new kind of agriculture, three green concentric-circle ponds on cream paper, and the line Microalgae cultivation and biological carbon capture." hidden>
@@ -130,6 +119,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/pondwell.js?v=20261220s" defer></script>
+  <script src="../assets/pondwell.js?v=20261220t" defer></script>
 </body>
 </html>

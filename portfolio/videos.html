@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Videos · Marketing · Alexander Gutierrez</title>
-  <meta name="description" content="Marketing videos and campaign clips by Alexander Gutierrez.">
+  <meta name="description" content="Marketing videos and motion clips, including the Pondwell Carbon isometric coastal algae farm animation.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214g">
-  <link rel="stylesheet" href="../assets/pondwell.css?v=20261220q">
+  <link rel="stylesheet" href="../assets/pondwell.css?v=20261220r">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -49,10 +49,27 @@
       <a href="./videos.html" aria-current="page">Videos</a>
     </nav>
 
-    <section class="portfolio-empty" aria-labelledby="videos-title">
-      <h2 id="videos-title">Videos</h2>
-      <p><strong>Videos coming soon.</strong> Campaign videos and clips will appear here as they are ready.</p>
+    <section class="pondwell" aria-labelledby="videos-title">
+      <div class="pondwell-head">
+        <h2 id="videos-title">Videos</h2>
+        <p class="pondwell-lede">Short campaign videos and brand motion clips for carbon removal. Select any video to view it larger.</p>
+      </div>
+
+      <div class="pondwell-grid" id="pondwell-grid">
+        <button type="button" id="algae-farm" class="pondwell-card" data-pondwell-view="algae-farm" data-pondwell-width="1664" data-pondwell-height="1248" data-pondwell-label="Pondwell Carbon algae farm animation" aria-label="Enlarge Pondwell Carbon algae farm animation">
+          <video class="pondwell-poster" src="../assets/pondwell/algae-farm.mp4" poster="../assets/pondwell/algae-farm.jpg" width="1664" height="1248" muted playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </div>
     </section>
+
+    <dialog class="pondwell-dialog" id="pondwell-dialog" aria-label="Pondwell Carbon video">
+      <div class="pondwell-dialog-body">
+        <button type="button" class="pondwell-playback" id="pondwell-dialog-algae-farm" aria-label="Play animation" aria-describedby="algae-farm-copy" hidden>
+          <video class="pondwell-poster" src="../assets/pondwell/algae-farm.mp4" poster="../assets/pondwell/algae-farm.jpg" width="1664" height="1248" muted playsinline preload="none" aria-hidden="true"></video>
+          <span id="algae-farm-copy" hidden>Pondwell Carbon algae farm animation: an isometric coastal site with circular ponds and paddlewheels, solar panels, vehicles, and an ocean cutaway, ending on the pondwell carbon logo.</span>
+        </button>
+      </div>
+    </dialog>
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">
@@ -60,5 +77,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
+  <script src="../assets/pondwell.js?v=20261220t" defer></script>
 </body>
 </html>
