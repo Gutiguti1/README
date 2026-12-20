@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design · Marketing · Alexander Gutierrez</title>
-  <meta name="description" content="Brand design visuals including an animated rotating diatom graphic, carbon capture poster, Fixed Carbon poster, painted algae pond visual, and Reforestation Carbon Credits webinar poster with click-to-enlarge previews.">
+  <meta name="description" content="Explore brand design for carbon removal, including Pondwell Carbon’s animated algae poster, a rotating diatom, and campaign artwork.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214g">
-  <link rel="stylesheet" href="../assets/pondwell.css?v=20261217h">
+  <link rel="stylesheet" href="../assets/pondwell.css?v=20261220o">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -51,10 +51,13 @@
     <section class="pondwell" aria-labelledby="pondwell-title">
       <div class="pondwell-head">
         <h2 id="pondwell-title">Design</h2>
-        <p class="pondwell-lede">Brand design visuals including an animated rotating diatom graphic, a carbon capture poster, a Fixed Carbon poster, a painted algae pond visual, and a Reforestation Carbon Credits webinar poster. Select any piece to view it larger.</p>
+        <p class="pondwell-lede">Animated graphics and posters for carbon removal and reforestation. Select any piece to view it larger.</p>
       </div>
 
       <div class="pondwell-grid" id="pondwell-grid">
+        <button type="button" id="ocean-carbon" class="pondwell-card" data-pondwell-view="ocean-carbon" data-pondwell-width="1080" data-pondwell-height="1350" data-pondwell-label="Pondwell Carbon ocean carbon removal animation" aria-label="Enlarge Pondwell Carbon’s animated algae poster">
+          <video class="pondwell-poster" src="../assets/pondwell/ocean-carbon.mp4" poster="../assets/pondwell/ocean-carbon.jpg" width="1080" height="1350" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </button>
         <button type="button" class="pondwell-card" data-pondwell-view="diatom" data-pondwell-width="806" data-pondwell-height="1024" data-pondwell-label="Pondwell Carbon rotating diatom graphic" aria-label="Enlarge Pondwell Carbon rotating diatom graphic">
           <div class="pondwell-stage">
             <div class="pondwell-stack">
@@ -82,6 +85,10 @@
 
     <dialog class="pondwell-dialog" id="pondwell-dialog" aria-label="Pondwell Carbon visual">
       <div class="pondwell-dialog-body">
+        <button type="button" class="pondwell-playback" id="pondwell-dialog-ocean-carbon" aria-label="Play animation" aria-describedby="ocean-carbon-copy" hidden>
+          <video class="pondwell-poster" src="../assets/pondwell/ocean-carbon.mp4" poster="../assets/pondwell/ocean-carbon.jpg" width="1080" height="1350" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span id="ocean-carbon-copy" hidden>Pondwell Carbon: We harness the power of algae to remove carbon from the ocean and store it for the long term.</span>
+        </button>
         <div class="pondwell-stage" id="pondwell-dialog-diatom" hidden>
           <div class="pondwell-stack">
             <img class="pondwell-name" src="../assets/pondwell/pondwell-carbon-name.jpg" width="760" height="106" alt="/pondwell carbon">
@@ -103,6 +110,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/pondwell.js?v=20261220j" defer></script>
+  <script src="../assets/pondwell.js?v=20261220o" defer></script>
 </body>
 </html>

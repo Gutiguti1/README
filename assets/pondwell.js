@@ -21,7 +21,10 @@
 
   var dialogBody = dialog.querySelector(".pondwell-dialog-body");
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".pondwell-card"));
+  var preview = grid.querySelector("#ocean-carbon video");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var views = {
+    "ocean-carbon": document.getElementById("pondwell-dialog-ocean-carbon"),
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
     "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon"),
@@ -29,6 +32,35 @@
     reforestation: document.getElementById("pondwell-dialog-reforestation")
   };
   var activeIndex = -1;
+
+  var playback = views["ocean-carbon"];
+  var player = playback.querySelector("video");
+
+  function syncPlayButton() {
+    playback.classList.toggle("is-playing", !player.paused);
+    playback.setAttribute("aria-label", player.paused ? "Play animation" : "Pause animation");
+  }
+  player.addEventListener("playing", syncPlayButton);
+  player.addEventListener("pause", syncPlayButton);
+  playback.addEventListener("click", function () {
+    if (player.paused) player.play().catch(syncPlayButton);
+    else player.pause();
+  });
+
+  function updatePlayback() {
+    var active = dialog.open ? (playback.hidden ? null : player) : preview;
+    [preview, player].forEach(function (video) {
+      if (video !== active || reducedMotion.matches) {
+        video.pause();
+        if (video.currentTime) video.currentTime = 0;
+      } else {
+        // Keep the poster and play button available when autoplay is blocked.
+        video.play().catch(syncPlayButton);
+      }
+    });
+  }
+  reducedMotion.addEventListener("change", updatePlayback);
+  updatePlayback();
 
   function clearPressed() {
     cards.forEach(function (card) {
@@ -54,6 +86,7 @@
     card.setAttribute("aria-pressed", "true");
     activeIndex = index;
     if (!dialog.open) dialog.showModal();
+    updatePlayback();
   }
 
   cards.forEach(function (card, index) {
@@ -85,5 +118,6 @@
     Object.keys(views).forEach(function (name) {
       if (views[name]) views[name].hidden = true;
     });
+    updatePlayback();
   });
 })();
