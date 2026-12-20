@@ -190,7 +190,7 @@
 .earth-stretch {
   grid-column: 1 / -1;
   display: block;
-  width: min(100%, 400px);
+  width: min(100%, 460px);
   height: 288px;
   border: 0;
   border-radius: 7px;

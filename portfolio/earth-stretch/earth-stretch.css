@@ -49,17 +49,26 @@ svg { width:17px; height:17px; fill:currentColor }
   .hint { padding:9px 11px; font-size:13px; line-height:1.35 }
   .control:nth-last-child(-n+2) .hint { bottom:-44px }
 }
-@media(max-width:420px) {
-  main { grid-template-columns:clamp(138px,45vw,158px) minmax(0,1fr) }
+@media(max-width:460px) {
+  main { --controls:clamp(192px,53vw,218px); grid-template-columns:var(--controls) minmax(0,1fr) }
   aside { padding:6px 9px }
-  #controls { gap:2px }
+  #controls { gap:5px }
   .info { margin-block:-4px }
+  .name { flex-wrap:nowrap; white-space:nowrap }
   .name span:last-child { font-size:10px }
   input[type=range] { height:19px; --knob:10px }
   .options { margin:2px 0 }
   .options label { min-height:24px }
   .transport { padding-top:5px }
   .transport button { width:26px; height:26px }
-  .hint { width:min(50vw,calc(100vw - 148px)); padding:7px 9px }
+  .hint { width:min(220px,calc(100vw - var(--controls) - 10px)); padding:7px 9px }
   .control:nth-last-child(-n+2) .hint { bottom:-32px }
+}
+@media(max-width:390px) {
+  .control:last-child label { font-size:11px; letter-spacing:-.02em }
+}
+@media(max-width:335px) {
+  .control { position:relative }
+  .hint { left:0; top:100%; width:100% }
+  .control:nth-last-child(-n+2) .hint { bottom:100% }
 }
