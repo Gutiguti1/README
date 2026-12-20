@@ -29,7 +29,8 @@
     poster: document.getElementById("pondwell-dialog-poster"),
     "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon"),
     pond: document.getElementById("pondwell-dialog-pond"),
-    reforestation: document.getElementById("pondwell-dialog-reforestation")
+    reforestation: document.getElementById("pondwell-dialog-reforestation"),
+    agriculture: document.getElementById("pondwell-dialog-agriculture")
   };
   var activeIndex = -1;
 
