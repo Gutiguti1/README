@@ -22,6 +22,7 @@ The AI Portfolio has four primary sections, in order, each opening directly on i
 2. Marketing (`portfolio/marketing.html` redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, algae farm animation, animated rotating diatom graphic, carbon capture poster, Fixed Carbon poster, painted algae pond visual, Reforestation Carbon Credits webinar poster, A new kind of agriculture poster, Algae Carbon Capture poster, and Algae Carbon Capture billboard mockup).
    - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch with interactive sliders and a flipping Pondwell Carbon business card.
+   - [Videos](https://aguti.xyz/portfolio/videos.html), upcoming marketing videos.
 3. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
    - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.
