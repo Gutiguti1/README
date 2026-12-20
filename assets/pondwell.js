@@ -21,10 +21,10 @@
 
   var dialogBody = dialog.querySelector(".pondwell-dialog-body");
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".pondwell-card"));
-  var preview = grid.querySelector("#ocean-carbon video");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var views = {
     "ocean-carbon": document.getElementById("pondwell-dialog-ocean-carbon"),
+    "algae-farm": document.getElementById("pondwell-dialog-algae-farm"),
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
     "fixed-carbon": document.getElementById("pondwell-dialog-fixed-carbon"),
@@ -34,30 +34,46 @@
   };
   var activeIndex = -1;
 
-  var playback = views["ocean-carbon"];
-  var player = playback.querySelector("video");
+  var playButtons = Array.prototype.slice.call(dialog.querySelectorAll(".pondwell-playback"));
+  var gridVideos = Array.prototype.slice.call(grid.querySelectorAll("video"));
 
-  function syncPlayButton() {
-    playback.classList.toggle("is-playing", !player.paused);
-    playback.setAttribute("aria-label", player.paused ? "Play animation" : "Pause animation");
+  function syncPlayButton(button) {
+    var video = button.querySelector("video");
+    if (!video) return;
+    button.classList.toggle("is-playing", !video.paused);
+    button.setAttribute("aria-label", video.paused ? "Play animation" : "Pause animation");
   }
-  player.addEventListener("playing", syncPlayButton);
-  player.addEventListener("pause", syncPlayButton);
-  playback.addEventListener("click", function () {
-    if (player.paused) player.play().catch(syncPlayButton);
-    else player.pause();
+
+  playButtons.forEach(function (button) {
+    var video = button.querySelector("video");
+    if (!video) return;
+    video.addEventListener("playing", function () { syncPlayButton(button); });
+    video.addEventListener("pause", function () { syncPlayButton(button); });
+    button.addEventListener("click", function () {
+      if (video.paused) video.play().catch(function () { syncPlayButton(button); });
+      else video.pause();
+    });
   });
 
+  function setVideo(video, shouldPlay, onBlocked) {
+    if (!video) return;
+    if (!shouldPlay || reducedMotion.matches) {
+      video.pause();
+      if (video.currentTime) video.currentTime = 0;
+    } else {
+      // Keep the poster and play button available when autoplay is blocked.
+      video.play().catch(onBlocked || function () {});
+    }
+  }
+
   function updatePlayback() {
-    var active = dialog.open ? (playback.hidden ? null : player) : preview;
-    [preview, player].forEach(function (video) {
-      if (video !== active || reducedMotion.matches) {
-        video.pause();
-        if (video.currentTime) video.currentTime = 0;
-      } else {
-        // Keep the poster and play button available when autoplay is blocked.
-        video.play().catch(syncPlayButton);
-      }
+    gridVideos.forEach(function (video) {
+      setVideo(video, !dialog.open);
+    });
+    playButtons.forEach(function (button) {
+      var video = button.querySelector("video");
+      setVideo(video, dialog.open && !button.hidden, function () { syncPlayButton(button); });
+      syncPlayButton(button);
     });
   }
   reducedMotion.addEventListener("change", updatePlayback);
