@@ -45,6 +45,11 @@
   text-align: left;
 }
 
+.pondwell-card.is-compact {
+  width: 70%;
+  justify-self: start;
+}
+
 .pondwell-card > * {
   pointer-events: none;
 }
