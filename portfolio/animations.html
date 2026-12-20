@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Animations · Marketing · Alexander Gutierrez</title>
-  <meta name="description" content="Interactive motion and animation pieces, including a flipping Pondwell Carbon business card.">
+  <meta name="description" content="Experiment with Earth Pixel Stretch and flip a Pondwell Carbon business card in Alexander Gutierrez’s interactive animation portfolio.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214g">
-  <link rel="stylesheet" href="../assets/pondwell.css?v=20261217h">
+  <link rel="stylesheet" href="../assets/pondwell.css?v=20261220k">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -51,10 +51,16 @@
     <section class="pondwell" aria-labelledby="animations-title">
       <div class="pondwell-head">
         <h2 id="animations-title">Animations</h2>
-        <p class="pondwell-lede">Interactive brand motion and animation pieces. Click the business card to flip it.</p>
+        <p class="pondwell-lede">Drag a slider to stretch Earth into stripes. Press play to resume the animation.</p>
       </div>
 
       <div class="pondwell-grid">
+        <iframe
+          class="earth-stretch"
+          id="earth-stretch"
+          src="./earth-stretch/"
+          title="Earth Pixel Stretch — interactive animation with adjustable sliders"
+        ></iframe>
         <div class="pw-flip">
           <div class="pw-scene">
             <div class="pw-flip-card" id="pw-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip Pondwell Carbon business card">

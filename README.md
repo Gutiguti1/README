@@ -21,7 +21,7 @@ The AI Portfolio has four primary sections, in order, each opening directly on i
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 2. Marketing (`portfolio/marketing.html` redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (animated rotating diatom graphic, carbon capture poster, Fixed Carbon poster, painted algae pond visual, and Reforestation Carbon Credits webinar poster).
-   - [Animations](https://aguti.xyz/portfolio/animations.html), interactive motion and animation pieces, including a flipping Pondwell Carbon business card.
+   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch with interactive sliders and a flipping Pondwell Carbon business card.
 3. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
    - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.

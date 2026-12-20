@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earth — Pixel Stretch</title>
+<link rel="stylesheet" href="earth-stretch.css">
+</head>
+<body>
+<main aria-label="Interactive Earth animation">
+  <aside aria-label="Pixel stretch controls">
+    <div id="controls"></div>
+    <div class="options">
+      <label><input id="grid" type="checkbox">Grid</label>
+      <label><input id="labels" type="checkbox" checked>Labels</label>
+    </div>
+    <div class="transport">
+      <button id="play" type="button" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path id="symbol" d="M6 3l15 9-15 9Z"/></svg></button>
+      <input id="seek" type="range" aria-label="Animation position" min="0" max="796" value="0" disabled>
+      <button id="restart" type="button" title="Restart animation" aria-label="Restart animation" disabled>
+        <svg viewBox="0 0 24 24"><path d="M3 4v7h7M3 11a9 9 0 1 1 2.5 7" style="stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round"/></svg>
+      </button>
+    </div>
+    <div id="error" role="alert"></div>
+  </aside>
+  <canvas width="1080" height="1080" role="img" aria-label="Earth transformed into horizontal and vertical bands"></canvas>
+</main>
+<script src="earth-stretch.js"></script>
+</body>
+</html>
