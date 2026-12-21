@@ -4,13 +4,7 @@
 
 .pondwell-head { margin-bottom: 1rem; }
 
-.pondwell-head h2 { margin-bottom: 0.35rem; }
-
-.pondwell-lede {
-  max-width: none;
-  margin: 0;
-  color: var(--ink-soft);
-}
+.pondwell-head h2 { margin-bottom: 0; }
 
 /* Matches the responsive column footprint of .photo-grid in site.css. */
 .pondwell-grid {
@@ -230,6 +224,7 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: inherit;
 }
 
@@ -313,7 +308,7 @@
 
 /* Flip business card. Class names stay off .pondwell-card so the lightbox tiles are unchanged. */
 .pw-flip {
-  width: 100%;
+  width: min(100%, 460px);
   min-width: 0;
   margin: 0;
   container-type: inline-size;
@@ -329,7 +324,7 @@
 
 .pw-scene {
   width: 100%;
-  aspect-ratio: 3.5 / 2;
+  height: 288px;
   perspective: 900px;
 }
 
@@ -340,7 +335,7 @@
   transform-style: preserve-3d;
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   cursor: pointer;
-  border-radius: clamp(5px, 2.2cqw, 7px);
+  border-radius: 7px;
 }
 
 .pw-flip-card.is-flipped { transform: rotateY(180deg); }
@@ -348,7 +343,7 @@
 .pw-face {
   position: absolute;
   inset: 0;
-  border-radius: clamp(5px, 2.2cqw, 7px);
+  border-radius: 7px;
   background: #0a0a0a;
   color: #fff;
   backface-visibility: hidden;

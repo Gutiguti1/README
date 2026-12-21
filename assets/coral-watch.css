@@ -2,10 +2,6 @@
 
 .coral { margin-top: 0.4rem; }
 
-.coral-head { margin-bottom: 1rem; }
-
-.coral-head h2 { margin-bottom: 0; }
-
 /* Level counts, doubling as the map legend, as the last row of the controls card */
 
 .coral-levels {
