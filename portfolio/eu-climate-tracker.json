@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:30:37Z",
+ "generated_at": "2026-12-21T13:24:28Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -79,7 +79,7 @@
    "name": "European Commission: DG ENV newsroom",
    "url": "https://ec.europa.eu/newsroom/env/",
    "ok": true,
-   "count": 7
+   "count": 6
   },
   {
    "key": "esma",
@@ -100,7 +100,7 @@
    "name": "Germany: Bundesgesetzblatt",
    "url": "https://www.recht.bund.de/",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "key": "de-bmukn",
@@ -166,6 +166,24 @@
   }
  ],
  "items": [
+  {
+   "id": "bgbl:2026/390a",
+   "title": "Vierte Verordnung zur Änderung der Pkw-Energieverbrauchskennzeichnungsverordnung",
+   "summary": "Verordnung published in the Federal Law Gazette (BGBl. 2026 I Nr. 390a vom 21.12.2026), subject area Energieversorgung.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/390a",
+   "date": "2026-12-21",
+   "jurisdiction": "DE",
+   "topic": "energy",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-21T13:24:28Z",
+   "last_changed": "2026-12-21T13:24:28Z",
+   "change": "new",
+   "hash": "2816df709c2724cf",
+   "source_key": "de-bgbl"
+  },
   {
    "id": "news-env:774ec4b86b37",
    "title": "Clean air gains",
