@@ -219,13 +219,20 @@
   .pondwell-stage { print-color-adjust: exact; }
 }
 
-/* Stack rather than squeeze the Earth controls when both pieces won't fit. */
-.animation-panels {
+/* Stack rather than squeeze the panels when pieces won't fit side-by-side. */
+.animation-panels,
+.video-panels {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: inherit;
+}
+
+.video-panels > .pondwell-card {
+  width: min(100%, 384px);
+  border-radius: 7px;
+  overflow: hidden;
 }
 
 .animation-panels > iframe,

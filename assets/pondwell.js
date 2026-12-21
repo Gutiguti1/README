@@ -53,7 +53,7 @@
   var activeIndex = -1;
 
   var playButtons = Array.prototype.slice.call(dialog.querySelectorAll(".pondwell-playback"));
-  var gridVideos = Array.prototype.slice.call(grid.querySelectorAll("video"));
+  var gridVideos = Array.prototype.slice.call(grid.querySelectorAll(".pondwell-card video"));
 
   function syncPlayButton(button) {
     var video = button.querySelector("video");
