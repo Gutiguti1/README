@@ -2,10 +2,6 @@
 
 .pondwell { margin-top: 0.4rem; }
 
-.pondwell-head { margin-bottom: 1rem; }
-
-.pondwell-head h2 { margin-bottom: 0; }
-
 /* Matches the responsive column footprint of .photo-grid in site.css. */
 .pondwell-grid {
   display: grid;
