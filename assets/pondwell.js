@@ -47,7 +47,8 @@
     reforestation: document.getElementById("pondwell-dialog-reforestation"),
     agriculture: document.getElementById("pondwell-dialog-agriculture"),
     "algae-capture": document.getElementById("pondwell-dialog-algae-capture"),
-    "algae-billboard": document.getElementById("pondwell-dialog-algae-billboard")
+    "algae-billboard": document.getElementById("pondwell-dialog-algae-billboard"),
+    "liquid-mark": document.getElementById("pondwell-dialog-liquid-mark")
   };
   var activeIndex = -1;
 
