@@ -2,13 +2,6 @@
 
 .tracker { margin-top: 0.4rem; }
 
-.tracker-meta {
-  max-width: none;
-  margin: 0 0 0.8rem;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
 .tracker-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -140,8 +133,19 @@
   text-underline-offset: 0.18em;
 }
 
-.tracker-count {
+.tracker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
   margin: 1rem 0 0.6rem;
+}
+
+.tracker-count,
+.tracker-meta {
+  max-width: none;
+  margin: 0;
   color: var(--ink-soft);
   font-size: 0.95rem;
 }

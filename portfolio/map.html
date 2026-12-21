@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214f">
-  <link rel="stylesheet" href="../assets/eu-tracker.css?v=20261221b">
+  <link rel="stylesheet" href="../assets/eu-tracker.css?v=20261221c">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -52,7 +52,6 @@
 
     <section class="tracker" aria-labelledby="tracker-title">
       <h2 id="tracker-title" class="sr-only">EU climate &amp; sustainability policy tracker</h2>
-      <p class="tracker-meta" id="tracker-meta">Loading the latest data…</p>
 
       <div class="tracker-stats" id="tracker-stats" aria-label="Summary of the current view"></div>
 
@@ -89,7 +88,10 @@
         <button type="button" class="tracker-reset" id="tracker-reset">Clear filters</button>
       </form>
 
-      <p class="tracker-count" id="tracker-count" aria-live="polite"></p>
+      <div class="tracker-bar">
+        <p class="tracker-count" id="tracker-count" aria-live="polite"></p>
+        <p class="tracker-meta" id="tracker-meta">Loading the latest data…</p>
+      </div>
       <ol class="tracker-list" id="tracker-list"></ol>
       <button type="button" class="button secondary tracker-more" id="tracker-more" aria-controls="tracker-list" hidden>Show more</button>
 
