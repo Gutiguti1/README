@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261214f">
-  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261214r">
+  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261221a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -53,7 +53,6 @@
     <section class="cx" aria-labelledby="cx-title">
       <div class="cx-head">
         <h2 id="cx-title">Voluntary carbon market explorer</h2>
-        <p class="cx-lede">Every project here comes from the Berkeley Carbon Trading Project’s Voluntary Registry Offsets Database, which brings six carbon credit registries into one dataset. See how many credits are issued and retired each year, filter by registry, type, country or vintage, or open a project for its history and quality flags.</p>
       </div>
 
       <div class="cx-stats" id="cx-stats" aria-label="Summary of the current view" aria-live="polite"><p class="cx-loading">Loading registry data…</p></div>
@@ -167,6 +166,13 @@
         </table>
       </div>
       <button type="button" class="button secondary cx-more" id="cx-more" hidden>Show more</button>
+
+      <details class="cx-about">
+        <summary>Description</summary>
+        <div class="cx-about-body">
+          <p>Every project here comes from the Berkeley Carbon Trading Project’s Voluntary Registry Offsets Database, which brings six carbon credit registries into one dataset. See how many credits are issued and retired each year, filter by registry, type, country or vintage, or open a project for its history and quality flags.</p>
+        </div>
+      </details>
 
       <details class="cx-about" id="cx-flags-about">
         <summary>How the quality flags work</summary>

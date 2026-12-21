@@ -4,13 +4,7 @@
 
 .coral-head { margin-bottom: 1rem; }
 
-.coral-head h2 { margin-bottom: 0.4rem; }
-
-.coral-lede {
-  max-width: none;
-  margin: 0;
-  color: var(--ink-soft);
-}
+.coral-head h2 { margin-bottom: 0; }
 
 /* Level counts, doubling as the map legend, as the last row of the controls card */
 
@@ -391,6 +385,8 @@
 }
 
 .coral-about-body { padding: 0 1rem 0.8rem; max-width: 80ch; }
+
+.coral-about-body p:last-child { margin-bottom: 0; }
 
 .coral-about a { color: var(--pine); }
 
