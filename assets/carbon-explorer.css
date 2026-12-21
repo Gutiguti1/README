@@ -2,10 +2,6 @@
 
 .cx { margin-top: 0.4rem; }
 
-.cx-head { margin-bottom: 1rem; }
-
-.cx-head h2 { margin-bottom: 0; }
-
 .cx-loading { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 
 .cx-stats {
