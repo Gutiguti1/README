@@ -227,45 +227,85 @@
   display: flex;
   flex-wrap: wrap;
   gap: inherit;
-  container-type: inline-size;
 }
 
 .animation-panels > iframe,
 #particle-whale {
   display: block;
   width: min(100%, 460px);
-  margin: 0;
-}
-
-.animation-panels > iframe {
   height: 288px;
+  margin: 0;
   border: 0;
   border-radius: 7px;
   background: #000;
 }
 
-/* Span the two interactive panels only when they fit side by side. */
-@container (min-width: calc(920px + 2.25rem)) {
-  #particle-whale { width: calc(920px + 2.25rem); }
+/* Keep the info button clear of the native video controls. */
+#particle-whale {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 38px;
+  overflow: hidden;
 }
 
 #particle-whale video {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: 7px;
-  background: #000;
+  height: 100%;
+  object-fit: contain;
 }
 
 #whale-caption {
-  margin-top: 0.45rem;
-  font-size: 0.9375rem;
-  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px 0 14px;
+  font-size: 0.875rem;
+  color: #c3ccda;
 }
 
-#whale-caption a {
-  color: var(--pine);
-  font-weight: 600;
+.whale-info {
+  anchor-name: --whale-info;
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+}
+
+.whale-info:hover,
+.whale-info:focus-visible,
+#whale-caption:has(:popover-open) .whale-info {
+  background: #232837;
+  color: #aac3ff;
+}
+
+.whale-info:focus-visible { outline: 2px solid #aac3ff; outline-offset: -3px; }
+
+#whale-credit {
+  width: min(17rem, calc(100vw - 4rem));
+  padding: 12px 15px;
+  border: 1px solid #484953;
+  border-radius: 10px;
+  background: #20232b;
+  color: #f3f4f7;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+#whale-credit a { color: #aac3ff; }
+
+@supports (bottom: anchor(top)) {
+  #whale-credit {
+    position-anchor: --whale-info;
+    inset: auto;
+    bottom: anchor(top);
+    right: anchor(right);
+    margin: 0 0 4px;
+  }
 }
 
 /* Flip business card. Class names stay off .pondwell-card so the lightbox tiles are unchanged. */
