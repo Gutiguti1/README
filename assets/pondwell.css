@@ -227,15 +227,45 @@
   display: flex;
   flex-wrap: wrap;
   gap: inherit;
+  container-type: inline-size;
+}
+
+.animation-panels > iframe,
+#particle-whale {
+  display: block;
+  width: min(100%, 460px);
+  margin: 0;
 }
 
 .animation-panels > iframe {
-  display: block;
-  width: min(100%, 460px);
   height: 288px;
   border: 0;
   border-radius: 7px;
   background: #000;
+}
+
+/* Span the two interactive panels only when they fit side by side. */
+@container (min-width: calc(920px + 2.25rem)) {
+  #particle-whale { width: calc(920px + 2.25rem); }
+}
+
+#particle-whale video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  background: #000;
+}
+
+#whale-caption {
+  margin-top: 0.45rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+#whale-caption a {
+  color: var(--pine);
+  font-weight: 600;
 }
 
 /* Flip business card. Class names stay off .pondwell-card so the lightbox tiles are unchanged. */

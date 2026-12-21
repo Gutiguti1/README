@@ -21,7 +21,7 @@ The AI Portfolio has four primary sections, in order, each opening directly on i
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 2. Marketing (`portfolio/marketing.html` redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Reforestation Carbon Credits webinar poster, A new kind of agriculture poster, Algae Carbon Capture poster, and Algae Carbon Capture billboard mockup).
-   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch with interactive sliders and a flipping Pondwell Carbon business card.
+   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Algae, [Particle Whale](https://aguti.xyz/portfolio/animations.html#particle-whale) and a flipping Pondwell Carbon business card. The 20-second whale loop uses [NOAA Fisheries humpback song](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals) (Meno-song-NOAA-PAGroup-13) and a [CC0 humpback model from Grab3D](https://grab3d.com/models/animals/humpback-whale/).
    - [Videos](https://aguti.xyz/portfolio/videos.html), short campaign videos and brand motion clips, including the Pondwell Carbon algae farm animation.
 3. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
