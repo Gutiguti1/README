@@ -48,7 +48,8 @@
     agriculture: document.getElementById("pondwell-dialog-agriculture"),
     "algae-capture": document.getElementById("pondwell-dialog-algae-capture"),
     "algae-billboard": document.getElementById("pondwell-dialog-algae-billboard"),
-    "liquid-mark": document.getElementById("pondwell-dialog-liquid-mark")
+    "liquid-mark": document.getElementById("pondwell-dialog-liquid-mark"),
+    "carbon-credit-webinar": document.getElementById("pondwell-dialog-carbon-credit-webinar")
   };
   var activeIndex = -1;
 
