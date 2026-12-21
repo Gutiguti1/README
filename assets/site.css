@@ -371,6 +371,9 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
+  .tab-switch:has(> a:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .tab-switch a {
     padding: 0.45rem 0.5rem;
     text-align: center;

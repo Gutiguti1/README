@@ -251,7 +251,7 @@
           labels: { type: "raster", tiles: [LABELS], tileSize: 256, maxzoom: 19 },
         },
         layers: [
-          { id: "space", type: "background", paint: { "background-color": "#0d1f19" } },
+          { id: "space", type: "background", paint: { "background-color": "#0b1d24" } },
           { id: "imagery", type: "raster", source: "imagery" },
           { id: "labels", type: "raster", source: "labels", minzoom: 3.5, paint: { "raster-opacity": 0.85 } },
         ],

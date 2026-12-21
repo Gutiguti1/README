@@ -115,13 +115,13 @@
   border: 1px solid var(--line);
   border-radius: 0 0 0.75rem 0.75rem;
   overflow: hidden;
-  background: #0d1f19;
+  background: #0b1d24;
 }
 
 .forest-map {
   width: 100%;
   height: clamp(460px, 74vh, 780px);
-  background: radial-gradient(circle at 50% 45%, #183a2f 0, #0d1f19 55%, #08130f 100%);
+  background: radial-gradient(circle at 50% 45%, #16394a 0, #0b1d24 55%, #07131a 100%);
 }
 
 .forest-map .maplibregl-canvas:focus-visible {
@@ -141,7 +141,7 @@
   margin: 0;
   padding: 0.5rem 0.9rem;
   transform: translate(-50%, -50%);
-  background: rgba(13, 31, 25, 0.82);
+  background: rgba(11, 29, 36, 0.85);
   color: var(--paper);
   font-size: 0.95rem;
   pointer-events: none;
@@ -152,7 +152,7 @@
   top: 10px;
   left: 52px;
   padding: 0.4rem 0.65rem;
-  background: rgba(13, 31, 25, 0.8);
+  background: rgba(11, 29, 36, 0.82);
   color: #f6efe3;
   font-size: 0.85rem;
   line-height: 1.3;
