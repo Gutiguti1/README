@@ -50,6 +50,10 @@
   justify-self: start;
 }
 
+.pondwell-card.is-framed .pondwell-poster {
+  box-shadow: 0 0 0 1px rgba(28, 25, 21, 0.09);
+}
+
 .pondwell-card > * {
   pointer-events: none;
 }
