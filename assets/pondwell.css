@@ -221,9 +221,15 @@
   .pondwell-stage { print-color-adjust: exact; }
 }
 
-/* Keep the Earth controls usable without stretching the piece across the page. */
-.earth-stretch {
+/* Stack rather than squeeze the Earth controls when both pieces won't fit. */
+.animation-panels {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
+.animation-panels > iframe {
   display: block;
   width: min(100%, 460px);
   height: 288px;
