@@ -4,13 +4,7 @@
 
 .forest-head { margin-bottom: 1rem; }
 
-.forest-head h2 { margin-bottom: 0.4rem; }
-
-.forest-lede {
-  max-width: none;
-  margin: 0;
-  color: var(--ink-soft);
-}
+.forest-head h2 { margin-bottom: 0; }
 
 /* Controls */
 
@@ -411,6 +405,8 @@
   background: var(--paper-2);
 }
 
+.forest-about + .forest-about { margin-top: 0.6rem; }
+
 .forest-about summary {
   min-height: 44px;
   padding: 0.7rem 1rem;
@@ -418,7 +414,9 @@
   cursor: pointer;
 }
 
-.forest-about-body { padding: 0 1rem 0.6rem; max-width: 75ch; }
+.forest-about-body { padding: 0 1rem 0.8rem; max-width: 75ch; }
+
+.forest-about-body p:last-child { margin-bottom: 0; }
 
 .forest-about a { color: var(--pine); }
 .forest-about code { overflow-wrap: anywhere; }
