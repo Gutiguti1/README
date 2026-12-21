@@ -257,9 +257,8 @@
 #whale-caption {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 5px 0 14px;
-  font-size: 0.875rem;
+  justify-content: flex-end;
+  padding: 0 5px;
   color: #c3ccda;
 }
 
