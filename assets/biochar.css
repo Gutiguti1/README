@@ -3,16 +3,6 @@
 
 .biochar { margin-top: 0.4rem; }
 
-.biochar-head { margin-bottom: 1rem; }
-
-.biochar-head h2 { margin-bottom: 0.4rem; }
-
-.biochar-lede {
-  max-width: none;
-  margin: 0;
-  color: var(--ink-soft);
-}
-
 /* Controls */
 
 .biochar-controls {
