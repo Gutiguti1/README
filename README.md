@@ -12,7 +12,7 @@ Live site: https://aguti.xyz/
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The AI Portfolio has four primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
+The AI Portfolio has five primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
 
 1. Marketing, where the Portfolio tab opens (`portfolio/marketing.html` also redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
@@ -22,10 +22,12 @@ The AI Portfolio has four primary sections, in order, each opening directly on i
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-3. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
+3. Finance (`portfolio/finance.html` redirects to its first sub-tab):
+   - [Carbon Project Cash Flow](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
+4. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
    - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.
-4. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
+5. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
 
 The [biochar model](https://aguti.xyz/portfolio/biochar.html) is an interactive 3D scene of the biochar cycle: cropland, processing, the kiln and the return to soil. Every object is built in code, with no downloaded 3D files and no data feeds. The page is `portfolio/biochar.html`, styled by `assets/biochar.css`. The scene lives in `assets/biochar/`: `main.js` sets up the renderer, camera, controls and panel, `stages.js` holds the text and camera position for each stage, `layout.js` holds where things sit on the island, and each file in `world/` builds one part (the island, crops, barn, kiln, tractor and so on), so a part can be replaced without touching the rest. It is drawn with three.js r170 (MIT license); only the files the scene uses are bundled, under `assets/vendor/three/`, and the page's import map points to them. The page picks its own picture quality from how fast the device draws it. Adding `?ao=1` or `?ao=0` to the address forces the soft contact shading on or off, and `?quality=low` thins the grass.

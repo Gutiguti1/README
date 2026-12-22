@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carbon Project Cash Flow · Finance · Alexander Gutierrez</title>
+  <meta name="description" content="Model a carbon project's funding needs, payback and break-even credit price. Compare changes in issuance timing, prices, volume and costs.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=20261221a">
+  <link rel="stylesheet" href="../assets/cash-flow.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../portfolio/pondwell.html" aria-current="page">AI Portfolio</a>
+      <a href="../photography.html">Photography</a>
+      <a href="../books.html">Books</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="../portfolio/pondwell.html">Marketing</a>
+      <a href="../portfolio/forest.html">Business Intelligence</a>
+      <a href="../portfolio/cash-flow.html" aria-current="page">Finance</a>
+      <a href="../portfolio/biochar.html">Research &amp; Education</a>
+      <a href="../portfolio/walk.html">Just For Fun</a>
+    </nav>
+    <nav class="tab-switch" aria-label="Finance topic">
+      <a href="../portfolio/cash-flow.html" aria-current="page">Carbon Project Cash Flow</a>
+    </nav>
+
+    <section class="cf" aria-labelledby="cf-title">
+      <header class="cf-top">
+        <div>
+          <h2 id="cf-title">Carbon project cash flow</h2>
+          <p>Illustrative reforestation project · All figures in USD</p>
+        </div>
+        <button class="cf-export" id="export" type="button" disabled>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
+          Download CSV
+        </button>
+      </header>
+      <noscript>Enable JavaScript to calculate annual cash flows.</noscript>
+      <div class="cf-grid">
+        <form id="assumptions" class="cf-inputs" autocomplete="off">
+          <div class="cf-between">
+            <h3>Assumptions</h3>
+            <button type="reset" class="cf-reset">Reset</button>
+          </div>
+          <div class="cf-row">
+            <label for="price" data-help="The amount a buyer pays for one carbon credit, representing one metric ton of CO₂ equivalent. The model uses the same price for every sale.">Price per credit</label>
+            <span class="cf-field"><span>$</span><input id="price" type="number" name="price" min="0" max="1000" step="0.01" value="25" required></span>
+          </div>
+          <input id="price-range" aria-label="Adjust price per credit from $0 to $100" type="range" min="0" max="100" step="0.5" value="25">
+          <div class="cf-row">
+            <label for="volume" data-help="The number of credits the project generates each year before setting any aside in the buffer. Generating credits does not bring in cash until they are issued and sold.">Gross credits / year</label>
+            <input id="volume" type="number" name="volume" min="0" max="10000000" value="10000" required>
+          </div>
+          <div class="cf-row">
+            <label for="interval" data-help="How often a verifier checks the project’s results. For example, verifying every 2 years groups 10,000 credits a year into 20,000 before the buffer. More frequent checks bring cash in sooner but cost more in fees.">Verification frequency</label>
+            <select id="interval" name="interval">
+              <option value="1">Every year</option>
+              <option value="2" selected>Every 2 years</option>
+              <option value="3">Every 3 years</option>
+              <option value="4">Every 4 years</option>
+              <option value="5">Every 5 years</option>
+            </select>
+          </div>
+          <div class="cf-row">
+            <label for="delay" data-help="The wait after each verification period before credits are issued and sold. With verification every 2 years and a 1-year delay, the first sale happens in year 3.">Issuance delay</label>
+            <select id="delay" name="delay">
+              <option value="0">None</option>
+              <option value="1" selected>1 year</option>
+              <option value="2">2 years</option>
+              <option value="3">3 years</option>
+              <option value="4">4 years</option>
+              <option value="5">5 years</option>
+            </select>
+          </div>
+          <p id="schedule" class="cf-hint"></p>
+          <div class="cf-costs">
+            <div class="cf-row">
+              <label for="setup" data-help="One-time costs paid in year 0, before the project generates credits. Examples include site preparation, seedlings, planting and registration.">Upfront cost</label>
+              <span class="cf-field"><span>$</span><input id="setup" type="number" name="setup" min="0" max="1000000000" value="400000" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="operating" data-help="Recurring expenses such as maintenance, monitoring and staff. These apply every operating year, even when no credits are sold. Enter verification fees separately.">Operating cost / year</label>
+              <span class="cf-field"><span>$</span><input id="operating" type="number" name="operating" min="0" max="1000000000" value="90000" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="verification" data-help="The cost of one independent check of the project’s results. The model charges this fee each time credits are issued, even for a shorter final period.">Fee per verification</label>
+              <span class="cf-field"><span>$</span><input id="verification" type="number" name="verification" min="0" max="1000000000" value="20000" required></span>
+            </div>
+          </div>
+          <details>
+            <summary>Buffer, term &amp; discount rate</summary>
+            <div class="cf-row">
+              <label for="reserve" data-help="The share of credits held back in case stored carbon is released, for example by a wildfire. A 15% buffer leaves 8,500 of every 10,000 credits available to sell.">Buffer reserve (%)</label>
+              <input id="reserve" type="number" name="reserve" min="0" max="100" value="15" required>
+            </div>
+            <div class="cf-row">
+              <label for="term" data-help="The number of years the project generates credits and pays operating costs. The final sale can happen later if there is an issuance delay.">Project term (years)</label>
+              <input id="term" type="number" name="term" min="5" max="40" value="16" required>
+            </div>
+            <div class="cf-row">
+              <label for="rate" data-help="The annual return you require after inflation. At 8%, receiving $108 a year from now is worth $100 today. A higher rate gives less weight to future cash flows.">Discount rate (%)</label>
+              <input id="rate" type="number" name="rate" min="0" max="50" step="0.1" value="8" required>
+            </div>
+          </details>
+          <p id="error" role="alert" hidden></p>
+        </form>
+        <div class="cf-results">
+          <dl class="cf-metrics">
+            <div><dt data-help="The first year total sales cover all costs to date and the year-end balance never falls below zero again. Payback ignores the discount rate.">Payback</dt><dd id="payback"></dd><dd>Undiscounted</dd></div>
+            <div><dt data-help="Net present value (NPV) is the value of all sales minus all costs in today’s dollars. A positive NPV means the project earns more than your required return.">Net present value</dt><dd id="npv"></dd><dd id="rate-label"></dd></div>
+            <div><dt data-help="The price per credit that covers all costs and earns exactly your required return. At this price, net present value is zero.">Break-even price</dt><dd id="threshold"></dd><dd>Per credit at zero NPV</dd></div>
+          </dl>
+          <figure class="cf-chart">
+            <div class="cf-between">
+              <figcaption data-help="Annual shows sales minus costs for each year. Cumulative adds those yearly amounts together, starting with the upfront cost. A point below zero means the project has not yet covered all costs to date.">Project cash flow</figcaption>
+              <div class="cf-mode" role="group" aria-label="Chart view">
+                <button type="button" aria-pressed="true" data-mode="balance">Cumulative</button>
+                <button type="button" aria-pressed="false" data-mode="net">Annual</button>
+              </div>
+            </div>
+            <div id="plot">
+              <svg id="chart" role="img" aria-label="Cash flow by year. See annual breakdown below for exact values."></svg>
+              <div id="tooltip" hidden></div>
+            </div>
+          </figure>
+          <p id="readout" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+      <section class="cf-scenarios" aria-labelledby="cases">
+        <h3 id="cases">What changes the outcome?</h3>
+        <p>Each scenario changes one assumption from your current case.</p>
+        <div class="cf-scroll" tabindex="0" role="region" aria-label="Scenario comparison">
+          <table>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Payback</th><th scope="col" data-help="The most cash you need to cover expenses before sale proceeds arrive. It can exceed the shortfall shown on the chart because the chart shows balances after each year’s sales.">Peak funding</th><th scope="col">Net present value</th><th scope="col" data-help="The scenario’s net present value minus the current case’s net present value. A negative number shows how much value you would lose under that change.">Change in NPV</th></tr></thead>
+            <tbody id="scenarios"></tbody>
+          </table>
+        </div>
+      </section>
+      <details class="cf-fold">
+        <summary>Annual cash-flow breakdown</summary>
+        <div class="cf-scroll" tabindex="0" role="region" aria-label="Cash flow by year">
+          <table>
+            <thead><tr><th scope="col">Year</th><th scope="col">Gross credits</th><th scope="col">Sold</th><th scope="col">Revenue</th><th scope="col">Costs</th><th scope="col">Net cash flow</th><th scope="col">Cumulative</th><th scope="col">Present value</th></tr></thead>
+            <tbody id="annual"></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="cf-fold">
+        <summary>How the model works</summary>
+        <p><strong>Credits and sales.</strong> One credit represents one metric ton of CO₂ equivalent. The project generates the same gross volume each operating year. A buffer sets aside a share against potential reversals. Each batch sells the remaining whole credits at a fixed price after the issuance delay. A short final batch still incurs the full verification fee.</p>
+        <p><strong>Timing.</strong> Setup is paid in year 0. Operating costs stop at the end of the project term. Verification is paid on issuance, including for batches issued after the term. Peak funding is the largest cash shortfall before that year’s proceeds arrive. The chart shows year-end balances, so its lowest point can be higher.</p>
+        <p><strong>Payback.</strong> The first year the cumulative balance is nonnegative and stays that way through the last sale. “Upfront” means no year ends in deficit. Payback ignores the time value of money.</p>
+        <p><strong>Net present value (NPV).</strong> Each year’s net cash flow is divided by (1 + discount rate) raised to that year, then summed. A positive result exceeds the selected return requirement. Break-even price equals discounted costs divided by discounted credits sold. No sales means no price can recover a positive cost.</p>
+        <p><strong>Scope.</strong> These are hypothetical inputs, not market quotes or a forest growth forecast. The model uses constant dollars and a real discount rate. It excludes taxes, financing, post-project stewardship, other revenue and resale value. Displayed figures are rounded.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Contact">
+      <a href="mailto:alex.gutrrz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
+    </nav>
+  </footer>
+  <script type="module" src="../assets/cash-flow.js"></script>
+</body>
+</html>
