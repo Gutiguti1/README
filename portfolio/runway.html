@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startup Cash Runway · Finance · Alexander Gutierrez</title>
+  <meta name="description" content="Plan a startup funding round, forecast monthly cash and burn, and estimate when to start fundraising.">
+  <meta name="theme-color" content="#1d3c32">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=20261221a">
+  <link rel="stylesheet" href="../assets/cash-flow.css">
+  <link rel="stylesheet" href="../assets/runway.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="seal" aria-hidden="true">AG</span>
+      <span class="brand-text">
+        <span class="brand-name">Alexander Gutierrez</span>
+        <span class="brand-tag">Personal site · open to work</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../portfolio/pondwell.html" aria-current="page">AI Portfolio</a>
+      <a href="../photography.html">Photography</a>
+      <a href="../books.html">Books</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <article class="intro-card resume-card">
+      <div class="intro-copy">
+        <h1>In 2027, having experience isn’t enough.</h1>
+        <p class="is-regular">Below you'll find my portfolio of AI projects, which I hope offers a sample of how I think, build, and solve problems with AI.</p>
+      </div>
+    </article>
+    <nav class="subtabs" aria-label="Portfolio">
+      <a href="../portfolio/pondwell.html">Marketing</a>
+      <a href="../portfolio/forest.html">Business Intelligence</a>
+      <a href="../portfolio/cash-flow.html" aria-current="page">Finance</a>
+      <a href="../portfolio/biochar.html">Research &amp; Education</a>
+      <a href="../portfolio/walk.html">Just For Fun</a>
+    </nav>
+    <nav class="tab-switch" aria-label="Finance topic">
+      <a href="../portfolio/cash-flow.html">Carbon Project Cash Flow</a>
+      <a href="../portfolio/runway.html" aria-current="page">Startup Cash Runway</a>
+    </nav>
+
+    <section class="cf runway" aria-labelledby="runway-title">
+      <header class="cf-top">
+        <div>
+          <h2 id="runway-title">Startup cash runway</h2>
+          <p>Illustrative startup · 36-month forecast in USD · <span id="dates"></span></p>
+        </div>
+        <button class="cf-export" id="export" type="button" disabled>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
+          Download CSV
+        </button>
+      </header>
+      <noscript>Enable JavaScript to calculate runway.</noscript>
+      <div class="cf-grid">
+        <form id="assumptions" class="cf-inputs" autocomplete="off">
+          <div class="cf-between">
+            <h3>Cash &amp; funding</h3>
+            <button type="reset" class="cf-reset">Reset</button>
+          </div>
+          <div class="cf-row">
+            <label for="cash" data-help="Cash you can spend at the start of the forecast. Include any money already raised, but not an expected round or unpaid customer invoices.">Cash in the bank</label>
+            <span class="cf-field"><span>$</span><input type="number" id="cash" name="cash" min="0" max="999999999" value="350000" required></span>
+          </div>
+          <div class="cf-row">
+            <label for="round" data-help="The amount you expect to receive after fees. Set this to zero for a self-funded plan or if the money is already in the bank. Funding adds cash but does not reduce burn.">Planned round</label>
+            <span class="cf-field"><span>$</span><input type="number" id="round" name="round" min="0" max="999999999" value="1500000" required></span>
+          </div>
+          <div class="cf-row">
+            <label for="close" data-help="When the round actually reaches the bank, not when the term sheet is signed. The model assumes the cash arrives at the beginning of the selected month.">Round closes</label>
+            <select name="close" id="close" data-month="3"></select>
+          </div>
+          <div class="cf-costs">
+            <h3>Monthly operations</h3>
+            <div class="cf-row">
+              <label for="team" data-help="People on payroll at the start of the forecast, including paid founders. Add future hires separately.">Current team size</label>
+              <input type="number" id="team" name="team" min="0" max="10000" value="7" required>
+            </div>
+            <div class="cf-row">
+              <label for="cost" data-help="Average monthly cost per employee, including salary, benefits and employer taxes. For example, $144,000 per year in total compensation costs $12,000 per month.">Cost per employee</label>
+              <span class="cf-field"><span>$</span><input type="number" id="cost" name="cost" min="0" max="1000000" value="12000" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="overhead" data-help="Recurring cash expenses outside payroll, such as cloud services, rent, contractors, insurance and marketing. Include any recurring debt payments here.">Other spending</label>
+              <span class="cf-field"><span>$</span><input type="number" id="overhead" name="overhead" min="0" max="999999999" value="28000" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="receipts" data-help="Enter the cash you expect to collect from customers in the first month, not the value of contracts signed or invoices sent. Enter zero for a pre-revenue startup.">Customer revenue</label>
+              <span class="cf-field"><span>$</span><input type="number" id="receipts" name="receipts" min="0" max="999999999" value="32000" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="growth" data-help="Monthly change in customer payments, compounded from month two. At 3%, $32,000 becomes $32,960 next month. A negative rate models shrinking collections.">Revenue growth (%)</label>
+              <input type="number" id="growth" name="growth" min="-100" max="30" value="3" step="0.1" required>
+            </div>
+          </div>
+          <details>
+            <summary>Hiring plan <span id="hire-note"></span></summary>
+            <div class="cf-row">
+              <label for="hires" data-help="New employees added together at the same monthly cost as the existing team. Set to zero to freeze hiring.">New hires</label>
+              <input type="number" id="hires" name="hires" min="0" max="10000" value="2" required>
+            </div>
+            <div class="cf-row">
+              <label for="hireMonth" data-help="New employees start drawing a full salary in this month and stay on payroll through the forecast.">Start month</label>
+              <select name="hireMonth" id="hireMonth" data-month="6"></select>
+            </div>
+          </details>
+          <details>
+            <summary>One-time expense <span id="spend-note"></span></summary>
+            <div class="cf-row">
+              <label for="spend" data-help="A single payment, such as an equipment purchase or a legal bill. It increases burn only in the month it is paid.">Amount</label>
+              <span class="cf-field"><span>$</span><input type="number" id="spend" name="spend" min="0" max="999999999" value="0" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="spendMonth" data-help="When cash leaves your bank account for the one-time expense.">Payment month</label>
+              <select name="spendMonth" id="spendMonth" data-month="4"></select>
+            </div>
+          </details>
+          <details>
+            <summary>Fundraising plan <span id="lead-note"></span></summary>
+            <div class="cf-row">
+              <label for="reserve" data-help="A minimum cash cushion for delays or unexpected bills. It is a warning threshold, not an expense. Runway still measures time to zero.">Cash reserve</label>
+              <span class="cf-field"><span>$</span><input type="number" id="reserve" name="reserve" min="0" max="999999999" value="150000" required></span>
+            </div>
+            <div class="cf-row">
+              <label for="lead" data-help="How many months you expect to need to pitch investors, complete diligence and collect the money. The suggested start date counts back from the first projected reserve breach.">Lead time (months)</label>
+              <input type="number" id="lead" name="lead" min="1" max="24" value="6" required>
+            </div>
+          </details>
+          <p id="error" role="alert" hidden></p>
+        </form>
+        <div class="cf-results">
+          <dl class="cf-metrics">
+            <div><dt data-help="Time until cash first reaches zero, counting the planned round only if it arrives in time. A later round cannot erase a prior shortfall. 36+ means cash lasts through the forecast.">Runway</dt><dd id="runway"></dd><dd id="until"></dd></div>
+            <div><dt data-help="First-month spending (gross burn) minus customer payments. Raising money does not change burn. A negative value means the business generates cash that month.">Net burn / mo</dt><dd id="burn"></dd><dd id="gross"></dd></div>
+            <div><dt data-help="Suggested start for additional funding, based on the first month cash falls below your reserve or reaches zero, minus your fundraising lead time. This does not add another round to the forecast.">Start fundraising</dt><dd id="raise"></dd><dd id="lead-label"></dd></div>
+          </dl>
+          <figure class="cf-chart">
+            <div class="cf-between">
+              <figcaption id="chart-title">Cash balance</figcaption>
+              <div class="cf-mode" role="group" aria-label="Chart view">
+                <button type="button" data-mode="balance" aria-pressed="true">Cash</button>
+                <button type="button" data-mode="burn" aria-pressed="false">Net burn</button>
+              </div>
+            </div>
+            <div id="plot">
+              <svg id="chart" role="img" aria-label="Monthly cash projection. Exact values are in the monthly breakdown."></svg>
+              <div id="tooltip" hidden></div>
+            </div>
+            <div id="legend"></div>
+          </figure>
+          <p id="readout" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+      <details class="cf-fold">
+        <summary>Monthly cash breakdown</summary>
+        <div class="cf-scroll" role="region" tabindex="0" aria-label="Monthly cash forecast">
+          <table>
+            <thead><tr><th scope="col">Month</th><th scope="col">Opening</th><th scope="col">Funding</th><th scope="col">Customers</th><th scope="col">Team</th><th scope="col">Payroll</th><th scope="col">Other</th><th scope="col">One-time</th><th scope="col">Gross burn</th><th scope="col">Net burn</th><th scope="col">Closing</th></tr></thead>
+            <tbody id="monthly"></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="cf-fold">
+        <summary>How the model works</summary>
+        <p><strong>Cash in, cash out.</strong> The forecast starts next month. Each month begins with the previous closing balance plus any funding received. Customer payments increase cash. Payroll, other spending and one-time bills reduce it. Payments grow at the selected rate and are rounded to whole dollars.</p>
+        <p><strong>Burn and runway.</strong> Gross burn is all cash spent. Net burn subtracts customer payments. With constant $50,000 net burn and $600,000 in the bank, runway is 12 months. This model recalculates burn each month and assumes it occurs evenly within that month.</p>
+        <p><strong>Timing risk.</strong> The forecast continues below zero to show unmet funding needs, not an available overdraft. Runway stops at the first depletion even if later funding would bring the balance back above zero. “36+” is a forecast limit, not a guarantee of profitability.</p>
+        <p><strong>Planning the next raise.</strong> The model works back from the first month that ends below your reserve or runs out of cash. “Now” means the suggested start falls at or before the forecast start. “Not flagged” means no breach within 36 months. The 24-month gap in the CSV is the extra cash needed upfront to maintain your reserve for the first 24 months.</p>
+        <p><strong>Scope.</strong> The figures are hypothetical. The model assumes a single round, one hiring group and constant non-payroll spending. It does not predict fundraising success, equity dilution, tax liabilities or day-to-day collection delays.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Contact">
+      <a href="mailto:alex.gutrrz@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
+    </nav>
+  </footer>
+  <script type="module" src="../assets/runway.js"></script>
+</body>
+</html>

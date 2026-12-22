@@ -1,47 +1,18 @@
 import { projectCashFlow } from "./cash-flow-model.js";
 
-const byId = id => document.getElementById(id);
+import { addHelp, byId, chartModes, compact, downloadCSV, money, showChart } from "./finance-ui.js";
+
 const form = byId("assumptions");
 const slider = byId("price-range");
 const chart = byId("chart");
-const tooltip = byId("tooltip");
-const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const unitPrice = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const compact = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 });
 const count = n => n.toLocaleString("en-US");
-const money = n => dollars.format(Math.abs(n) < .5 ? 0 : n);
 const paybackText = year => year === null ? "No payback" : year === 0 ? "Upfront" : `Year ${year}`;
 const sign = n => Math.round(n) < 0 ? "negative" : Math.round(n) > 0 ? "positive" : "";
 let mode = "balance";
 let current;
 
-// Native popovers handle keyboard activation, Escape and outside taps.
-const calculator = document.querySelector(".cf");
-calculator.querySelectorAll("[data-help]").forEach((label, index) => {
-  const title = label.textContent;
-  const help = document.createElement("aside");
-  help.id = `cf-help-${index}`;
-  help.className = "cf-help";
-  help.popover = "auto";
-  const heading = document.createElement("strong");
-  heading.textContent = title;
-  help.append(heading, label.dataset.help);
-  calculator.append(help);
-
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "cf-info";
-  button.textContent = "i";
-  button.setAttribute("aria-label", `About ${title}`);
-  button.setAttribute("aria-describedby", help.id);
-  button.setAttribute("popovertarget", help.id);
-  if (label.control) {
-    label.control.setAttribute("aria-describedby", help.id);
-    label.after(button);
-  } else {
-    label.append(button);
-  }
-});
+addHelp(document.querySelector(".cf"));
 
 function readout(inputs, result) {
   const { funding, fundingYear, payback, npv, rows } = result;
@@ -113,7 +84,6 @@ function update(event) {
 }
 
 function drawChart() {
-  tooltip.hidden = true;
   const { rows, payback, npv } = current.result;
   const { clientWidth: width, clientHeight: height } = chart;
   byId("npv").textContent = Math.abs(npv) >= 1e6 || width < 490
@@ -169,28 +139,15 @@ function drawChart() {
       svg += `<rect x="${x(year) - bar / 2}" y="${Math.min(zero, y(value))}" width="${bar}" height="${Math.abs(zero - y(value))}" fill="${color(value)}" rx="2"/>`;
     });
   }
-  chart.innerHTML = svg + `<path id="cursor-line" stroke="var(--pine)" stroke-dasharray="2 3"/>`;
-  chart.onpointermove = event => {
-    const index = Math.round((event.clientX - chart.getBoundingClientRect().left - x(0)) / spacing);
-    const year = Math.max(0, Math.min(last, index));
-    byId("cursor-line").setAttribute("d", `M${x(year)} ${top}V${bottom}`);
-    tooltip.textContent = `Year ${year} · ${money(values[year])}`;
-    tooltip.hidden = false;
-    const offset = x(year) > width / 2 ? -tooltip.offsetWidth - 8 : 8;
-    tooltip.style.left = `${Math.max(0, Math.min(width - tooltip.offsetWidth, x(year) + offset))}px`;
-  };
+  showChart(chart, svg, {
+    x, top, bottom, last,
+    describe: year => `Year ${year} · ${money(values[year])}`,
+  });
 }
 
-chart.onpointerleave = () => {
-  tooltip.hidden = true;
-  byId("cursor-line").removeAttribute("d");
-};
-document.querySelectorAll(".cf-mode button").forEach(button => {
-  button.onclick = () => {
-    mode = button.dataset.mode;
-    document.querySelectorAll(".cf-mode button").forEach(b => b.setAttribute("aria-pressed", b === button));
-    drawChart();
-  };
+chartModes(next => {
+  mode = next;
+  drawChart();
 });
 slider.oninput = () => { form.elements.price.value = slider.value; };
 form.oninput = update;
@@ -198,7 +155,7 @@ form.onreset = () => queueMicrotask(update);
 form.onsubmit = event => event.preventDefault();
 byId("export").onclick = () => {
   const { inputs, result } = current;
-  const csv = [
+  downloadCSV("carbon-project-cash-flow.csv", [
     ["Assumption", "Value"],
     ["USD per credit", inputs.price], ["Gross annual credits", inputs.volume], ["Years between verifications", inputs.interval],
     ["Delay years", inputs.delay], ["Setup USD", inputs.setup], ["Annual operating USD", inputs.operating],
@@ -208,12 +165,7 @@ byId("export").onclick = () => {
     ["Break-even USD per credit", result.breakEven?.toFixed(2) ?? "N/A"], [],
     ["Year", "Gross credits", "Sold", "Revenue USD", "Costs USD", "Net USD", "Cumulative USD", "PV USD"],
     ...result.rows.map(r => [r.year, r.gross, r.credits, ...[r.revenue, r.costs, r.net, r.balance, r.pv].map(n => n.toFixed(2))]),
-  ].map(row => row.join(",")).join("\r\n");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  link.download = "carbon-project-cash-flow.csv";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  ]);
 };
 
 update();
