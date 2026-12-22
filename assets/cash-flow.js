@@ -155,7 +155,7 @@ form.onreset = () => queueMicrotask(update);
 form.onsubmit = event => event.preventDefault();
 byId("export").onclick = () => {
   const { inputs, result } = current;
-  downloadCSV("carbon-project-cash-flow.csv", [
+  downloadCSV("carbon-credit-cash-flows.csv", [
     ["Assumption", "Value"],
     ["USD per credit", inputs.price], ["Gross annual credits", inputs.volume], ["Years between verifications", inputs.interval],
     ["Delay years", inputs.delay], ["Setup USD", inputs.setup], ["Annual operating USD", inputs.operating],
