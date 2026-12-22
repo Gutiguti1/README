@@ -45,9 +45,17 @@
 }
 @media (min-width: 1061px) {
   .runway .cf-grid { grid-template-columns: 38rem minmax(0, 1fr); gap: 1rem; }
-  .runway .cf-results { position: sticky; top: 1rem; }
-  .runway .cf-metrics div { padding: 0 .55rem; }
-  .runway .cf-metrics dt { min-height: 2.9rem; font-size: .91rem; }
+  .runway .cf-inputs, .runway .cf-results { align-self: stretch; }
+  .runway .cf-results { gap: .75rem; }
+  .runway #plot { min-height: 11rem; }
+  .runway #legend { margin: .25rem 0 0; }
+  .runway .cf-metrics div {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    padding: 0 .55rem;
+  }
+  .runway .cf-metrics dt { font-size: .91rem; }
   .runway .cf-metrics dd:first-of-type { font-size: 1.38rem; }
   .runway .cf-inputs { padding-inline: .9rem; font-size: .92rem; }
 }
