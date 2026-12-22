@@ -1,20 +1,5 @@
 /* Pondwell Carbon lightbox (portfolio/pondwell.html). Matches the Photography tab dialog behavior. */
 (function () {
-  var flipCard = document.getElementById("pw-flip-card");
-  if (flipCard) {
-    function flip() {
-      var flipped = flipCard.classList.toggle("is-flipped");
-      flipCard.setAttribute("aria-pressed", flipped ? "true" : "false");
-    }
-    flipCard.addEventListener("click", flip);
-    flipCard.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        flip();
-      }
-    });
-  }
-
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var whale = document.querySelector("#particle-whale video");
   if (whale && !reducedMotion.matches && "IntersectionObserver" in window) {
