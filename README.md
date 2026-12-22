@@ -24,11 +24,11 @@ The AI Portfolio has five primary sections, in order, each opening directly on i
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 3. Finance (`portfolio/finance.html` redirects to its first sub-tab):
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
-4. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
-   - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
-   - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.
+4. Research & Education (`portfolio/research.html`, placeholder for upcoming projects)
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
+   - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
+   - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.
 
 The [biochar model](https://aguti.xyz/portfolio/biochar.html) is an interactive 3D scene of the biochar cycle: cropland, processing, the kiln and the return to soil. Every object is built in code, with no downloaded 3D files and no data feeds. The page is `portfolio/biochar.html`, styled by `assets/biochar.css`. The scene lives in `assets/biochar/`: `main.js` sets up the renderer, camera, controls and panel, `stages.js` holds the text and camera position for each stage, `layout.js` holds where things sit on the island, and each file in `world/` builds one part (the island, crops, barn, kiln, tractor and so on), so a part can be replaced without touching the rest. It is drawn with three.js r170 (MIT license); only the files the scene uses are bundled, under `assets/vendor/three/`, and the page's import map points to them. The page picks its own picture quality from how fast the device draws it. Adding `?ao=1` or `?ao=0` to the address forces the soft contact shading on or off, and `?quality=low` thins the grass.
 
