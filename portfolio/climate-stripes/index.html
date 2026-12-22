@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Climate Stripes · Global temperature change</title>
+  <style>
+    :root { color-scheme: dark; scrollbar-width: none; }
+    ::-webkit-scrollbar { display: none; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #f6f6f5;
+      background: #0a0b0d;
+      font: 14px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { height: 235vh; }
+    article {
+      position: sticky;
+      top: 0;
+      display: grid;
+      height: 100vh;
+      grid-template-rows: auto 1fr auto;
+      padding: 0 clamp(12px, 3.5vw, 72px);
+      user-select: none;
+    }
+    header, footer, h1, button, .row { display: flex; align-items: center; }
+    header, footer, .row { justify-content: space-between; }
+    header { padding: clamp(4px, 2vh, 32px) 0 clamp(10px, 4vh, 56px); }
+    h1 {
+      margin: 0;
+      gap: .42em;
+      font-size: clamp(16px, 4.3vw, 42px);
+      line-height: 1.1;
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; flex-shrink: 0; }
+    h1 svg { width: 1.15em; height: 1.15em; stroke-width: 1.3; }
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      justify-content: center;
+      border-radius: 24px;
+      cursor: pointer;
+      min-height: 34px;
+      min-width: 34px;
+    }
+    #about { margin-right: -7px; color: #c3c6cc; }
+    button:hover { background: #26282c; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    figure {
+      min-height: 0;
+      margin: 0;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      font: clamp(11px, 1.1vw, 18px) ui-monospace, "SFMono-Regular", monospace;
+      color: #bdc1c9;
+    }
+    #plot { position: relative; touch-action: pan-y; cursor: crosshair; }
+    #grid, canvas, #marker { position: absolute; inset: 0; }
+    #grid { opacity: 0; }
+    #grid div { position: absolute; width: 100%; height: 1px; background: #ffffff26; }
+    #grid .zero { background: #ffffff94; }
+    #grid span { position: absolute; right: calc(100% + .65em); transform: translateY(-50%); }
+    canvas { width: 100%; height: 100%; }
+    #axis { position: relative; height: 2em; }
+    #axis span { position: absolute; transform: translateX(-50%); bottom: 0; }
+    #axis span:first-child { left: 0; transform: none; }
+    #axis span:last-child { right: 0; transform: none; }
+    #marker { width: 1px; background: #fffd; pointer-events: none; }
+    output {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      border: 1px solid #ffffff40;
+      padding: 5px 7px;
+      font-size: 12px;
+      background: #101215f5;
+      color: white;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .flip output { left: auto; right: 5px; }
+    footer {
+      padding: clamp(6px, 2.5vh, 38px) 0;
+      gap: 6px;
+      color: #bdc1c9;
+      font-size: clamp(12px, 1.3vw, 18px);
+    }
+    #toggle {
+      color: #f6f6f5;
+      padding: 0 .95em;
+      gap: .45em;
+      min-height: clamp(34px, 4vw, 48px);
+      border: 1px solid #585b63;
+      white-space: nowrap;
+    }
+    #toggle svg { width: 1.1em; height: 1.1em; }
+    #toggle.back svg { transform: rotate(180deg); }
+    dialog {
+      width: min(450px, 94vw);
+      max-height: 92vh;
+      background: #17181b;
+      color: #f6f6f5;
+      border: 1px solid #55585e;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      user-select: text;
+    }
+    dialog::backdrop { background: #050608d9; }
+    h2 { margin: 0; font-size: 18px; letter-spacing: -.04em; }
+    p { margin: .6em 0; color: #d5d6db; }
+    a { color: inherit; text-underline-offset: 2px; }
+    @media (max-width: 350px) {
+      h1 svg { display: none; }
+      #toggle { padding: 0 .65em; }
+    }
+    @media (max-width: 300px) {
+      #axis span:nth-child(even) { display: none; }
+      #axis span:last-child { display: block; }
+      #toggle svg { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <header>
+        <h1>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <g transform="rotate(23.4 16 16)">
+              <circle cx="16" cy="16" r="14.5"/>
+              <ellipse cx="16" cy="16" rx="7.6" ry="14.5"/>
+              <path d="M1.5 16h29M3.7 8.5h24.6M3.7 23.5h24.6M16 1.5v29"/>
+            </g>
+          </svg>
+          Global temperature change
+        </h1>
+        <button id="about" aria-label="About the data" title="About the data" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg>
+        </button>
+      </header>
+      <figure>
+        <div id="plot" role="slider" tabindex="0" aria-label="Explore annual temperature differences"
+             aria-valuemin="1850" aria-valuemax="2022" aria-valuenow="1850" aria-describedby="baseline">
+          <div id="grid" aria-hidden="true"></div>
+          <canvas aria-hidden="true"></canvas>
+          <div id="marker" hidden><output></output></div>
+        </div>
+        <div id="axis" aria-hidden="true"></div>
+      </figure>
+      <footer>
+        <span id="baseline">1971–2000 baseline</span>
+        <button id="toggle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+          <span>Scroll to reveal</span>
+        </button>
+      </footer>
+    </article>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="row">
+      <h2 id="heading">Climate Stripes</h2>
+      <button aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <p>Each stripe represents one year. Blue years were cooler than the 1971–2000 global average, red years warmer.</p>
+    <p>Scroll down or tap the arrow to turn the stripes into a chart. Touch, hover or use the arrow keys to read a year’s temperature difference.</p>
+    <p>Stripes: <a href="https://showyourstripes.info/" target="_blank" rel="noopener">Ed Hawkins, University of Reading</a>. Data: <a href="https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/download.html" target="_blank" rel="noopener">HadCRUT5.0.2.0, Met Office &amp; UEA</a> (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">OGL v3</a>).</p>
+  </dialog>
+  <script src="./stripes.js"></script>
+</body>
+</html>
