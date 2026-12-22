@@ -16,7 +16,7 @@ The AI Portfolio has four primary sections, in order, each opening directly on i
 
 1. Marketing, where the Portfolio tab opens (`portfolio/marketing.html` also redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
-   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Algae, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), and a flipping Pondwell Carbon business card.
+   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Birds of Florida, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), The Climate Hourglass, Algae, and a flipping Pondwell Carbon business card.
    - [Videos](https://aguti.xyz/portfolio/videos.html), short campaign videos and brand motion clips, including the Pondwell Carbon algae farm animation and [Particle Whale](https://aguti.xyz/portfolio/videos.html#particle-whale). The 20-second whale loop uses [NOAA Fisheries humpback song](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals) (Meno-song-NOAA-PAGroup-13) and a [CC0 humpback model from Grab3D](https://grab3d.com/models/animals/humpback-whale/).
 2. Business Intelligence:
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
