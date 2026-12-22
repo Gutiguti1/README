@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Birds of Florida — Field Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="birds.js?v=2"></script>
+  <script defer src="carousel.js?v=2"></script>
+</head>
+<body>
+  <main aria-label="Birds of Florida" aria-roledescription="carousel">
+    <header>
+      <button class="wordmark" aria-label="Birds of Florida, first bird">
+        <svg aria-hidden="true" viewBox="0 0 48 40">
+          <path fill="#a1d6c0" d="M0 2Q15 3 26 18L20 28Q18 19 0 2Z"/>
+          <path fill="currentColor" d="M5 36Q15 29 21 17Q27 6 41 1L29 19Q36 14 40 18L48 20L39 22Q29 34 18 31Z"/>
+          <path fill="#61b4a8" d="M4 12Q18 13 23 21L18 29Z"/>
+        </svg>
+        Birds of Florida
+      </button>
+      <nav aria-label="Field guide">
+        <button id="index" aria-label="Species index"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg><span>Species index</span></button>
+        <button id="about" aria-label="About"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v2"/></svg></button>
+      </nav>
+    </header>
+
+    <div id="tray" role="group" aria-label="Choose a bird" aria-describedby="hint"></div>
+
+    <section class="caption" aria-live="polite" aria-atomic="true">
+      <h1><span></span> <em></em></h1>
+      <div class="details"><p></p><strong></strong></div>
+    </section>
+
+    <p id="hint">Drag to explore · Click a card for notes</p>
+  </main>
+
+  <dialog aria-labelledby="panel-title">
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <form method="dialog"><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div id="items"></div>
+  </dialog>
+</body>
+</html>
