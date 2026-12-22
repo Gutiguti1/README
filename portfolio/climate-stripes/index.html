@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate Stripes · Global temperature change</title>
   <style>
-    :root { color-scheme: dark; scrollbar-width: none; }
+    :root {
+      color-scheme: dark;
+      scrollbar-width: none;
+      /* Stop wheel and touch momentum at the ends of this embedded animation. */
+      overscroll-behavior: none;
+    }
     ::-webkit-scrollbar { display: none; }
     * { box-sizing: border-box; }
     body {
+      overscroll-behavior: none;
       margin: 0;
       color: #f6f6f5;
       background: #0a0b0d;
