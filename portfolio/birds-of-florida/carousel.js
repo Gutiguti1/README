@@ -195,7 +195,8 @@ document.addEventListener("keydown", event => {
 });
 $(".wordmark").onclick = () => select(0);
 
-function showPanel(title, content) {
+function showPanel(title, content, kind = "") {
+  panel.className = kind;
   $("#panel-title").textContent = title;
   $("#items").innerHTML = content;
   panel.showModal();
@@ -209,13 +210,15 @@ function showNotes(bird) {
     : '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
   showPanel(bird.name, `
     <em>${bird.latin}</em>
-    <img class="specimen" src="assets/${bird.id}.webp" alt="${bird.name}">
+    <img class="specimen" src="assets/${bird.id}.webp" width="720" height="960" alt="${bird.name}">
     <h3>${bird.habitat}</h3>
     <p>${bird.season}</p>
     <p>${bird.note}</p>
-    <a href="https://www.audubon.org/field-guide/bird/${slug}" target="_blank" rel="noopener">Audubon bird guide ↗</a>
-    <small>Photo: <a href="https://www.inaturalist.org/photos/${bird.photo}" target="_blank" rel="noopener">${bird.author}</a>
-      via iNaturalist · ${license} · Cropped</small>`);
+    <div class="sources">
+      <a href="https://www.audubon.org/field-guide/bird/${slug}" target="_blank" rel="noopener">Audubon ↗</a>
+      <small>Photo: <a href="https://www.inaturalist.org/photos/${bird.photo}" target="_blank" rel="noopener">${bird.author}</a>
+        via iNaturalist · ${license} · Cropped</small>
+    </div>`, "notes");
 }
 $("#index").onclick = () => {
   showPanel("Species index", birds.map(bird => `
