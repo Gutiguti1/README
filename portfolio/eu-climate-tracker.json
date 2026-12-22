@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T13:24:28Z",
+ "generated_at": "2026-12-22T12:53:13Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -100,7 +100,7 @@
    "name": "Germany: Bundesgesetzblatt",
    "url": "https://www.recht.bund.de/",
    "ok": true,
-   "count": 16
+   "count": 17
   },
   {
    "key": "de-bmukn",
@@ -114,7 +114,7 @@
    "name": "France: Sénat bills",
    "url": "https://www.senat.fr/rss/textes.rss",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "key": "nl-stb",
@@ -166,6 +166,96 @@
   }
  ],
  "items": [
+  {
+   "id": "hys:20241",
+   "title": "Mid-term evaluation of the Social Climate Fund",
+   "summary": "The evaluation will analyse the implementation and functioning of the Fund, as well as the extent to which the Social Climate Fund has delivered on its objectives, the efficiency of the use of the resources and the Union added value.",
+   "source": "European Commission · Have Your Say",
+   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/20241_en",
+   "date": "2026-12-22",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-22T12:53:13Z",
+   "last_changed": "2026-12-22T12:53:13Z",
+   "change": "new",
+   "hash": "00014238e88ef3ff",
+   "source_key": "hys"
+  },
+  {
+   "id": "bgbl:2026/401",
+   "title": "Verordnung zur Umsetzung von Regelungen der Durchführungsverordnung (EU) 2022/996 hinsichtlich der Akkreditierung von Zertifizierungsstellen für den Bereich erneuerbarer Kraftstoffe nicht biogenen Ursprungs",
+   "summary": "Verordnung published in the Federal Law Gazette (BGBl. 2026 I Nr. 401 vom 22.12.2026), subject area Umweltschutz.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/401",
+   "date": "2026-12-22",
+   "jurisdiction": "DE",
+   "topic": "energy",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-22T12:53:13Z",
+   "last_changed": "2026-12-22T12:53:13Z",
+   "change": "new",
+   "hash": "719382fc717cd59d",
+   "source_key": "de-bgbl"
+  },
+  {
+   "id": "senat:edfc28d4e735",
+   "title": "Financement de la rénovation énergétique par les économies d'énergie - texte N° 268",
+   "summary": "Proposition de loi visant à faciliter le financement de la rénovation énergétique par les économies d'énergie : texte N° 268 transmis au Sénat le 10 décembre 2026",
+   "source": "Sénat (French Senate)",
+   "source_url": "https://www.senat.fr/leg/ppl26-268.html",
+   "date": "2026-12-21",
+   "jurisdiction": "FR",
+   "topic": "energy",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-22T12:53:13Z",
+   "last_changed": "2026-12-22T12:53:13Z",
+   "change": "new",
+   "hash": "494c70d7cbb3e8db",
+   "source_key": "fr-senat"
+  },
+  {
+   "id": "hys:19592",
+   "title": "Revision of the production criteria for renewable fuels of non-biological origin",
+   "summary": "In view of the slower than expected ramp-up of the hydrogen market, the present initiative will postpone the application of part of the criteria set in the EU rules for the production of renewable fuels of non-biological origin.",
+   "source": "European Commission · Have Your Say",
+   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19592_en",
+   "date": "2026-12-21",
+   "jurisdiction": "EU",
+   "topic": "energy",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-22T12:53:13Z",
+   "change": "updated",
+   "hash": "3d7d2f3399442fb6",
+   "source_key": "hys"
+  },
+  {
+   "id": "hys:19515",
+   "title": "Merge of the methodologies for GHG emission savings for renewable fuels of non-biological origin and low-carbon fuels",
+   "summary": "The draft Delegated Regulation refines the methodologies for assessing greenhouse gas emissions savings from low-carbon fuels (LCF) and renewable fuels od non-biological origin (RFNBO) by adding criteria for considering electricity from nuclear power plants and contributes to…",
+   "source": "European Commission · Have Your Say",
+   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19515_en",
+   "date": "2026-12-21",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-22T12:53:13Z",
+   "change": "updated",
+   "hash": "817309b9b05f7e71",
+   "source_key": "hys"
+  },
   {
    "id": "bgbl:2026/390a",
    "title": "Vierte Verordnung zur Änderung der Pkw-Energieverbrauchskennzeichnungsverordnung",
@@ -1528,24 +1618,6 @@
    "source_key": "hys"
   },
   {
-   "id": "hys:19592",
-   "title": "Revision of the production criteria for renewable fuels of non-biological origin",
-   "summary": "In view of the slower than expected ramp-up of the hydrogen market, the present initiative will postpone the application of part of the criteria set in the EU rules for the production of renewable fuels of non-biological origin.",
-   "source": "European Commission · Have Your Say",
-   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19592_en",
-   "date": "2026-10-28",
-   "jurisdiction": "EU",
-   "topic": "energy",
-   "status": "proposed",
-   "tags": [],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "16586a19e7e6e3a3",
-   "source_key": "hys"
-  },
-  {
    "id": "nim:c929675a-fdcb-480c-aba1-ecedab23e343",
    "title": "Orden TED/1122/2026, de 23 de octubre, por la que se aprueba el plan de implantación de contadores inteligentes en la red de gas natural y se establecen las especificaciones mínimas a cumplir por estos equipos.",
    "summary": "Spanish measure transposing the Energy Efficiency Directive, published in Boletín Oficial del Estado (266/2026) on 27 October 2026.",
@@ -1654,24 +1726,6 @@
    "last_changed": "2026-11-13T06:00:00Z",
    "change": null,
    "hash": "e5b842d6d11c4ff9",
-   "source_key": "hys"
-  },
-  {
-   "id": "hys:19515",
-   "title": "Merge of the methodologies for GHG emission savings for renewable fuels of non-biological origin and low-carbon fuels",
-   "summary": "The draft Delegated Regulation refines the methodologies for assessing greenhouse gas emissions savings from low-carbon fuels (LCF) and renewable fuels od non-biological origin (RFNBO) by adding criteria for considering electricity from nuclear power plants and contributes to…",
-   "source": "European Commission · Have Your Say",
-   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19515_en",
-   "date": "2026-10-21",
-   "jurisdiction": "EU",
-   "topic": "emissions",
-   "status": "proposed",
-   "tags": [],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "b31dfb8e069b9b44",
    "source_key": "hys"
   },
   {
@@ -2939,24 +2993,6 @@
    "last_changed": "2026-11-13T06:00:00Z",
    "change": null,
    "hash": "8c75b494edf77a9a",
-   "source_key": "hys"
-  },
-  {
-   "id": "hys:17552",
-   "title": "Industrial and livestock rearing emissions",
-   "summary": "This initiative will assess the need for EU action to: (a) comprehensively address the emissions from the rearing of livestock within the EU, in particular from cattle; and (b) help the objective of global environmental protection with respect to products placed on the EU…",
-   "source": "European Commission · Have Your Say",
-   "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17552_en",
-   "date": "2026-04-01",
-   "jurisdiction": "EU",
-   "topic": "emissions",
-   "status": "proposed",
-   "tags": [],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "70336a23abe958df",
    "source_key": "hys"
   },
   {
