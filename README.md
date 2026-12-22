@@ -14,14 +14,14 @@ The photography page links to https://www.instagram.com/alexguti_nature/ and rea
 
 The AI Portfolio has four primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
 
-1. Business Intelligence, where the Portfolio tab opens:
-   - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
-   - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
-   - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-2. Marketing (`portfolio/marketing.html` redirects to its first sub-tab):
+1. Marketing, where the Portfolio tab opens (`portfolio/marketing.html` also redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
    - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Algae, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), and a flipping Pondwell Carbon business card.
    - [Videos](https://aguti.xyz/portfolio/videos.html), short campaign videos and brand motion clips, including the Pondwell Carbon algae farm animation and [Particle Whale](https://aguti.xyz/portfolio/videos.html#particle-whale). The 20-second whale loop uses [NOAA Fisheries humpback song](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals) (Meno-song-NOAA-PAGroup-13) and a [CC0 humpback model from Grab3D](https://grab3d.com/models/animals/humpback-whale/).
+2. Business Intelligence:
+   - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
+   - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
+   - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 3. Research & Education (`portfolio/research.html` redirects to its first sub-tab):
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
    - [The CDR Stack](https://aguti.xyz/portfolio/cdr-stack.html), an interactive guide to five carbon dioxide removal pathways.
