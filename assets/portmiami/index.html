@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PortMiami Digital Twin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 19V9l13 6V4h5v8l10-4v11M2 24q4-4 8 0t8 0 7 0 7 0M2 30q4-4 8 0t8 0 7 0 7 0"/></svg><span>PortMiami</span><small>Harbor twin</small></div>
+    <nav aria-label="Port navigation">
+      <button data-tab="overview" aria-pressed="true">Overview</button>
+      <button data-tab="vessels">Vessels</button>
+      <button data-tab="cranes">Cranes</button>
+      <button data-tab="cameras">Cameras</button>
+      <button data-tab="marine">Conditions</button>
+      <button data-tab="history">Replay</button>
+    </nav>
+    <div id="clock"></div>
+  </header>
+  <main>
+    <section id="map" aria-label="3D geographic view">
+      <canvas tabindex="0" aria-label="Orbit with drag, pan with Shift and drag, zoom with scroll or double click. Arrow keys rotate, Home resets."></canvas>
+      <div id="labels"></div>
+      <div id="rain" hidden></div>
+      <div id="layerKey" hidden></div>
+      <div id="loading" role="status">Loading Miami Harbor…</div>
+      <div class="tools">
+        <button id="north" aria-label="Face north" title="Face north"><svg viewBox="0 0 24 24"><path fill="#ff8967" d="M12 1 18 13 12 10 6 13Z"/><path fill="currentColor" d="M12 23 6 13 12 11 18 13Z"/></svg></button>
+        <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="farther" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="info" aria-label="Map sources and controls" title="Sources and controls">i</button>
+      </div>
+      <div class="views" role="group" aria-label="Map navigation">
+        <button data-view="Port">Port view</button>
+        <button data-view="Point">East point</button>
+        <button data-view="Cargo">Cargo</button>
+        <button data-view="Cruise">Cruise</button>
+        <button data-view="City">City</button>
+        <button data-view="Bay">Bay</button>
+      </div>
+      <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · NOAA LiDAR<br>
+        <a href="https://openwaters.io/ais/#license" target="_blank" rel="noopener">Open Waters AIS</a> · Data: AISHub contributors · <button id="creditsButton">Sources</button></div>
+    </section>
+    <aside aria-label="Port information"><div id="panel"></div><footer>Independent preview · Not for navigation</footer></aside>
+  </main>
+  <dialog id="webcamViewer" aria-label="Port Miami harbor camera">
+    <form method="dialog"><button aria-label="Close webcam">×</button></form>
+    <h2>Miami harbor · Webcam</h2>
+    <p>YouTube player · Check the broadcaster’s live indicator before relying on this view.</p>
+    <div id="webcamFrame"></div>
+    <a href="https://www.youtube.com/@BLCStreams/streams" target="_blank" rel="noopener">Find current broadcasts on YouTube ↗</a>
+  </dialog>
+  <dialog id="aisViewer" aria-label="Live marine traffic">
+    <form method="dialog"><button aria-label="Close ship map">×</button></form>
+    <h2>PortMiami · AIS map</h2>
+    <p>MyShipTracking · Report times and coverage vary. Not for navigation.</p>
+    <div id="aisFrame"></div>
+    <a href="https://www.myshiptracking.com/?port=295" target="_blank" rel="noopener">Open map at MyShipTracking ↗</a>
+  </dialog>
+  <dialog id="about">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2>About this map</h2>
+    <p>Drag to orbit, Shift-drag or right-drag to pan. Scroll or pinch to zoom. Double-click to focus. Use the compass to face north.</p>
+    <h3>What’s measured</h3>
+    <p>Water, wind and temperatures come from NOAA observations. Time is local to Miami. Sun direction follows the date and time; night lighting is illustrative. Missing measurements are never replaced by simulated readings.</p>
+    <p><a href="https://openwaters.io/ais/faq/license/" target="_blank" rel="noopener">Open Waters AIS</a> · Data: <a href="https://www.aishub.net/" target="_blank" rel="noopener">AISHub contributors</a>. Contains information from the Open Waters AIS volunteer database, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL) 1.0</a>.</p>
+    <p>Vessel positions are last reports, interpolated for display. Coverage is incomplete. Models use the reported class and plausible dimensions, not exact vessel designs. Wakes and cargo are illustrative. Boats marked “Heading unknown” keep their last orientation or initially align with a nearby shoreline, facing north if none is close.</p>
+    <p>Weather uses NOAA/NWS radar, Biscayne Bay alerts, National Hurricane Center advisories, Miami International Airport observations and preliminary AirNow Miami readings. Weather effects represent regional conditions, not a sensor at each berth.</p>
+    <p>Replay shows harbor traffic recorded in this browser over the last 24 hours while the site was visible. It skips recording gaps. Vessel positions are historical; scenery and daylight are not.</p>
+    <p>Depth relief uses the NOAA NCEI elevation mosaic and NOAA ENC Direct dredged areas. Estimates and historic depths are not for navigation.</p>
+    <h3>What’s modeled</h3>
+    <p>Buildings, shoreline, land use, roads, rail and bridges: © OpenStreetMap contributors, via OpenFreeMap and OpenMapTiles, Dec 2026. Port layout also references Miami-Dade County GIS, 2024. Surfaces and structures are modeled, not aerial photography.</p>
+    <p>108 roof estimates use <a href="https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html" target="_blank" rel="noopener">2021 Miami-Dade LiDAR via NOAA</a>. Buildings, waterfront gardens, parked vehicles and container stacks are static illustrations, not a survey or live inventory. Crane poses are illustrative. No vessel positions are inferred from schedules.</p>
+    <a href="map.json" download>Download derived map geometry (ODbL)</a>
+  </dialog>
+  <script src="three.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
