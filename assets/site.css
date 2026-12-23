@@ -299,7 +299,8 @@ a.button.secondary {
 a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .subtabs,
-.photo-filters {
+.photo-filters,
+.tab-switch {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -307,7 +308,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 .subtabs a,
-.photo-filters .button {
+.photo-filters .button,
+.tab-switch a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -321,7 +323,8 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .photo-filters .button { font-weight: 400; }
 
 .subtabs a[aria-current="page"],
-.photo-filters .button[aria-pressed="true"] {
+.photo-filters .button[aria-pressed="true"],
+.tab-switch a[aria-current="page"] {
   background: var(--pine);
   border-color: var(--pine);
   color: var(--paper);
@@ -336,51 +339,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .portfolio-empty h2 { margin: 0 0 0.45rem; }
 .portfolio-empty p { margin: 0; color: var(--ink-soft); }
-
-.tab-switch {
-  display: inline-flex;
-  max-width: 100%;
-  margin: 0 0 1.2rem;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 0.55rem;
-  background: var(--paper-2);
-}
-
-.tab-switch a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 0 0.95rem;
-  border-radius: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--pine);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.tab-switch a:hover { background: #f3ecdf; }
-.tab-switch a[aria-current="page"] { background: var(--pine); color: var(--paper); }
-.tab-switch a:focus-visible { outline: 3px solid var(--clay); outline-offset: 1px; }
-
-@media (max-width: 560px) {
-  .tab-switch {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-  .tab-switch:has(> a:nth-child(3):last-child) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .tab-switch a {
-    padding: 0.45rem 0.35rem;
-    text-align: center;
-    white-space: normal;
-    text-wrap: balance;
-  }
-}
 
 .cards {
   display: grid;
