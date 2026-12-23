@@ -42,7 +42,7 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.6; fill: none; }
 main {
   position: relative;
-  width: min(100%, 920px, 100dvh * 920 / 576);
+  width: min(100%, 1200px, 100dvh * 920 / 576);
   aspect-ratio: 920 / 576;
   container-type: inline-size;
   border-radius: clamp(9px, 1.5vw, 14px);

@@ -33,6 +33,9 @@
 .compact .card-stack {
   grid-area: 1 / 2;
   position: relative;
+  inset: auto;
+  align-self: stretch;
+  justify-self: stretch;
   min-width: 0;
   min-height: 0;
   margin-right: -6px;
@@ -82,10 +85,13 @@
 }
 
 .compact .experience.has-detail .detail--left {
+  display: block;
+  max-width: none;
   margin: 0;
   padding: 0;
   border: 0;
   opacity: 1;
+  transform: none;
   pointer-events: auto;
   transition: none;
 }
@@ -96,6 +102,14 @@
   z-index: 1;
   background: var(--page);
   margin-bottom: 4px;
+}
+
+.compact .detail-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
 }
 
 .compact .detail-close,
@@ -161,10 +175,17 @@
 }
 
 .compact .view-toggle {
+  position: absolute;
   top: auto;
+  left: auto;
   bottom: 8px;
   right: 10px;
+  transform: none;
   min-height: 27px;
+}
+
+.compact .view-toggle:active {
+  transform: scale(0.95);
 }
 
 .compact button:hover,
@@ -176,6 +197,122 @@
 .compact button:focus-visible {
   outline: 2px solid white;
   outline-offset: 1px;
+}
+
+@media (min-width: 680px) {
+  .compact .experience {
+    grid-template-columns: minmax(0, 48%) 1fr;
+    grid-template-rows: minmax(0, 1fr) 58px;
+    padding: 0 clamp(18px, 3vw, 36px);
+  }
+
+  .compact .card-stack {
+    margin-right: 0;
+  }
+
+  .compact .intro,
+  .compact .detail-column {
+    padding-left: 0;
+    padding-right: clamp(12px, 2vw, 24px);
+  }
+
+  .compact .intro {
+    max-width: 460px;
+  }
+
+  .compact .intro h1 {
+    font-size: clamp(32px, 4.3vw, 48px);
+  }
+
+  .compact .intro > p {
+    margin: 18px 0 24px;
+    max-width: 34ch;
+    font-size: clamp(14.5px, 1.65vw, 18px);
+    line-height: 1.5;
+  }
+
+  .compact .author {
+    gap: 9px;
+    font-size: 14.5px;
+  }
+
+  .compact .author-mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  .compact .detail-column {
+    align-self: center;
+    max-height: 100%;
+    padding-block: 20px;
+  }
+
+  .compact .detail-header {
+    top: -20px;
+    margin-bottom: 10px;
+  }
+
+  .compact .detail-header .eyebrow {
+    font-size: 13px;
+  }
+
+  .compact .detail h2 {
+    font-size: clamp(22px, 2.5vw, 28px);
+    margin-bottom: 10px;
+  }
+
+  .compact .detail > p:not(.eyebrow),
+  .compact .meta-point {
+    font-size: clamp(13.5px, 1.4vw, 15.5px);
+    line-height: 1.5;
+  }
+
+  .compact .method-meta {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .compact .meta-point {
+    padding-left: 14px;
+  }
+
+  .compact .meta-point::before {
+    width: 5px;
+    height: 5px;
+    top: 0.56em;
+  }
+
+  .compact .detail-close {
+    font-size: 13px;
+    padding: 6px 14px;
+    min-height: 32px;
+  }
+
+  .compact .pathway-bar {
+    padding-right: 132px;
+    justify-content: flex-start;
+    gap: clamp(8px, 1.8vw, 22px);
+  }
+
+  .compact .pathway-pill {
+    font-size: 13.5px;
+    padding: 7px 12px;
+    min-height: 36px;
+    gap: 7px;
+  }
+
+  .compact .pathway-pill__dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .compact .view-toggle {
+    bottom: 12px;
+    right: clamp(18px, 3vw, 36px);
+    font-size: 13px;
+    padding: 7px 15px;
+    min-height: 34px;
+  }
 }
 
 @media (max-width: 410px) {

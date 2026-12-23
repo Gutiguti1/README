@@ -697,7 +697,7 @@ function stackPosition(cardIndex, lifted = false) {
   const spacing = state.spread ? 0.92 : 0.62;
   const baseZ = position * spacing;
   if (lifted) {
-    const compactScene = isStackedLayout() || isThreeColumnLayout();
+    const compactScene = compact || isStackedLayout() || isThreeColumnLayout();
     const stackTop = new THREE.Vector3(0, 0, ((indices.length - 1) * spacing) / 2);
     const towardViewer = cameraTarget()
       .sub(stackTop)
@@ -747,7 +747,7 @@ function layoutCards(duration = 700, accordion = null, changingView = false) {
       motionEase,
       delay
     );
-    const compactScene = isStackedLayout() || isThreeColumnLayout();
+    const compactScene = compact || isStackedLayout() || isThreeColumnLayout();
     const scale = lifted ? (compactScene ? 1.08 : 1.1) : 1;
     tweenVector(
       object.scale,
@@ -1238,7 +1238,7 @@ function animate(now) {
   const stacked = isStackedLayout();
   const threeCol = isThreeColumnLayout();
   const compositionTarget = state.lift
-    ? stacked || threeCol
+    ? compact || stacked || threeCol
       ? 0
       : -2.5
     : 0;
@@ -1251,7 +1251,7 @@ function animate(now) {
   camera.lookAt(0, 0, lookAtZ);
 
   let panelTargetY = panelAlignY;
-  if (state.lift && !stacked && !threeCol) {
+  if (state.lift && !compact && !stacked && !threeCol) {
     camera.updateMatrixWorld();
     stackGroup.updateMatrixWorld(true);
     const selectedWorldPosition = new THREE.Vector3();
