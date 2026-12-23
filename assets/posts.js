@@ -3,8 +3,6 @@
   if (!wall) return;
 
   var cards = Array.prototype.slice.call(wall.querySelectorAll(".post-card"));
-  var feature = wall.querySelector(".post-feature");
-  var regularCards = cards.filter(function (card) { return card !== feature; });
   var currentCols = 0;
 
   function columnCount() {
@@ -29,11 +27,11 @@
       cols.push(col);
     }
 
-    regularCards.forEach(function (card, index) {
+    cards.forEach(function (card, index) {
       cols[index % count].appendChild(card);
     });
 
-    wall.querySelectorAll(".posts-col").forEach(function (col) { col.remove(); });
+    wall.innerHTML = "";
     cols.forEach(function (col) {
       wall.appendChild(col);
     });
@@ -62,7 +60,8 @@
     toggle.addEventListener("click", function () {
       var expanded = toggle.getAttribute("aria-expanded") === "true";
       more.hidden = expanded;
-      if (card !== feature) card.querySelector(".post-preview").hidden = !expanded;
+      var preview = card.querySelector(".post-preview");
+      if (preview) preview.hidden = !expanded;
       toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
       toggle.textContent = expanded ? "Read more" : "Show less";
       toggle.setAttribute("aria-label", toggle.textContent + ": " + title);
