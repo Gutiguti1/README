@@ -3,6 +3,8 @@
   if (!wall) return;
 
   var cards = Array.prototype.slice.call(wall.querySelectorAll(".post-card"));
+  var feature = wall.querySelector(".post-feature");
+  var regularCards = cards.filter(function (card) { return card !== feature; });
   var currentCols = 0;
 
   function columnCount() {
@@ -27,11 +29,11 @@
       cols.push(col);
     }
 
-    cards.forEach(function (card, index) {
+    regularCards.forEach(function (card, index) {
       cols[index % count].appendChild(card);
     });
 
-    wall.innerHTML = "";
+    wall.querySelectorAll(".posts-col").forEach(function (col) { col.remove(); });
     cols.forEach(function (col) {
       wall.appendChild(col);
     });
@@ -45,7 +47,7 @@
     resizeTimer = window.setTimeout(layoutWall, 80);
   });
 
-  // Collapse long post tails when JS is active and wire Read more toggles.
+  // Without JS the original posts remain visible below their summaries.
   cards.forEach(function (card) {
     var more = card.querySelector(".post-more");
     var toggle = card.querySelector(".post-toggle");
@@ -54,12 +56,19 @@
     more.hidden = true;
     toggle.hidden = false;
     toggle.setAttribute("aria-expanded", "false");
+    var title = card.querySelector("h2").textContent;
+    toggle.setAttribute("aria-label", "Read more: " + title);
 
     toggle.addEventListener("click", function () {
       var expanded = toggle.getAttribute("aria-expanded") === "true";
       more.hidden = expanded;
+      if (card !== feature) card.querySelector(".post-preview").hidden = !expanded;
       toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
       toggle.textContent = expanded ? "Read more" : "Show less";
+      toggle.setAttribute("aria-label", toggle.textContent + ": " + title);
+      if (expanded && toggle.getBoundingClientRect().top < 0) {
+        card.scrollIntoView({ block: "start", behavior: "instant" });
+      }
     });
   });
 
