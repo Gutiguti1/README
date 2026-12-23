@@ -90,6 +90,7 @@ const introSection = document.querySelector(".intro");
 const pathwayBar = document.querySelector("[data-pathway-bar]");
 const closeDetailButton = document.querySelector("[data-close-detail]");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
+const compact = document.documentElement.classList.contains("compact");
 
 const stackedMediaQuery = window.matchMedia("(max-width: 679px)");
 const threeColumnMediaQuery = window.matchMedia("(min-width: 900px)");
@@ -106,7 +107,7 @@ let lastReportedHeight = 0;
 let lastReportedStacked = null;
 
 function notifyParentHeight() {
-  if (window.parent === window) return;
+  if (compact || window.parent === window) return;
   const stacked = isStackedLayout();
   const height = stacked
     ? Math.ceil(experience.getBoundingClientRect().height)
@@ -711,7 +712,7 @@ function stackPosition(cardIndex, lifted = false) {
   );
 }
 
-function layoutCards(duration = 700, accordion = null) {
+function layoutCards(duration = 700, accordion = null, changingView = false) {
   const indices = visibleIndices();
   cardObjects.forEach((object, cardIndex) => {
     const visible = indices.includes(cardIndex);
@@ -737,7 +738,8 @@ function layoutCards(duration = 700, accordion = null) {
         material.depthTest = !lifted;
       });
     });
-    const motionEase = state.lift ? easeOutPremium : easeInOutCubic;
+    // Keep the foreground tile in sync with the camera during a view change.
+    const motionEase = state.lift && !changingView ? easeOutPremium : easeInOutCubic;
     tweenVector(
       object.position,
       stackPosition(cardIndex, lifted),
@@ -820,6 +822,7 @@ function renderCallouts(card) {
 }
 
 function updateDetails() {
+  if (compact) detailPanel.parentElement.scrollTop = 0;
   const list = visibleCards();
   const card = cards[state.selected];
   const visibleIndex = Math.max(0, list.indexOf(card));
@@ -916,18 +919,42 @@ function moveCamera(duration = 850) {
   tweenVector(camera.position, cameraTarget(), duration, easeInOutCubic);
 }
 
+async function swapCompactCopy(cardIndex) {
+  const column = detailPanel.parentElement;
+  const outgoing = state.detailOpen ? column : introSection;
+  const incoming = cardIndex === null ? introSection : column;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    await outgoing.animate({ opacity: [1, 0] }, { duration: 140, easing: "ease-in" }).finished;
+  }
+
+  // Update the text only between fades, including when switching between layers.
+  state.detailOpen = cardIndex !== null;
+  if (state.detailOpen) {
+    state.selected = cardIndex;
+    updateDetails();
+  }
+  updateClasses();
+  if (!reduceMotion) {
+    incoming.animate({ opacity: [0, 1] }, { duration: 220, easing: "ease-out" });
+  }
+}
+
 async function selectCard(cardIndex) {
   if (state.animating || !visibleIndices().includes(cardIndex)) return;
   if (cardIndex === state.selected && state.lift) {
     state.animating = true;
     experience.classList.add("is-switching");
+    if (compact && detailPanel.contains(document.activeElement)) {
+      pathwayBar.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
 
     // Return the foreground slab to its open slot before closing the stack.
     state.lift = false;
-    state.detailOpen = false;
+    if (!compact) state.detailOpen = false;
     updateClasses();
     layoutCards(340);
-    await wait(365);
+    await Promise.all([wait(365), compact && swapCompactCopy(null)]);
 
     state.spread = false;
     layoutCards(300, "bottom-up");
@@ -947,11 +974,13 @@ async function selectCard(cardIndex) {
   state.lift = false;
   updateClasses();
   layoutCards(300, "top-down");
-  await wait(490);
+  await Promise.all([wait(490), compact && swapCompactCopy(cardIndex)]);
 
-  state.selected = cardIndex;
-  updateDetails();
-  await wait(70);
+  if (!compact) {
+    state.selected = cardIndex;
+    updateDetails();
+    await wait(70);
+  }
 
   // Keep the slab in its layer and make it feel closer by scaling it toward
   // the camera while the surrounding slabs dim.
@@ -1007,7 +1036,7 @@ document.querySelectorAll("[data-toggle]").forEach((button) => {
     if (key === "face") {
       camera.up.set(0, 0, 1);
       moveCamera();
-      layoutCards(850);
+      layoutCards(850, null, compact);
     }
   });
 });
@@ -1076,6 +1105,11 @@ renderer.domElement.addEventListener("pointerleave", () => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (compact && event.key === "Escape" && state.detailOpen) {
+    selectCard(state.selected);
+    return;
+  }
+  if (compact && detailPanel.contains(event.target)) return;
   if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
   const indices = visibleIndices();
   const current = Math.max(0, indices.indexOf(state.selected));
@@ -1093,7 +1127,12 @@ function resize() {
   camera.aspect = width / height;
   const stacked = isStackedLayout();
   const threeCol = isThreeColumnLayout();
-  if (threeCol) {
+  if (compact) {
+    // Leave room for the lifted tile's corners throughout rotation and tilt.
+    const halfAngle = THREE.MathUtils.degToRad(17);
+    const widthCorrection = Math.max(1, 0.94 / camera.aspect);
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(halfAngle) * widthCorrection));
+  } else if (threeCol) {
     const baseFov = 36.5;
     const minAspect = 0.96;
     const baseTan = Math.tan(THREE.MathUtils.degToRad(baseFov / 2));
@@ -1186,8 +1225,16 @@ function animate(now) {
     -1 - pointerNormalized.y * 3.2,
     0.08
   );
-  faceViewTilt = THREE.MathUtils.lerp(faceViewTilt, state.face ? 0.34 : 0, 0.08);
-  viewYaw = THREE.MathUtils.lerp(viewYaw, state.face ? 0 : -0.08, 0.08);
+  if (compact) {
+    // Tilt with the camera, not ahead of it: the top layer otherwise swings
+    // past the left edge while the camera is still at the angled position.
+    const frontProgress = 1 - camera.position.x / 5;
+    faceViewTilt = 0.34 * frontProgress;
+    viewYaw = -0.08 * (1 - frontProgress);
+  } else {
+    faceViewTilt = THREE.MathUtils.lerp(faceViewTilt, state.face ? 0.34 : 0, 0.08);
+    viewYaw = THREE.MathUtils.lerp(viewYaw, state.face ? 0 : -0.08, 0.08);
+  }
   const stacked = isStackedLayout();
   const threeCol = isThreeColumnLayout();
   const compositionTarget = state.lift

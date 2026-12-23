@@ -13,6 +13,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css?v=20261216-10" />
+    <link rel="stylesheet" href="../../assets/cdr-stack-embed.css?v=20261223c" />
+    <script>
+      if (new URLSearchParams(location.search).has("compact")) {
+        document.documentElement.classList.add("compact");
+      }
+    </script>
   </head>
   <body>
     <main class="experience" id="experience">
@@ -61,6 +67,6 @@
       </section>
     </main>
 
-    <script type="module" src="./three-script.js?v=20261216-14"></script>
+    <script type="module" src="./three-script.js?v=20261223c"></script>
   </body>
 </html>

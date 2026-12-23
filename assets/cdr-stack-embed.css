@@ -1,30 +1,187 @@
-.cdr-project {
-  margin-top: 0;
+/* Fixed-size gallery tile. The standalone field guide keeps its own layout. */
+.compact {
+  color-scheme: dark;
+  --page: #0a0b0d;
+  --ink: #fafafa;
+  --muted: #b4b8bf;
+  --line: #303237;
 }
 
-.cdr-project-frame {
-  display: block;
-  width: 100%;
-  height: clamp(640px, 72svh, 680px);
-  min-height: 640px;
+.compact .experience {
+  position: relative;
+  display: grid;
+  /* Keep the canvas and line lengths stable while the copy changes. */
+  grid-template-columns: 60% 1fr;
+  grid-template-rows: minmax(0, 1fr) 43px;
+  height: 100dvh;
+  padding: 0 10px;
+  gap: 0;
+}
+
+.compact .stage,
+.compact .stack-scene {
+  display: contents;
+}
+
+.compact .ambient,
+.compact .detail-resting,
+.compact .has-detail .intro,
+.compact .experience:not(.has-detail) .detail-column {
+  display: none;
+}
+
+.compact .card-stack {
+  grid-area: 1 / 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin-right: -6px;
+}
+
+.compact .intro,
+.compact .detail-column {
+  grid-area: 1 / 1;
+  align-self: center;
+  min-width: 0;
+  padding-left: 6px;
+  text-align: left;
+  transition: none;
+}
+
+.compact .intro {
+  max-width: 240px;
+}
+
+.compact .intro h1 {
+  font-size: clamp(18px, 5.4vw, 25px);
+}
+
+.compact .intro > p {
+  margin: 12px 0 16px;
+  color: #d0d2d6;
+  font-size: clamp(12px, 3vw, 14px);
+  text-wrap: pretty;
+}
+
+.compact .author {
+  gap: 6px;
+  font-size: 12px;
+}
+
+.compact .author-mark {
+  width: 15px;
+  height: 15px;
+}
+
+.compact .detail-column {
+  align-self: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-block: 8px 2px;
+}
+
+.compact .experience.has-detail .detail--left {
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: #ffffff;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
 }
 
-@media (min-width: 900px) {
-  .tab-switch {
-    margin-bottom: 0.5rem;
-  }
-
-  .cdr-project-frame {
-    height: clamp(580px, 68svh, 640px);
-    min-height: 580px;
-  }
+.compact .detail-header {
+  position: sticky;
+  top: -8px;
+  z-index: 1;
+  background: var(--page);
+  margin-bottom: 4px;
 }
 
-@media (max-width: 720px) {
-  .cdr-project-frame {
-    height: 580px;
-    min-height: 0;
-  }
+.compact .detail-close,
+.compact .view-toggle {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #45484e;
+  font-size: 11px;
+  padding: 4px 9px;
+  min-height: 26px;
+}
+
+.compact .detail h2 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.compact .detail > p:not(.eyebrow),
+.compact .meta-point,
+.compact .detail-header .eyebrow {
+  font-size: 12px;
+  line-height: 1.28;
+  color: #d0d2d6;
+}
+
+.compact .method-meta {
+  gap: 2px;
+  margin-top: 7px;
+}
+
+.compact .meta-point {
+  padding-left: 10px;
+}
+
+.compact .meta-point::before {
+  width: 4px;
+  height: 4px;
+  top: 0.5em;
+}
+
+.compact .pathway-bar {
+  grid-area: 2 / 1 / 3 / -1;
+  border-top: 1px solid var(--line);
+  padding-right: 84px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.compact .pathway-pill {
+  background: none;
+  border: 0;
+  padding: 5px;
+  min-height: 28px;
+  font-size: 11px;
+}
+
+.compact .pathway-pill__dot {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 32%);
+}
+
+.compact .view-toggle {
+  top: auto;
+  bottom: 8px;
+  right: 10px;
+  min-height: 27px;
+}
+
+.compact button:hover,
+.compact button.is-active {
+  background: #303237;
+  color: white;
+}
+
+.compact button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+@media (max-width: 410px) {
+  .compact .detail-column { padding-right: 5px; }
+  .compact .pathway-bar { padding-right: 0; }
+  .compact .view-toggle { top: 9px; bottom: auto; }
+  .compact .card-stack { margin-top: 26px; }
+  .compact .pathway-pill { padding-inline: 2px; gap: 3px; }
 }
