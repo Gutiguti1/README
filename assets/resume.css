@@ -18,17 +18,6 @@ main {
 .career [data-kind="education"] { --tone: var(--sage); }
 .career [data-kind="work"] { --tone: var(--clay); }
 
-.career-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: .8rem;
-}
-
-.career-heading h2,
 .career-page h3 {
   margin: 0;
   font-size: calc(var(--intro-title) * .94);
@@ -38,7 +27,10 @@ main {
 
 .career-key {
   display: flex;
+  justify-content: flex-end;
   gap: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .875rem;
 }
@@ -62,7 +54,7 @@ main {
   --lead: 1.9rem;
   position: relative;
   height: calc(2 * var(--lane) + var(--axis) + var(--lead));
-  margin-top: .9rem;
+  margin-top: .45rem;
   overflow: clip;
 }
 
