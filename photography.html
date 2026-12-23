@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=20261222a">
+  <link rel="stylesheet" href="assets/site.css?v=20261223a">
 </head>
 <body class="photo-page">
   <a class="skip" href="#content">Skip to content</a>
@@ -48,6 +48,12 @@
     </div>
 
     <div class="photo-grid" id="photo-grid" data-filter="macro">
+      <article class="photo-intro" aria-label="About my photography">
+        <div class="photo-intro-body">
+          <p>I started photography in 2021 and hope to use it to support biodiversity conservation efforts.</p>
+          <p>You can explore some of my work below, and find more on Instagram: <a href="https://www.instagram.com/alexguti_nature/" target="_blank" rel="noopener noreferrer">@alexguti_nature</a></p>
+        </div>
+      </article>
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/01-heron.jpg" data-full-width="1636" data-full-height="2000"><picture><source type="image/webp" srcset="assets/photos/thumbs/01-heron.webp"><img src="assets/photos/thumbs/01-heron.jpg" width="480" height="587" alt="Heron" loading="lazy" decoding="async"></picture></button>
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/02-night-heron.jpg" data-full-width="2000" data-full-height="1473"><picture><source type="image/webp" srcset="assets/photos/thumbs/02-night-heron.webp"><img src="assets/photos/thumbs/02-night-heron.jpg" width="480" height="354" alt="Night heron" loading="lazy" decoding="async"></picture></button>
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/03-iguana.jpg" data-full-width="2000" data-full-height="1333"><picture><source type="image/webp" srcset="assets/photos/thumbs/03-iguana.webp"><img src="assets/photos/thumbs/03-iguana.jpg" width="480" height="320" alt="Iguana" loading="lazy" decoding="async"></picture></button>
@@ -91,7 +97,7 @@
       (function () {
         var grid = document.getElementById("photo-grid");
         if (!grid) return;
-        var cards = Array.prototype.slice.call(grid.querySelectorAll(".photo-card"));
+        var tiles = Array.prototype.slice.call(grid.querySelectorAll(".photo-intro, .photo-card"));
         var lastWidth = 0;
 
         function layout(force) {
@@ -104,12 +110,27 @@
           var gap = parseFloat(style.columnGap) || 0;
           var colWidth = (width - gap * (count - 1)) / count;
 
+          var firstPhotoRatio = 541 / 480;
+          for (var j = 0; j < tiles.length; j += 1) {
+            if (tiles[j].hidden || !tiles[j].classList.contains("photo-card")) continue;
+            var firstImg = tiles[j].querySelector("img");
+            if (firstImg) {
+              firstPhotoRatio = Number(firstImg.getAttribute("height")) / Number(firstImg.getAttribute("width"));
+              break;
+            }
+          }
+
           var items = [];
-          cards.forEach(function (card) {
-            if (card.hidden) return;
-            var img = card.querySelector("img");
-            var ratio = Number(img.getAttribute("height")) / Number(img.getAttribute("width"));
-            items.push({ card: card, order: items.length, height: colWidth * ratio + gap });
+          tiles.forEach(function (tile) {
+            if (tile.hidden) return;
+            var isIntro = tile.classList.contains("photo-intro");
+            var ratio = firstPhotoRatio;
+            if (!isIntro) {
+              var img = tile.querySelector("img");
+              ratio = Number(img.getAttribute("height")) / Number(img.getAttribute("width"));
+            }
+            var tileHeight = colWidth * ratio;
+            items.push({ card: tile, order: items.length, tileHeight: tileHeight, height: tileHeight + gap, pinned: isIntro });
           });
 
           var cols = [];
@@ -128,6 +149,7 @@
             var top = 0;
             col.forEach(function (item) {
               item.card.style.width = colWidth + "px";
+              if (item.pinned) item.card.style.height = item.tileHeight + "px";
               item.card.style.left = c * (colWidth + gap) + "px";
               item.card.style.top = top + "px";
               top += item.height;
@@ -153,12 +175,12 @@
             var best = range(totals) - 1;
             var pick = null;
             cols.forEach(function (from, a) {
-              if (!from.length) return;
+              if (!from.length || from[from.length - 1].pinned) return;
               var last = from[from.length - 1].height;
               cols.forEach(function (to, b) {
                 if (a === b) return;
                 var returned = [0];
-                if (to.length) returned.push(to[to.length - 1].height);
+                if (to.length && !to[to.length - 1].pinned) returned.push(to[to.length - 1].height);
                 returned.forEach(function (back, swap) {
                   var trial = totals.slice();
                   trial[a] += back - last;
