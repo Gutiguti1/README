@@ -196,17 +196,6 @@
   }
 }
 
-@media (max-width: 560px) {
-  .tab-switch:has(> a:only-child) {
-    display: inline-flex;
-    width: auto;
-  }
-
-  .tab-switch:has(> a:nth-child(3):last-child) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pondwell-diatom { animation-play-state: paused; }
 }
