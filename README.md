@@ -7,6 +7,7 @@ Live site: https://aguti.xyz/
 - [Overview](https://aguti.xyz/)
 - [Resume](https://aguti.xyz/resume.html)
 - [AI Portfolio](https://aguti.xyz/portfolio/)
+- [Posts](https://aguti.xyz/posts.html)
 - [Interests](https://aguti.xyz/interests.html) (`interests.html` redirects to its first sub-tab):
   - [Photography](https://aguti.xyz/photography.html)
   - [Books](https://aguti.xyz/books.html)
