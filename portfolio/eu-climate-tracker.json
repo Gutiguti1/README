@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T12:53:13Z",
+ "generated_at": "2026-12-23T12:33:56Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -37,14 +37,14 @@
    "name": "EUR-Lex RSS: Parliament and Council legislation",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "key": "eurlex-ojl",
    "name": "EUR-Lex RSS: Official Journal L acts",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "key": "eurlex-com",
@@ -100,7 +100,7 @@
    "name": "Germany: Bundesgesetzblatt",
    "url": "https://www.recht.bund.de/",
    "ok": true,
-   "count": 17
+   "count": 19
   },
   {
    "key": "de-bmukn",
@@ -114,7 +114,7 @@
    "name": "France: Sénat bills",
    "url": "https://www.senat.fr/rss/textes.rss",
    "ok": true,
-   "count": 1
+   "count": 3
   },
   {
    "key": "nl-stb",
@@ -166,6 +166,96 @@
   }
  ],
  "items": [
+  {
+   "id": "senat:7e5c5b8846cc",
+   "title": "Lutte contre les dépôts illégaux de déchets - texte N° 44",
+   "summary": "Proposition de loi visant à renforcer l'efficacité de la lutte contre les dépôts illégaux de déchets : texte N° 44 de Mme Laure DARCOS, déposé au Sénat le 13 octobre 2026",
+   "source": "Sénat (French Senate)",
+   "source_url": "https://www.senat.fr/leg/ppl26-044.html",
+   "date": "2026-12-23",
+   "jurisdiction": "FR",
+   "topic": "circular",
+   "status": "proposed",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-23T12:33:56Z",
+   "last_changed": "2026-12-23T12:33:56Z",
+   "change": "new",
+   "hash": "2c47276a41d5cd61",
+   "source_key": "fr-senat"
+  },
+  {
+   "id": "eurlex:32026R2859",
+   "title": "Regulation (EU) 2026/2859",
+   "summary": "suspending the application of the rules on the appointment of an authorised representative for the extended producer responsibility for packaging and packaging waste under Regulation (EU) 2025/40",
+   "source": "EUR-Lex (Official Journal feed)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2859",
+   "date": "2026-12-23",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-23T12:33:56Z",
+   "last_changed": "2026-12-23T12:33:56Z",
+   "change": "new",
+   "hash": "845b6b063b495b90",
+   "source_key": "eurlex-oj"
+  },
+  {
+   "id": "bgbl:2026/426",
+   "title": "Gesetz für einen planbaren, kosteneffizienten, netzverträglichen und marktorientierten Ausbau der erneuerbaren Energien im Stromsektor",
+   "summary": "Gesetz published in the Federal Law Gazette (BGBl. 2026 I Nr. 426 vom 23.12.2026), subject area Energieversorgung; Elektrizität und Gas.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/426",
+   "date": "2026-12-23",
+   "jurisdiction": "DE",
+   "topic": "energy",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-23T12:33:56Z",
+   "last_changed": "2026-12-23T12:33:56Z",
+   "change": "new",
+   "hash": "fedf0088e25616c6",
+   "source_key": "de-bgbl"
+  },
+  {
+   "id": "bgbl:2026/425",
+   "title": "Gesetz zur Änderung des Energiewirtschaftsrechts zur Synchronisierung des Anlagenzubaus mit dem Netzausbau sowie zur Verbesserung des Netzanschlussverfahrens",
+   "summary": "Gesetz published in the Federal Law Gazette (BGBl. 2026 I Nr. 425 vom 23.12.2026), subject area Energieversorgung; Elektrizität und Gas.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/425",
+   "date": "2026-12-23",
+   "jurisdiction": "DE",
+   "topic": "energy",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-23T12:33:56Z",
+   "last_changed": "2026-12-23T12:33:56Z",
+   "change": "new",
+   "hash": "f97da400e627f019",
+   "source_key": "de-bgbl"
+  },
+  {
+   "id": "bgbl:2026/421",
+   "title": "Gesetz zur Neuregelung des Rechts über entwaldungsfreie Produkte sowie zur Umsetzung von bestimmten Vorschriften der Richtlinie (EU) 2024/1203 über den strafrechtlichen Schutz der Umwelt",
+   "summary": "Gesetz published in the Federal Law Gazette (BGBl. 2026 I Nr. 421 vom 23.12.2026), subject area Forstwirtschaft; Kartellrecht.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/421",
+   "date": "2026-12-23",
+   "jurisdiction": "DE",
+   "topic": "deforestation",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-23T12:33:56Z",
+   "last_changed": "2026-12-23T12:33:56Z",
+   "change": "new",
+   "hash": "9eef12217487dcba",
+   "source_key": "de-bgbl"
+  },
   {
    "id": "hys:20241",
    "title": "Mid-term evaluation of the Social Climate Fund",
