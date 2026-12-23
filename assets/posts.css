@@ -1,14 +1,14 @@
 .posts-wall {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 1rem;
   align-items: start;
 }
 
 .posts-col {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1rem;
   min-width: 0;
 }
 
@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.15rem 1.2rem 1.1rem;
+  padding: 0.95rem 1.05rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
@@ -34,7 +34,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.55rem;
 }
 
 .post-meta {
@@ -44,15 +44,15 @@
 }
 
 .post-author {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
 }
 
 .post-date {
-  margin-top: 0.1rem;
-  font-size: 0.83rem;
+  margin-top: 0.08rem;
+  font-size: 0.8rem;
   line-height: 1.25;
   color: #6b6257;
 }
@@ -62,9 +62,9 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 32px;
-  height: 32px;
-  margin: -0.25rem -0.25rem 0 0;
+  width: 30px;
+  height: 30px;
+  margin: -0.2rem -0.2rem 0 0;
   border-radius: 6px;
   color: #0a66c2;
   transition: background-color 140ms ease, transform 140ms ease;
@@ -77,19 +77,19 @@
 
 .post-li-link svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 
 .post-body {
-  font-size: 0.94rem;
-  line-height: 1.54;
+  font-size: 0.91rem;
+  line-height: 1.48;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 .post-body p {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.5rem;
 }
 
 .post-body p:last-child,
@@ -111,12 +111,12 @@
 
 .post-body ul,
 .post-body ol {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.55rem;
   padding-left: 1.15rem;
 }
 
 .post-body li {
-  margin: 0.25rem 0;
+  margin: 0.22rem 0;
 }
 
 .post-list-plain {
@@ -125,11 +125,11 @@
 }
 
 .post-list-plain li {
-  margin: 0.32rem 0;
+  margin: 0.28rem 0;
 }
 
 .post-list-heading {
-  margin: 0.7rem 0 0.25rem;
+  margin: 0.6rem 0 0.2rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -137,22 +137,22 @@
 .post-divider {
   border: 0;
   border-top: 1px solid var(--line);
-  margin: 0.75rem 0;
+  margin: 0.65rem 0;
 }
 
 .post-more {
-  margin-top: 0.65rem;
+  margin-top: 0.5rem;
 }
 
 .post-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  margin-top: 0.05rem;
-  padding: 0.15rem 0;
+  margin-top: 0;
+  padding: 0.1rem 0;
   border: 0;
   background: none;
-  font-size: 0.87rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--pine);
   text-decoration: underline;
@@ -161,7 +161,7 @@
 }
 
 .post-more:not([hidden]) + .post-toggle {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 
 .post-toggle:hover {
@@ -172,7 +172,7 @@
 .post-media {
   display: block;
   width: 100%;
-  margin: 0.85rem 0 0;
+  margin: 0.65rem 0 0;
   padding: 0;
   border: 1px solid rgba(28, 25, 21, 0.09);
   border-radius: 8px;
@@ -185,7 +185,15 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   transition: transform 220ms ease;
+}
+
+.post-media.is-contain img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #fff;
 }
 
 .post-media:hover img {
@@ -213,7 +221,7 @@
   }
 
   .post-card {
-    padding: 1.05rem 1.05rem 1rem;
+    padding: 0.9rem 0.95rem 0.85rem;
   }
 }
 
