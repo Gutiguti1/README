@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
   <link rel="stylesheet" href="../assets/site.css?v=20261223w">
-  <link rel="stylesheet" href="../assets/forest-globe.css?v=20261221c">
+  <link rel="stylesheet" href="../assets/forest-globe.css?v=20261223d">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -57,55 +57,78 @@
     <section class="forest" aria-labelledby="forest-title">
       <h2 id="forest-title" class="sr-only">Where the world’s forests are disappearing</h2>
 
-      <div class="forest-controls" id="forest-controls">
-        <div class="forest-years">
-          <label class="forest-year-label" for="forest-year">
-            <span id="forest-range-label">Loss 2001 to</span>
-            <output id="forest-year-out" for="forest-year">2025</output>
-          </label>
-          <input type="range" id="forest-year" min="2001" max="2025" step="1" value="2025" aria-describedby="forest-range-label">
-        </div>
-        <fieldset class="forest-mode">
-          <legend class="sr-only">Years shown</legend>
-          <label><input type="radio" name="forest-mode" value="cumulative" checked><span>Since 2001</span></label>
-          <label><input type="radio" name="forest-mode" value="single"><span>That year only</span></label>
-        </fieldset>
-        <button type="button" class="button secondary forest-play" id="forest-play" aria-pressed="false">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
-          <span>Play years</span>
-        </button>
-        <button type="button" class="button forest-tour-btn" id="forest-tour">Guided tour</button>
-        <label class="forest-country">
-          <span class="sr-only">Country</span>
-          <select id="forest-country">
-            <option value="">Choose a country…</option>
-          </select>
-        </label>
-      </div>
+      <div class="forest-shell">
+        <header class="forest-header">
+          <div class="forest-brand">
+            <svg viewBox="0 0 34 34" aria-hidden="true">
+              <path d="M12 4L7 12.5h10ZM12 10L5.5 20h13ZM12 20v5.5M24.5 9.5L20.5 16h8ZM24.5 14l-5 7.5h10ZM24.5 21.5V26M3 29q14-5.5 28 0"/>
+            </svg>
+            <span>Deforestation Monitor</span>
+          </div>
 
-      <div class="forest-stage">
-        <div class="forest-map" id="forest-map" role="region" aria-label="Globe of tree cover loss. Drag or use the arrow keys to move, plus and minus to zoom. Click a country for its statistics."></div>
-        <p class="forest-status" id="forest-status" role="status">Loading the globe…</p>
+          <nav class="forest-nav" aria-label="Monitor controls">
+            <fieldset class="forest-mode">
+              <legend class="sr-only">Years shown</legend>
+              <label><input type="radio" name="forest-mode" value="cumulative" checked><span>Since 2001</span></label>
+              <label><input type="radio" name="forest-mode" value="single"><span>Single year</span></label>
+            </fieldset>
+            <button type="button" class="forest-nav-btn forest-play" id="forest-play" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
+              <span>Play years</span>
+            </button>
+            <button type="button" class="forest-nav-btn forest-tour-btn" id="forest-tour" aria-pressed="false">Guided tour</button>
+          </nav>
 
-        <div class="forest-legend" aria-label="Legend">
-          <p><span class="sw sw-loss" aria-hidden="true"></span><span id="legend-earlier">Tree cover loss, 2001–2024</span></p>
-          <p><span class="sw sw-year" aria-hidden="true"></span><span id="legend-year">Loss in 2025</span></p>
-        </div>
+          <div class="forest-readout" aria-live="polite">
+            <strong id="forest-header-year">2001–2025</strong>
+            <small id="forest-header-scope">Whole world</small>
+          </div>
+        </header>
 
-        <div class="forest-caption" id="forest-caption" role="dialog" aria-labelledby="forest-caption-title" hidden>
-          <p class="forest-caption-step" id="forest-caption-step"></p>
-          <h3 id="forest-caption-title"></h3>
-          <p id="forest-caption-text"></p>
-          <div class="forest-caption-nav">
-            <button type="button" class="button secondary" id="forest-prev">Back</button>
-            <button type="button" class="button" id="forest-next">Next</button>
-            <button type="button" class="forest-link-btn" id="forest-end">End tour</button>
+        <div class="forest-workspace">
+          <aside class="forest-panel" id="forest-panel" aria-labelledby="forest-panel-title" aria-live="polite">
+            <div class="forest-controls" id="forest-controls">
+              <div class="forest-years">
+                <div class="forest-year-head">
+                  <label class="forest-year-label" for="forest-year">
+                    <span id="forest-range-label">Loss 2001 to</span>
+                  </label>
+                  <output id="forest-year-out" for="forest-year">2025</output>
+                </div>
+                <input type="range" id="forest-year" min="2001" max="2025" step="1" value="2025" aria-describedby="forest-range-label">
+              </div>
+              <label class="forest-country">
+                <span class="sr-only">Country</span>
+                <select id="forest-country">
+                  <option value="">Choose a country…</option>
+                </select>
+              </label>
+            </div>
+            <div class="forest-panel-scroll" id="forest-panel-body"></div>
+            <footer class="forest-panel-foot">UMD Hansen / Global Forest Watch · 30 m tree cover loss</footer>
+          </aside>
+
+          <div class="forest-stage">
+            <div class="forest-map" id="forest-map" role="region" aria-label="Globe of tree cover loss. Drag or use the arrow keys to move, plus and minus to zoom. Click a country for its statistics."></div>
+            <p class="forest-status" id="forest-status" role="status">Loading the globe…</p>
+
+            <div class="forest-legend" aria-label="Legend">
+              <p><span class="sw sw-loss" aria-hidden="true"></span><span id="legend-earlier">Tree cover loss, 2001–2024</span></p>
+              <p><span class="sw sw-year" aria-hidden="true"></span><span id="legend-year">Loss in 2025</span></p>
+            </div>
+
+            <div class="forest-caption" id="forest-caption" role="dialog" aria-labelledby="forest-caption-title" hidden>
+              <p class="forest-caption-step" id="forest-caption-step"></p>
+              <h3 id="forest-caption-title"></h3>
+              <p id="forest-caption-text"></p>
+              <div class="forest-caption-nav">
+                <button type="button" class="forest-btn forest-btn-secondary" id="forest-prev">Back</button>
+                <button type="button" class="forest-btn forest-btn-primary" id="forest-next">Next</button>
+                <button type="button" class="forest-link-btn" id="forest-end">End tour</button>
+              </div>
+            </div>
           </div>
         </div>
-
-        <aside class="forest-panel" id="forest-panel" aria-labelledby="forest-panel-title" aria-live="polite">
-          <div id="forest-panel-body"></div>
-        </aside>
       </div>
 
       <details class="forest-about">
@@ -132,6 +155,6 @@
     </nav>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
-  <script src="../assets/forest-globe.js?v=20261221a" defer></script>
+  <script src="../assets/forest-globe.js?v=20261223b" defer></script>
 </body>
 </html>

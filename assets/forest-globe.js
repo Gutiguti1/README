@@ -35,6 +35,8 @@
     next: $("forest-next"),
     end: $("forest-end"),
     sources: $("forest-sources"),
+    headerYear: $("forest-header-year"),
+    headerScope: $("forest-header-scope"),
   };
 
   const state = { data: null, first: 2001, last: 2025, year: 2025, mode: "cumulative", iso: null, playing: false, tour: -1 };
@@ -195,12 +197,11 @@
   /* ---------- Map ---------- */
 
   function panelPadding() {
-    return el.map.clientWidth > 900 ? { top: 0, bottom: 0, left: 0, right: 380 } : { top: 0, bottom: 0, left: 0, right: 0 };
+    return { top: 0, bottom: 0, left: 0, right: 0 };
   }
 
   function initialZoom() {
-    const width = el.map.clientWidth - panelPadding().right;
-    const size = Math.min(width, el.map.clientHeight) || 500;
+    const size = Math.min(el.map.clientWidth, el.map.clientHeight) || 500;
     return Math.max(0.2, Math.log2((size * 0.82 * Math.PI) / 512));
   }
 
@@ -251,7 +252,7 @@
           labels: { type: "raster", tiles: [LABELS], tileSize: 256, maxzoom: 19 },
         },
         layers: [
-          { id: "space", type: "background", paint: { "background-color": "#0b1d24" } },
+          { id: "space", type: "background", paint: { "background-color": "#071612" } },
           { id: "imagery", type: "raster", source: "imagery" },
           { id: "labels", type: "raster", source: "labels", minzoom: 3.5, paint: { "raster-opacity": 0.85 } },
         ],
@@ -265,7 +266,7 @@
     });
     map.setPadding(panelPadding());
     map.on("resize", () => map.setPadding(panelPadding()));
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-left");
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
     map.keyboard.enable();
 
     const container = map.getCanvasContainer();
@@ -352,6 +353,7 @@
     el.yearOut.textContent = String(state.year);
     el.rangeLabel.textContent = state.mode === "single" ? "Loss in" : `Loss ${state.first} to`;
     el.year.setAttribute("aria-valuetext", state.mode === "single" ? `Loss in ${to}` : `Loss from ${from} to ${to}`);
+    if (el.headerYear) el.headerYear.textContent = from === to ? String(to) : `${from}–${to}`;
     el.legendYear.textContent = `Loss in ${to}`;
     const earlier = state.mode === "cumulative" && to > state.first;
     el.legendEarlier.parentElement.hidden = !earlier;
@@ -484,8 +486,10 @@
     const shareText = share >= 0.1 ? `${share.toFixed(share >= 10 ? 0 : 1)}% of ${whose} tree cover in 2000` : share > 0 ? `under 0.1% of ${whose} tree cover in 2000` : "";
     return `<dl class="fp-stats">
       <div class="fp-stat fp-main"><dt>Tree cover loss ${rangeText([from, to])}</dt><dd>${fmtHa(loss)}</dd>${shareText ? `<p>${shareText}</p>` : ""}</div>
-      <div class="fp-stat"><dt>Primary forest loss ${pFrom <= to ? rangeText([pFrom, to]) : ""}</dt><dd>${prim >= 1 ? fmtHa(prim) : "None recorded"}</dd></div>
-      <div class="fp-stat"><dt>Emissions from loss</dt><dd>${co2 >= 1 ? fmtCo2(co2) : "—"}</dd></div>
+      <div class="fp-summary">
+        <div class="fp-stat"><dt>Primary forest ${pFrom <= to ? rangeText([pFrom, to]) : ""}</dt><dd>${prim >= 1 ? fmtHa(prim) : "None recorded"}</dd></div>
+        <div class="fp-stat"><dt>Emissions from loss</dt><dd>${co2 >= 1 ? fmtCo2(co2) : "—"}</dd></div>
+      </div>
     </dl>`;
   }
 
@@ -495,31 +499,41 @@
     let html;
     if (iso) {
       const c = state.data.countries[iso];
+      if (el.headerScope) el.headerScope.textContent = c.name;
       html = `<div class="fp-head">
-          <div><p class="kicker">Country</p><h3 id="forest-panel-title" tabindex="-1">${esc(c.name)}</h3></div>
+          <div><p class="fp-eyebrow">Country</p><h3 id="forest-panel-title" tabindex="-1">${esc(c.name)}</h3></div>
           <button type="button" class="fp-close" id="fp-close" aria-label="Close ${esc(c.name)} and show the world">×</button>
         </div>
         ${statsBlock(c, c.extent2000, "its")}
-        <h4>Loss each year</h4>
-        ${chartSvg(c, c.name)}
-        <h4>What drove the loss, ${state.first}–${state.last}</h4>
-        ${driversHtml(c.drivers)}
-        <p class="fp-link"><a href="https://www.globalforestwatch.org/dashboards/country/${esc(iso)}/">${esc(c.name)} on Global Forest Watch</a></p>`;
+        <div class="fp-section">
+          <h4>Loss each year</h4>
+          ${chartSvg(c, c.name)}
+        </div>
+        <div class="fp-section">
+          <h4>What drove the loss, ${state.first}–${state.last}</h4>
+          ${driversHtml(c.drivers)}
+        </div>
+        <a class="fp-external" href="https://www.globalforestwatch.org/dashboards/country/${esc(iso)}/" target="_blank" rel="noopener noreferrer">${esc(c.name)} on Global Forest Watch</a>`;
     } else {
       const [from, to] = range();
+      if (el.headerScope) el.headerScope.textContent = "Whole world";
       const top = Object.entries(state.data.countries)
         .map(([k, c]) => [k, c.name, sum(c.loss, from, to)])
         .sort((a, b) => b[2] - a[2])
         .slice(0, 6);
-      html = `<div class="fp-head"><div><p class="kicker">Whole world</p><h3 id="forest-panel-title" tabindex="-1">Global tree cover loss</h3></div></div>
+      html = `<div class="fp-head"><div><p class="fp-eyebrow">Whole world</p><h3 id="forest-panel-title" tabindex="-1">Global tree cover loss</h3></div></div>
         ${statsBlock(world, world.extent2000, "the world’s")}
-        <h4>Loss each year</h4>
-        ${chartSvg(world, "World")}
-        <h4>Most loss ${rangeText([from, to])}</h4>
-        <ol class="fp-top">${top
-          .map(([k, name, v]) => `<li><button type="button" data-iso="${esc(k)}">${esc(name)}</button><span>${fmtShort(v)}</span></li>`)
-          .join("")}</ol>
-        <p class="fp-note">Click a country on the globe, or choose one from the list above the map.</p>`;
+        <div class="fp-section">
+          <h4>Loss each year</h4>
+          ${chartSvg(world, "World")}
+        </div>
+        <div class="fp-section">
+          <h4>Most loss ${rangeText([from, to])}</h4>
+          <ol class="fp-top">${top
+            .map(([k, name, v]) => `<li><button type="button" data-iso="${esc(k)}">${esc(name)}</button><span>${fmtShort(v)}</span></li>`)
+            .join("")}</ol>
+          <p class="fp-note">Click a country on the globe, or choose one from the selector above.</p>
+        </div>`;
     }
     el.panel.innerHTML = html;
     const close = $("fp-close");
@@ -598,6 +612,7 @@
       document.querySelector('input[name="forest-mode"][value="cumulative"]').checked = true;
       setYear(state.last, { immediate: true });
     }
+    el.tour.setAttribute("aria-pressed", "true");
     showStop(0);
     el.next.focus({ preventScroll: true });
   }
@@ -605,6 +620,7 @@
   function endTour() {
     state.tour = -1;
     el.caption.hidden = true;
+    el.tour.setAttribute("aria-pressed", "false");
     el.tour.focus({ preventScroll: true });
   }
 
