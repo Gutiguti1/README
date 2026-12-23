@@ -22,20 +22,20 @@
       min-height: 100vh;
       min-height: 100svh;
       color: var(--ink);
-      background: white;
+      background: var(--paper);
       font: 16px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
     main {
       /* Keep the gallery's 460 × 288 composition at every preview size. */
-      width: min(89vw, 143svh, 920px);
+      width: min(100vw, calc(100svh * 460 / 288), 1200px);
       aspect-ratio: 460 / 288;
       container-type: inline-size;
       display: grid;
       grid-template-rows: 16% minmax(0, 1fr);
       background: var(--paper);
-      border-radius: 1.52% / 2.43%;
+      border-radius: 0;
       overflow: hidden;
     }
     header, h1, .row, button, .time {

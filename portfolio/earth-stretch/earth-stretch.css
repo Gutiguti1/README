@@ -39,6 +39,24 @@ button:disabled { opacity:.5; cursor:default }
 #seek { --color:var(--accent); --knob:11px; flex:1 }
 svg { width:17px; height:17px; fill:currentColor }
 #error { color:#ffaba5 }
+@media(min-width:600px) {
+  main {
+    width:min(100%, 1040px);
+    grid-template-columns:clamp(220px, 34%, 340px) minmax(0, 1fr);
+    gap:clamp(12px, 2.5vw, 32px);
+    padding:clamp(12px, 2.4svh, 24px) clamp(16px, 3vw, 36px);
+  }
+  aside { padding:0; font-size:clamp(13px, 1.45vw, 15px) }
+  #controls { gap:clamp(8px, 1.4svh, 14px) }
+  .options { margin:clamp(8px, 1.5svh, 14px) 0 }
+  .transport { padding-top:clamp(10px, 1.8svh, 16px) }
+  button { width:34px; height:34px }
+  svg { width:19px; height:19px }
+  canvas {
+    width:min(100%, calc(100svh - clamp(24px, 4.8svh, 48px)));
+    justify-self:center;
+  }
+}
 @media(max-width:540px) {
   aside { padding:10px clamp(9px,2.5vw,14px); font-size:12px }
   .options label { gap:4px }
