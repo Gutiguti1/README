@@ -14,7 +14,7 @@ Live site: https://aguti.xyz/
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The AI Portfolio has six primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
+The AI Portfolio has five primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
 
 1. Marketing, where the Portfolio tab opens (`portfolio/marketing.html` also redirects to its first sub-tab):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
@@ -26,9 +26,8 @@ The AI Portfolio has six primary sections, in order, each opening directly on it
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 3. Finance (`portfolio/finance.html` redirects to its first sub-tab):
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
-4. Supply Chain (`portfolio/supply-chain.html`, placeholder for upcoming projects)
-5. Research (`portfolio/research.html`, placeholder for upcoming projects)
-6. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
+4. Research (`portfolio/research.html`, placeholder for upcoming projects)
+5. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
 
