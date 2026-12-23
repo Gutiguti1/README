@@ -26,7 +26,7 @@ The AI Portfolio has five primary sections, in order, each opening directly on i
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 3. Finance (`portfolio/finance.html` redirects to its first sub-tab):
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
-4. Research & Education (`portfolio/research.html`, placeholder for upcoming projects)
+4. Research (`portfolio/research.html`, placeholder for upcoming projects)
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
