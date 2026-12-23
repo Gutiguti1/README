@@ -741,7 +741,50 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   cursor: pointer;
 }
 
-.photo-grid.is-masonry .photo-card {
+.photo-intro {
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  aspect-ratio: 480 / 541;
+  margin: 0 0 var(--photo-gap);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--pine);
+  background: var(--paper-2);
+  color: var(--ink);
+  break-inside: avoid;
+}
+
+.photo-intro-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.45rem, 3.8cqi, 0.8rem);
+  height: 100%;
+  padding: clamp(0.65rem, 7cqi, 1.35rem) clamp(0.75rem, 7.5cqi, 1.4rem);
+}
+
+.photo-intro p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(0.8rem, 6.9cqi, 1.12rem);
+  line-height: 1.4;
+}
+
+.photo-intro a {
+  color: var(--pine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+.photo-intro a:hover {
+  color: var(--clay-deep);
+}
+
+.photo-grid.is-masonry .photo-card,
+.photo-grid.is-masonry .photo-intro {
   position: absolute;
   margin: 0;
 }
@@ -853,7 +896,7 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 @media (forced-colors: active) {
-  .card, .frame, .spine, .button, .blanks, .slot, .ig-panel {
+  .card, .frame, .spine, .button, .blanks, .slot, .ig-panel, .photo-intro {
     border: 1px solid CanvasText;
   }
 }
@@ -1053,7 +1096,7 @@ main p a {
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
-  .spine, .frame, .intro-photo img { print-color-adjust: exact; }
+  .spine, .frame, .intro-photo img, .photo-intro { print-color-adjust: exact; }
   .intro-card { background: white; color: black; border-color: black; }
   .intro-card a { color: black; }
   .intro-photo img { position: static; height: auto; }
