@@ -749,7 +749,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   margin: 0 0 var(--photo-gap);
   border: 1px solid var(--line);
   border-top: 3px solid var(--pine);
-  background: var(--paper);
+  background: var(--paper-2);
   color: var(--ink);
   break-inside: avoid;
 }
