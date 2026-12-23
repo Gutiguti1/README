@@ -1,0 +1,108 @@
+{
+  "cranes": {
+    "data": [
+      {
+        "id": 4,
+        "wharf": 6,
+        "report": "Scheduled for decommission"
+      },
+      {
+        "id": 5,
+        "wharf": 6,
+        "report": "In service"
+      },
+      {
+        "id": 6,
+        "wharf": 6,
+        "report": "In service"
+      },
+      {
+        "id": 7,
+        "wharf": 5,
+        "report": "In service"
+      },
+      {
+        "id": 8,
+        "wharf": 5,
+        "report": "In service"
+      },
+      {
+        "id": 9,
+        "wharf": 5,
+        "report": "Trolley Short Rail Replacement"
+      },
+      {
+        "id": 10,
+        "wharf": 1,
+        "report": "Scheduled for decommission"
+      },
+      {
+        "id": 11,
+        "wharf": 4,
+        "report": "In service"
+      },
+      {
+        "id": 12,
+        "wharf": 4,
+        "report": "Festoon rail repair"
+      },
+      {
+        "id": 13,
+        "wharf": 3,
+        "report": "In service"
+      },
+      {
+        "id": 14,
+        "wharf": 3,
+        "report": "In service"
+      },
+      {
+        "id": 15,
+        "wharf": 2,
+        "report": "Hoist & Gantry Service Brake Replacement"
+      },
+      {
+        "id": 16,
+        "wharf": 2,
+        "report": "In service"
+      }
+    ],
+    "fetched": 1798054403
+  },
+  "sky": {
+    "data": {
+      "obsTime": 1798051980,
+      "visib": "10+",
+      "cover": "BKN",
+      "wxString": null
+    },
+    "fetched": 1798054403
+  },
+  "storms": {
+    "data": [],
+    "fetched": 1798054403
+  },
+  "aqi": {
+    "data": [
+      {
+        "observed": "2026-12-23T14:00:00-05:00",
+        "pollutant": "PM2.5",
+        "aqi": 41,
+        "category": "Good"
+      },
+      {
+        "observed": "2026-12-23T14:00:00-05:00",
+        "pollutant": "OZONE",
+        "aqi": 37,
+        "category": "Good"
+      },
+      {
+        "observed": "2026-12-23T14:00:00-05:00",
+        "pollutant": "PM10",
+        "aqi": 17,
+        "category": "Good"
+      }
+    ],
+    "fetched": 1798054403
+  }
+}
