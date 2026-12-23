@@ -1,0 +1,375 @@
+/* Keep the résumé hierarchy tied to the two sizes in the introduction. */
+main {
+  --intro-title: clamp(1.22rem, 2.15vw, 1.62rem);
+  --intro-text: clamp(1rem, 1.65vw, 1.2rem);
+}
+
+.resume-card .intro-copy p { font-size: var(--intro-title); }
+.resume-card .intro-copy p.is-regular { font-size: var(--intro-text); }
+
+.career {
+  container-type: inline-size;
+  margin: 1.7rem 0;
+  --sage: #567b65;
+  --muted: #615d54;
+  --slide: 420ms cubic-bezier(.2, .76, .21, 1);
+}
+
+.career [data-kind="education"] { --tone: var(--sage); }
+.career [data-kind="work"] { --tone: var(--clay); }
+
+.career-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .8rem;
+}
+
+.career-heading h2,
+.career-page h3 {
+  margin: 0;
+  font-size: calc(var(--intro-title) * .94);
+  color: var(--pine);
+  font-weight: 600;
+}
+
+.career-key {
+  display: flex;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.career-key span::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 4px;
+  background: var(--tone);
+  vertical-align: middle;
+  margin-right: .4rem;
+}
+
+/* Without JavaScript, the complete résumé remains readable in document order. */
+.career:not(.is-ready) :is(.career-timeline, .career-key, .career-spine) { display: none; }
+
+.career-timeline {
+  --lane: 5.4rem;
+  --axis: 1.85rem;
+  --lead: 1.9rem;
+  position: relative;
+  height: calc(2 * var(--lane) + var(--axis) + var(--lead));
+  margin-top: .9rem;
+  overflow: clip;
+}
+
+.career-years {
+  position: absolute;
+  inset: var(--lane) 0 auto;
+  background: var(--pine);
+  color: var(--paper-2);
+  height: var(--axis);
+  font: 600 clamp(.7rem, 1.85cqw, .875rem)/var(--axis) var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.career-years span {
+  position: absolute;
+  width: 10.5%;
+  text-align: center;
+}
+
+.career-years span:first-child { width: 13.5%; }
+.career-years span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 5px;
+  border-left: 1px solid #c0cfc1;
+}
+
+.career-years span:first-child::before {
+  left: 100%;
+  height: 100%;
+  width: 5px;
+  border-inline: 1px solid var(--paper-2);
+  transform: skew(-15deg);
+}
+
+.career button {
+  cursor: pointer;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+.career-stop {
+  position: absolute;
+  top: 0;
+  height: var(--lane);
+  color: var(--muted);
+  outline-offset: -2px;
+}
+
+.career-stop[data-kind="work"] { top: calc(var(--lane) + var(--axis)); }
+.career-stop span {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  bottom: 1.35rem;
+  display: grid;
+  justify-items: center;
+  gap: .32rem;
+  font-size: clamp(.75rem, 1.8cqw, .875rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.career-stop[data-kind="work"] span { top: 1.35rem; bottom: auto; }
+.career-stop img {
+  display: block;
+  width: min(15cqw, 7.25rem);
+  height: 1.85rem;
+  object-fit: contain;
+  filter: grayscale(.84);
+  opacity: .76;
+  transition: filter .2s, opacity .2s, transform .25s;
+}
+
+.career-stop[data-kind="education"] img { width: min(10cqw, 5.25rem); height: 2rem; }
+.career-stop[aria-controls="lse"] img { width: min(16cqw, 5.5rem); }
+.career-stop[aria-controls="dandelion"] img { width: min(18cqw, 7.5rem); }
+.career-stop[aria-controls="wvu"] span { left: max(50%, 2.6rem); }
+.career-stop[aria-controls="uva"] span { left: max(50%, calc(8.4rem - 12cqw)); }
+
+.career-stop::after {
+  content: "";
+  position: absolute;
+  inset: auto 2px .35rem;
+  height: 5px;
+  background: var(--tone);
+  opacity: .43;
+  transform-origin: bottom;
+  transition: opacity .22s, transform .22s;
+}
+
+.career-stop[data-kind="work"]::after { top: .35rem; bottom: auto; transform-origin: top; }
+.career-stop:is([aria-pressed="true"], :hover, :focus-visible, .is-paired)::after {
+  opacity: 1;
+  transform: scaleY(1.55);
+}
+
+.career-stop:is([aria-pressed="true"], :hover, :focus-visible, .is-paired) img {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.career-stop[aria-pressed="true"] { color: var(--tone); font-weight: 600; }
+.career-stop[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border: .38rem solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--tone);
+}
+
+.career-stop[data-kind="work"]::before { top: 0; bottom: auto; transform: translateX(-50%) rotate(180deg); }
+.career-pin {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--lead);
+  border-left: 1px solid var(--tone);
+  transition: transform var(--slide);
+  pointer-events: none;
+}
+
+.career-pin::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+/* All pages share one grid cell. Only the spines move, never the text width. */
+.career-shelf {
+  position: relative;
+  --step: clamp(2rem, 5.45cqw, 3.06rem);
+  --gap: 4px;
+}
+
+.is-ready .career-shelf { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+.career .career-spine {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--index) * var(--step));
+  width: calc(var(--step) - var(--gap));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--pine);
+  box-shadow: 1px 2px 3px #3928090a;
+  transition: transform var(--slide), translate .24s, background .2s, color .2s;
+}
+
+.career-spine.is-after {
+  transform: translateX(calc(100cqw - var(--count) * var(--step) + var(--gap)));
+}
+
+.career-spine::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  width: 62%;
+  height: 5px;
+  border-block: 1px solid var(--tone);
+  border-top-width: 2px;
+}
+
+.career-spine span:first-child {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 600 min(var(--intro-text), clamp(.875rem, 2.3cqw, 1.0625rem))/1 var(--serif);
+}
+
+.career-spine span:last-child {
+  position: absolute;
+  bottom: 1rem;
+  font-size: clamp(.7rem, 1.6cqw, .8125rem);
+  font-weight: 600;
+}
+
+.career .career-spine:is(:hover, :focus-visible, .is-paired) {
+  background: var(--pine);
+  color: var(--paper-2);
+  translate: 0 -4px;
+  --tone: var(--paper);
+}
+
+.career-page {
+  margin-top: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3.45cqw, 2.2rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--tone);
+  background: var(--paper-2);
+  box-shadow: 0 4px 10px #36250d0a;
+  font-size: clamp(.9rem, 2.12cqw, 1rem);
+  line-height: 1.5;
+}
+
+.is-ready .career-page {
+  grid-area: 1 / 1;
+  margin: 0;
+  width: calc(100% - (var(--count) - 1) * var(--step));
+  transform: translateX(calc(var(--index) * var(--step)));
+  visibility: hidden;
+}
+
+.is-ready .career-page.is-active { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .career-page.is-active > * { animation: career-in .32s ease-out; }
+}
+
+@keyframes career-in {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.career-page h3 { font-size: calc(var(--intro-title) * .9); }
+.career-role {
+  margin: .4rem 0 .2rem;
+  font-size: min(var(--intro-text), 1.0625rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.career-date { margin: 0 0 1rem; font-size: .875rem; color: var(--muted); }
+.career-city { margin-left: .5rem; padding-left: .6rem; border-left: 1px solid var(--line); white-space: nowrap; }
+.role-body { margin: .65rem 0 0; }
+.career-page a { font-weight: 600; color: var(--pine); }
+.role-sub {
+  margin: 1.2rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+  color: var(--tone);
+  font: 600 .875rem/1.3 var(--sans);
+}
+
+/* The leading dot lives in the gap, so a wrapped row clips its first dot. */
+.role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 20px;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+  font: 400 .875rem/1.45 var(--sans);
+}
+
+.role-tags li { position: relative; max-width: 100%; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.role-tags li::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: .725em;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+@container (max-width: 42rem) {
+  .career-timeline { --lane: 4.5rem; --lead: 1.4rem; }
+  .career-stop span { font-size: 0; gap: 0; }
+  .career-stop span::after { content: attr(data-short); font-size: .75rem; margin-top: 3px; }
+  .career-stop[aria-controls] span { left: 50%; }
+  .career-stop[aria-controls="wvu"] span { left: max(50%, 1rem); }
+  .career-stop[aria-controls="south-pole"] span { left: min(50%, calc(100% - 1.75rem)); }
+  .career-stop[aria-controls] img { height: 1.5rem; }
+}
+
+@container (max-width: 31rem) {
+  .career .career-spine { display: none; }
+  .is-ready .career-page { width: 100%; transform: none; }
+  .is-ready .career-page:not(.is-active) { display: none; }
+  .career-years span:nth-child(even) { display: none; }
+  .career-years span:first-child { width: 16%; }
+  .career-key { font-size: .8rem; }
+  .career-city { display: block; border: 0; margin: 0; padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career *, .career *::after { transition: none !important; }
+}
+
+@media print {
+  .career-timeline, .career-key, .career .career-spine { display: none; }
+  .is-ready .career-shelf { display: block; }
+  .career.is-ready .career-page {
+    display: block;
+    visibility: visible;
+    transform: none;
+    width: 100%;
+    break-inside: avoid;
+    margin-top: 1rem;
+  }
+}
