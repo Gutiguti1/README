@@ -16,7 +16,8 @@ let snapshot,recheck=0;
 async function report(key){
   if(!snapshot||now()>=recheck){
     recheck=now()+120;
-    snapshot=request(reportsURL).then(r=>r.json()).catch(()=>request('./reports.json').then(r=>r.json()));
+    snapshot=request(reportsURL).then(r=>r.json())
+      .catch(()=>request(new URL('./reports.json',import.meta.url)).then(r=>r.json()));
   }
   const entry=(await snapshot)[key];
   if(!entry?.data||!Number.isFinite(entry.fetched))throw Error('No report');
