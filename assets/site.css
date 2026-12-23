@@ -461,8 +461,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .slot li { margin: 0.25rem 0; }
 
-.books-intro,
-.photo-intro {
+.books-intro {
   margin: 0 0 1.15rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--line);
@@ -471,24 +470,10 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   color: var(--ink);
 }
 
-.books-intro p,
-.photo-intro p {
+.books-intro p {
   margin: 0;
   font-size: clamp(0.95rem, 1.5vw, 1.05rem);
   line-height: 1.5;
-}
-
-.photo-intro a {
-  color: var(--pine);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.14em;
-  overflow-wrap: anywhere;
-}
-
-.photo-intro a:hover {
-  color: var(--clay-deep);
 }
 
 .shelf-wrap {
@@ -883,7 +868,7 @@ dialog form { margin: 0 0 0.6rem; }
 }
 
 @media (forced-colors: active) {
-  .card, .frame, .spine, .button, .blanks, .slot, .ig-panel, .photo-intro, .books-intro {
+  .card, .frame, .spine, .button, .blanks, .slot, .ig-panel, .books-intro {
     border: 1px solid CanvasText;
   }
 }
@@ -1083,7 +1068,7 @@ main p a {
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
-  .spine, .frame, .intro-photo img, .photo-intro, .books-intro { print-color-adjust: exact; }
+  .spine, .frame, .intro-photo img, .books-intro { print-color-adjust: exact; }
   .intro-card { background: white; color: black; border-color: black; }
   .intro-card a { color: black; }
   .intro-photo img { position: static; height: auto; }
