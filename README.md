@@ -21,6 +21,7 @@ The AI Portfolio has five primary sections, in order, each opening directly on i
    - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Birds of Florida, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), The Climate Hourglass, and [The CDR Stack](https://aguti.xyz/portfolio/animations.html#cdr-stack), an interactive guide to five carbon dioxide removal pathways.
    - [Videos](https://aguti.xyz/portfolio/videos.html), short campaign videos and brand motion clips, including the Pondwell Carbon algae farm animation and [Particle Whale](https://aguti.xyz/portfolio/videos.html#particle-whale). The 20-second whale loop uses [NOAA Fisheries humpback song](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals) (Meno-song-NOAA-PAGroup-13) and a [CC0 humpback model from Grab3D](https://grab3d.com/models/animals/humpback-whale/).
 2. Business Intelligence:
+   - [PortMiami Digital Twin](https://aguti.xyz/portfolio/portmiami.html), an interactive 3D harbor with recent vessel reports, crane availability, cameras, conditions and browser-local replay.
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
@@ -30,6 +31,10 @@ The AI Portfolio has five primary sections, in order, each opening directly on i
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
+
+PortMiami runs on static GitHub Pages under `assets/portmiami/`. The browser requests Open Waters AIS, NOAA observations, alerts, radar and the POMTOC schedule directly. Replay only stores local history on the visitor’s device while the page is visible. Do not publish AIS records or remove the source credits. This is a noncommercial visualization, not a navigation chart; ships, buildings and crane motions are illustrative.
+
+The PortMiami public reports workflow runs every ten minutes, subject to GitHub scheduling delays. It updates only `reports.json` on the `portmiami-data` branch for PMCM crane availability, KMIA weather, NHC storms and Miami AirNow readings. The viewer falls back to the bundled snapshot on outages, retains timestamps and disables crane motion after 15 minutes without a fresh report. To update the bundled fallback run `python3 scripts/portmiami.py assets/portmiami/reports.json`.
 
 The [biochar model](https://aguti.xyz/portfolio/biochar.html) is an interactive 3D scene of the biochar cycle: cropland, processing, the kiln and the return to soil. Every object is built in code, with no downloaded 3D files and no data feeds. The page is `portfolio/biochar.html`, styled by `assets/biochar.css`. The scene lives in `assets/biochar/`: `main.js` sets up the renderer, camera, controls and panel, `stages.js` holds the text and camera position for each stage, `layout.js` holds where things sit on the island, and each file in `world/` builds one part (the island, crops, barn, kiln, tractor and so on), so a part can be replaced without touching the rest. It is drawn with three.js r170 (MIT license); only the files the scene uses are bundled, under `assets/vendor/three/`, and the page's import map points to them. The page picks its own picture quality from how fast the device draws it. Adding `?ao=1` or `?ao=0` to the address forces the soft contact shading on or off, and `?quality=low` thins the grass.
 

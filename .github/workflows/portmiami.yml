@@ -1,0 +1,50 @@
+name: PortMiami public reports
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/portmiami.yml
+      - scripts/portmiami.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portmiami-reports
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            assets/portmiami
+      - name: Update public reports without rebuilding the website
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only reports.json belongs on this branch. Never publish vessel positions.
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/portmiami-data; then
+            git fetch --depth=1 origin refs/heads/portmiami-data
+            git show FETCH_HEAD:reports.json > reports.json
+            parent=(-p FETCH_HEAD)
+          else
+            cp assets/portmiami/reports.json reports.json
+          fi
+          python3 scripts/portmiami.py reports.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w reports.json)
+          tree=$(printf '100644 blob %s\treports.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh PortMiami public reports")
+          git push origin "$commit:refs/heads/portmiami-data"
