@@ -25,28 +25,8 @@ main {
   font-weight: 600;
 }
 
-.career-key {
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
-  padding-top: .75rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .875rem;
-}
-
-.career-key span::before {
-  content: "";
-  display: inline-block;
-  width: 1.1rem;
-  height: 4px;
-  background: var(--tone);
-  vertical-align: middle;
-  margin-right: .4rem;
-}
-
 /* Without JavaScript, the complete résumé remains readable in document order. */
-.career:not(.is-ready) :is(.career-timeline, .career-key, .career-spine) { display: none; }
+.career:not(.is-ready) :is(.career-timeline, .career-spine) { display: none; }
 
 .career-timeline {
   --lane: 5.4rem;
@@ -345,7 +325,6 @@ main {
   .is-ready .career-page:not(.is-active) { display: none; }
   .career-years span:nth-child(even) { display: none; }
   .career-years span:first-child { width: 16%; }
-  .career-key { font-size: .8rem; }
   .career-city { display: block; border: 0; margin: 0; padding: 0; }
 }
 
@@ -354,7 +333,7 @@ main {
 }
 
 @media print {
-  .career-timeline, .career-key, .career .career-spine { display: none; }
+  .career-timeline, .career .career-spine { display: none; }
   .is-ready .career-shelf { display: block; }
   .career.is-ready .career-page {
     display: block;
