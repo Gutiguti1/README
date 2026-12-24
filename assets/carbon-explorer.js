@@ -191,6 +191,12 @@
   var LEVEL_LABELS = { caution: "Caution", context: "Context", label: "Label" };
 
   var els = {
+    through: document.getElementById("cx-through"),
+    version: document.getElementById("cx-version"),
+    scope: document.getElementById("cx-scope"),
+    toggle: document.getElementById("cx-toggle"),
+    advanced: document.getElementById("cx-advanced"),
+    projectsTitle: document.getElementById("cx-projects-title"),
     stats: document.getElementById("cx-stats"),
     form: document.getElementById("cx-filters"),
     reg: document.getElementById("f-reg"),
@@ -244,6 +250,7 @@
   var lastTrigger = null;
 
   var compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  var overview = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 2 });
   var whole = new Intl.NumberFormat("en");
 
   function fmt(n) { return whole.format(Math.round(n)); }
@@ -330,8 +337,9 @@
     els.q.value = params.get("q") || "";
     els.issuing.checked = params.get("issuing") === "1";
     els.noarb.checked = params.get("compliance") === "exclude";
+    els.advanced.open = !!(els.flag.value || els.q.value || els.issuing.checked || els.noarb.checked);
     var chart = params.get("chart");
-    if (chart && MODES[chart]) els.modes.querySelector('input[value="' + chart + '"]').checked = true;
+    if (Object.keys(MODES).includes(chart)) els.modes.querySelector('input[value="' + chart + '"]').checked = true;
     var sort = params.get("sort");
     var year = parseInt(params.get("year"), 10);
     if (year >= 1990 && year <= 2100) selYear = year;
@@ -354,7 +362,7 @@
     if (els.q.value.trim()) params.set("q", els.q.value.trim());
     if (s.issuing) params.set("issuing", "1");
     if (s.noarb) params.set("compliance", "exclude");
-    if (chartMode() !== "retired") params.set("chart", chartMode());
+    if (chartMode() !== "both") params.set("chart", chartMode());
     if (selYear) params.set("year", selYear);
     if (sortKey !== defaultSort() || sortDir !== -1) {
       params.set("sort", sortKey);
@@ -413,24 +421,11 @@
 
   /* ---------- rendering ---------- */
 
-  var ICONS = {
-    projects: '<path d="M3.5 16.5h13 M5 16.5V9l5-4 5 4v7.5 M8.5 16.5v-4h3v4" />',
-    issued: '<path d="M10 3v9.5 M6.2 8.8 10 12.6l3.8-3.8 M4 15.5h12" />',
-    retired: '<path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z M6.6 10.2l2.3 2.3 4.6-4.8" />',
-    share: '<path d="M10 2.5v7.5h7.5 M10 2.5a7.5 7.5 0 1 0 7.5 7.5" />'
-  };
-
-  function stat(iconName, value, label, note) {
-    var card = el("div", "cx-stat");
-    var ic = el("span", "cx-icon is-" + iconName);
-    ic.setAttribute("aria-hidden", "true");
-    ic.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONS[iconName] + "</svg>";
-    var text = el("span", "cx-stat-text");
-    text.appendChild(el("span", "cx-stat-value", value));
-    text.appendChild(el("span", "cx-stat-label", label));
-    if (note) text.appendChild(el("span", "cx-stat-note", note));
-    card.appendChild(ic);
-    card.appendChild(text);
+  function stat(key, value, label, note) {
+    var card = el("div", "cx-stat is-" + key);
+    card.appendChild(el("span", "cx-stat-label", label));
+    card.appendChild(el("strong", "cx-stat-value", value));
+    if (note) card.appendChild(el("span", "cx-stat-note", note));
     return card;
   }
 
@@ -445,10 +440,17 @@
     });
     var range = (s.from || s.to) ? " in vintages " + (s.from || years[0]) + "–" + (s.to || years[years.length - 1]) : "";
     els.stats.textContent = "";
-    els.stats.appendChild(stat("projects", fmt(list.length), "Projects", fmt(issuing) + " with issuances"));
-    els.stats.appendChild(stat("issued", short(issued), "Credits issued", "tCO₂e" + range));
-    els.stats.appendChild(stat("retired", short(retired), "Retired or canceled", short(Math.max(0, issued - retired)) + " not yet retired"));
-    els.stats.appendChild(stat("share", issued > 0 ? pct(retired / issued) : "–", "Retirement share", "of credits issued"));
+    els.stats.appendChild(stat("projects", fmt(list.length), list.length === 1 ? "project" : "projects", fmt(issuing) + " with issuances"));
+    els.stats.appendChild(stat("issued", overview.format(issued), "Credits issued", "tCO₂e" + range));
+    els.stats.appendChild(stat("retired", overview.format(retired), "Retired or canceled", overview.format(Math.max(0, issued - retired)) + " not yet retired"));
+    var share = issued > 0 ? 100 * retired / issued : 0;
+    var ratio = stat("share", issued > 0 ? share.toFixed(1) + "%" : "–", "Retirement share");
+    ratio.style.setProperty("--share", Math.min(100, share) + "%");
+    els.stats.appendChild(ratio);
+    var active = Object.values(s).filter(Boolean).length;
+    els.toggle.textContent = active ? "Filters (" + active + ")" : "Filters";
+    var registry = REGISTRIES[s.reg];
+    els.scope.textContent = (registry ? registry.name : s.reg || "All registries") + " · Credits (tCO₂e)";
   }
 
   function svgEl(tag, attrs) {
@@ -460,7 +462,7 @@
   function niceMax(v) {
     if (v <= 0) return 1;
     var mag = Math.pow(10, Math.floor(Math.log10(v)));
-    var steps = [1, 2, 2.5, 5, 10];
+    var steps = [1, 2, 2.5, 4, 5, 6, 8, 10];
     for (var i = 0; i < steps.length; i++) if (steps[i] * mag >= v) return steps[i] * mag;
     return 10 * mag;
   }
@@ -553,7 +555,7 @@
 
   function chartMode() {
     var checked = els.modes.querySelector("input:checked");
-    return checked && MODES[checked.value] ? checked.value : "retired";
+    return checked && MODES[checked.value] ? checked.value : "both";
   }
 
   function hatch(id, kind) {
@@ -563,7 +565,7 @@
     return pat;
   }
 
-  // rows: [{ year, issued, retired, partial }], kinds: one series, or issued with retired overlaid in front of it.
+  // Each year has one hit target, even when the two measures are shown side by side.
   function annualChart(container, rows, kinds, opts) {
     container.textContent = "";
     if (!rows.length) {
@@ -572,15 +574,15 @@
     }
     var W = Math.max(280, Math.round(container.clientWidth || 640));
     var H = opts.height;
-    var m = { t: 10, r: 8, b: 24, l: 44 };
+    var m = { t: 10, r: 16, b: 24, l: 42 };
     var max = niceMax(Math.max.apply(null, rows.map(function (d) {
       return Math.max.apply(null, kinds.map(function (k) { return d[k]; }));
     })));
     var iw = W - m.l - m.r;
     var ih = H - m.t - m.b;
     var bw = iw / rows.length;
-    var nested = kinds.length > 1;
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg" + (nested ? " is-nested" : ""), role: "img", "aria-label": opts.label });
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "cx-svg", role: "group", "aria-label": opts.label });
+    var selectedVisible = rows.some(function (row) { return row.year === opts.selected; });
     if (rows.some(function (d) { return d.partial; })) {
       var defs = svgEl("defs", {});
       kinds.forEach(function (k) { defs.appendChild(hatch("cx-hatch-" + k, k)); });
@@ -598,11 +600,13 @@
     rows.forEach(function (d, i) {
       var x0 = m.l + i * bw + bw * 0.12;
       var span = Math.max(1, bw * 0.76);
+      var gap = Math.min(2, span * 0.1);
+      var barWidth = (span - gap * (kinds.length - 1)) / kinds.length;
       var sel = opts.selected === d.year;
       var group = svgEl("g", {
-        class: "cx-year" + (sel ? " is-sel" : opts.selected ? " is-dim" : ""),
+        class: "cx-year" + (sel ? " is-sel" : selectedVisible ? " is-dim" : ""),
         role: "button",
-        tabindex: (opts.selected ? sel : i === rows.length - 1) ? "0" : "-1",
+        tabindex: (selectedVisible ? sel : i === rows.length - 1) ? "0" : "-1",
         "aria-pressed": sel ? "true" : "false",
         "aria-label": opts.tip(d) + ". " + (sel ? "Selected; press to clear the year filter." : "Press to filter by " + d.year + "."),
         "data-year": d.year
@@ -614,14 +618,10 @@
       kinds.forEach(function (k, j) {
         var h = (d[k] / max) * ih;
         group.appendChild(svgEl("rect", {
-          x: x0, y: m.t + ih - h, width: span, height: h,
+          x: x0 + j * (barWidth + gap), y: m.t + ih - h, width: barWidth, height: h,
           class: "cx-bar-" + k + (d.partial ? " is-partial" : "")
         }));
       });
-      if (nested && d.retired > d.issued && d.issued > 0) {
-        var iy = m.t + ih - (d.issued / max) * ih;
-        group.appendChild(svgEl("line", { x1: x0 - 1, x2: x0 + span + 1, y1: iy, y2: iy, class: "cx-issued-mark" }));
-      }
       svg.appendChild(group);
       var crowdsPartial = lastPartial && !d.partial && rows.length - 1 - i < every;
       if (((d.year % every === 0 || rows.length <= 6) && !crowdsPartial) || (d.partial && i === rows.length - 1)) {
@@ -693,14 +693,14 @@
     }
     els.chartTitle.textContent = cfg.title;
     els.legend.textContent = "";
-    cfg.kinds.forEach(function (k) {
-      els.legend.appendChild(el("i", "is-" + k));
-      els.legend.appendChild(document.createTextNode(KIND_LABELS[k] + " "));
-    });
-    if (meta.fullYear === false) {
-      els.legend.appendChild(el("i", "is-partial"));
-      els.legend.appendChild(document.createTextNode("Partial year"));
+    function legendItem(kind, text) {
+      var item = el("span");
+      item.appendChild(el("i", "is-" + kind));
+      item.appendChild(document.createTextNode(text));
+      els.legend.appendChild(item);
     }
+    cfg.kinds.forEach(function (k) { legendItem(k, KIND_LABELS[k]); });
+    if (rows.some(function (row) { return row.partial; })) legendItem("partial", "Partial year");
     var words = mode === "both" ? "issuance and retirement years" : mode === "issued" ? "issuance years" : "retirement years";
     els.retireNote.textContent = (s.from || s.to)
       ? "Berkeley records " + words + " per project, not per vintage, so with a vintage filter this shows every " + (mode === "retired" ? "retirement" : mode === "issued" ? "issuance" : "issuance and retirement") + " by the matching projects."
@@ -714,7 +714,7 @@
       height: Math.max(180, Math.round(els.retire.clientHeight || 270)),
       selected: selYear,
       onSelect: selectYear,
-      empty: mode === "issued" ? "No issuances in this view." : "No retirements in this view.",
+      empty: "No credits " + cfg.kinds.join(" or ") + " in this view.",
       label: "Bar chart: " + cfg.title.toLowerCase() + ". " +
         (rows.length ? totals + " from " + rows[0].year + " to " + rows[rows.length - 1].year +
           (rows[rows.length - 1].partial ? "; " + meta.year + " is partial, through " + meta.through + "." : ".") : ""),
@@ -739,7 +739,8 @@
 
   function renderTypes(list, s) {
     var mode = chartMode();
-    var key = mode === "retired" ? "retired" : "issued";
+    var kinds = MODES[mode].kinds;
+    var key = kinds[0]; // In Both, rank by issuance and show retirements alongside it.
     var gi = selYear ? function (p) { return p.yIss; } : function (p) { return p.vIss; };
     var gr = selYear ? function (p) { return p.yRet; } : function (p) { return p.vRet; };
     var agg = {};
@@ -752,64 +753,55 @@
     });
     var all = Object.keys(agg).map(function (k) { return agg[k]; });
     var total = all.reduce(function (t, r) { return t + r[key]; }, 0);
-    var rows = all.filter(function (r) { return r[key] > 0; })
-      .sort(function (a, b) { return b[key] - a[key]; }).slice(0, 8);
+    var rows = all.filter(function (r) { return r[key] > 0 || (mode === "both" && r.retired > 0); })
+      .sort(function (a, b) { return b[key] - a[key] || b.retired - a.retired; }).slice(0, 8);
     var inYear = selYear ? " in " + selYear : "";
-    els.typesTitle.textContent = !selYear ? MODES[mode].types
-      : "Top project types by credits " + (mode === "both" ? "issued and retired" : mode) + inYear;
-    els.typesCap.textContent = "";
+    els.typesTitle.textContent = MODES[mode].types + inYear;
+    els.typesCap.textContent = "Select a type to filter";
     if (mode === "both") {
-      els.typesCap.appendChild(document.createTextNode("Bar = share of all credits issued" + inYear + " "));
+      els.typesCap.appendChild(document.createTextNode(" · Ranked by credits issued "));
       var lg = el("span", "cx-legend");
       lg.appendChild(el("i", "is-issued"));
       lg.appendChild(document.createTextNode("Issued "));
       lg.appendChild(el("i", "is-retired"));
       lg.appendChild(document.createTextNode("Retired"));
       els.typesCap.appendChild(lg);
-    } else {
-      els.typesCap.textContent = "Bar = share of all credits " + mode + inYear;
     }
     els.types.textContent = "";
     if (!rows.length) {
-      els.types.appendChild(el("li", "cx-empty", mode === "retired" ? "No retirements in this view." : "No issuances in this view."));
+      els.types.appendChild(el("li", "cx-empty", "No credits " + kinds.join(" or ") + " in this view."));
       return;
     }
+    // Use one scale for both bars; retirements can exceed issuances in a given year.
+    var peak = Math.max.apply(null, rows.map(function (r) {
+      return mode === "both" ? Math.max(r.issued, r.retired) : r[key];
+    }));
     rows.forEach(function (r) {
       var li = el("li");
       var b = el("button", "cx-type is-" + mode);
       b.type = "button";
       var active = s.cat === "t:" + r.type;
       var share = total ? pct(r[key] / total) : "–";
-      var value = mode === "both"
-        ? short(r.issued) + " issued · " + short(r.retired) + " retired"
-        : short(r[key]) + " · " + share;
       b.setAttribute("aria-pressed", active ? "true" : "false");
       b.setAttribute("aria-label", typeLabel(r.type) + inYear + ": " +
         (mode === "both" ? fmt(r.issued) + " credits issued (" + share + " of all issued), " + fmt(r.retired) + " retired"
           : fmt(r[key]) + " credits " + mode + ", " + share + " of all credits " + mode) +
         ", " + r.n + " projects. " + (active ? "Remove type filter." : "Filter to this type."));
-      var top = el("span", "cx-type-top");
-      top.appendChild(el("span", "cx-type-name", typeLabel(r.type)));
-      top.appendChild(el("span", "cx-type-val", value));
-      var bar = el("span", "cx-type-bar");
-      var fill = el("span", "cx-type-fill");
-      fill.style.width = (total ? Math.min(1, r[key] / total) * 100 : 0) + "%";
-      bar.appendChild(fill);
-      if (mode === "both") {
-        var ret = el("span", "cx-type-ret");
-        ret.style.width = (total ? Math.min(1, r.retired / total) * 100 : 0) + "%";
-        bar.appendChild(ret);
-        if (r.retired > r.issued) {
-          var mark = el("span", "cx-type-mark");
-          mark.style.left = (total ? Math.min(1, r.issued / total) * 100 : 0) + "%";
-          bar.appendChild(mark);
-        }
-      }
-      b.appendChild(top);
-      b.appendChild(bar);
+      b.appendChild(el("span", "cx-type-name", typeLabel(r.type)));
+      kinds.forEach(function (kind) {
+        var bar = el("span", "cx-type-bar");
+        var fill = el("span", "cx-type-fill is-" + kind);
+        fill.style.width = 100 * r[kind] / peak + "%";
+        bar.appendChild(fill);
+        b.appendChild(bar);
+        var value = short(r[kind]) + (mode === "both" ? "" : " · " + share);
+        b.appendChild(el("span", "cx-type-val is-" + kind, value));
+      });
       b.addEventListener("click", function () {
         els.cat.value = active ? "" : "t:" + r.type;
         update(true);
+        var first = els.types.querySelector("button");
+        if (first) first.focus({ preventScroll: true });
       });
       li.appendChild(b);
       els.types.appendChild(li);
@@ -934,6 +926,8 @@
     els.table.classList.toggle("has-year", !!selYear);
     els.yearHead.textContent = selYear ? selYear + " " + measure : "Year";
     if (!selYear && sortKey === "yearvol") sortKey = "issued";
+    els.projectsTitle.textContent = sortKey === "issued" && sortDir === -1
+      ? "Largest projects by credits issued" : "Carbon credit projects";
     sortList(tableList);
     renderStats(current, s);
     renderAnnualChart(current, s);
@@ -1190,7 +1184,7 @@
     box.appendChild(el("h3", null, "How it's built"));
     [
       "A Python script (standard library only) checks the Berkeley page every week on GitHub Actions, downloads the newest workbook, and writes a compact JSON file that this page filters in your browser. The file only changes, and is only committed, when Berkeley publishes a new release, which happens every few months.",
-      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or canceled. The stat cards and table work by vintage (retired = issued minus remaining per vintage), so a vintage filter restricts them to those vintages. The annual chart uses the calendar year of each issuance or retirement, which Berkeley reports for every registry; it isn't split by vintage. The top-types panel follows the same toggle but, like the cards, works from vintage totals. California compliance surrenders cluster in 2014, 2017 and 2020, the end of each compliance period, so exclude compliance projects to see voluntary demand alone.",
+      "Issued credits exclude buffer pool contributions and Gold Standard ex-ante PERs, following Berkeley's definitions. “Retired” means retired or canceled. The market overview and standard table columns use vintage totals (retired = issued minus remaining per vintage). The annual chart uses the calendar year of each issuance or retirement, which Berkeley reports for every registry; it isn't split by vintage. Top project types use vintage totals unless you select a calendar year. Selecting a year also filters the table and adds a column for that year's activity. California compliance surrenders cluster in 2014, 2017 and 2020, the end of each compliance period, so exclude compliance projects to see voluntary demand alone.",
       "Verra's and ACR's registries were checked directly: Verra's now runs as a client-side application without a documented public API, and ACR's exports sit behind a login on ICE GreenTrace. Gold Standard's public API works, but mixing raw registry feeds with Berkeley's harmonized categories would double-count or mislabel projects, so this explorer uses one consistent source."
     ].forEach(function (t) { box.appendChild(el("p", null, t)); });
   }
@@ -1198,6 +1192,8 @@
   function init(json) {
     data = json;
     meta = json.meta;
+    els.through.textContent = meta.through.replace(/^([A-Za-z]{3})[a-z]+ /, "$1 ");
+    els.version.textContent = meta.version;
     var m = /(\d{4})/.exec(meta.through || "");
     meta.year = m ? +m[1] : new Date().getFullYear();
     meta.fullYear = /^December 31/.test(meta.through || "");
@@ -1241,6 +1237,9 @@
   else window.addEventListener("resize", plotResized);
 
   els.modes.addEventListener("change", function () { update(true); });
+  els.toggle.addEventListener("click", function () {
+    els.toggle.setAttribute("aria-expanded", String(els.toggle.getAttribute("aria-expanded") !== "true"));
+  });
   els.yearClear.addEventListener("click", function () {
     if (selYear) selectYear(selYear);
   });
@@ -1301,6 +1300,7 @@
     .then(init)
     .catch(function (err) {
       if (window.console) console.error(err);
+      els.through.textContent = "Unavailable";
       els.stats.textContent = "";
       els.stats.appendChild(el("p", "cx-loading", "The registry data could not be loaded. Please try again later."));
     });
