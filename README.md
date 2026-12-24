@@ -22,7 +22,6 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
    - [Videos](https://aguti.xyz/portfolio/videos.html), short campaign videos and brand motion clips, including the Pondwell Carbon algae farm animation and [Particle Whale](https://aguti.xyz/portfolio/videos.html#particle-whale). The 20-second whale loop uses [NOAA Fisheries humpback song](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals) (Meno-song-NOAA-PAGroup-13) and a [CC0 humpback model from Grab3D](https://grab3d.com/models/animals/humpback-whale/).
 2. Business Intelligence:
    - [PortMiami Digital Twin](https://aguti.xyz/portfolio/portmiami.html), an interactive 3D harbor with recent vessel reports, crane availability, cameras, conditions and browser-local replay.
-   - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [Coral Stress Monitor](https://aguti.xyz/portfolio/coral.html), an interactive globe with 90 days of bleaching alerts and four years of station histories. `.github/workflows/coral-watch.yml` runs `python3 scripts/coral_watch.py` twice daily to refresh [NOAA Coral Reef Watch](https://coralreefwatch.noaa.gov/product/vs/map.php) data.
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
@@ -31,6 +30,7 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
    - [Startup Cash Runway](https://aguti.xyz/portfolio/runway.html)
 4. Research:
    - [Looe Key Reef: Before & After Hurricane Irma](https://aguti.xyz/portfolio/research.html), an independent interactive 3D visualization of [Yates et al. (2024)](https://doi.org/10.5194/os-20-661-2024) using USGS seafloor surveys of Looe Key Reef. The standalone viewer and survey data are in `assets/reef/`.
+   - [Tree Cover Loss in Florida’s Protected Parks, 2001–2025](https://aguti.xyz/portfolio/forest.html), a satellite-based analysis with hurricane and wildfire case studies.
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to Reef Dive Game):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
@@ -45,7 +45,7 @@ The [EU climate policy tracker](https://aguti.xyz/portfolio/map.html) reads `por
 
 Summaries are trimmed from each source’s own abstract or official title. To add an LLM summarizer later, store an API key as a repository secret, pass it to the workflow step as an environment variable, and rewrite `item["summary"]` in `main()` of the script only for items whose `hash` changed, so each item is summarized once. Keep the original text link and the trimmed official text as a fallback for when the key is missing.
 
-The [Florida Deforestation Monitor](portfolio/forest.html) shows 2001–2025 tree cover loss **only in protected parks**: the 179 named Florida state park system records (including trails and managed parcels) and all 11 Florida National Park Service sites. This is not an inventory of every protected area. Loss need not be permanent. The map uses Leaflet, Esri World Imagery and local [Hansen / UMD Global Forest Change v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html) detections with >30% canopy in 2000.
+[Tree Cover Loss in Florida’s Protected Parks, 2001–2025](portfolio/forest.html) covers the 179 named Florida state park system records (including trails and managed parcels) and all 11 Florida National Park Service sites. This is not an inventory of every protected area. Loss need not be permanent. The map uses Leaflet, Esri World Imagery and local [Hansen / UMD Global Forest Change v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html) detections with >30% canopy in 2000.
 
 `portfolio/forest-data/parks.bin` stores unique 32-bit pixel offsets grouped by detection year. The map uses the original in-park pixel centers at every zoom. Florida and county totals count overlapping parcels once. The Snake Bight study window is clipped to Everglades National Park. Hiding outlines or labels does not change which detections are shown. Serve the site over HTTP without `Content-Encoding: gzip` on the binary file; the browser decompresses it.
 
