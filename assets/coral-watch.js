@@ -23,7 +23,7 @@
     { name: "Alert Level 5", short: "Alert 5", color: "#5a0a78", ink: "#fff", stress: "DHW 20 °C-weeks or more", effect: "Near-complete mortality likely (over 80% of corals)" },
   ];
   const NO_DATA = "#8a8a8a";
-  const YEAR_COLORS = ["#7aa6b8", "#d29b4c", "#8f6bb0", "#a33b24"];
+  const YEAR_COLORS = ["#11688d", "#b76b16", "#8f6bb0", "var(--fg-accent)"];
 
   const $ = (id) => document.getElementById(id);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,6 +32,8 @@
     status: $("coral-status"),
     day: $("coral-day"),
     dayOut: $("coral-day-out"),
+    headerDay: $("coral-header-day"),
+    scope: $("coral-header-scope"),
     play: $("coral-play"),
     station: $("coral-station"),
     levels: $("coral-levels"),
@@ -40,7 +42,7 @@
     sources: $("coral-sources"),
   };
 
-  const state = { data: null, day: 89, id: null, metric: "dhw", playing: false };
+  const state = { data: null, day: 89, levels: [], id: null, metric: "dhw", playing: false };
   const byId = new Map();
   const stationCache = new Map();
   let map = null;
@@ -78,8 +80,7 @@
     return n;
   }
 
-  function renderLevels() {
-    const n = counts(state.day);
+  function renderLevels(n) {
     el.levels.innerHTML = LEVELS.map(
       (L, k) =>
         `<li><span class="sw" style="background:${L.color}" aria-hidden="true"></span><span class="coral-level-name"><span aria-hidden="true">${esc(L.short)}</span><span class="sr-only">${esc(L.name)}</span></span><strong>${n[k]}</strong></li>`
@@ -88,16 +89,13 @@
 
   /* ---------- Map ---------- */
 
-  function panelPadding() {
-    return el.map.clientWidth > 900 ? { top: 0, bottom: 0, left: 0, right: 380 } : { top: 0, bottom: 0, left: 0, right: 0 };
-  }
   function initialZoom() {
-    const width = el.map.clientWidth - panelPadding().right;
-    const size = Math.min(width, el.map.clientHeight) || 500;
-    return Math.max(0.2, Math.log2((size * (width < 600 ? 0.95 : 0.82) * Math.PI) / 512));
+    const size = Math.min(el.map.clientWidth, el.map.clientHeight) || 500;
+    return Math.max(0.2, Math.log2((size * 0.82 * Math.PI) / 512));
   }
 
   let spinning = !reduceMotion;
+  let fitGlobe = true;
   let lastFrame = null;
   function spin(t) {
     if (!spinning || !map) return;
@@ -109,7 +107,10 @@
     lastFrame = t;
     requestAnimationFrame(spin);
   }
-  const stopSpin = () => (spinning = false);
+  function stopSpin() {
+    spinning = false;
+    fitGlobe = false;
+  }
 
   const colorExpr = (key) => {
     const expr = ["match", ["coalesce", ["feature-state", key], -1]];
@@ -136,7 +137,7 @@
           labels: { type: "raster", tiles: [LABELS], tileSize: 256, maxzoom: 19 },
         },
         layers: [
-          { id: "space", type: "background", paint: { "background-color": "#0b1d24" } },
+          { id: "space", type: "background", paint: { "background-color": getComputedStyle(el.map).getPropertyValue("--fg-canopy-deep").trim() } },
           { id: "imagery", type: "raster", source: "imagery", paint: { "raster-saturation": -0.35, "raster-brightness-max": 0.85 } },
           { id: "labels", type: "raster", source: "labels", minzoom: 3.5, paint: { "raster-opacity": 0.8 } },
         ],
@@ -147,14 +148,15 @@
       maxZoom: 10,
       attributionControl: { compact: true },
     });
-    map.setPadding(panelPadding());
-    map.on("resize", () => map.setPadding(panelPadding()));
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-left");
+    // Fit the untouched globe across the stacked/sidebar breakpoint without
+    // overriding a visitor's chosen zoom or a station close-up.
+    map.on("resize", () => {
+      if (fitGlobe) map.setZoom(initialZoom());
+    });
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
     map.keyboard.enable();
 
-    const container = map.getCanvasContainer();
-    ["pointerdown", "wheel", "touchstart", "keydown"].forEach((type) => container.addEventListener(type, stopSpin, { passive: true }));
-    el.map.addEventListener("keydown", stopSpin);
+    ["pointerdown", "wheel", "touchstart", "keydown"].forEach((type) => el.map.addEventListener(type, stopSpin, { passive: true, capture: true }));
 
     map.once("load", () => {
       if (el.map.clientWidth < 700) {
@@ -196,7 +198,7 @@
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 3.6, 3, 5, 6, 8],
         "circle-color": colorExpr("baa"),
-        "circle-stroke-color": "rgba(10, 20, 24, 0.85)",
+        "circle-stroke-color": "rgba(12, 38, 55, 0.85)",
         "circle-stroke-width": 1,
       },
     });
@@ -247,9 +249,11 @@
     el.day.value = String(state.day);
     const d = dateAt(state.day);
     el.dayOut.textContent = fmtDate(d);
+    el.headerDay.textContent = el.dayOut.textContent;
     el.day.setAttribute("aria-valuetext", `${fmtDate(d)}${state.day === state.data.days - 1 ? ", latest day" : ""}`);
     paintDay();
-    renderLevels();
+    state.levels = counts(state.day);
+    renderLevels(state.levels);
     renderPanel();
   }
 
@@ -381,19 +385,26 @@
 
   function worldPanel() {
     const i = state.day;
+    const levels = state.levels;
+    const reporting = levels.reduce((total, n) => total + n, 0);
+    const alerts = levels.slice(ALERT1).reduce((total, n) => total + n, 0);
     const hot = state.data.stations
       .map((s) => [s, levelAt(s, i)])
       .filter(([, l]) => l != null && l >= ALERT1)
       .sort((a, b) => b[1] - a[1] || (b[0].dhw || 0) - (a[0].dhw || 0))
       .slice(0, 8);
     const list = hot.length
-      ? `<ol class="cp-top">${hot
+      ? `<ol class="fp-top">${hot
           .map(([s, l]) => `<li><span class="sw" style="background:${LEVELS[l].color}" aria-hidden="true"></span><button type="button" data-id="${esc(s.id)}">${esc(s.name)}</button><span>${esc(LEVELS[l].short)}</span></li>`)
           .join("")}</ol>`
-      : `<p class="cp-note">No station is at Alert Level 1 or higher on this day.</p>`;
-    return `<div class="cp-head"><div><p class="kicker">${esc(fmtDate(dateAt(i)))}</p><h3 id="coral-panel-title" tabindex="-1">Highest heat stress</h3></div></div>
-      ${list}
-      <p class="cp-note">Click a station on the globe, or choose one from the list above the map, to see its heat stress this year against the last three.</p>`;
+      : `<p class="cp-note">${reporting ? "No reporting station is at Alert Level 1 or higher." : "No station reports for this day."}</p>`;
+    return `<div class="fp-head"><div><p class="fp-eyebrow">Whole world</p><h3 id="coral-panel-title" tabindex="-1">Global reef heat stress</h3></div></div>
+      <dl class="fp-stats"><div class="fp-stat fp-main">
+        <dt>Stations at Alert Level 1 or higher</dt>
+        <dd>${reporting ? `${alerts} of ${reporting}` : "—"}</dd>
+      </div></dl>
+      <div class="fp-section"><h4>Highest heat stress</h4>${list}</div>
+      <p class="fp-note">Select a station to compare this year’s heat stress with the previous three years.</p>`;
   }
 
   async function renderPanel(focus) {
@@ -406,9 +417,9 @@
       return;
     }
     const l = levelAt(s, state.day);
-    const head = `<div class="cp-head">
-        <div><p class="kicker">${esc(s.region)}</p><h3 id="coral-panel-title" tabindex="-1">${esc(s.name)}</h3></div>
-        <button type="button" class="cp-close" id="cp-close" aria-label="Close ${esc(s.name)} and show the highest heat stress">×</button>
+    const head = `<div class="fp-head">
+        <div><p class="fp-eyebrow">${esc(s.region)}</p><h3 id="coral-panel-title" tabindex="-1">${esc(s.name)}</h3></div>
+        <button type="button" class="fp-close" id="cp-close" aria-label="Close ${esc(s.name)} and show the highest heat stress">×</button>
       </div>
       <p class="cp-level">${chip(l)} <span>on ${esc(fmtDate(dateAt(state.day)))}</span></p>
       <dl class="cp-stats">
@@ -423,7 +434,7 @@
         <label><input type="radio" name="cp-metric" value="dhw"${state.metric === "dhw" ? " checked" : ""}><span>Heat stress (DHW)</span></label>
         <label><input type="radio" name="cp-metric" value="sst"${state.metric === "sst" ? " checked" : ""}><span>Temperature</span></label>
       </fieldset>`;
-    const foot = `<p class="cp-link"><a href="https://coralreefwatch.noaa.gov/product/vs/gauges/${encodeURIComponent(s.id)}.php">${esc(s.name)} on NOAA Coral Reef Watch</a></p>`;
+    const foot = `<a class="fp-external" href="https://coralreefwatch.noaa.gov/product/vs/gauges/${encodeURIComponent(s.id)}.php">${esc(s.name)} on NOAA Coral Reef Watch</a>`;
     el.panel.innerHTML = `${head}<div class="cp-chart-wrap" id="cp-chart"><p class="cp-note">Loading the chart…</p></div>${foot}`;
     bindPanel();
     if (focus) $("coral-panel-title").focus({ preventScroll: true });
@@ -457,6 +468,8 @@
     const prev = state.id;
     state.id = id && byId.has(id) ? id : null;
     el.station.value = state.id || "";
+    el.scope.textContent = state.id ? byId.get(state.id).name : "Whole world";
+    el.panel.scrollTop = 0;
     if (map && map.getSource("reefs")) {
       if (prev) map.setFeatureState({ source: "reefs", id: prev }, { selected: false });
       if (state.id) map.setFeatureState({ source: "reefs", id: state.id }, { selected: true });
