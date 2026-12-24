@@ -343,7 +343,14 @@ main .cx-disclaimer a { color: var(--pine); font-weight: 600; }
 
 .cx-empty { padding: 1.2rem; color: var(--ink-soft); }
 
-.cx-more { display: block; margin: 1rem auto; }
+.cx-more {
+  display: block;
+  width: calc(100% - 44px);
+  margin: 20px 22px;
+  min-height: 44px;
+  background: var(--surface);
+  font-size: 15px;
+}
 
 .cx-about {
   padding: 0.2rem 1rem;
