@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223w">
-  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261221b">
+  <link rel="stylesheet" href="../assets/carbon-explorer.css?v=20261223a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -52,96 +52,108 @@
     </nav>
 
     <section class="cx" aria-labelledby="cx-title">
-      <h2 id="cx-title" class="sr-only">Voluntary carbon market explorer</h2>
-
-      <div class="cx-stats" id="cx-stats" aria-label="Summary of the current view" aria-live="polite"><p class="cx-loading">Loading registry data…</p></div>
-
-      <form class="cx-filters" id="cx-filters" role="search" aria-label="Filter projects">
-        <label class="cx-field">
-          <span>Registry</span>
-          <select name="reg" id="f-reg">
-            <option value="">All registries</option>
-          </select>
-        </label>
-        <label class="cx-field">
-          <span>Project type</span>
-          <select name="cat" id="f-cat">
-            <option value="">All types</option>
-          </select>
-        </label>
-        <label class="cx-field">
-          <span>Country</span>
-          <select name="country" id="f-country">
-            <option value="">All countries</option>
-          </select>
-        </label>
-        <fieldset class="cx-field cx-range">
-          <legend>Vintage</legend>
-          <div class="cx-range-row">
-            <label><span class="sr-only">Vintage from</span>
-              <select name="from" id="f-from"><option value="">From</option></select>
-            </label>
-            <span aria-hidden="true">–</span>
-            <label><span class="sr-only">Vintage to</span>
-              <select name="to" id="f-to"><option value="">To</option></select>
-            </label>
-          </div>
+      <header class="cx-header">
+        <h2 id="cx-title">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M4 28h26M7 24v-6h4v6m4 0V13h4v11m4 0V8h4v16M5 14C4 5 13 6 18 3c0 7-5 11-13 11zm0 0 7-6"/>
+          </svg>
+          Carbon Markets Dashboard
+        </h2>
+        <fieldset class="cx-seg" id="cx-mode">
+          <legend class="sr-only">Measure shown in the annual chart and top project types</legend>
+          <label><input type="radio" name="chart" value="retired"><span>Retired</span></label>
+          <label><input type="radio" name="chart" value="issued"><span>Issued</span></label>
+          <label><input type="radio" name="chart" value="both" checked><span>Both</span></label>
         </fieldset>
-        <label class="cx-field">
-          <span>Quality flag</span>
-          <select name="flag" id="f-flag">
-            <option value="">Any flags</option>
-          </select>
-        </label>
-        <label class="cx-field cx-search">
-          <span>Search</span>
-          <input type="search" name="q" id="f-q" placeholder="Name, ID, developer, methodology…" autocomplete="off">
-        </label>
-        <div class="cx-checks">
-          <label class="cx-check">
-            <input type="checkbox" name="issuing" id="f-issuing">
-            <span>Only projects with issuances</span>
-          </label>
-          <label class="cx-check">
-            <input type="checkbox" name="noarb" id="f-noarb">
-            <span>Exclude California / Washington compliance projects</span>
-          </label>
-        </div>
-        <button type="button" class="cx-reset" id="cx-reset">Clear filters</button>
-      </form>
+        <div class="cx-readout"><strong id="cx-through">Loading…</strong><small>Data through</small></div>
+      </header>
 
-      <div class="cx-charts">
-        <figure class="cx-chart cx-annual">
-          <figcaption class="cx-annual-head">
-            <span class="cx-chart-title" id="cx-chart-title">Credits retired per year</span>
-            <fieldset class="cx-seg" id="cx-mode">
-              <legend class="sr-only">Measure shown in the annual chart and top project types</legend>
-              <label><input type="radio" name="chart" value="retired" checked><span>Retired</span></label>
-              <label><input type="radio" name="chart" value="issued"><span>Issued</span></label>
-              <label><input type="radio" name="chart" value="both"><span>Both</span></label>
-            </fieldset>
-            <span class="cx-legend" id="cx-legend"><i class="is-retired"></i>Retired or canceled <i class="is-partial"></i>Partial year</span>
-          </figcaption>
-          <div class="cx-plot" id="cx-retire-chart"></div>
-          <p class="cx-chart-foot" id="cx-year-hint">Select a year to filter the project types and table.</p>
-          <div class="cx-year-box" id="cx-year" aria-live="polite" hidden>
-            <span id="cx-year-text"></span>
-            <button type="button" class="cx-year-clear" id="cx-year-clear">Clear year <span aria-hidden="true">×</span></button>
+      <div class="cx-workspace">
+        <aside class="cx-panel" aria-label="Market overview and project filters">
+          <div class="cx-overview">
+            <h3>Market overview</h3>
+            <button type="button" id="cx-toggle" aria-controls="cx-filters" aria-expanded="false">Filters</button>
           </div>
-          <p class="cx-chart-foot" id="cx-partial-note"></p>
-          <p class="cx-chart-foot" id="cx-retire-note" hidden></p>
-        </figure>
-        <figure class="cx-chart">
-          <figcaption>
-            <span class="cx-chart-title" id="cx-types-title">Top project types by credits retired</span>
-            <span class="cx-types-cap" id="cx-types-cap">Bar = share of all credits retired</span>
-            <span class="cx-chart-note">Select a type to filter</span>
-          </figcaption>
-          <ol class="cx-types" id="cx-types"></ol>
-        </figure>
+          <div class="cx-stats" id="cx-stats" aria-label="Summary of the current view" aria-live="polite">
+            <p class="cx-loading">Loading registry data…</p>
+          </div>
+          <form class="cx-filters" id="cx-filters" role="search" aria-label="Filter projects">
+            <label class="cx-field">
+              <span>Registry</span>
+              <select name="reg" id="f-reg"><option value="">All registries</option></select>
+            </label>
+            <label class="cx-field">
+              <span>Project type</span>
+              <select name="cat" id="f-cat"><option value="">All types</option></select>
+            </label>
+            <label class="cx-field">
+              <span>Country</span>
+              <select name="country" id="f-country"><option value="">All countries</option></select>
+            </label>
+            <fieldset class="cx-field">
+              <legend>Vintage</legend>
+              <div class="cx-range-row">
+                <label><span class="sr-only">Vintage from</span>
+                  <select name="from" id="f-from"><option value="">From</option></select>
+                </label>
+                <span aria-hidden="true">–</span>
+                <label><span class="sr-only">Vintage to</span>
+                  <select name="to" id="f-to"><option value="">To</option></select>
+                </label>
+              </div>
+            </fieldset>
+            <details id="cx-advanced">
+              <summary>More filters</summary>
+              <label class="cx-field">
+                <span>Search</span>
+                <input type="search" name="q" id="f-q" placeholder="Name, ID, developer, methodology…" autocomplete="off">
+              </label>
+              <label class="cx-field">
+                <span>Quality flag</span>
+                <select name="flag" id="f-flag"><option value="">Any flags</option></select>
+              </label>
+              <label class="cx-check">
+                <input type="checkbox" name="issuing" id="f-issuing">
+                <span>Only projects with issuances</span>
+              </label>
+              <label class="cx-check">
+                <input type="checkbox" name="noarb" id="f-noarb">
+                <span>Exclude California / Washington compliance projects</span>
+              </label>
+            </details>
+            <button type="button" class="cx-reset" id="cx-reset">Clear filters</button>
+          </form>
+          <footer class="cx-panel-foot">Berkeley Carbon Trading Project · <span id="cx-version"></span></footer>
+        </aside>
+
+        <div class="cx-charts">
+          <figure class="cx-chart cx-annual">
+            <figcaption>
+              <span class="cx-chart-title" id="cx-chart-title">Credits issued and retired per year</span>
+              <span class="cx-chart-note" id="cx-scope"></span>
+              <span class="cx-legend" id="cx-legend"></span>
+            </figcaption>
+            <div class="cx-plot" id="cx-retire-chart"></div>
+            <p class="cx-chart-foot" id="cx-year-hint">Select a year to filter the project types and table.</p>
+            <div class="cx-year-box" id="cx-year" aria-live="polite" hidden>
+              <span id="cx-year-text"></span>
+              <button type="button" class="cx-year-clear" id="cx-year-clear">Clear year <span aria-hidden="true">×</span></button>
+            </div>
+            <p class="cx-chart-foot" id="cx-partial-note"></p>
+            <p class="cx-chart-foot" id="cx-retire-note" hidden></p>
+          </figure>
+          <figure class="cx-chart">
+            <figcaption>
+              <span class="cx-chart-title" id="cx-types-title">Top project types by credits issued and retired</span>
+              <span class="cx-types-cap" id="cx-types-cap"></span>
+            </figcaption>
+            <ol class="cx-types" id="cx-types"></ol>
+          </figure>
+        </div>
       </div>
 
-      <p class="cx-disclaimer"><strong>Quality flags are heuristics, not ratings.</strong> They are simple, published rules applied to registry data, meant as prompts for due diligence. They do not measure whether a credit represents a real tonne. <a href="#cx-flags-about">How the flags work</a></p>
+      <h3 class="cx-projects-title" id="cx-projects-title">Largest projects by credits issued</h3>
+      <p class="cx-disclaimer"><strong>Quality flags are heuristics, not ratings.</strong> They highlight registry data worth checking, not whether a credit represents a real metric ton. <a href="#cx-flags-about">How the flags work</a></p>
 
       <p class="cx-count" id="cx-count" aria-live="polite"></p>
       <div class="cx-table-wrap">
@@ -164,7 +176,7 @@
           <tbody id="cx-rows"></tbody>
         </table>
       </div>
-      <button type="button" class="button secondary cx-more" id="cx-more" hidden>Show more</button>
+      <button type="button" class="cx-more" id="cx-more" aria-controls="cx-rows" hidden>Show more</button>
 
       <details class="cx-about">
         <summary>Description</summary>
@@ -205,6 +217,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/carbon-explorer.js?v=20261214s" defer></script>
+  <script src="../assets/carbon-explorer.js?v=20261223a" defer></script>
 </body>
 </html>
