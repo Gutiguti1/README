@@ -98,7 +98,7 @@ function drawChart() {
   const stride = width < 480 ? 12 : 6;
   let svg = "";
   for (let v = lo; v <= hi; v += step) {
-    svg += `<path d="M${left} ${y(v)}H${right}" stroke="${v ? "#e8e4dd" : "#948c81"}"/>
+    svg += `<path d="M${left} ${y(v)}H${right}" class="${v ? "cf-gridline" : "cf-zero"}"/>
       <text x="${left - 8}" y="${y(v) + 5}" text-anchor="end">${short(v)}</text>`;
   }
   for (let i = 0; i <= horizon; i += stride) {
@@ -113,11 +113,11 @@ function drawChart() {
       path += `L${x(row.month)} ${y(row.balance)}`;
     }
     svg += `<defs><linearGradient id="cash-color" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${bottom}">
-      <stop offset="${split}" stop-color="var(--gain)"/><stop offset="${split}" stop-color="var(--clay)"/>
+      <stop offset="${split}" stop-color="var(--gain)"/><stop offset="${split}" stop-color="var(--loss)"/>
       </linearGradient></defs>
       <path d="${path} V${zero}H${left}Z" fill="url(#cash-color)" opacity=".10"/>
       <path d="${path}" fill="none" stroke="url(#cash-color)" stroke-width="2.8" stroke-linejoin="round"/>`;
-    if (plan.reserve) svg += `<path d="M${left} ${y(plan.reserve)}H${right}" stroke="#9a6b1b" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    if (plan.reserve) svg += `<path d="M${left} ${y(plan.reserve)}H${right}" stroke="var(--reserve)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
     if (plan.round) {
       const at = x(plan.close - 1);
       const peak = y(beforeRound + plan.round);
@@ -129,7 +129,7 @@ function drawChart() {
   } else {
     rows.forEach(row => {
       svg += `<rect x="${x(row.month - .85)}" y="${Math.min(zero, y(row.burn))}" width="${dx * .7}"
-        height="${Math.abs(zero - y(row.burn))}" fill="${row.burn > 0 ? "var(--clay)" : "var(--gain)"}" rx="1.5"/>`;
+        height="${Math.abs(zero - y(row.burn))}" fill="${row.burn > 0 ? "var(--loss)" : "var(--gain)"}" rx="1.5"/>`;
     });
   }
   byId("chart-title").textContent = cash ? "Cash balance" : "Monthly net burn";
