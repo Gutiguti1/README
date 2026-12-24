@@ -1,0 +1,183 @@
+/* Coral monitor palette, scoped to this calculator. Runway shares cash-flow.css. */
+.cf-carbon {
+  --pine: #0c2637;
+  --stage: #123f50;
+  --gain: #00726c;
+  --hint: #83e6d5;
+  --muted: #586d7b;
+  --ink-soft: #354f60;
+  --line: #dce5e8;
+  --rule: var(--line);
+  --paper-2: #fafcfc;
+  --paper: #e7f1f2;
+  --clay: #ab461e;
+  --clay-deep: #975000;
+  color: var(--pine);
+  margin-top: .4rem;
+}
+
+.cf-carbon :focus-visible { outline-color: var(--gain); }
+.cf-carbon :is(h2, h3, figcaption) { font: 600 18px/1.2 var(--sans); letter-spacing: -.025em; }
+.cf-carbon :is(.cf-inputs, .cf-metrics, .cf-mode, button, .cf-help) { border-radius: 0; }
+.cf-carbon .cf-top {
+  margin: 0;
+  padding: 0 22px;
+  gap: 16px;
+  background: var(--pine);
+  color: white;
+}
+.cf-carbon h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: inherit;
+  font-size: 19px;
+}
+.cf-carbon h2 svg {
+  flex: none;
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: var(--hint);
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cf-carbon .cf-top p { text-align: right; font-size: 12px; color: #abc4d0; line-height: 1.25; }
+.cf-carbon .cf-top strong { display: block; font-size: 14px; color: white; }
+.cf-carbon .cf-export {
+  background: none;
+  color: #c3d5dd;
+  border: 0;
+  min-height: 55px;
+  font-size: 14px;
+}
+.cf-carbon .cf-export:enabled:hover { background: #ffffff12; color: white; }
+.cf-carbon .cf-export:focus-visible, .cf-carbon .cf-results :focus-visible {
+  outline: 3px solid #ecae45;
+  outline-offset: -3px;
+}
+
+/* Continuous sidebar and chart, without gutters between the panels. */
+.cf-carbon .cf-grid { gap: 0; border: 1px solid var(--line); border-top: 0; }
+.cf-carbon .cf-inputs {
+  --pad: 18px;
+  align-self: stretch;
+  padding: 0 var(--pad) 16px;
+  border: 0;
+  font-size: 15px;
+}
+.cf-carbon .cf-inputs .cf-between {
+  background: var(--paper);
+  margin: 0 calc(-1 * var(--pad)) 14px;
+  padding: 10px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.cf-carbon .cf-reset, .cf-carbon .cf-info:is(:hover, :focus-visible),
+.cf-carbon .cf-inputs summary { color: var(--gain); }
+.cf-carbon .cf-row { gap: 0; margin: 10px 0; }
+.cf-carbon .cf-inputs :is(input[type="number"], select) {
+  border-color: #b4c9cd;
+  border-radius: 0;
+  height: 38px;
+  font-size: 15px;
+}
+.cf-carbon .cf-inputs input:invalid { border-color: var(--clay); }
+.cf-carbon #price-range { height: 24px; }
+.cf-carbon .cf-hint {
+  padding: 8px 10px;
+  background: var(--paper);
+  border-left: 3px solid var(--gain);
+  font-size: 14px;
+}
+.cf-carbon .cf-help { box-shadow: 0 5px 24px #0c26372b; }
+
+.cf-carbon .cf-results {
+  --loss: #ffb479;
+  --divider: #ffffff30;
+  min-width: 0;
+  gap: 0;
+  background: radial-gradient(circle at 50% 45%, #13465a, var(--stage) 55%, #092435);
+  color: white;
+}
+.cf-carbon .cf-metrics {
+  --muted: #c3d5dd;
+  background: #09243580;
+  border-bottom: 1px solid var(--divider);
+  color: white;
+}
+.cf-carbon .cf-metrics div { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.cf-carbon .cf-metrics div + div { border-color: var(--divider); }
+.cf-carbon .cf-metrics dt { font-size: 14px; text-wrap: balance; }
+.cf-carbon .cf-metrics dd, .cf-carbon .cf-metrics .cf-info { color: var(--muted); }
+.cf-carbon .cf-metrics dd:first-of-type {
+  color: var(--hint);
+  font: 600 clamp(1.4rem, 2.6vw, 1.85rem)/1.15 var(--sans);
+}
+.cf-carbon .cf-metrics #npv.negative { color: var(--loss); }
+.cf-carbon .cf-chart {
+  --stage: white;
+  --loss: #b65316;
+  padding: 18px 20px;
+  gap: 12px;
+  background: var(--stage);
+  border-left: 1px solid var(--line);
+}
+.cf-carbon .cf-mode { background: white; padding: 0; }
+.cf-carbon .cf-mode button { font-size: 14px; min-height: 36px; }
+.cf-carbon .cf-mode [aria-pressed="true"] { background: var(--gain); color: white; }
+.cf-carbon #chart .cf-gridline { stroke: var(--line); }
+.cf-carbon #chart .cf-zero { stroke: var(--muted); }
+.cf-carbon #chart .cf-pay-label { fill: var(--gain); }
+.cf-carbon #tooltip { border-radius: 0; }
+.cf-carbon #readout {
+  border: 0;
+  border-top: 1px solid var(--divider);
+  background: #092435b3;
+  color: #e6f2f5;
+  padding: 15px 20px;
+  font-size: 15px;
+}
+.cf-carbon #readout strong { color: var(--hint); }
+.cf-carbon #readout.negative strong { color: var(--loss); }
+
+.cf-carbon .cf-scenarios { margin: 1.4rem 0 1rem; }
+.cf-carbon .cf-scenarios p { font-size: 15px; }
+.cf-carbon .cf-scroll { border: 1px solid var(--line); border-bottom: 0; }
+.cf-carbon thead th, .cf-carbon thead th:first-child { font-size: 14px; background: var(--paper); }
+.cf-carbon #scenarios tr:first-child > * { background: #e0f2ef; }
+.cf-carbon tbody tr:hover > * { background: var(--paper-2); }
+.cf-carbon .cf-fold { border: 1px solid var(--line); background: var(--paper-2); padding: 0; }
+.cf-carbon .cf-fold + .cf-fold { margin-top: .6rem; }
+.cf-carbon .cf-fold summary { padding: .7rem 1rem; font-size: 1rem; }
+.cf-carbon .cf-fold p { margin: 0 1rem 1rem; }
+.cf-carbon .cf-fold .cf-scroll { background: white; border: 0; }
+
+@media (max-width: 950px) {
+  .cf-carbon .cf-inputs { --pad: 14px; }
+  .cf-carbon .cf-chart { padding: 14px; }
+}
+@media (max-width: 820px) {
+  .cf-carbon .cf-top { padding: 0 14px; gap: 8px; }
+  .cf-carbon .cf-inputs :is(input[type="number"], select) { font-size: 16px; height: 42px; }
+  .cf-carbon .cf-mode button { min-height: 42px; }
+}
+@media (max-width: 700px) {
+  .cf-carbon .cf-top { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding-block: 12px; }
+  .cf-carbon h2 { grid-column: 1 / -1; }
+  .cf-carbon .cf-top p { text-align: left; }
+  .cf-carbon .cf-export { grid-area: 2 / 2; min-height: 44px; padding: 4px; }
+}
+@media (max-width: 660px) {
+  .cf-carbon .cf-metrics dt { display: flex; align-items: center; min-height: 0; line-height: 1.2; }
+  .cf-carbon .cf-metrics dd:first-of-type { font-size: clamp(1.05rem, 4.4vw, 1.4rem); }
+  .cf-carbon .cf-chart { padding: 14px 10px; }
+  .cf-carbon #readout { padding: 12px 14px; }
+  .cf-carbon #chart text { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .cf-carbon .cf-metrics { display: block; padding: 6px 14px; }
+  .cf-carbon .cf-metrics div { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
+  .cf-carbon .cf-metrics div + div { border-left: 0; border-top: 1px solid var(--divider); }
+}

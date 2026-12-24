@@ -102,12 +102,12 @@ function drawChart() {
   const x = year => left + (year + (cumulative ? 0 : .5)) * spacing;
   const y = value => bottom - (value - min) / (max - min) * (bottom - top);
   const zero = y(0);
-  const color = value => value < 0 ? "var(--clay)" : "var(--gain)";
+  const color = value => value < 0 ? "var(--loss)" : "var(--gain)";
   let svg = "";
   for (let i = 0; i <= Math.round((max - min) / step); i++) {
     const tick = min + step * i;
     const axis = Math.abs(tick) < step / 100;
-    svg += `<path d="M${left} ${y(tick)}H${width - 14}" stroke="${axis ? "#948c81" : "#e8e4dd"}"/>
+    svg += `<path d="M${left} ${y(tick)}H${width - 14}" class="${axis ? "cf-zero" : "cf-gridline"}"/>
       <text x="${left - 9}" y="${y(tick) + 5}" text-anchor="end">${compact.format(axis ? 0 : tick)}</text>`;
   }
   const stride = Math.ceil(36 / spacing);
@@ -120,17 +120,17 @@ function drawChart() {
     const line = values.map((value, year) => `${year ? "L" : "M"}${x(year)} ${y(value)}`).join(" ");
     const split = (zero - top) / (bottom - top);
     svg += `<defs><linearGradient id="balance-color" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${bottom}">
-        <stop offset="${split}" stop-color="var(--gain)"/><stop offset="${split}" stop-color="var(--clay)"/>
+        <stop offset="${split}" stop-color="var(--gain)"/><stop offset="${split}" stop-color="var(--loss)"/>
       </linearGradient></defs>
       <path d="${line} V${zero} H${x(0)}Z" fill="url(#balance-color)" opacity=".10"/>
       <path d="${line}" fill="none" stroke="url(#balance-color)" stroke-linejoin="round" stroke-width="2.7"/>`;
     values.forEach((value, year) => {
-      svg += `<circle cx="${x(year)}" cy="${y(value)}" r="3.5" fill="${color(value)}" stroke="white" stroke-width="1.3"/>`;
+      svg += `<circle cx="${x(year)}" cy="${y(value)}" r="3.5" fill="${color(value)}" stroke="var(--stage)" stroke-width="1.3"/>`;
     });
     if (payback > 0) {
       const labelX = Math.max(left + 55, Math.min(width - 65, x(payback)));
       svg += `<path d="M${x(payback)} 25V${y(values[payback])}" stroke="var(--gain)" stroke-dasharray="3 4"/>
-        <circle cx="${x(payback)}" cy="${y(values[payback])}" r="5" fill="white" stroke="var(--gain)" stroke-width="2.5"/>
+        <circle cx="${x(payback)}" cy="${y(values[payback])}" r="5" fill="var(--stage)" stroke="var(--gain)" stroke-width="2.5"/>
         <text class="cf-pay-label" x="${labelX}" y="17" text-anchor="middle">Payback · Yr ${payback}</text>`;
     }
   } else {
