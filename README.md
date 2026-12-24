@@ -29,7 +29,7 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
    - [Startup Cash Runway](https://aguti.xyz/portfolio/runway.html)
 4. Research:
-   - [The Disappearing Reef](https://aguti.xyz/portfolio/research.html), an independent interactive 3D visualization of [Yates et al. (2024)](https://doi.org/10.5194/os-20-661-2024) using USGS seafloor surveys of Looe Key Reef. The standalone viewer and survey data are in `assets/reef/`.
+   - [Looe Key Reef: Before & After Hurricane Irma](https://aguti.xyz/portfolio/research.html), an independent interactive 3D visualization of [Yates et al. (2024)](https://doi.org/10.5194/os-20-661-2024) using USGS seafloor surveys of Looe Key Reef. The standalone viewer and survey data are in `assets/reef/`.
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to Reef Dive Game):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
