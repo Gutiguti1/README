@@ -1,0 +1,33 @@
+{
+  "w": 480,
+  "h": 310,
+  "step": 2,
+  "west": 457523,
+  "north": 2714914,
+  "types": [
+    "Unclassified",
+    "Sand",
+    "Seagrass",
+    "Pavement",
+    "Reef rubble",
+    "Patch reef",
+    "Spur and groove",
+    "Aggregate reef",
+    "Mud"
+  ],
+  "cells": 148144,
+  "periods": [
+    {
+      "mean": 0.4579973816871643,
+      "gain": 0.9697726536343018,
+      "loss": 0.0015862944162436548,
+      "threshold": 0.212
+    },
+    {
+      "mean": -0.21648788452148438,
+      "gain": 0.00038476077330165247,
+      "loss": 0.619363592180581,
+      "threshold": 0.19
+    }
+  ]
+}

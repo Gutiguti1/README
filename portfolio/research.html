@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research · AI Portfolio · Alexander Gutierrez</title>
-  <meta name="description" content="Research projects in Alexander Gutierrez’s AI portfolio.">
+  <title>Research: The Disappearing Reef · Alexander Gutierrez</title>
+  <meta name="description" content="Explore Looe Key Reef before and after Hurricane Irma in an interactive 3D visualization of the 2024 USGS study by Yates et al.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
+  <style>
+    .reef-view { display: block; width: 100%; height: clamp(780px, 86svh, 900px); border: 0; background: #051622; }
+    .reef-link { margin: .6rem 0 0; text-align: right; }
+    @media (max-width: 900px) { .reef-view { height: 1020px; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -38,13 +43,11 @@
     </article>
     <nav class="project-path" aria-label="Portfolio">
       <a href="./"><span aria-hidden="true">←&nbsp;</span>All projects</a>
-      <span aria-current="page">Research</span>
+      <span aria-current="page">Research / The Disappearing Reef</span>
     </nav>
 
-    <section class="portfolio-empty" aria-labelledby="research-title">
-      <h2 id="research-title">Research projects</h2>
-      <p><strong>Projects coming soon.</strong> New work will appear here as it is ready.</p>
-    </section>
+    <iframe class="reef-view" title="The Disappearing Reef — interactive 3D surveys of Looe Key" src="../assets/reef/index.html" allowfullscreen></iframe>
+    <p class="reef-link"><a href="../assets/reef/index.html" target="_blank" rel="noopener">Open full view ↗</a></p>
   </main>
   <footer class="site-footer">
     <nav aria-label="Contact">
