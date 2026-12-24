@@ -11,6 +11,7 @@
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
   <link rel="stylesheet" href="../assets/cash-flow.css">
+  <link rel="stylesheet" href="../assets/carbon-cash-flow.css?v=20261224a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -41,16 +42,20 @@
       <span aria-current="page">Finance / Carbon Credit Cash Flows</span>
     </nav>
 
-    <section class="cf" aria-labelledby="cf-title">
+    <section class="cf cf-carbon" aria-labelledby="cf-title">
       <header class="cf-top">
-        <div>
-          <h2 id="cf-title">Carbon credit cash flows</h2>
-          <p>Illustrative reforestation project · All figures in USD</p>
-        </div>
+        <h2 id="cf-title">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M3 30h28M6 30v-6m7 6V20m7 10V16m7 14V11M4 18l9-9"/>
+            <path d="M7 15C4 6 12 4 21 3c-1 9-5 15-14 12Z"/>
+          </svg>
+          Carbon Credit Cash Flows
+        </h2>
         <button class="cf-export" id="export" type="button" disabled>
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
           Download CSV
         </button>
+        <p><strong>Illustrative reforestation project</strong>All figures in USD</p>
       </header>
       <noscript>Enable JavaScript to calculate annual cash flows.</noscript>
       <div class="cf-grid">
@@ -178,6 +183,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script type="module" src="../assets/cash-flow.js?v=20261222a"></script>
+  <script type="module" src="../assets/cash-flow.js?v=20261224a"></script>
 </body>
 </html>
