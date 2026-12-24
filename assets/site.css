@@ -298,16 +298,14 @@ a.button.secondary {
 .button.secondary:hover,
 a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
-.subtabs,
-.photo-filters {
+.subtabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0 0 1.2rem;
 }
 
-.subtabs a,
-.photo-filters .button {
+.subtabs a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -318,10 +316,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
   text-decoration: none;
 }
 
-.photo-filters .button { font-weight: 400; }
-
-.subtabs a[aria-current="page"],
-.photo-filters .button[aria-pressed="true"] {
+.subtabs a[aria-current="page"] {
   background: var(--pine);
   border-color: var(--pine);
   color: var(--paper);
@@ -747,8 +742,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .photo-grid.is-masonry { column-count: auto; }
 
-.photo-grid.is-switching { opacity: 0; }
-
 .photo-card {
   display: block;
   width: 100%;
@@ -835,7 +828,6 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .photo-grid { transition: opacity 0.2s ease; }
   .photo-card img { transition: opacity 0.18s ease; }
   .photo-card:hover img { opacity: 0.92; }
 }

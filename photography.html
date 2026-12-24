@@ -40,12 +40,6 @@
       <a href="interests.html"><span aria-hidden="true">←&nbsp;</span>All interests</a>
       <span aria-current="page">Photography</span>
     </nav>
-    <div class="photo-filters" role="group" aria-label="Photo groups">
-      <button type="button" class="button" data-filter="macro" aria-pressed="true">Macro</button>
-      <button type="button" class="button" data-filter="nature" aria-pressed="false">Nature</button>
-      <button type="button" class="button" data-filter="city" aria-pressed="false">City</button>
-    </div>
-
     <div class="photo-grid" id="photo-grid" data-filter="macro">
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/01-heron.jpg" data-full-width="1636" data-full-height="2000"><picture><source type="image/webp" srcset="assets/photos/thumbs/01-heron.webp"><img src="assets/photos/thumbs/01-heron.jpg" width="480" height="587" alt="Heron" loading="lazy" decoding="async"></picture></button>
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/02-night-heron.jpg" data-full-width="2000" data-full-height="1473"><picture><source type="image/webp" srcset="assets/photos/thumbs/02-night-heron.webp"><img src="assets/photos/thumbs/02-night-heron.jpg" width="480" height="354" alt="Night heron" loading="lazy" decoding="async"></picture></button>
@@ -91,12 +85,18 @@
         var grid = document.getElementById("photo-grid");
         if (!grid) return;
         var cards = Array.prototype.slice.call(grid.querySelectorAll(".photo-card"));
+        var category = new URLSearchParams(window.location.search).get("category");
+        if (cards.some(function (card) { return card.dataset.group === category; })) {
+          grid.dataset.filter = category;
+          cards.forEach(function (card) {
+            card.hidden = card.dataset.group !== category;
+          });
+        }
         var lastWidth = 0;
 
-        function layout(force) {
+        function layout() {
           var width = grid.getBoundingClientRect().width;
-          if (!width) return;
-          if (!force && Math.abs(width - lastWidth) < 0.5) return;
+          if (!width || Math.abs(width - lastWidth) < 0.5) return;
           lastWidth = width;
           var style = getComputedStyle(grid);
           var count = parseInt(style.getPropertyValue("--photo-cols"), 10) || 2;
@@ -179,12 +179,11 @@
           }
         }
 
-        window.layoutPhotoGrid = function () { layout(true); };
-        layout(true);
+        layout();
         if ("ResizeObserver" in window) {
-          new ResizeObserver(function () { layout(false); }).observe(grid);
+          new ResizeObserver(layout).observe(grid);
         } else {
-          window.addEventListener("resize", function () { layout(false); });
+          window.addEventListener("resize", layout);
         }
       })();
     </script>
@@ -202,6 +201,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="assets/site.js?v=20261224a" defer></script>
+  <script src="assets/site.js?v=20261224b" defer></script>
 </body>
 </html>
