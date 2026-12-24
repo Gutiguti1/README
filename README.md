@@ -23,6 +23,7 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
 2. Business Intelligence:
    - [PortMiami Digital Twin](https://aguti.xyz/portfolio/portmiami.html), an interactive 3D harbor with recent vessel reports, crane availability, cameras, conditions and browser-local replay.
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
+   - [Coral Stress Monitor](https://aguti.xyz/portfolio/coral.html), an interactive globe with 90 days of bleaching alerts and four years of station histories. `.github/workflows/coral-watch.yml` runs `python3 scripts/coral_watch.py` twice daily to refresh [NOAA Coral Reef Watch](https://coralreefwatch.noaa.gov/product/vs/map.php) data.
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
 3. Finance (`portfolio/finance.html` redirects to Carbon Credit Cash Flows):
