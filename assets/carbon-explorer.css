@@ -1,15 +1,20 @@
 /* Carbon Markets Dashboard (portfolio/carbon.html) */
 .cx, .cx-dialog {
-  --ink: #0f241c;
-  --ink-soft: #52685f;
-  --pine: #1b6b4c;
-  --line: #d8e3dd;
-  --surface: #f9fbfa;
-  --tray: #e7f0eb;
-  --mint: #7ee0a8;
-  --gold: #f3c46e;
-  --issued: var(--pine);
-  --retired: #cd8b22;
+  /* PortMiami Digital Twin palette, scoped to the dashboard and its dialog. */
+  --ink: #0c2637;
+  --ink-soft: #586d7b;
+  --pine: #00726c;
+  --line: #dce5e8;
+  --surface: #fafcfc;
+  --tray: #e7f1f2;
+  --mint: #83e6d5;
+  --gold: #ecae45;
+  --issued: var(--ink);
+  --retired: #008877;
+  --remaining: #bdd1da;
+  --selected: #e0f2ef;
+  --control-line: #b4c9cd;
+  --clay: var(--pine);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -24,7 +29,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 0 22px;
-  background: #0d281f;
+  background: var(--ink);
   color: #fff;
 }
 
@@ -61,16 +66,16 @@
 .cx-seg span {
   padding: 19px 13px 16px;
   border-bottom: 3px solid transparent;
-  color: #c3dad0;
+  color: #c3d5dd;
   font: 600 14px/1.25 var(--sans);
 }
 
-.cx-seg label:hover span { background: #ffffff12; color: #fff; }
+.cx-seg label:hover span { background: #ffffff0c; color: #fff; }
 .cx-seg input:checked + span { color: #fff; border-color: var(--mint); }
 .cx-seg input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: -3px; }
 .cx-readout { text-align: right; font-size: 14px; line-height: 1.25; white-space: nowrap; }
 .cx-readout strong { display: block; font-weight: 600; }
-.cx-readout small { display: block; color: #a8c7b9; font-size: 12px; }
+.cx-readout small { display: block; color: #abc4d0; font-size: 12px; }
 
 /* Docked market summary and filters */
 .cx-workspace {
@@ -131,7 +136,7 @@
   min-height: 38px;
   padding: 6px 8px;
   background: #fff;
-  border: 1px solid #bdcec4;
+  border: 1px solid var(--control-line);
   font: inherit;
   color: var(--ink);
   text-overflow: ellipsis;
@@ -165,14 +170,13 @@
 .cx-legend i:first-child { margin-left: 0; }
 .cx-legend .is-issued, .cx-type-fill.is-issued { background: var(--issued); }
 .cx-legend .is-retired, .cx-type-fill.is-retired { background: var(--retired); }
-.cx-legend .is-remaining { background: #c9d9cc; }
-.cx-legend .is-partial { background: repeating-linear-gradient(45deg, #c3dad0 0 2px, #38584b 2px 4px); }
+.cx-legend .is-remaining { background: var(--remaining); }
+.cx-legend .is-partial { background: repeating-linear-gradient(45deg, var(--surface) 0 2px, var(--ink-soft) 2px 4px); }
 .cx-annual {
-  --retired: #b67817;
   display: flex;
   flex-direction: column;
   flex: 1;
-  background: #f0f7f3;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .cx-annual .cx-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; flex-basis: 100%; }
@@ -184,7 +188,7 @@
 .cx-grid { stroke: var(--line); }
 .cx-axis { fill: var(--ink-soft); font: 12px var(--sans); }
 .cx-bar-a { fill: var(--retired); }
-.cx-bar-b { fill: #c9d9cc; }
+.cx-bar-b { fill: var(--remaining); }
 .cx-bar-partial { fill: url(#cx-hatch); }
 .cx-hatch-bg { fill: var(--surface); }
 .cx-hatch-line { stroke: var(--retired); stroke-width: 2.5; }
@@ -196,7 +200,7 @@
 .cx-bar-issued.is-partial, .cx-hatch-line.is-issued { stroke: var(--issued); }
 .cx-year { cursor: pointer; outline: none; }
 .cx-hit { fill: transparent; }
-.cx-year:hover .cx-hit, .cx-year.is-sel .cx-hit { fill: #1b6b4c1a; }
+.cx-year:hover .cx-hit, .cx-year.is-sel .cx-hit { fill: #00726c1a; }
 .cx-year:focus-visible .cx-hit { stroke: var(--ink); stroke-width: 2; }
 .cx-year.is-dim rect:not(.cx-hit) { opacity: 0.4; }
 .cx-year-box { display: flex; align-items: center; gap: 8px; color: var(--pine); font-size: 14px; }
@@ -221,13 +225,13 @@
   text-align: left;
 }
 .cx-type.is-both { grid-template-columns: 30% 1fr 60px; }
-.cx-type:hover { background: var(--surface); }
-.cx-type[aria-pressed="true"] { background: var(--tray); }
+.cx-type:hover { background: var(--tray); }
+.cx-type[aria-pressed="true"] { background: var(--selected); }
 .cx-type-name { font-weight: 600; overflow-wrap: anywhere; }
 .cx-type.is-both .cx-type-name { grid-row: span 2; }
-.cx-type-val { text-align: right; line-height: 1.1; font-weight: 600; color: var(--pine); }
-.cx-type-val.is-retired { color: #905b0a; }
-.cx-type-bar { height: 8px; background: #eef3f0; }
+.cx-type-val { text-align: right; line-height: 1.1; font-weight: 600; color: var(--issued); }
+.cx-type-val.is-retired { color: var(--pine); }
+.cx-type-bar { height: 8px; background: var(--tray); }
 .cx-type-fill { display: block; height: 100%; }
 
 /* Project list and methodology */
@@ -269,7 +273,7 @@ main .cx-disclaimer a { color: var(--pine); font-weight: 600; }
 .cx-table th button::after { content: "↕"; opacity: 0.35; font-size: 0.85rem; letter-spacing: 0; }
 .cx-table th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; }
 .cx-table th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
-.cx-table th button:hover { background: #dcf0e6; }
+.cx-table th button:hover { background: #cbe7e4; }
 .cx-table th button:focus-visible { outline-offset: -3px; }
 
 .cx-table td {
@@ -279,7 +283,7 @@ main .cx-disclaimer a { color: var(--pine); font-weight: 600; }
 }
 
 .cx-table tbody tr:last-child td { border-bottom: 0; }
-.cx-table tbody tr:hover td { background: var(--surface); }
+.cx-table tbody tr:hover td { background: var(--selected); }
 .cx-table td.is-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cx-table td.cx-hide-md { white-space: nowrap; }
 
@@ -295,7 +299,7 @@ main .cx-disclaimer a { color: var(--pine); font-weight: 600; }
   color: var(--ink);
   text-align: left;
   text-decoration: underline;
-  text-decoration-color: #b7cfc0;
+  text-decoration-color: var(--control-line);
   text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
   cursor: pointer;
@@ -321,11 +325,12 @@ main .cx-disclaimer a { color: var(--pine); font-weight: 600; }
 }
 
 .cx-dot.is-caution,
-.cx-badge.is-caution { background: #f6ead2; color: #7a4d0b; border: 1px solid #e3c88f; }
+.cx-badge.is-caution,
+.cx-chip.is-warn { background: #fff1d7; color: #804306; border: 1px solid var(--gold); }
 .cx-dot.is-context,
-.cx-badge.is-context { background: #e8edf5; color: #2f4f7a; border: 1px solid #bccbe0; }
+.cx-badge.is-context { background: #e4eff2; color: #13456e; border: 1px solid var(--remaining); }
 .cx-dot.is-label,
-.cx-badge.is-label { background: #e5efe6; color: var(--pine); border: 1px solid #b7cfc0; }
+.cx-badge.is-label { background: var(--selected); color: var(--pine); border: 1px solid var(--mint); }
 
 .cx-badge {
   display: inline-flex;
@@ -389,10 +394,10 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 18px 48px rgba(13, 40, 31, 0.28);
+  box-shadow: 0 18px 48px #0c263747;
 }
 
-.cx-dialog::backdrop { background: rgba(13, 40, 31, 0.45); }
+.cx-dialog::backdrop { background: #041c2a80; }
 
 .cx-d-inner { position: relative; padding: 1.2rem 1.3rem 1.3rem; }
 
@@ -428,12 +433,11 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
 }
 
 .cx-chip.is-reg { font-weight: 600; color: var(--ink); }
-.cx-chip.is-warn { border-color: #e3c88f; background: #f6ead2; color: #7a4d0b; }
 
 .cx-d-title { margin: 0 2.5rem 0.2rem 0; font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
 .cx-d-sub { margin: 0 0 0.8rem; color: var(--ink-soft); }
-.cx-dialog .cx-d-link { border-radius: 0; background: var(--pine); }
-.cx-dialog .cx-d-link:hover { background: #13513a; }
+.cx-dialog .cx-d-link { border-radius: 0; background: #086960; color: #fff; }
+.cx-dialog .cx-d-link:hover { background: #02534e; }
 .cx-d-link::after { content: " ↗"; white-space: pre; }
 .cx-d-hint { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
 
@@ -467,8 +471,8 @@ main .cx-about a { color: var(--pine); font-weight: 600; }
   border-left-width: 3px;
 }
 
-.cx-d-flag.is-caution { border-left-color: #c8962e; }
-.cx-d-flag.is-context { border-left-color: #2f4f7a; }
+.cx-d-flag.is-caution { border-left-color: #d7851f; }
+.cx-d-flag.is-context { border-left-color: #13456e; }
 .cx-d-flag.is-label { border-left-color: var(--pine); }
 .cx-d-flag-t { margin: 0; font-weight: 600; }
 .cx-d-flag-x { margin: 0.3rem 0 0; font-size: 0.93rem; line-height: 1.45; }
