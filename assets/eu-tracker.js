@@ -22,21 +22,14 @@
   };
   var STATUSES = { proposed: "Proposed", enacted: "Enacted", amended: "Amended" };
 
-  var ICONS = {
-    all: '<path d="M4 3.5h8l4 4v9h-12z M12 3.5v4h4 M7 11h6 M7 14h4" />',
-    proposed: '<path d="M4 15.5l1-3.6 8.2-8.2a1.8 1.8 0 0 1 2.6 2.6l-8.2 8.2z M11.8 5.2l2.6 2.6" />',
-    enacted: '<path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z M6.6 10.2l2.3 2.3 4.6-4.8" />',
-    amended: '<path d="M15.5 8a5.6 5.6 0 0 0-10.3-2 M4.5 3v3.2h3.2 M4.5 12a5.6 5.6 0 0 0 10.3 2 M15.5 17v-3.2h-3.2" />',
-    changed: '<path d="M10 2.5v3 M10 14.5v3 M2.5 10h3 M14.5 10h3 M4.7 4.7l2.1 2.1 M13.2 13.2l2.1 2.1 M4.7 15.3l2.1-2.1 M13.2 6.8l2.1-2.1" />'
-  };
-
   var els = {
+    date: document.getElementById("tracker-date"),
     meta: document.getElementById("tracker-meta"),
     stats: document.getElementById("tracker-stats"),
     form: document.getElementById("tracker-filters"),
     country: document.getElementById("f-country"),
     topic: document.getElementById("f-topic"),
-    status: document.getElementById("f-status"),
+    status: document.querySelector(".tracker-mode"),
     q: document.getElementById("f-q"),
     changed: document.getElementById("f-changed"),
     reset: document.getElementById("tracker-reset"),
@@ -57,14 +50,6 @@
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
-  }
-
-  function icon(name) {
-    var span = el("span", "tracker-icon is-" + name);
-    span.setAttribute("aria-hidden", "true");
-    span.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" ' +
-      'stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg>";
-    return span;
   }
 
   function formatDate(iso) {
@@ -91,16 +76,22 @@
     }
     els.country.value = pick(els.country, params.get("country"));
     els.topic.value = pick(els.topic, params.get("topic"));
-    els.status.value = pick(els.status, params.get("status"));
+    setStatus(params.get("status"));
     els.q.value = params.get("q") || "";
     els.changed.checked = params.get("changed") === "1";
+  }
+
+  function setStatus(value) {
+    // RadioNodeList.value won't select the empty-valued "All statuses" option in Chrome.
+    var key = Object.keys(STATUSES).includes(value) ? value : "";
+    els.status.querySelector('input[value="' + key + '"]').checked = true;
   }
 
   function state() {
     return {
       country: els.country.value,
       topic: els.topic.value,
-      status: els.status.value,
+      status: els.form.elements.status.value,
       q: els.q.value.trim(),
       changed: els.changed.checked
     };
@@ -123,10 +114,10 @@
       JURISDICTIONS[item.jurisdiction], TOPICS[item.topic]].join(" ").toLowerCase();
   }
 
-  function matches(item, s, ignoreStatus) {
+  function matches(item, s) {
     if (s.country && item.jurisdiction !== s.country) return false;
     if (s.topic && item.topic !== s.topic) return false;
-    if (!ignoreStatus && s.status && item.status !== s.status) return false;
+    if (s.status && item.status !== s.status) return false;
     if (s.changed && !item.change) return false;
     if (s.q) {
       var text = item._text || (item._text = haystack(item));
@@ -138,49 +129,48 @@
     return true;
   }
 
-  function renderStats(s) {
-    var base = items.filter(function (item) { return matches(item, s, true); });
-    var unscoped = items.filter(function (item) {
-      return matches(item, { country: s.country, topic: s.topic, q: s.q }, true);
-    });
-    var count = function (fn) { return base.filter(fn).length; };
-    var cards = [
-      { key: "all", label: "Tracked items", value: unscoped.length },
-      { key: "proposed", label: "Proposed", value: count(function (i) { return i.status === "proposed"; }), status: "proposed" },
-      { key: "enacted", label: "Enacted", value: count(function (i) { return i.status === "enacted"; }), status: "enacted" },
-      { key: "amended", label: "Amended", value: count(function (i) { return i.status === "amended"; }), status: "amended" },
-      {
-        key: "changed", label: "New or updated", value: count(function (i) { return !!i.change; }), changed: true,
-        note: count(function (i) { return i.change === "new"; }) + " new · " + count(function (i) { return i.change === "updated"; }) + " updated"
+  // Keep the same buttons across updates so changing a filter preserves keyboard focus.
+  function addStat(key, label) {
+    var button = el("button", "tracker-stat is-" + key);
+    button.type = "button";
+    button.appendChild(el("span", "", label));
+    if (STATUSES[key]) button.appendChild(el("span", "tracker-meter"));
+    button.appendChild(el("strong", "tracker-stat-value"));
+    if (key === "changed") button.appendChild(el("span", "tracker-stat-note"));
+    button.addEventListener("click", function () {
+      if (key === "all") {
+        setStatus("");
+        els.changed.checked = false;
+      } else if (key === "changed") {
+        els.changed.checked = !els.changed.checked;
+      } else {
+        setStatus(els.form.elements.status.value === key ? "" : key);
       }
-    ];
-    els.stats.replaceChildren();
-    cards.forEach(function (card) {
-      var button = el("button", "tracker-stat");
-      button.type = "button";
-      var active = card.key === "all" ? !s.status && !s.changed
-        : card.changed ? s.changed
-        : s.status === card.status;
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-      button.appendChild(icon(card.key));
-      var text = el("span", "tracker-stat-text");
-      text.appendChild(el("span", "tracker-stat-value", card.value.toLocaleString("en-US")));
-      text.appendChild(el("span", "tracker-stat-label", card.label));
-      if (card.note) text.appendChild(el("span", "tracker-stat-note", card.note));
-      button.appendChild(text);
-      button.addEventListener("click", function () {
-        if (card.key === "all") {
-          els.status.value = "";
-          els.changed.checked = false;
-        } else if (card.changed) {
-          els.changed.checked = !els.changed.checked;
-        } else {
-          els.status.value = els.status.value === card.status ? "" : card.status;
-        }
-        update(true);
-      });
-      els.stats.appendChild(button);
+      update();
     });
+    els.stats.appendChild(button);
+  }
+
+  function renderStats(s) {
+    function setStat(key, value, active) {
+      var button = els.stats.querySelector(".is-" + key);
+      button.setAttribute("aria-pressed", String(active));
+      button.querySelector(".tracker-stat-value").textContent = value.toLocaleString("en-US");
+      return button;
+    }
+    var scope = { country: s.country, topic: s.topic, q: s.q };
+    var all = items.filter(function (item) { return matches(item, scope); });
+    var changed = all.filter(function (item) { return !!item.change; });
+    var base = s.changed ? changed : all;
+    setStat("all", all.length, !s.status && !s.changed);
+    Object.keys(STATUSES).forEach(function (key) {
+      var count = base.filter(function (item) { return item.status === key; }).length;
+      var button = setStat(key, count, s.status === key);
+      button.style.setProperty("--share", (base.length ? 100 * count / base.length : 0) + "%");
+    });
+    var fresh = changed.filter(function (item) { return item.change === "new"; }).length;
+    setStat("changed", changed.length, s.changed).querySelector(".tracker-stat-note").textContent =
+      fresh + " new · " + (changed.length - fresh) + " updated";
   }
 
   function renderItem(item) {
@@ -197,9 +187,12 @@
     (item.tags || []).forEach(function (tag) {
       if (tag === "Key regulation" || tag === FF55) top.appendChild(el("span", "tracker-chip is-tag", tag));
     });
+    var time = el("time", "", formatDate(item.date));
+    time.dateTime = item.date;
+    top.appendChild(time);
     li.appendChild(top);
 
-    var h = el("h3", "tracker-item-title");
+    var h = el("h4", "tracker-item-title");
     var a = el("a", "", item.title);
     a.href = item.source_url;
     a.rel = "noopener";
@@ -213,9 +206,6 @@
 
     var foot = el("p", "tracker-item-foot");
     foot.appendChild(el("span", "", item.source));
-    var time = el("time", "", formatDate(item.date));
-    time.dateTime = item.date;
-    foot.appendChild(time);
     var link = el("a", "", "Original text");
     link.href = item.source_url;
     link.rel = "noopener";
@@ -235,16 +225,15 @@
 
   function renderCount(rows) {
     var visible = Math.min(shown, rows.length);
-    var text = "Showing " + visible + " of " + rows.length;
-    if (rows.length !== items.length) text += " matching (" + items.length + " tracked)";
-    els.count.textContent = rows.length ? text + ", newest first." : "";
+    els.count.textContent = rows.length ? "Showing " + visible + " of " + rows.length + " · Newest first" : "No matching policies";
     var left = rows.length - visible;
     els.more.hidden = left <= 0;
     els.more.textContent = "Show " + Math.min(STEP, left) + " more (" + left + " left)";
   }
 
   function renderList(s) {
-    var rows = items.filter(function (item) { return matches(item, s, false); });
+    var rows = items.filter(function (item) { return matches(item, s); });
+    els.list.parentElement.scrollTop = 0;
     els.list.replaceChildren();
     if (!rows.length) {
       els.list.appendChild(el("li", "tracker-empty", "Nothing matches these filters. Try clearing one."));
@@ -254,7 +243,8 @@
   }
 
   function showMore() {
-    var rows = items.filter(function (item) { return matches(item, state(), false); });
+    var s = state();
+    var rows = items.filter(function (item) { return matches(item, s); });
     var from = shown;
     shown += STEP;
     rows.slice(from, shown).forEach(function (item) { els.list.appendChild(renderItem(item)); });
@@ -265,8 +255,8 @@
     if (link) link.focus();
   }
 
-  function update(resetPage) {
-    if (resetPage) shown = FIRST;
+  function update() {
+    shown = FIRST;
     var s = state();
     writeParams(s);
     renderStats(s);
@@ -306,32 +296,35 @@
     });
     fillSelect(els.country, JURISDICTIONS, byPlace);
     fillSelect(els.topic, TOPICS, byTopic);
+    addStat("all", "Tracked items");
+    Object.keys(STATUSES).forEach(function (key) { addStat(key, STATUSES[key]); });
+    addStat("changed", "New or updated");
     var okSources = (data.sources || []).filter(function (src) { return src.ok; }).length;
-    els.meta.textContent = "Updated " + formatDate(data.generated_at) + " from " + okSources +
-      " official sources · refreshed daily · New and Updated cover the last " + (data.window_days || 14) + " days";
+    els.date.textContent = formatDate(data.generated_at);
+    els.meta.textContent = okSources + " official sources · Refreshed daily";
+    els.changed.nextElementSibling.textContent = "New & updated (" + (data.window_days || 14) + " days)";
     renderSources(data);
     readParams();
-    update(true);
+    bindFilters();
+    update();
   }
 
-  els.form.addEventListener("submit", function (event) { event.preventDefault(); });
-  [els.country, els.topic, els.status, els.changed].forEach(function (input) {
-    input.addEventListener("change", function () { update(true); });
-  });
-  var typing;
-  els.q.addEventListener("input", function () {
-    clearTimeout(typing);
-    typing = setTimeout(function () { update(true); }, 150);
-  });
-  els.reset.addEventListener("click", function () {
-    els.country.value = "";
-    els.topic.value = "";
-    els.status.value = "";
-    els.q.value = "";
-    els.changed.checked = false;
-    update(true);
-  });
-  els.more.addEventListener("click", showMore);
+  function bindFilters() {
+    els.form.addEventListener("submit", function (event) { event.preventDefault(); });
+    [els.country, els.topic, els.status, els.changed].forEach(function (input) {
+      input.addEventListener("change", update);
+    });
+    var typing;
+    els.q.addEventListener("input", function () {
+      clearTimeout(typing);
+      typing = setTimeout(update, 150);
+    });
+    els.reset.addEventListener("click", function () {
+      els.form.reset();
+      update();
+    });
+    els.more.addEventListener("click", showMore);
+  }
 
   fetch(DATA_URL, { cache: "no-cache" })
     .then(function (res) {
@@ -340,6 +333,7 @@
     })
     .then(init)
     .catch(function () {
-      els.meta.textContent = "The tracker data could not be loaded. Please try again later.";
+      els.date.textContent = "Unavailable";
+      els.count.textContent = "The tracker data could not be loaded. Please try again later.";
     });
 })();
