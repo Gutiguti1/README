@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
-  <link rel="stylesheet" href="../assets/coral-watch.css?v=20261221b">
+  <link rel="stylesheet" href="../assets/forest-globe.css?v=20261223d">
+  <link rel="stylesheet" href="../assets/coral-watch.css?v=20261224b">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -44,48 +45,66 @@
       <span aria-current="page">Business Intelligence / Coral Stress Monitor</span>
     </nav>
 
-    <section class="coral" aria-labelledby="coral-title">
-      <h2 id="coral-title" class="sr-only">Where coral reefs are under heat stress</h2>
+    <section class="forest coral" aria-labelledby="coral-title">
+      <div class="forest-shell">
+        <header class="forest-header">
+          <h2 class="forest-brand" id="coral-title">
+            <svg viewBox="0 0 34 34" aria-hidden="true">
+              <path d="M4 29h26M17 29V10l-4-4V3m4 12 5-5V5m-5 17-7-7V9m0 6H6l-3-3V8m14 17 8-8v-3m0 3h4l2-3V9M9 29v-6l-4-3m19 9v-4l4-3"/>
+            </svg>
+            Coral Stress Monitor
+          </h2>
+          <div class="forest-nav">
+            <button type="button" class="forest-nav-btn forest-play" id="coral-play" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
+              <span>Play 90 days</span>
+            </button>
+          </div>
+          <div class="forest-readout">
+            <strong id="coral-header-day">…</strong>
+            <small id="coral-header-scope">Whole world</small>
+          </div>
+        </header>
 
-      <div class="coral-controls" id="coral-controls">
-        <div class="coral-days">
-          <label class="coral-day-label" for="coral-day">
-            <span>Alert on</span>
-            <output id="coral-day-out" for="coral-day">…</output>
-          </label>
-          <input type="range" id="coral-day" min="0" max="89" step="1" value="89">
+        <div class="forest-workspace">
+          <aside class="forest-panel" id="coral-panel" aria-label="Reef stations and heat stress">
+            <div class="forest-controls" id="coral-controls">
+              <div class="forest-years">
+                <div class="forest-year-head">
+                  <label class="forest-year-label" for="coral-day">Alert on</label>
+                  <output id="coral-day-out" for="coral-day">…</output>
+                </div>
+                <input type="range" id="coral-day" min="0" max="89" step="1" value="89">
+              </div>
+              <label class="forest-country">
+                <span class="sr-only">Station</span>
+                <select id="coral-station">
+                  <option value="">Choose a reef station…</option>
+                </select>
+              </label>
+            </div>
+            <div class="forest-panel-scroll" id="coral-panel-body" aria-live="polite"></div>
+            <footer class="forest-panel-foot">NOAA Coral Reef Watch · Daily 5 km data</footer>
+          </aside>
+
+          <div class="forest-stage">
+            <div class="forest-map" id="coral-map" role="region" aria-label="Globe of coral reef stations colored by bleaching alert level. Drag or use the arrow keys to move, plus and minus to zoom. Click a station for its heat stress chart, or choose one from the station list."></div>
+            <p class="forest-status" id="coral-status" role="status">Loading the globe…</p>
+            <ul class="forest-legend coral-levels" id="coral-levels" aria-label="Stations at each alert level on the selected day"></ul>
+          </div>
         </div>
-        <button type="button" class="button secondary coral-play" id="coral-play" aria-pressed="false">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
-          <span>Play 90 days</span>
-        </button>
-        <label class="coral-station">
-          <span class="sr-only">Station</span>
-          <select id="coral-station">
-            <option value="">Choose a reef station…</option>
-          </select>
-        </label>
-        <ul class="coral-levels" id="coral-levels" aria-label="Stations at each alert level on the selected day"></ul>
       </div>
 
-      <div class="coral-stage">
-        <div class="coral-map" id="coral-map" role="region" aria-label="Globe of coral reef stations colored by bleaching alert level. Drag or use the arrow keys to move, plus and minus to zoom. Click a station for its heat stress chart, or choose one from the list above the map."></div>
-        <p class="coral-status" id="coral-status" role="status">Loading the globe…</p>
-        <aside class="coral-panel" id="coral-panel" aria-labelledby="coral-panel-title" aria-live="polite">
-          <div id="coral-panel-body"></div>
-        </aside>
-      </div>
-
-      <details class="coral-about">
+      <details class="forest-about">
         <summary>Description</summary>
-        <div class="coral-about-body">
+        <div class="forest-about-body">
           <p>Each dot is one of NOAA Coral Reef Watch’s regional virtual stations, a reef region watched by satellite every day. Its color is the bleaching alert level: how much heat the corals there have soaked up. Scrub back through the last 90 days, or open a station to compare this year with the last three.</p>
         </div>
       </details>
 
-      <details class="coral-about">
+      <details class="forest-about">
         <summary>What the alert levels mean</summary>
-        <div class="coral-about-body">
+        <div class="forest-about-body">
           <p>Coral Reef Watch compares each day’s satellite sea surface temperature with the warmest month of a normal year at that spot (the maximum monthly mean). Water more than 1 °C above it is a <strong>HotSpot</strong>. <strong>Degree Heating Weeks</strong> (DHW) add up those HotSpots over the last 12 weeks, in °C-weeks, so they measure how much heat stress has built up. The Bleaching Alert Area shown here is the highest level reached over the past 7 days.</p>
           <table class="coral-table">
             <thead><tr><th scope="col">Level</th><th scope="col">Heat stress</th><th scope="col">Likely effect</th></tr></thead>
@@ -94,12 +113,12 @@
         </div>
       </details>
 
-      <details class="coral-about">
+      <details class="forest-about">
         <summary>About the data, refresh and sources</summary>
-        <div class="coral-about-body">
+        <div class="forest-about-body">
           <p>The page uses NOAA Coral Reef Watch’s <a href="https://coralreefwatch.noaa.gov/product/vs/map.php">Daily 5km Regional Virtual Stations</a>. Each station summarizes the <a href="https://coralreefwatch.noaa.gov/product/5km/">daily global 5km satellite products</a> (sea surface temperature, HotSpots, Degree Heating Weeks and the 7-day maximum Bleaching Alert Area) over the reef pixels of one region. NOAA’s servers do not allow browsers on other sites to read their data, so a script on GitHub Actions, <a href="https://github.com/Gutiguti1/README/blob/main/scripts/coral_watch.py">scripts/coral_watch.py</a>, reads the station list and the end of each station’s time series twice a day, and commits compact JSON files only when NOAA has published something new.</p>
-          <ul class="coral-sources" id="coral-sources"></ul>
-          <p class="coral-caveat">Shares and counts are of stations, not reef area: each station stands for one region, whatever its size, and NOAA’s global figures are by reef area, so the two differ. A station reports the 90th percentile of heat stress across the reef pixels in its region, so most of a region can be cooler than its station value. Heat stress predicts bleaching; it does not confirm it, which needs observations in the water. Satellite data for a day is published the following day, so the latest day here is usually yesterday or the day before.</p>
+          <ul class="forest-sources" id="coral-sources"></ul>
+          <p class="forest-caveat">Shares and counts are of stations, not reef area: each station stands for one region, whatever its size, and NOAA’s global figures are by reef area, so the two differ. A station reports the 90th percentile of heat stress across the reef pixels in its region, so most of a region can be cooler than its station value. Heat stress predicts bleaching; it does not confirm it, which needs observations in the water. Satellite data for a day is published the following day, so the latest day here is usually yesterday or the day before.</p>
         </div>
       </details>
     </section>
@@ -111,6 +130,6 @@
     </nav>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
-  <script src="../assets/coral-watch.js?v=20261214i" defer></script>
+  <script src="../assets/coral-watch.js?v=20261224b" defer></script>
 </body>
 </html>
