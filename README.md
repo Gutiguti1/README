@@ -14,9 +14,9 @@ Live site: https://aguti.xyz/
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The AI Portfolio has five primary sections, in order, each opening directly on its first sub-tab with a segmented switch at the top:
+The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists its projects by name, and each project page links back to the directory with **All projects**.
 
-1. Marketing, where the Portfolio tab opens (`portfolio/marketing.html` also redirects to its first sub-tab):
+1. Marketing (`portfolio/marketing.html` redirects to Design):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
    - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Birds of Florida, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), The Climate Hourglass, and [The CDR Stack](https://aguti.xyz/portfolio/animations.html#cdr-stack), an interactive guide to five carbon dioxide removal pathways.
    - [Videos](https://aguti.xyz/portfolio/videos.html), short campaign videos and brand motion clips, including the Pondwell Carbon algae farm animation and [Particle Whale](https://aguti.xyz/portfolio/videos.html#particle-whale). The 20-second whale loop uses [NOAA Fisheries humpback song](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals) (Meno-song-NOAA-PAGroup-13) and a [CC0 humpback model from Grab3D](https://grab3d.com/models/animals/humpback-whale/).
@@ -25,10 +25,11 @@ The AI Portfolio has five primary sections, in order, each opening directly on i
    - [Deforestation Monitor](https://aguti.xyz/portfolio/forest.html)
    - [EU Climate Policy Tracker](https://aguti.xyz/portfolio/map.html), the EU policy tracker.
    - [Carbon Markets Dashboard](https://aguti.xyz/portfolio/carbon.html), the carbon credit tracker, with data rebuilt by `scripts/carbon_credits.py` via `.github/workflows/carbon-credits.yml`.
-3. Finance (`portfolio/finance.html` redirects to its first sub-tab):
+3. Finance (`portfolio/finance.html` redirects to Carbon Credit Cash Flows):
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
+   - [Startup Cash Runway](https://aguti.xyz/portfolio/runway.html)
 4. Research (`portfolio/research.html`, placeholder for upcoming projects)
-5. Just For Fun (`portfolio/just-for-fun.html` redirects to its first sub-tab):
+5. Just For Fun (`portfolio/just-for-fun.html` redirects to Reef Dive Game):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
 
