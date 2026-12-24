@@ -10,7 +10,7 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223w">
-  <link rel="stylesheet" href="../assets/eu-tracker.css?v=20261221c">
+  <link rel="stylesheet" href="../assets/eu-tracker.css?v=20261223a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -52,49 +52,74 @@
     </nav>
 
     <section class="tracker" aria-labelledby="tracker-title">
-      <h2 id="tracker-title" class="sr-only">EU climate &amp; sustainability policy tracker</h2>
+      <div class="tracker-shell">
+        <header class="tracker-header">
+          <h2 id="tracker-title" class="tracker-brand">
+            <svg viewBox="0 0 34 34" aria-hidden="true">
+              <path d="M19 30H5V4h15l7 7v4M20 4v7h7M10 11h5M10 16h7M10 21h4"/>
+              <path d="M20 27c-4-8 5-8 11-11 0 8-2 14-11 11Zm-3 4 9-9"/>
+            </svg>
+            EU Climate Policy Tracker
+          </h2>
+          <fieldset class="tracker-mode">
+            <legend class="sr-only">Policy status</legend>
+            <label><input type="radio" form="tracker-filters" name="status" value="" checked><span>All statuses</span></label>
+            <label><input type="radio" form="tracker-filters" name="status" value="proposed"><span>Proposed</span></label>
+            <label><input type="radio" form="tracker-filters" name="status" value="enacted"><span>Enacted</span></label>
+            <label><input type="radio" form="tracker-filters" name="status" value="amended"><span>Amended</span></label>
+          </fieldset>
+          <div class="tracker-readout">
+            <strong id="tracker-date">Loading…</strong>
+            <small>Last updated</small>
+          </div>
+        </header>
 
-      <div class="tracker-stats" id="tracker-stats" aria-label="Summary of the current view"></div>
+        <div class="tracker-workspace">
+          <aside class="tracker-panel" aria-label="Policy filters and overview">
+            <form class="tracker-filters" id="tracker-filters" role="search" aria-label="Filter regulations">
+              <label class="tracker-field">
+                <span>Search</span>
+                <input type="search" name="q" id="f-q" placeholder="CSRD, CBAM, Fit for 55…" autocomplete="off">
+              </label>
+              <label class="tracker-field">
+                <span>Jurisdiction</span>
+                <select name="country" id="f-country">
+                  <option value="">All jurisdictions</option>
+                </select>
+              </label>
+              <label class="tracker-field">
+                <span>Topic</span>
+                <select name="topic" id="f-topic">
+                  <option value="">All topics</option>
+                </select>
+              </label>
+              <div class="tracker-actions">
+                <label class="tracker-check">
+                  <input type="checkbox" name="changed" id="f-changed">
+                  <span>Only new &amp; updated</span>
+                </label>
+                <button type="button" class="tracker-reset" id="tracker-reset">Clear filters</button>
+              </div>
+            </form>
+            <div class="tracker-overview">
+              <h3>Policy overview</h3>
+              <div class="tracker-stats" id="tracker-stats"></div>
+            </div>
+            <footer class="tracker-meta" id="tracker-meta"></footer>
+          </aside>
 
-      <form class="tracker-filters" id="tracker-filters" role="search" aria-label="Filter regulations">
-        <label class="tracker-field">
-          <span>Country</span>
-          <select name="country" id="f-country">
-            <option value="">All jurisdictions</option>
-          </select>
-        </label>
-        <label class="tracker-field">
-          <span>Topic</span>
-          <select name="topic" id="f-topic">
-            <option value="">All topics</option>
-          </select>
-        </label>
-        <label class="tracker-field">
-          <span>Status</span>
-          <select name="status" id="f-status">
-            <option value="">Any status</option>
-            <option value="proposed">Proposed</option>
-            <option value="enacted">Enacted</option>
-            <option value="amended">Amended</option>
-          </select>
-        </label>
-        <label class="tracker-field tracker-search">
-          <span>Search</span>
-          <input type="search" name="q" id="f-q" placeholder="CSRD, CBAM, Fit for 55…" autocomplete="off">
-        </label>
-        <label class="tracker-check">
-          <input type="checkbox" name="changed" id="f-changed">
-          <span>Only new &amp; updated</span>
-        </label>
-        <button type="button" class="tracker-reset" id="tracker-reset">Clear filters</button>
-      </form>
-
-      <div class="tracker-bar">
-        <p class="tracker-count" id="tracker-count" aria-live="polite"></p>
-        <p class="tracker-meta" id="tracker-meta">Loading the latest data…</p>
+          <div class="tracker-feed">
+            <div class="tracker-bar">
+              <h3>Policy feed</h3>
+              <p class="tracker-count" id="tracker-count" role="status">Loading the latest data…</p>
+            </div>
+            <div class="tracker-results" tabindex="0" role="region" aria-label="Policy results">
+              <ol class="tracker-list" id="tracker-list"></ol>
+              <button type="button" class="tracker-more" id="tracker-more" aria-controls="tracker-list" hidden>Show more</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <ol class="tracker-list" id="tracker-list"></ol>
-      <button type="button" class="button secondary tracker-more" id="tracker-more" aria-controls="tracker-list" hidden>Show more</button>
 
       <details class="tracker-about">
         <summary>Description</summary>
@@ -122,6 +147,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/eu-tracker.js?v=20261214d" defer></script>
+  <script src="../assets/eu-tracker.js?v=20261223a" defer></script>
 </body>
 </html>
