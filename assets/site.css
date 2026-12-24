@@ -299,8 +299,7 @@ a.button.secondary {
 a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 
 .subtabs,
-.photo-filters,
-.tab-switch {
+.photo-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -308,8 +307,7 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 }
 
 .subtabs a,
-.photo-filters .button,
-.tab-switch a {
+.photo-filters .button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -323,11 +321,60 @@ a.button.secondary:hover { background: var(--pine); color: var(--paper); }
 .photo-filters .button { font-weight: 400; }
 
 .subtabs a[aria-current="page"],
-.photo-filters .button[aria-pressed="true"],
-.tab-switch a[aria-current="page"] {
+.photo-filters .button[aria-pressed="true"] {
   background: var(--pine);
   border-color: var(--pine);
   color: var(--paper);
+}
+
+.portfolio-directory section + section {
+  margin-top: 0.9rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.portfolio-directory h2 { margin: 0 0 0.3rem; font-size: 1.35rem; font-weight: 600; }
+.portfolio-directory ul { margin: 0; padding-left: 2.2rem; color: var(--pine); }
+.portfolio-directory li::marker { font-size: 0.88em; }
+.portfolio-directory a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 36px;
+  padding: 0.25rem 0.55rem 0.25rem 0.25rem;
+  line-height: 1.35;
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-directory a::after { content: "↗" / ""; opacity: 0.7; }
+.portfolio-directory a:is(:hover, :focus-visible) {
+  background: #eef5f1;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.portfolio-upcoming { list-style-type: circle; font-size: 0.95rem; font-style: italic; color: var(--ink-soft); }
+.portfolio-upcoming a::after { content: none; }
+
+.project-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.project-path a { color: var(--pine); font-weight: 600; text-underline-offset: 0.15em; }
+.project-path a:hover { color: var(--clay-deep); }
+
+@media (max-width: 640px), (pointer: coarse) {
+  .portfolio-directory ul { padding-left: 1.5rem; }
+  .portfolio-directory a { min-height: 44px; }
+  .project-path a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 .portfolio-empty {
@@ -1022,7 +1069,7 @@ main p a {
 
 @media print {
   body { background: white; padding: 0; }
-  .tabs, .subtabs, .tab-switch, .skip, [data-enlarge] { display: none !important; }
+  .tabs, .subtabs, .project-path, .skip, [data-enlarge] { display: none !important; }
   .site-header, main, .site-footer { max-width: none; }
   .ig-panel { background: white; color: black; }
   .ig-panel a:not(.button), .ig-followers, .ig-likes a { color: black; }
