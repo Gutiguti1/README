@@ -153,19 +153,24 @@
     }, 200);
   }
 
-  filterButtons.forEach(function (button) {
-    button.setAttribute("aria-pressed", button.getAttribute("data-filter") === "macro" ? "true" : "false");
-  });
-  applyFilter("macro");
+  var category = new URLSearchParams(window.location.search).get("category");
+  var initialFilter = Array.from(filterButtons).some(function (button) {
+    return button.dataset.filter === category;
+  }) ? category : "macro";
+  applyFilter(initialFilter);
 
   filterButtons.forEach(function (button) {
+    button.setAttribute("aria-pressed", button.dataset.filter === initialFilter ? "true" : "false");
     button.addEventListener("click", function () {
       if (button.getAttribute("aria-pressed") === "true") return;
       filterButtons.forEach(function (item) {
         item.setAttribute("aria-pressed", "false");
       });
       button.setAttribute("aria-pressed", "true");
-      switchFilter(button.getAttribute("data-filter"));
+      switchFilter(button.dataset.filter);
+      var url = new URL(window.location.href);
+      url.searchParams.set("category", button.dataset.filter);
+      window.history.replaceState(null, "", url);
     });
   });
 })();
