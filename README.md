@@ -45,8 +45,26 @@ The [EU climate policy tracker](https://aguti.xyz/portfolio/map.html) reads `por
 
 Summaries are trimmed from each source’s own abstract or official title. To add an LLM summarizer later, store an API key as a repository secret, pass it to the workflow step as an environment variable, and rewrite `item["summary"]` in `main()` of the script only for items whose `hash` changed, so each item is summarized once. Keep the original text link and the trimmed official text as a fallback for when the key is missing.
 
-The [deforestation globe](https://aguti.xyz/portfolio/forest.html) draws tree cover loss from the UMD Hansen Global Forest Change data on a MapLibre GL JS globe (version pinned in `portfolio/forest.html`) over Esri World Imagery. Loss tiles come from Global Forest Watch's public tile service in their encoded form, which stores each pixel's loss year, so `assets/forest-globe.js` filters them by year in the browser. Country figures live in `portfolio/forest-loss.json` and outlines in `portfolio/forest-countries.geojson`; rebuild both with `python3 scripts/forest_loss_stats.py` after GFW publishes a new annual loss year. The script picks the newest GFW country table and loss version, needs no API key, and writes the versions it used into the JSON, which the page shows under “About the data”.
+The [Florida Deforestation Monitor](portfolio/forest.html) shows 2001–2025 tree cover loss **only in protected parks**: the 179 named Florida state park system records (including trails and managed parcels) and all 11 Florida National Park Service sites. This is not an inventory of every protected area. Loss need not be permanent. The map uses Leaflet, Esri World Imagery and local [Hansen / UMD Global Forest Change v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html) detections with >30% canopy in 2000.
 
-Recent GLAD and RADD deforestation alerts are left out for now. GFW documents an API key as required for them; their integrated alerts tiles answered without one when this page was built in December 2026, but that is not guaranteed. To add them later, request a free Global Forest Watch API key at https://data-api.globalforestwatch.org (sign up, then create a key restricted to the domains the site is served from). Add a raster source in `addLayers()` in `assets/forest-globe.js` pointing at the integrated alerts tiles, `https://tiles.globalforestwatch.org/gfw_integrated_alerts/latest/default/{z}/{x}/{y}.png?x-api-key=KEY`, with its own legend entry and attribution. A domain-restricted key is meant to be public, but if you would rather keep it out of the repository, store it as a repository secret and have a workflow write it into a small config file at deploy time.
+`portfolio/forest-data/parks.bin` stores unique 32-bit pixel offsets grouped by detection year. The map uses the original in-park pixel centers at every zoom. Florida and county totals count overlapping parcels once. The Snake Bight study window is clipped to Everglades National Park. Hiding outlines or labels does not change which detections are shown. Serve the site over HTTP without `Content-Encoding: gzip` on the binary file; the browser decompresses it.
+
+“Most acres lost” shows the three parks or counties with the greatest detected loss for the selected year or cumulative period. Select a row to zoom to its boundaries. Pinch or use + and − to zoom. On a trackpad, two-finger scrolling moves the page.
+
+Major Loss Events replaces the Explore controls with three events: Hurricane Irma, Hurricane Michael and Big Cypress fires. Back, Next and the title picker change events. The buttons below the title switch among local comparisons for each event. With reduced motion enabled the map switches views immediately. Explore and Return to Explore restore the previous location, year, time mode and map view.
+
+Each story’s “Related reporting” section links to reporting in a new tab, separate from the data sources for each view. The links are curated in `assets/forest.js` and shared across each story’s close-ups.
+
+The event views compare in-park tree cover loss with [National Hurricane Center tracks and 64-knot wind extents](https://www.nhc.noaa.gov/gis/), [mangrove resilience after Irma](https://doi.org/10.1594/PANGAEA.920522) and [interagency wildfire perimeters](https://www.arcgis.com/home/item.html?id=e02b85c0ea784ce7bd8add7ae3d293d0). `events.json` contains derived comparisons and simplified display geometries, not causal classifications.
+
+To rebuild, install `geopandas numpy pandas pyogrio rasterio shapely pyproj` in a Python environment, then run:
+
+```sh
+python3 scripts/forest_loss_stats.py /tmp/florida-sources
+python3 scripts/forest_events.py /tmp/florida-sources
+python3 scripts/test_forest_loss.py
+```
+
+Use the same cache for both builders. The event builder reads the first step’s park boundaries and park pixels. Start with an empty cache to refresh agency data; subsequent runs reuse downloaded files. Tests verify coverage, event figures and agreement between county sums, annual park totals and mapped pixels. Keep the large source GeoTIFFs outside the repository.
 
 The photography gallery shows smaller copies of each original photo. After adding an original under `assets/photos/`, run `python3 scripts/photo_sizes.py assets/photos/macro/new-photo.jpg` and paste the line it prints into `photography.html`.
