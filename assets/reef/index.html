@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061a24">
+  <title>The Disappearing Reef · Visualizing the 2024 USGS study of Looe Key</title>
+  <meta name="description" content="Explore how Hurricane Irma redistributed sediment at Looe Key Reef in this independent 3D visualization of the 2024 study by Yates et al. in Ocean Science.">
+  <link rel="stylesheet" href="reef.css">
+</head>
+<body>
+  <header>
+    <div class="location">
+      <svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 37h32M22 37V16l-5-5V4m5 18 8-8V7m0 7h6l3-4M22 31l-9-8V12M13 21H7l-3-5m18 18 11-9v-5m-2 7h6l4-4M8 31h6l5 5M22 16l3-4V5"/>
+      </svg>
+      <span>Looe Key<span class="region">Florida Keys</span></span>
+    </div>
+    <span class="coordinates">24°32′41″ N &nbsp; 81°24′53″ W</span>
+    <button id="methods" class="quiet" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.8"/></svg>About the Research</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="kicker">Interactive Research Visualization · USGS 2024</div>
+      <h1>The Disappearing <em>Reef</em></h1>
+      <p>Hurricane Irma swept sediment across Florida’s Looe Key Reef in September 2017. USGS researchers compared over four million seafloor locations. Explore one section before and after the storm.</p>
+      <div class="citation">
+        <span>Based on Yates et al. (2024) in <cite>Ocean Science</cite></span>
+        <a href="https://doi.org/10.5194/os-20-661-2024" target="_blank" rel="noopener">Read the original paper ↗</a>
+      </div>
+    </div>
+    <nav aria-label="Reef layers">
+      <button data-mode="reef" aria-pressed="true">Coral Reef</button>
+      <button data-mode="terrain" aria-pressed="false">Seafloor Elevation</button>
+    </nav>
+    <div class="surveys">
+      <div class="timeline">
+        <div class="track" role="group" aria-label="Survey year">
+          <button data-year="0" aria-pressed="false">2016 <span>Before Irma</span></button>
+          <button data-year="1" aria-pressed="true">2017 <span>After Irma</span></button>
+          <button data-year="2" aria-pressed="false">2019 <span>Follow-up survey</span></button>
+        </div>
+        <button id="play" aria-label="Play surveys" title="Play surveys"><svg viewBox="0 0 24 24"><path class="start" d="M7 4v16l13-8Z"/><path class="stop" d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+      <section id="story" aria-live="polite"></section>
+    </div>
+    <section id="stage" aria-label="Interactive reef">
+      <canvas tabindex="0" aria-label="3D seafloor. Drag or use arrow keys to orbit, plus and minus to zoom, Home to reset. Select a location to inspect a survey sample."></canvas>
+      <div id="labels"></div>
+      <div class="tools">
+        <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+      </div>
+      <div id="loading" role="status">Loading survey grids…</div>
+      <section id="sample" hidden aria-live="polite">
+        <button class="close" aria-label="Close sample">×</button>
+        <div></div>
+      </section>
+    </section>
+    <div id="legend">
+      <div id="natural">Illustrated coral &amp; sediment · Surveyed terrain</div>
+      <div id="ramp" hidden>
+        <div class="legend-text">Elevation · NAVD88</div>
+        <div class="bar" style="background:linear-gradient(90deg,#09294c,#0e7a9c,#38d4c2,#fae8a6)"></div>
+        <div class="legend-text ends"><span>−17 m</span><span>−2 m</span></div>
+      </div>
+    </div>
+    <div class="map-info">
+      <div class="hint">Drag to orbit <b>·</b> Shift-drag to pan <b>·</b> Select a point to inspect</div>
+      <div class="scale">960 × 620 m<span>Vertical scale ×18</span></div>
+    </div>
+  </main>
+  <footer>Independent visualization based on <a href="https://doi.org/10.5194/os-20-661-2024" target="_blank" rel="noopener">Yates et al. (2024)</a> and USGS survey data. Not affiliated with or endorsed by USGS.</footer>
+  <dialog aria-labelledby="about">
+    <form method="dialog">
+      <h2 id="about">About the Research</h2>
+      <button class="close" aria-label="Close research details">×</button>
+    </form>
+    <a class="paper" href="https://doi.org/10.5194/os-20-661-2024" target="_blank" rel="noopener">Impact of Hurricane Irma on coral reef sediment redistribution at Looe Key Reef, Florida, USA ↗</a>
+    <p>Kimberly K. Yates, Zachery Fehr, Selena Johnson and David Zawada. <cite>Ocean Science</cite>, 20, 661–688, 24 May 2024. DOI: 10.5194/os-20-661-2024.</p>
+    <h3>What did the researchers find?</h3>
+    <p>The team asked where Irma moved sediment and how much remained afterward. They compared more than four million locations across ten habitat types in a 15.98 km² study area.</p>
+    <p>Across the study area, the seafloor rose <strong>34 cm on average</strong> after Irma. Moving sand and rubble buried parts of seagrass beds and coral habitat. By the follow-up survey, the seafloor had dropped <strong>15 cm on average</strong>. About half of the sediment deposited by the storm had eroded.</p>
+    <h3>How this reconstruction differs</h3>
+    <p id="scope"></p>
+    <p>The timeline connects airborne laser surveys from 2016 and 2019 with a sonar survey from late 2017 and early 2018, labeled “2017.” The transitions illustrate the gaps between measurements. They do not show observations made during the hurricane.</p>
+    <h3>How to read the layers</h3>
+    <p><strong>Coral Reef</strong> illustrates sediment covering and exposing habitat as the bed rises and falls. The enlarged colonies follow a habitat map. The surveys cannot identify every deposit or tell us which corals died or recovered.</p>
+    <p><strong>Seafloor Elevation</strong> shows the measured surface in meters relative to NAVD88, a fixed reference level, not today’s water depth. The model exaggerates vertical relief 18 times. Not for navigation.</p>
+    <p>Survey instruments, alignment and coverage differ. Averages include all valid cells, even those with changes within the USGS vertical error thresholds of ±21.2 cm for 2016–17 and ±19 cm for 2017–19.</p>
+    <p>Drag to orbit, scroll to zoom, and Shift-drag or use two fingers to pan. Select a point to read the surveyed elevations beneath the illustration.</p>
+    <h3>Original USGS datasets</h3>
+    <a href="https://doi.org/10.5066/P937LNZF" target="_blank" rel="noopener">USGS · Looe Key, 2016–2017 ↗</a>
+    <a href="https://doi.org/10.5066/P16WTP6Y" target="_blank" rel="noopener">USGS · Looe Key, 2017–2019 ↗</a>
+  </dialog>
+  <script src="three.min.js"></script>
+  <script type="module" src="reef.js"></script>
+</body>
+</html>
