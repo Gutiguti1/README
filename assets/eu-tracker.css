@@ -1,13 +1,14 @@
-/* EU Climate Policy Tracker — palette and sizing from the Deforestation Monitor. */
+/* EU Climate Policy Tracker — PortMiami Digital Twin palette. */
 .tracker {
-  --canopy: #0d281f;
-  --mint: #7ee0a8;
-  --accent: #1b6b4c;
-  --ink: #0f241c;
-  --muted: #52685f;
-  --line: #d8e3dd;
-  --surface: #f9fbfa;
-  --tray: #e7f0eb;
+  --ink: #0c2637;
+  --mint: #83e6d5;
+  --accent: #00726c;
+  --muted: #586d7b;
+  --line: #dce5e8;
+  --surface: #fafcfc;
+  --tray: #e7f1f2;
+  --selected: #e0f2ef;
+  --warning: #804306;
   margin-top: 0.4rem;
   color: var(--ink);
 }
@@ -23,7 +24,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 11px 22px;
-  background: var(--canopy);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -48,7 +49,7 @@
 }
 
 .tracker-readout { text-align: right; font-size: 14px; line-height: 1.25; white-space: nowrap; }
-.tracker-readout small { display: block; font-size: 12px; color: #a8c7b9; }
+.tracker-readout small { display: block; font-size: 12px; color: #abc4d0; }
 
 /* Docked filter tray and status breakdown */
 .tracker-workspace {
@@ -93,7 +94,7 @@
   min-width: 0;
   min-height: 38px;
   padding: 6px 10px;
-  border: 1px solid #b3c8be;
+  border: 1px solid #b4c9cd;
   background: #fff;
   font: 14px var(--sans);
   color: var(--ink);
@@ -147,15 +148,15 @@
 .tracker-stat.is-all { margin-bottom: 6px; }
 .tracker-stat.is-changed { margin-top: 6px; padding-block: 9px; }
 .tracker-stat:hover { background: var(--tray); }
-.tracker-stat[aria-pressed="true"] { background: #dcf0e6; box-shadow: inset 3px 0 var(--accent); }
+.tracker-stat[aria-pressed="true"] { background: var(--selected); box-shadow: inset 3px 0 var(--accent); }
 .tracker-stat-value { text-align: right; font-weight: 600; font-size: 16px; }
 .tracker-stat:is(.is-all, .is-changed) strong { color: var(--accent); font-size: 22px; line-height: 1.4; }
 .tracker-stat-note { grid-column: 1 / -1; font-size: 13px; font-weight: 400; color: var(--muted); }
 .tracker-meter { height: 7px; background: var(--line); }
 .tracker-meter::before { content: ""; display: block; width: var(--share); height: 100%; background: var(--status); }
-.tracker .is-proposed { --status: #895511; --tint: #fbf1dc; }
-.tracker .is-enacted { --status: var(--accent); --tint: #dcf0e6; }
-.tracker .is-amended { --status: #365e87; --tint: #e6edf6; }
+.tracker .is-proposed { --status: var(--warning); --tint: #fff1d7; }
+.tracker .is-enacted { --status: var(--accent); --tint: var(--selected); }
+.tracker .is-amended { --status: #13456e; --tint: #e4eff2; }
 
 .tracker-meta {
   margin-top: auto;
@@ -173,7 +174,7 @@
 .tracker-results {
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #b7ccc2 transparent;
+  scrollbar-color: #c3d3d8 transparent;
   overflow-wrap: anywhere;
 }
 
@@ -197,7 +198,7 @@
 .tracker-chip.is-place { font-weight: 600; color: var(--ink); }
 .tracker-chip.is-status { color: var(--status); background: var(--tint); font-weight: 600; }
 .tracker-badge { background: var(--accent); color: #fff; font-weight: 600; }
-.tracker-badge.is-updated { background: var(--canopy); }
+.tracker-badge.is-updated { background: var(--ink); }
 
 .tracker-item-title {
   margin: 8px 0 0;
@@ -210,7 +211,7 @@
 .tracker-item-official { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 .tracker-item-summary { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
 .tracker-item-foot { margin: 12px 0 0; column-gap: 14px; }
-.tracker-item-foot a, .tracker-sources a { color: var(--accent); font-weight: 600; }
+.tracker .tracker-item-foot a, .tracker-sources a { color: var(--accent); font-weight: 600; }
 .tracker-item-foot a::after { content: " ↗"; }
 
 .tracker-more {
@@ -235,7 +236,7 @@
 .tracker-about h3 { margin: 1rem 0 0.4rem; font: 600 1.1rem var(--sans); color: var(--ink); }
 .tracker-sources { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; }
 .tracker-sources li { margin: 0.2rem 0; }
-.tracker-sources .is-failed span, .tracker-sources .is-blocked span { color: var(--clay-deep); }
+.tracker-sources .is-failed span, .tracker-sources .is-blocked span { color: var(--warning); }
 
 @media (max-width: 960px) {
   .tracker-header { gap: 10px; padding: 10px 16px; }
