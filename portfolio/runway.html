@@ -11,7 +11,8 @@
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
   <link rel="stylesheet" href="../assets/cash-flow.css">
-  <link rel="stylesheet" href="../assets/runway.css?v=20261222a">
+  <link rel="stylesheet" href="../assets/carbon-cash-flow.css?v=20261224a">
+  <link rel="stylesheet" href="../assets/runway.css?v=20261224a">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -42,16 +43,19 @@
       <span aria-current="page">Finance / Startup Cash Runway</span>
     </nav>
 
-    <section class="cf runway" aria-labelledby="runway-title">
+    <section class="cf cf-carbon runway" aria-labelledby="runway-title">
       <header class="cf-top">
-        <div>
-          <h2 id="runway-title">Startup cash runway</h2>
-          <p>Illustrative startup · 36-month forecast in USD · <span id="dates"></span></p>
-        </div>
+        <h2 id="runway-title">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M3 29h28M3 14l4 1 7-3-7-7 4-1 11 5 5-2c4-1 6 3 2 5L8 22l-5-8Z"/>
+          </svg>
+          Startup Cash Runway
+        </h2>
         <button class="cf-export" id="export" type="button" disabled>
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
           Download CSV
         </button>
+        <p><strong>Illustrative startup · 36-month forecast</strong><span id="dates"></span> · USD</p>
       </header>
       <noscript>Enable JavaScript to calculate runway.</noscript>
       <div class="cf-grid">
@@ -178,6 +182,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script type="module" src="../assets/runway.js"></script>
+  <script type="module" src="../assets/runway.js?v=20261224a"></script>
 </body>
 </html>
