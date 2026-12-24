@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Intelligence: Deforestation Monitor · Alexander Gutierrez</title>
-  <meta name="description" content="An interactive globe of tree cover loss since 2001 from the UMD Hansen Global Forest Change data, with country statistics and drivers from Global Forest Watch.">
+  <title>Tree Cover Loss in Florida’s Protected Parks · Alexander Gutierrez</title>
+  <meta name="description" content="Explore satellite detections of tree cover loss inside Florida state parks and National Park Service sites from 2001 to 2025.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://tiles.globalforestwatch.org" crossorigin>
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
-  <link rel="stylesheet" href="../assets/forest-globe.css?v=20261223d">
+  <link rel="stylesheet" href="../assets/forest.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -44,97 +43,146 @@
       <span aria-current="page">Business Intelligence / Deforestation Monitor</span>
     </nav>
 
-    <section class="forest" aria-labelledby="forest-title">
-      <h2 id="forest-title" class="sr-only">Where the world’s forests are disappearing</h2>
-
+    <section class="forest" aria-labelledby="forest-title" id="monitor">
       <div class="forest-shell">
         <header class="forest-header">
-          <div class="forest-brand">
+          <h2 id="forest-title">
             <svg viewBox="0 0 34 34" aria-hidden="true">
               <path d="M12 4L7 12.5h10ZM12 10L5.5 20h13ZM12 20v5.5M24.5 9.5L20.5 16h8ZM24.5 14l-5 7.5h10ZM24.5 21.5V26M3 29q14-5.5 28 0"/>
             </svg>
-            <span>Deforestation Monitor</span>
-          </div>
-
-          <nav class="forest-nav" aria-label="Monitor controls">
-            <fieldset class="forest-mode">
-              <legend class="sr-only">Years shown</legend>
-              <label><input type="radio" name="forest-mode" value="cumulative" checked><span>Since 2001</span></label>
-              <label><input type="radio" name="forest-mode" value="single"><span>Single year</span></label>
-            </fieldset>
-            <button type="button" class="forest-nav-btn forest-play" id="forest-play" aria-pressed="false">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>
-              <span>Play years</span>
+            Tree Cover Loss in Protected Parks
+          </h2>
+          <div class="forest-switch" role="group" aria-label="Map mode">
+            <button id="explore" aria-pressed="true">Explore</button>
+            <button id="start-tour" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></svg>
+              Major Loss Events
             </button>
-            <button type="button" class="forest-nav-btn forest-tour-btn" id="forest-tour" aria-pressed="false">Guided tour</button>
-          </nav>
-
-          <div class="forest-readout" aria-live="polite">
-            <strong id="forest-header-year">2001–2025</strong>
-            <small id="forest-header-scope">Whole world</small>
           </div>
         </header>
-
         <div class="forest-workspace">
-          <aside class="forest-panel" id="forest-panel" aria-labelledby="forest-panel-title" aria-live="polite">
-            <div class="forest-controls" id="forest-controls">
-              <div class="forest-years">
-                <div class="forest-year-head">
-                  <label class="forest-year-label" for="forest-year">
-                    <span id="forest-range-label">Loss 2001 to</span>
-                  </label>
-                  <output id="forest-year-out" for="forest-year">2025</output>
-                </div>
-                <input type="range" id="forest-year" min="2001" max="2025" step="1" value="2025" aria-describedby="forest-range-label">
+          <div class="forest-tools">
+            <div class="forest-playback">
+              <div class="forest-modes" role="group" aria-label="Years shown">
+                <button id="annual" aria-pressed="true">Single year</button>
+                <button id="cumulative" aria-pressed="false">Since 2001</button>
               </div>
-              <label class="forest-country">
-                <span class="sr-only">Country</span>
-                <select id="forest-country">
-                  <option value="">Choose a country…</option>
-                </select>
-              </label>
+              <button id="play" aria-label="Play years" aria-pressed="false">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-10 6z"/><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+                <span>Play</span>
+              </button>
             </div>
-            <div class="forest-panel-scroll" id="forest-panel-body"></div>
-            <footer class="forest-panel-foot">UMD Hansen / Global Forest Watch · 30 m tree cover loss</footer>
-          </aside>
-
+            <div class="forest-timeline">
+              <button id="earlier" aria-label="Previous year">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+              </button>
+              <output id="year-label" for="year">2017</output>
+              <button id="later" aria-label="Next year">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>
+              </button>
+              <label class="sr-only" for="year">Year of loss</label>
+              <input id="year" type="range" min="2001" max="2025" value="2017" step="1">
+            </div>
+          </div>
+          <section id="event-card" hidden aria-labelledby="event-title">
+            <div id="story-body">
+              <p id="event-date" class="eyebrow"></p>
+              <div class="place-select">
+                <h3 id="event-title"></h3>
+                <select id="events" aria-label="Jump to an event"></select>
+              </div>
+              <div id="event-views" role="group" aria-label="Compare map views"></div>
+              <div aria-live="polite" aria-atomic="true">
+                <p id="story-metric"></p>
+                <p id="story-caption"></p>
+                <p id="event-text"></p>
+              </div>
+              <div id="event-sources" role="group" aria-label="Data sources"></div>
+              <h4 class="eyebrow">Related reporting</h4>
+              <div id="media-articles"></div>
+            </div>
+            <nav id="tour-nav" aria-label="Major Loss Events">
+              <div class="tour-progress">
+                <span id="tour-step"></span>
+                <div class="tour-track" aria-hidden="true"></div>
+              </div>
+              <button id="prev-event">← Back</button>
+              <button id="next-event"></button>
+            </nav>
+          </section>
           <div class="forest-stage">
-            <div class="forest-map" id="forest-map" role="region" aria-label="Globe of tree cover loss. Drag or use the arrow keys to move, plus and minus to zoom. Click a country for its statistics."></div>
-            <p class="forest-status" id="forest-status" role="status">Loading the globe…</p>
-
-            <div class="forest-legend" aria-label="Legend">
-              <p><span class="sw sw-loss" aria-hidden="true"></span><span id="legend-earlier">Tree cover loss, 2001–2024</span></p>
-              <p><span class="sw sw-year" aria-hidden="true"></span><span id="legend-year">Loss in 2025</span></p>
-            </div>
-
-            <div class="forest-caption" id="forest-caption" role="dialog" aria-labelledby="forest-caption-title" hidden>
-              <p class="forest-caption-step" id="forest-caption-step"></p>
-              <h3 id="forest-caption-title"></h3>
-              <p id="forest-caption-text"></p>
-              <div class="forest-caption-nav">
-                <button type="button" class="forest-btn forest-btn-secondary" id="forest-prev">Back</button>
-                <button type="button" class="forest-btn forest-btn-primary" id="forest-next">Next</button>
-                <button type="button" class="forest-link-btn" id="forest-end">End tour</button>
+            <div id="map" role="region" aria-label="Tree cover loss in Florida’s protected parks only. Select a park or county, drag or use the arrow keys to move, pinch or use plus and minus to zoom."></div>
+            <button id="reset" title="Show all Florida parks">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+              All parks
+            </button>
+            <p id="status" role="status">Loading Florida…</p>
+            <noscript>Enable JavaScript to explore this map.</noscript>
+            <div class="forest-legend" aria-label="Map legend">
+              <div class="loss-keys">
+                <span><i class="sw-year"></i><span id="loss-key">2017 park loss</span></span>
+                <span id="past-key" hidden><i class="sw-past"></i>Earlier loss</span>
               </div>
+              <label><input type="checkbox" id="state" checked>State parks</label>
+              <label><input type="checkbox" id="federal" checked>National Park Service</label>
+              <label><input type="checkbox" id="labels" checked>Labels</label>
+              <label id="event-key" hidden><input type="checkbox" id="evidence" checked><i></i><span></span></label>
             </div>
+          </div>
+          <div class="forest-stats">
+            <div class="place-select">
+              <h3 id="place">All Florida parks</h3>
+              <select id="area" aria-label="Choose a park, county or study area" disabled><option>Loading places…</option></select>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="forest-metric"><strong id="total">—</strong> <span id="units">acres</span></p>
+              <p id="period"></p>
+            </div>
+            <div class="forest-bars" id="bars" role="group" aria-label="Annual loss in acres. Choose a year."></div>
+            <div class="forest-axis"><span>2001</span><button id="peak"></button><span>2025</span></div>
+            <p id="context" hidden></p>
+          </div>
+          <div class="forest-rank">
+            <div class="rank-head">
+              <h3 class="eyebrow" id="ranking-title">Most acres lost</h3>
+              <select id="group" aria-label="Rank areas by tree cover loss in protected parks">
+                <option value="parks">All parks</option>
+                <option value="federal">National Park Service</option>
+                <option value="state">State parks</option>
+                <option value="county">By county</option>
+              </select>
+            </div>
+            <ol id="ranking" aria-labelledby="ranking-title"></ol>
           </div>
         </div>
       </div>
-
+      <p class="forest-caution">Only tree cover loss inside Florida state parks and National Park Service sites is shown. Loss can be temporary. The map shows when satellites detected a change, not what caused it.</p>
       <details class="forest-about">
-        <summary>Description</summary>
-        <div class="forest-about-body">
-          <p>Every pink pixel is a 30-meter patch of tree cover that satellites saw cleared since 2001. Spin the globe, zoom down to the clearings, scrub through the years, or click a country for its numbers.</p>
-        </div>
+        <summary>How to read the map</summary>
+        <p>Protected parks here means the Florida state park system (teal) and National Park Service sites (purple), including preserves. Other protected lands are not included. Overlaps count once in Florida and county totals. The legend switches hide outlines and labels, not loss.</p>
+        <p>Open the name above the acreage to choose a park or county. County figures include only park land in that county. Choose a bar to map one year or “Since 2001” for cumulative loss. The chart always shows annual values. “Most acres lost” shows the top three for the selected period, ranked by acres rather than percentages.</p>
+        <p>Choose “Major Loss Events” to see Hurricane Irma, Hurricane Michael and the Big Cypress fires. Use Back and Next, or open an event’s title to jump to another event. The buttons below the title change the map view for that event. Sources and related reporting open in new tabs. Choose “Explore” to return to your previous park and year.</p>
+        <p>Pinch over the map on a trackpad or touchscreen, or use + and − to zoom. A two-finger swipe on a trackpad scrolls the page. Small patches are enlarged for visibility. The satellite background is for orientation, not a historical image of the selected year.</p>
+        <p>Snake Bight is a bay in Everglades National Park. Its dashed outline is a 0.1° × 0.1° study window around the <a href="https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/291280">USGS location</a>, clipped to the park. It includes nearby shores, not just the bay. <a href="https://www.nps.gov/places/snake-bight-hiking-trail.htm">Explore the trail with NPS</a>.</p>
       </details>
-
       <details class="forest-about">
-        <summary>About the data, versions and sources</summary>
-        <div class="forest-about-body" id="forest-about">
-          <p>The map layer is the <a href="https://glad.earthengine.app/view/global-forest-change">UMD Hansen/GLAD Global Forest Change</a> tree cover loss data, read from Global Forest Watch’s public tile service. Each tile carries the year of loss and its density, so the year slider filters pixels in your browser. Country statistics come from Global Forest Watch’s country tables and are rebuilt by <code>scripts/forest_loss_stats.py</code>.</p>
-          <ul class="forest-sources" id="forest-sources"></ul>
-          <p class="forest-caveat">“Tree cover loss” counts any stand-replacing loss of vegetation taller than 5 m, including plantations harvested on rotation and forest burned in wildfires, so it is not the same as permanent deforestation. Figures use tree cover above 30% canopy density in 2000, as on Global Forest Watch. Primary forest loss covers humid tropical primary forest from 2002. Data for 2011 onward used an updated method, so compare early and recent years with care. When the globe is zoomed far out, pixels for the highlighted year are drawn slightly larger so a single year stays visible.</p>
-        </div>
+        <summary>How events were matched to loss</summary>
+        <p>These are selected case studies, not a complete inventory. The comparisons count same-year loss pixel centers in each footprint, before simplifying the outlines. A pixel can fall in more than one footprint. Don’t add the estimates together or interpret overlap as proof of cause.</p>
+        <ul>
+          <li><a href="https://www.nhc.noaa.gov/gis/">NOAA National Hurricane Center</a>: the white dashed line follows the storm center. Blue shows the estimated extent of sustained winds of at least 64 knots, not a damage boundary. Best-track GIS files: <a href="https://www.nhc.noaa.gov/gis/best_track/al112017_best_track.zip">Irma</a> and <a href="https://www.nhc.noaa.gov/gis/best_track/al142018_best_track.zip">Michael</a> (ZIP).</li>
+          <li><a href="https://doi.org/10.1594/PANGAEA.920522">Lagomasino et al. (2020), South Florida Mangrove Damage from Hurricane Irma, PANGAEA</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>): loss pixel centers sampled in the study’s low-resilience class. The study covers mangroves only. Low resilience means poor recovery, not necessarily permanent loss.</li>
+          <li><a href="https://www.arcgis.com/home/item.html?id=e02b85c0ea784ce7bd8add7ae3d293d0">National Interagency Fire Center</a>: Big Cypress wildfires over 1,000 acres in 2017 and 2018, clipped to the preserve. Each year’s total counts overlaps once. Fire perimeters can include unburned land.</li>
+        </ul>
+      </details>
+      <details class="forest-about">
+        <summary>Data, methods and sources</summary>
+        <p><a href="https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html">Hansen et al., University of Maryland / GLAD, Global Forest Change v1.13</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), derived from Landsat. This map clips and aggregates 2001–2025 stand-replacing loss where canopy cover of vegetation taller than 5 meters exceeded 30% in 2000. Each roughly 30-meter pixel has at most one loss year. Regrowth is not subtracted. Detection can lag a disturbance, and methods changed in 2011.</p>
+        <p>Areas are estimates, calculated from pixel centers and latitude-adjusted pixel areas. Small sites may have no qualifying detections. Outlines are simplified for display only. Boundaries are fixed across years, may include water or private land and can overlap. Do not add park totals together.</p>
+        <ul>
+          <li><a href="https://www.arcgis.com/home/item.html?id=bd190cf3d3934fbd9529dfe1c8c8772c">Florida Department of Environmental Protection, Division of Recreation and Parks</a>: 179 named sites including trails and separately managed parcels, not 179 distinct state parks. For location reference only, not a survey.</li>
+          <li><a href="https://www.nps.gov/state/fl/index.htm">All 11 Florida National Park Service sites</a> from the <a href="https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2">NPS Land Resources Division</a>, including only the Florida portion of Gulf Islands National Seashore.</li>
+          <li><a href="https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/">U.S. Census Bureau, 2025 TIGER/Line</a>: Florida’s 67 counties. Satellite imagery: Esri, Maxar, Earthstar Geographics and the GIS User Community.</li>
+        </ul>
       </details>
     </section>
   </main>
@@ -144,7 +192,7 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
-  <script src="../assets/forest-globe.js?v=20261223b" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
+  <script src="../assets/forest.js" defer></script>
 </body>
 </html>
