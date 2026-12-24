@@ -29,7 +29,6 @@
     form: document.getElementById("tracker-filters"),
     country: document.getElementById("f-country"),
     topic: document.getElementById("f-topic"),
-    status: document.querySelector(".tracker-mode"),
     q: document.getElementById("f-q"),
     changed: document.getElementById("f-changed"),
     reset: document.getElementById("tracker-reset"),
@@ -44,6 +43,7 @@
   var FF55 = "Fit for 55";
   var items = [];
   var shown = FIRST;
+  var selectedStatus = "";
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -76,22 +76,17 @@
     }
     els.country.value = pick(els.country, params.get("country"));
     els.topic.value = pick(els.topic, params.get("topic"));
-    setStatus(params.get("status"));
+    var status = params.get("status");
+    selectedStatus = Object.keys(STATUSES).includes(status) ? status : "";
     els.q.value = params.get("q") || "";
     els.changed.checked = params.get("changed") === "1";
-  }
-
-  function setStatus(value) {
-    // RadioNodeList.value won't select the empty-valued "All statuses" option in Chrome.
-    var key = Object.keys(STATUSES).includes(value) ? value : "";
-    els.status.querySelector('input[value="' + key + '"]').checked = true;
   }
 
   function state() {
     return {
       country: els.country.value,
       topic: els.topic.value,
-      status: els.form.elements.status.value,
+      status: selectedStatus,
       q: els.q.value.trim(),
       changed: els.changed.checked
     };
@@ -139,12 +134,12 @@
     if (key === "changed") button.appendChild(el("span", "tracker-stat-note"));
     button.addEventListener("click", function () {
       if (key === "all") {
-        setStatus("");
+        selectedStatus = "";
         els.changed.checked = false;
       } else if (key === "changed") {
         els.changed.checked = !els.changed.checked;
       } else {
-        setStatus(els.form.elements.status.value === key ? "" : key);
+        selectedStatus = selectedStatus === key ? "" : key;
       }
       update();
     });
@@ -311,7 +306,7 @@
 
   function bindFilters() {
     els.form.addEventListener("submit", function (event) { event.preventDefault(); });
-    [els.country, els.topic, els.status, els.changed].forEach(function (input) {
+    [els.country, els.topic, els.changed].forEach(function (input) {
       input.addEventListener("change", update);
     });
     var typing;
@@ -321,6 +316,7 @@
     });
     els.reset.addEventListener("click", function () {
       els.form.reset();
+      selectedStatus = "";
       update();
     });
     els.more.addEventListener("click", showMore);
