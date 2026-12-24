@@ -19,7 +19,7 @@ main{position:relative;display:grid;grid-template-columns:clamp(264px,24vw,390px
 .intro{grid-area:1/1/2/-1;max-width:min(820px,43vw,100% - 435px);margin-top:clamp(18px,3svh,42px);z-index:2;pointer-events:none}
 .intro .kicker{margin-bottom:9px;font-size:clamp(11px,.83vw,14px);letter-spacing:.105em}
 h1,h2,.stat,.point-title{font:normal clamp(40px,4.15vw,84px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.048em;margin:0}
-h1 em{color:var(--foam);font-weight:400}
+h1 em{display:block;color:var(--foam);font-size:.7em;font-weight:400;letter-spacing:-.035em;margin-top:.1em}
 .intro p{font-size:clamp(15px,1.12vw,19px);color:#c2dadd;line-height:1.45;margin:10px 0;max-width:65ch;text-wrap:pretty}
 .citation{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;font-size:clamp(13px,1vw,16px);color:#b5d5da}
 .citation a,footer a{color:var(--foam);text-underline-offset:4px;text-decoration-color:#91f4df66;pointer-events:auto}
