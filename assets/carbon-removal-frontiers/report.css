@@ -75,7 +75,6 @@
 /* Without JS the same twelve pages and their links remain in document order. */
 @media screen {
   .bound .stack {
-    position: relative;
     aspect-ratio: 17 / 22;
     cursor: zoom-in;
     touch-action: pan-y pinch-zoom;
@@ -85,15 +84,6 @@
   .bound .open { display: block; }
   .bound .zoomed .stack { touch-action: auto; cursor: grab; user-select: none; }
   .bound .zoomed .stack:active { cursor: grabbing; }
-}
-.turning {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  /* Leave room for the paper to lift above the book and pass its spine. */
-  width: 115%;
-  height: 102%;
-  cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -112,7 +102,7 @@
   .book-controls .jump { font-size: .85rem; }
 }
 @media print {
-  .site-header, .intro-card, .site-footer, .book-controls, .downloads, .turning { display: none; }
+  .site-header, .intro-card, .site-footer, .book-controls, .downloads { display: none; }
   .viewport, .viewport.zoomed { padding: 0; overflow: visible; }
   .stack { width: 100%; }
   .leaf { break-after: page; break-inside: avoid; box-shadow: none; }
