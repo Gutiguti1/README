@@ -10,7 +10,8 @@
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
-  <link rel="stylesheet" href="../assets/carbon-removal-frontiers/report.css">
+  <link rel="stylesheet" href="../assets/carbon-removal-frontiers/report.css?v=20261225c">
+  <script defer src="../assets/carbon-removal-frontiers/report.js?v=20261225c"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -41,626 +42,138 @@
       <span aria-current="page">Research</span>
     </nav>
 
-    <article class="frontiers" aria-labelledby="report-title">
-      <header class="cover" id="cover">
-        <p class="eyebrow">Scientific horizon scan · <time datetime="2026-12-25">25 December 2026</time></p>
-        <h2 id="report-title">Carbon Removal <span>Frontiers</span></h2>
-        <p class="subtitle">18 Studies Across 9 Research Themes</p>
-        <nav aria-label="Report and downloads">
-          <a href="#contents">Read report ↓</a>
-          <a href="../assets/carbon-removal-frontiers/Carbon-Removal-Frontiers-Expanded-2026.pdf" download>Download PDF</a>
-          <a href="../assets/carbon-removal-frontiers/Carbon-Removal-Frontiers-Evidence-2026.xlsx" download>Evidence workbook (XLSX)</a>
-        </nav>
-      </header>
-
-      <nav id="contents" aria-label="Table of contents">
-        <h3>Table of contents</h3>
-        <ol>
-          <li><a href="#methodology"><span>Methodology and rating scale</span><small>Selection criteria</small></a></li>
-          <li><a href="#photosynthesis"><span>Photosynthesis in algae and trees</span><small>Living systems</small></a></li>
-          <li><a href="#soil-carbon"><span>Roots and long-term soil carbon</span><small>Land and ecosystems</small></a></li>
-          <li><a href="#air-capture"><span>From porous materials to working devices</span><small>Air capture</small></a></li>
-          <li><a href="#electric-capture"><span>Electrically driven air capture</span><small>Air capture</small></a></li>
-          <li><a href="#light-driven-capture"><span>Light-driven capture chemistry</span><small>Air capture</small></a></li>
-          <li><a href="#materials-discovery"><span>AI for discovering capture materials</span><small>Research tools</small></a></li>
-          <li><a href="#ocean-uptake"><span>Wastewater and ocean carbon uptake</span><small>Water and minerals</small></a></li>
-          <li><a href="#building-materials"><span>Carbon-storing building materials</span><small>Water and minerals</small></a></li>
-          <li><a href="#mineral-storage"><span>Faster mineral reactions and storage</span><small>Water and minerals</small></a></li>
-        </ol>
+    <article class="frontiers" aria-label="Carbon Removal Frontiers">
+      <nav class="book-controls" aria-label="Booklet navigation" hidden>
+        <button type="button" class="previous" aria-label="Previous page" title="Previous page (←)">←</button>
+        <label class="jump">
+          <span class="page-number" aria-hidden="true"></span>
+          <select aria-label="Jump to page"></select>
+        </label>
+        <button type="button" class="next" aria-label="Next page" title="Next page (→)">→</button>
+        <button type="button" class="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <button type="button" class="fit" aria-label="Fit page" title="Fit page (0)">Fit</button>
+        <button type="button" class="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <span class="sr-only" role="status"></span>
       </nav>
-
-      <section id="methodology" aria-labelledby="methodology-title">
-        <p class="eyebrow">Selection criteria</p>
-        <h3 id="methodology-title">Methodology and rating scale</h3>
-        <p>We looked for scientific discoveries that could help capture more CO₂ from the air, store it for longer or reduce the cost of doing either.</p>
-        <dl class="selection">
-          <dt><strong>6,326</strong> records screened</dt>
-          <dd>We used Europe PMC, a free life sciences database, to screen journal articles published from 1 January 2025 to 25 December 2026. After removing duplicates, automated rules checked titles and available abstracts for relevant findings and measurable results.</dd>
-          <dt><strong>134</strong> articles considered</dt>
-          <dd>We assessed each article for scientific novelty, carbon removal potential, scalability and practical use.</dd>
-          <dt><strong>18</strong> articles selected</dt>
-          <dd>We selected two studies per theme, favoring distinct approaches, measurable findings and a clear connection to carbon removal.</dd>
-        </dl>
-        <h4>What the five AI agents did</h4>
-        <p>One lead agent ran the search, checked key findings and selected the articles. Four AI reviewers divided the abstracts by topic. Each abstract went to one reviewer, not all four. This targeted review did not include independent expert assessment.</p>
-        <h4>Limitations</h4>
-        <p>This targeted review may have missed relevant studies. For some papers, we reviewed only the abstract, which can omit important details about methods and uncertainty. Laboratory results alone cannot establish how much CO₂ a system will remove at scale or how long the carbon will stay stored.</p>
-        <h4>Breakthrough Potential Assessment</h4>
-        <p>We rate what each application could change if it works, not how close it is to market. These are editorial judgments, not measured results.</p>
-        <ul>
-          <li><strong>Scientific novelty:</strong> How different is the idea from existing approaches?</li>
-          <li><strong>Carbon removal potential:</strong> Could it substantially increase net removal, cut cost or extend storage?</li>
-          <li><strong>Scalability potential:</strong> Could it expand with available energy, land, materials and equipment?</li>
-        </ul>
-        <dl class="scale">
-          <div><dt>Low</dt><dd>Limited benefit or reach</dd></div>
-          <div><dt>Moderate</dt><dd>Meaningful but constrained</dd></div>
-          <div><dt>High</dt><dd>Major advantage</dd></div>
-          <div><dt>Exceptional</dt><dd>Could transform the field</dd></div>
-        </dl>
-        <nav aria-label="After Methodology and rating scale">
-          <a href="#contents">↑ Contents</a>
-          <a href="#photosynthesis">Photosynthesis in algae and trees →</a>
-        </nav>
-      </section>
-
-      <section id="photosynthesis" aria-labelledby="photosynthesis-title">
-        <p class="eyebrow">Living systems / 2 articles</p>
-        <h3 id="photosynthesis-title">Photosynthesis in algae and trees</h3>
-
-        <article class="study">
-          <div>
-            <h4>A coating nearly doubled peak CO₂ fixation</h4>
-            <p>At their peak, Spirulina cells with a porous coating converted CO₂ into biomass 93% faster than uncoated cells. The coated cultures produced 149% more dry biomass, but the gain fell to 25% in carbon-rich water.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Growers often add bicarbonate to supply carbon to an entire tank. The coating may concentrate it at each cell instead. For the extra growth to count as removal, the carbon must come from air and stay stored after harvest.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s43246-025-00991-0" target="_blank" rel="noopener">Self-assembled metal organic frameworks enhance carbon fixation in Spirulina ↗</a></cite>
-              <p>Yue Rong, Jiaxin Chen, Mingjing Zhang, Tingting Wu, Yuan Jiang, Xin Lin, Minhan Dai</p>
-              <i>Communications Materials · November 2025 · Abstract and published results excerpts reviewed</i>
-            </footer>
+      <div class="viewport" tabindex="0" role="region" aria-label="Report pages">
+        <div class="stack">
+          <!-- PDF pages -->
+          <div class="leaf" id="cover" data-title="Cover">
+            <img src="../assets/carbon-removal-frontiers/pages/page-01.svg?v=b37ff33ea6" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">SCIENTIFIC DISCOVERIES / 2025–26 25 DECEMBER 2026 Carbon Removal Frontiers 18 Studies Across 9 Research Themes A Scientific Horizon Scan 6,326 publications screened / 5 AI agents Open contents ›</span>
+            <a href="#contents" aria-label="6,326 publications screened / 5 AI agents Open contents ›" style="left:0.00000%;top:90.78283%;width:100.00000%;height:9.21717%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The coating adds cost to each harvest. Growers need to show they can recover it and store the extra biomass at a lower cost per tonne of CO₂ than with uncoated algae.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>Poplar seedlings grew 58–136% more biomass</h4>
-            <p>CO₂ must travel through a leaf to reach the cells that use it. In poplar seedlings with more of a transport protein, CO₂ moved more readily through the leaf. Net photosynthesis rose 42–51% compared with controls.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Foresters often select trees for how fast they grow. This study identifies a trait that helps explain that growth: how easily CO₂ moves through leaves. If the advantage lasts, a plantation could store more carbon in wood on the same land.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1016/j.indcrop.2026.123300" target="_blank" rel="noopener">PagPIP1;2 overexpression increases leaf CO₂ conductance, photosynthesis, and biomass accumulation in poplar ↗</a></cite>
-              <p>Yawen Qie, Tianhui Gao, Weifeng Wang, Yuqi Zhao, Wenqing Zheng, Weiting Ma, Yuzheng Zong</p>
-              <i>Industrial Crops and Products · May 2026 · Published abstract reviewed</i>
-            </footer>
+          <div class="leaf" id="contents" data-title="Table of contents">
+            <img src="../assets/carbon-removal-frontiers/pages/page-02.svg?v=e49473d998" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 RESEARCH THEMES Table of contents Contents Methodology Next page › 02 / 12 Methodology and rating scale Selection criteria 03 Photosynthesis in algae and trees Living systems 04 Roots and long-term soil carbon Land and ecosystems 05 From porous materials to working devices Air capture 06 Electrically driven air capture Air capture 07 Light-driven capture chemistry Air capture 08 AI for discovering capture materials Research tools 09 Wastewater and ocean carbon uptake Water and minerals 10 Carbon-storing building materials Water and minerals 11 Faster mineral reactions and storage Water and minerals 12</span>
+            <a href="#methodology" aria-label="Methodology and rating scale Selection criteria 03" style="left:7.02614%;top:16.28788%;width:85.94771%;height:7.32323%"></a>
+            <a href="#photosynthesis" aria-label="Photosynthesis in algae and trees Living systems 04" style="left:7.02614%;top:23.61111%;width:85.94771%;height:7.32323%"></a>
+            <a href="#soil-carbon" aria-label="Roots and long-term soil carbon Land and ecosystems 05" style="left:7.02614%;top:30.93434%;width:85.94771%;height:7.32323%"></a>
+            <a href="#air-capture" aria-label="From porous materials to working devices Air capture 06" style="left:7.02614%;top:38.25758%;width:85.94771%;height:7.32323%"></a>
+            <a href="#electric-capture" aria-label="Electrically driven air capture Air capture 07" style="left:7.02614%;top:45.58081%;width:85.94771%;height:7.32323%"></a>
+            <a href="#light-driven-capture" aria-label="Light-driven capture chemistry Air capture 08" style="left:7.02614%;top:52.90404%;width:85.94771%;height:7.32323%"></a>
+            <a href="#materials-discovery" aria-label="AI for discovering capture materials Research tools 09" style="left:7.02614%;top:60.22727%;width:85.94771%;height:7.32323%"></a>
+            <a href="#ocean-uptake" aria-label="Wastewater and ocean carbon uptake Water and minerals 10" style="left:7.02614%;top:67.55051%;width:85.94771%;height:7.32323%"></a>
+            <a href="#building-materials" aria-label="Carbon-storing building materials Water and minerals 11" style="left:7.02614%;top:74.87374%;width:85.94771%;height:7.32323%"></a>
+            <a href="#mineral-storage" aria-label="Faster mineral reactions and storage Water and minerals 12" style="left:7.02614%;top:82.19697%;width:85.94771%;height:7.32323%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The seedlings grew faster but did not use water more efficiently. Field trials need to show that mature stands store more carbon without straining local water supplies or harming nearby ecosystems.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>More efficient photosynthesis could help algae farms and forests capture <strong>more carbon per hectare</strong>. The lasting climate benefit may depend on whether growers can turn the extra biomass into products that store carbon for decades.</p>
-        </footer>
-        <nav aria-label="After Photosynthesis in algae and trees">
-          <a href="#contents">↑ Contents</a>
-          <a href="#soil-carbon">Roots and long-term soil carbon →</a>
-        </nav>
-      </section>
-
-      <section id="soil-carbon" aria-labelledby="soil-carbon-title">
-        <p class="eyebrow">Land and ecosystems / 2 articles</p>
-        <h3 id="soil-carbon-title">Roots and long-term soil carbon</h3>
-
-        <article class="study">
-          <div>
-            <h4>Tree growth poorly predicted soil carbon</h4>
-            <p>In a 13-year-old Oregon trial of 24 poplar varieties, genetic differences explained 24% of the variation in carbon bound to minerals in the top 15 cm of soil. Carbon levels were higher where roots contained more aluminum.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Selecting trees for timber yield can miss the varieties that leave the most carbon underground. Measuring elements in roots alongside wood growth could help foresters identify trees that store carbon in both places.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1111/gcb.70450" target="_blank" rel="noopener">Which Plant Traits Increase Soil Carbon Sequestration? Empirical Evidence From a Long-Term Poplar Genetic Diversity Trial ↗</a></cite>
-              <p>John L. Field, Brandon P. Sloan, Matthew E. Craig, Parker Calloway, Sarah L. Ottinger, Thomas Mead, Rose Z. Abramoff, Mirko Pavicic Venegas, Hari B. Chhetri, Kathy Haiby, Udaya C. Kalluri, Wellington Muchero, Christopher W. Schadt, Melanie A. Mayes</p>
-              <i>Global Change Biology · September 2025 · Full-text sections reviewed</i>
-            </footer>
+          <div class="leaf" id="methodology" data-title="Methodology and rating scale">
+            <img src="../assets/carbon-removal-frontiers/pages/page-03.svg?v=6ad60e4b26" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 SCIENTIFIC HORIZON SCAN Methodology and rating scale Contents Methodology Next page › 03 / 12 We looked for scientific discoveries that could help capture more CO₂ from the air, store it for longer or reduce the cost of doing either. 6,326 records screened We used Europe PMC, a free life sciences database, to screen journal articles published from 1 January 2025 to 25 December 2026. After removing duplicates, automated rules checked titles and available abstracts for relevant findings and measurable results. 134 articles considered We assessed each article for scientific novelty, carbon removal potential, scalability and practical use. 18 articles selected We selected two studies per theme, favoring distinct approaches, measurable findings and a clear connection to carbon removal. What the five AI agents did One lead agent ran the search, checked key findings and selected the articles. Four AI reviewers divided the abstracts by topic. Each abstract went to one reviewer, not all four. This targeted review did not include independent expert assessment. Limitations This targeted review may have missed relevant studies. For some papers, we reviewed only the abstract, which can omit important details about methods and uncertainty. Laboratory results alone cannot establish how much CO₂ a system will remove at scale or how long the carbon will stay stored. Breakthrough Potential Assessment We rate what each application could change if it works, not how close it is to market. These are editorial judgments, not measured results. Scientific novelty How different is the idea from existing approaches? Carbon removal potential Could it substantially increase net removal, cut cost or extend storage? Scalability potential Could it expand with available energy, land, materials and equipment? Low Limited benefit or reach Moderate Meaningful but constrained High Major advantage Exceptional Could transform the field</span>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#photosynthesis" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The study examined one wet site. Before nurseries can recommend a variety for carbon storage, trials must show that its root traits predict gains in other soils and climates.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>Miscanthus roots left more carbon behind</h4>
-            <p>Researchers buried dead roots from four crops at two depths. After a year, the share of root carbon remaining as small organic particles was about 5.5 times as high for miscanthus as for maize or sorghum.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Deeper roots put carbon farther underground, but depth alone says little about how long it stays. At both depths, roots rich in suberin and a form of lignin left more fragments. Breeders could consider root chemistry alongside depth.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1016/j.geoderma.2026.117859" target="_blank" rel="noopener">Root chemistry effects on soil organic matter fractions persist in topsoil and subsoil of a well-drained Alfisol ↗</a></cite>
-              <p>Brian Rinehart, Justin Allen, Joeri Kaal, Dave McNear, Hanna Poffenbarger</p>
-              <i>Geoderma · July 2026 · Full-text sections reviewed</i>
-            </footer>
+          <div class="leaf" id="photosynthesis" data-title="Photosynthesis in algae and trees">
+            <img src="../assets/carbon-removal-frontiers/pages/page-04.svg?v=e0106c69aa" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 LIVING SYSTEMS / 2 ARTICLES Photosynthesis in algae and trees Contents Methodology Next page › 04 / 12 A coating nearly doubled peak CO₂ fixation At their peak, Spirulina cells with a porous coating converted CO₂ into biomass 93% faster than uncoated cells. The coated cultures produced 149% more dry biomass, but the gain fell to 25% in carbon-rich water. Application to Carbon Removal Growers often add bicarbonate to supply carbon to an entire tank. The coating may concentrate it at each cell instead. For the extra growth to count as removal, the carbon must come from air and stay stored after harvest. Self-assembled metal organic frameworks enhance carbon fixation in Spirulina Yue Rong, Jiaxin Chen, Mingjing Zhang, Tingting Wu, Yuan Jiang, Xin Lin, Minhan Dai Communications Materials · November 2025 Abstract and published results excerpts reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal Moderate Scalability Moderate Key barrier The coating adds cost to each harvest. Growers need to show they can recover it and store the extra biomass at a lower cost per tonne of CO₂ than with uncoated algae. Poplar seedlings grew 58–136% more biomass CO₂ must travel through a leaf to reach the cells that use it. In poplar seedlings with more of a transport protein, CO₂ moved more readily through the leaf. Net photosynthesis rose 42–51% compared with controls. Application to Carbon Removal Foresters often select trees for how fast they grow. This study identifies a trait that helps explain that growth: how easily CO₂ moves through leaves. If the advantage lasts, a plantation could store more carbon in wood on the same land. PagPIP1;2 overexpression increases leaf CO₂ conductance, photosynthesis, and biomass accumulation in poplar Yawen Qie, Tianhui Gao, Weifeng Wang, Yuqi Zhao, Wenqing Zheng, Weiting Ma, Yuzheng Zong Industrial Crops and Products · May 2026 Published abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier The seedlings grew faster but did not use water more efficiently. Field trials need to show that mature stands store more carbon without straining local water supplies or harming nearby ecosystems. What Comes Next More efficient photosynthesis could help algae farms and forests capture more carbon per hectare. The lasting climate benefit may depend on whether growers can turn the extra biomass into products that store carbon for decades.</span>
+            <a href="https://doi.org/10.1038/s43246-025-00991-0" target="_blank" rel="noopener" aria-label="Self-assembled metal organic frameworks enhance carbon fixation in Spirulina" style="left:7.02614%;top:36.99738%;width:51.96078%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1016/j.indcrop.2026.123300" target="_blank" rel="noopener" aria-label="PagPIP1;2 overexpression increases leaf CO₂ conductance, photosynthesis, and biomass accumulation in poplar" style="left:7.02614%;top:71.45457%;width:51.96078%;height:3.62690%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#soil-carbon" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The one-year result covers only one form of soil carbon. Growers need multi-year field trials showing that total soil carbon rises without a drop in crop yields.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>Soil carbon storage could become <strong>a breeding goal</strong> alongside grain and timber yields. If root chemistry reliably predicts how much carbon remains in the soil, farmers and foresters could select varieties that build carbon reserves below ground.</p>
-        </footer>
-        <nav aria-label="After Roots and long-term soil carbon">
-          <a href="#contents">↑ Contents</a>
-          <a href="#air-capture">From porous materials to working devices →</a>
-        </nav>
-      </section>
-
-      <section id="air-capture" aria-labelledby="air-capture-title">
-        <p class="eyebrow">Air capture / 2 articles</p>
-        <h3 id="air-capture-title">From porous materials to working devices</h3>
-
-        <article class="study">
-          <div>
-            <h4>A faster filter for capturing CO₂ from air</h4>
-            <p>At 50% relative humidity, the porous solid COF-1000 reached 80% of its CO₂ capacity in 18.3 minutes. Its predecessor, COF-999, took 61.7 minutes. In outdoor air, COF-1000 completed 50 capture and release cycles in three days.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>A filter’s daily output depends on how often it can be reused. Over repeated cycles, each kilogram of COF-1000 captured about 0.97 kg of CO₂ a day. Faster cycles could cut the amount of filter material a plant needs to supply a storage site.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41893-025-01735-1" target="_blank" rel="noopener">Fast and selective CO₂ capture from outdoor air by covalent organic frameworks ↗</a></cite>
-              <p>Zihui Zhou, Tianqiong Ma, Heyang Zhang, Neda S. Sabeva, Omar M. Yaghi</p>
-              <i>Nature Sustainability · January 2026 · Full-text sections reviewed</i>
-            </footer>
+          <div class="leaf" id="soil-carbon" data-title="Roots and long-term soil carbon">
+            <img src="../assets/carbon-removal-frontiers/pages/page-05.svg?v=1feb34ef35" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 LAND AND ECOSYSTEMS / 2 ARTICLES Roots and long-term soil carbon Contents Methodology Next page › 05 / 12 Tree growth poorly predicted soil carbon In a 13-year-old Oregon trial of 24 poplar varieties, genetic differences explained 24% of the variation in carbon bound to minerals in the top 15 cm of soil. Carbon levels were higher where roots contained more aluminum. Application to Carbon Removal Selecting trees for timber yield can miss the varieties that leave the most carbon underground. Measuring elements in roots alongside wood growth could help foresters identify trees that store carbon in both places. Which Plant Traits Increase Soil Carbon Sequestration? Empirical Evidence From a Long-Term Poplar Genetic Diversity Trial John L. Field, Brandon P. Sloan, Matthew E. Craig, Parker Calloway, Sarah L. Ottinger, Thomas Mead, Rose Z. Abramoff, Mirko Pavicic Venegas, Hari B. Chhetri, Kathy Haiby, Udaya C. Kalluri, Wellington Muchero, Christopher W. Schadt, Melanie A. Mayes Global Change Biology · September 2025 · Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal Moderate Scalability High Key barrier The study examined one wet site. Before nurseries can recommend a variety for carbon storage, trials must show that its root traits predict gains in other soils and climates. Miscanthus roots left more carbon behind Researchers buried dead roots from four crops at two depths. After a year, the share of root carbon remaining as small organic particles was about 5.5 times as high for miscanthus as for maize or sorghum. Application to Carbon Removal Deeper roots put carbon farther underground, but depth alone says little about how long it stays. At both depths, roots rich in suberin and a form of lignin left more fragments. Breeders could consider root chemistry alongside depth. Root chemistry effects on soil organic matter fractions persist in topsoil and subsoil of a well-drained Alfisol Brian Rinehart, Justin Allen, Joeri Kaal, Dave McNear, Hanna Poffenbarger Geoderma · July 2026 · Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal Moderate Scalability High Key barrier The one-year result covers only one form of soil carbon. Growers need multi-year field trials showing that total soil carbon rises without a drop in crop yields. What Comes Next Soil carbon storage could become a breeding goal alongside grain and timber yields. If root chemistry reliably predicts how much carbon remains in the soil, farmers and foresters could select varieties that build carbon reserves below ground.</span>
+            <a href="https://doi.org/10.1111/gcb.70450" target="_blank" rel="noopener" aria-label="Which Plant Traits Increase Soil Carbon Sequestration? Empirical Evidence From a Long-Term Poplar Genetic Diversity Trial" style="left:7.02614%;top:36.67569%;width:53.26797%;height:5.18781%"></a>
+            <a href="https://doi.org/10.1016/j.geoderma.2026.117859" target="_blank" rel="noopener" aria-label="Root chemistry effects on soil organic matter fractions persist in topsoil and subsoil of a well-drained Alfisol" style="left:7.02614%;top:73.47322%;width:53.26797%;height:3.62690%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#air-capture" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>Fifty cycles cannot tell a plant operator how often to replace the filter. The cost per tonne depends on manufacturing costs and how much capacity the material retains over thousands of cycles.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>One rotating filter captured and released CO₂</h4>
-            <p>As the filter turned, one section trapped CO₂ from air while steam freed the gas from another. The prototype captured 50–85% of the CO₂ entering the unit. The gas it collected was more than 90% CO₂.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>A stationary filter has to stop collecting CO₂ while it releases the previous batch. Plants keep air flowing by switching between several filters. The rotor performed both jobs at once, which could reduce the number of vessels and valves.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1002/advs.202521499" target="_blank" rel="noopener">Rapid Steam-Assisted Temperature Swing Adsorption for Direct Air Capture Using a Rotary Adsorber ↗</a></cite>
-              <p>Junye Wu, Yunhao Chen, Kuihua Wang, Yingjie Huo, Yanlin Chen, Quanwen Pan, Tianshu Ge</p>
-              <i>Advanced Science · January 2026 · Abstract reviewed</i>
-            </footer>
+          <div class="leaf" id="air-capture" data-title="From porous materials to working devices">
+            <img src="../assets/carbon-removal-frontiers/pages/page-06.svg?v=bda4a9e5f2" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 AIR CAPTURE / 2 ARTICLES From porous materials to working devices Contents Methodology Next page › 06 / 12 A faster filter for capturing CO₂ from air At 50% relative humidity, the porous solid COF-1000 reached 80% of its CO₂ capacity in 18.3 minutes. Its predecessor, COF-999, took 61.7 minutes. In outdoor air, COF-1000 completed 50 capture and release cycles in three days. Application to Carbon Removal A filter’s daily output depends on how often it can be reused. Over repeated cycles, each kilogram of COF-1000 captured about 0.97 kg of CO₂ a day. Faster cycles could cut the amount of filter material a plant needs to supply a storage site. Fast and selective CO₂ capture from outdoor air by covalent organic frameworks Zihui Zhou, Tianqiong Ma, Heyang Zhang, Neda S. Sabeva, Omar M. Yaghi Nature Sustainability · January 2026 · Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier Fifty cycles cannot tell a plant operator how often to replace the filter. The cost per tonne depends on manufacturing costs and how much capacity the material retains over thousands of cycles. One rotating filter captured and released CO₂ As the filter turned, one section trapped CO₂ from air while steam freed the gas from another. The prototype captured 50–85% of the CO₂ entering the unit. The gas it collected was more than 90% CO₂. Application to Carbon Removal A stationary filter has to stop collecting CO₂ while it releases the previous batch. Plants keep air flowing by switching between several filters. The rotor performed both jobs at once, which could reduce the number of vessels and valves. Rapid Steam-Assisted Temperature Swing Adsorption for Direct Air Capture Using a Rotary Adsorber Junye Wu, Yunhao Chen, Kuihua Wang, Yingjie Huo, Yanlin Chen, Quanwen Pan, Tianshu Ge Advanced Science · January 2026 · Abstract reviewed BREAKTHROUGH POTENTIAL Novelty Moderate Carbon removal High Scalability High Key barrier The team modeled heat savings but did not measure them. A longer trial must show how much steam the unit actually saves and how often moving parts need repairs. What Comes Next The next advance in direct air capture may come from combining faster materials with continuous processing. If these technologies prove compatible, smaller plants could capture more CO₂ with less equipment, potentially lowering the capital cost per tonne.</span>
+            <a href="https://doi.org/10.1038/s41893-025-01735-1" target="_blank" rel="noopener" aria-label="Fast and selective CO₂ capture from outdoor air by covalent organic frameworks" style="left:7.02614%;top:38.51244%;width:50.65359%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1002/advs.202521499" target="_blank" rel="noopener" aria-label="Rapid Steam-Assisted Temperature Swing Adsorption for Direct Air Capture Using a Rotary Adsorber" style="left:7.02614%;top:73.34350%;width:50.65359%;height:3.62689%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#electric-capture" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The team modeled heat savings but did not measure them. A longer trial must show how much steam the unit actually saves and how often moving parts need repairs.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>The next advance in direct air capture may come from combining <strong>faster materials with continuous processing</strong>. If these technologies prove compatible, smaller plants could capture more CO₂ with less equipment, potentially lowering the capital cost per tonne.</p>
-        </footer>
-        <nav aria-label="After From porous materials to working devices">
-          <a href="#contents">↑ Contents</a>
-          <a href="#electric-capture">Electrically driven air capture →</a>
-        </nav>
-      </section>
-
-      <section id="electric-capture" aria-labelledby="electric-capture-title">
-        <p class="eyebrow">Air capture / 2 articles</p>
-        <h3 id="electric-capture-title">Electrically driven air capture</h3>
-
-        <article class="study">
-          <div>
-            <h4>Air capture ran for over 2,000 hours</h4>
-            <p>An electrochemical cell used electricity to release CO₂ from a liquid and sent the liquid back to absorb more from the air. At one operating setting, the cell captured 93% of the CO₂ in the incoming air.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Some earlier cells ran for only tens to hundreds of hours before components failed. This design ran continuously on ambient air for nearly three months. Longer runs could cut downtime and spread replacement costs over more tonnes of CO₂.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41467-025-65332-8" target="_blank" rel="noopener">Long-term electrochemical carbon capture from diverse CO₂ sources with a recirculation mode ↗</a></cite>
-              <p>Yanjie Zhai, Shanhe Gong, Weisong Li, Qing Xia, Tingting Li, Jianyu Guan, Shao-Yuan Leu, Zhen-Yu Wu, Shu Ping Lau, Xiao Zhang</p>
-              <i>Nature Communications · November 2025 · Full-text sections reviewed</i>
-            </footer>
+          <div class="leaf" id="electric-capture" data-title="Electrically driven air capture">
+            <img src="../assets/carbon-removal-frontiers/pages/page-07.svg?v=ab925a664d" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 AIR CAPTURE / 2 ARTICLES Electrically driven air capture Contents Methodology Next page › 07 / 12 Air capture ran for over 2,000 hours An electrochemical cell used electricity to release CO₂ from a liquid and sent the liquid back to absorb more from the air. At one operating setting, the cell captured 93% of the CO₂ in the incoming air. Application to Carbon Removal Some earlier cells ran for only tens to hundreds of hours before components failed. This design ran continuously on ambient air for nearly three months. Longer runs could cut downtime and spread replacement costs over more tonnes of CO₂. Long-term electrochemical carbon capture from diverse CO₂ sources with a recirculation mode Yanjie Zhai, Shanhe Gong, Weisong Li, Qing Xia, Tingting Li, Jianyu Guan, Shao-Yuan Leu, Zhen-Yu Wu, Shu Ping Lau, Xiao Zhang Nature Communications · November 2025 Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier A high capture rate does not guarantee low costs. Larger cells must deliver CO₂ pure enough for storage while keeping electricity use and emissions per tonne low. A mineral surface kept over 90% of its capacity A manganese oxide surface trapped CO₂ under one voltage and released it under another. It retained over 90% of its capacity after 1,000 hours. The team reported 80% capture in one pass and energy use of 4.1 gigajoules per tonne of CO₂. Application to Carbon Removal Oxygen can damage organic materials used in some electric capture systems. The mineral surface tolerated both oxygen and humidity. That could extend filter life outdoors, though the test still relied on pure CO₂ to carry away the released gas. Electrified reversible surface mineralization of CO₂ for direct air capture Zeyan Liu, Huajie Ze, Bosi Peng, Charles B. Musgrave III, Mohammad K. Shehab, Hyun Seung Jung, Hengzhou Liu, Kent O. Kirlikovali, William A. Goddard III, Omar K. Farha, Ke Xie, Edward H. Sargent Nature Energy · February 2026 · Abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier The largest test covered just 20 cm². A larger unit must collect concentrated CO₂ without a separate supply of pure gas and account for the electricity needed to do so. What Comes Next Electricity could replace much of the heat used to release CO₂ in direct air capture plants. If these systems can deliver concentrated gas efficiently, plants could operate in regions with abundant clean electricity but limited access to industrial heat.</span>
+            <a href="https://doi.org/10.1038/s41467-025-65332-8" target="_blank" rel="noopener" aria-label="Long-term electrochemical carbon capture from diverse CO₂ sources with a recirculation mode" style="left:7.02614%;top:36.74823%;width:52.61438%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1038/s41560-026-01989-9" target="_blank" rel="noopener" aria-label="Electrified reversible surface mineralization of CO₂ for direct air capture" style="left:7.02614%;top:70.38637%;width:52.61438%;height:3.62689%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#light-driven-capture" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>A high capture rate does not guarantee low costs. Larger cells must deliver CO₂ pure enough for storage while keeping electricity use and emissions per tonne low.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>A mineral surface kept over 90% of its capacity</h4>
-            <p>A manganese oxide surface trapped CO₂ under one voltage and released it under another. It retained over 90% of its capacity after 1,000 hours. The team reported 80% capture in one pass and energy use of 4.1 gigajoules per tonne of CO₂.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Oxygen can damage organic materials used in some electric capture systems. The mineral surface tolerated both oxygen and humidity. That could extend filter life outdoors, though the test still relied on pure CO₂ to carry away the released gas.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41560-026-01989-9" target="_blank" rel="noopener">Electrified reversible surface mineralization of CO₂ for direct air capture ↗</a></cite>
-              <p>Zeyan Liu, Huajie Ze, Bosi Peng, Charles B. Musgrave III, Mohammad K. Shehab, Hyun Seung Jung, Hengzhou Liu, Kent O. Kirlikovali, William A. Goddard III, Omar K. Farha, Ke Xie, Edward H. Sargent</p>
-              <i>Nature Energy · February 2026 · Abstract reviewed</i>
-            </footer>
+          <div class="leaf" id="light-driven-capture" data-title="Light-driven capture chemistry">
+            <img src="../assets/carbon-removal-frontiers/pages/page-08.svg?v=6d139041d8" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 AIR CAPTURE / 2 ARTICLES Light-driven capture chemistry Contents Methodology Next page › 08 / 12 Switching off the light released the CO₂ Ultraviolet light made a solution more alkaline so it absorbed CO₂ from air. In the dark, the chemistry reversed and the gas escaped. The team repeated the cycle six times at room temperature. Application to Carbon Removal Many capture plants heat a large volume of liquid to recover a small amount of CO₂. This solvent released the gas without heating the water. The energy trade-off shifts from how much steam a plant needs to how much electricity its UV lamps use. Photo-DAC: Light-Driven Ambient-Temperature Direct Air Capture by a Photobase Jeffrey D. Einkauf, Diāna Stamberga, Nabarupa Bhattacharjee, Ying-Zhong Ma, Vyacheslav S. Bryantsev, Radu Custelcean Journal of the American Chemical Society · January 2026 Abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier Six cycles reveal little about solvent life. Operators need to compare the cost of UV power and solvent replacement with the heating cost avoided per tonne of CO₂. A wood filter used sunlight to release CO₂ A filter made from treated wood waste reached half its CO₂ capacity in seven minutes at 25 °C. Under solar illumination at 67 °C, it released half the captured gas in 22 minutes. Application to Carbon Removal Solid filters often need an external heater to release CO₂. Some solar designs add a material that absorbs light. Here, lignin already in the wood supplied the heat, so a solar collector could use fewer additives and less purchased energy. Upcycling Wood Waste into Solar-Driven Regenerative Sorbent for Direct Air Capture Man Qi, Bo Pang, Aji P. Mathew, Zoltán Bacsik, Niklas Hedin, Jiayin Yuan ACS Sustainable Chemistry &amp; Engineering · March 2026 Abstract reviewed BREAKTHROUGH POTENTIAL Novelty Moderate Carbon removal Moderate Scalability High Key barrier Sunlight varies by season, and wood residues differ in composition. Outdoor trials need to measure how much concentrated CO₂ a collector can deliver per square metre over a full year. What Comes Next Sunlight could eventually power two distinct forms of direct air capture. Wood-based filters already use sunlight to generate heat, while the longer-term opportunity lies in developing solvents that respond to daylight without dedicated UV lamps.</span>
+            <a href="https://doi.org/10.1021/jacs.5c18831" target="_blank" rel="noopener" aria-label="Photo-DAC: Light-Driven Ambient-Temperature Direct Air Capture by a Photobase" style="left:7.02614%;top:38.42134%;width:50.65359%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1021/acssuschemeng.5c12124" target="_blank" rel="noopener" aria-label="Upcycling Wood Waste into Solar-Driven Regenerative Sorbent for Direct Air Capture" style="left:7.02614%;top:72.00606%;width:50.65359%;height:3.62690%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#materials-discovery" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The largest test covered just 20 cm². A larger unit must collect concentrated CO₂ without a separate supply of pure gas and account for the electricity needed to do so.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>Electricity could replace much of the heat used to release CO₂ in direct air capture plants. If these systems can deliver concentrated gas efficiently, plants could operate in regions with <strong>abundant clean electricity</strong> but limited access to industrial heat.</p>
-        </footer>
-        <nav aria-label="After Electrically driven air capture">
-          <a href="#contents">↑ Contents</a>
-          <a href="#light-driven-capture">Light-driven capture chemistry →</a>
-        </nav>
-      </section>
-
-      <section id="light-driven-capture" aria-labelledby="light-driven-capture-title">
-        <p class="eyebrow">Air capture / 2 articles</p>
-        <h3 id="light-driven-capture-title">Light-driven capture chemistry</h3>
-
-        <article class="study">
-          <div>
-            <h4>Switching off the light released the CO₂</h4>
-            <p>Ultraviolet light made a solution more alkaline so it absorbed CO₂ from air. In the dark, the chemistry reversed and the gas escaped. The team repeated the cycle six times at room temperature.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Many capture plants heat a large volume of liquid to recover a small amount of CO₂. This solvent released the gas without heating the water. The energy trade-off shifts from how much steam a plant needs to how much electricity its UV lamps use.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1021/jacs.5c18831" target="_blank" rel="noopener">Photo-DAC: Light-Driven Ambient-Temperature Direct Air Capture by a Photobase ↗</a></cite>
-              <p>Jeffrey D. Einkauf, Diāna Stamberga, Nabarupa Bhattacharjee, Ying-Zhong Ma, Vyacheslav S. Bryantsev, Radu Custelcean</p>
-              <i>Journal of the American Chemical Society · January 2026 · Abstract reviewed</i>
-            </footer>
+          <div class="leaf" id="materials-discovery" data-title="AI for discovering capture materials">
+            <img src="../assets/carbon-removal-frontiers/pages/page-09.svg?v=c7aa2fce1f" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 RESEARCH TOOLS / 2 ARTICLES AI for discovering capture materials Contents Methodology Next page › 09 / 12 AI screened 1.6 million ways to bind CO₂ A model trained on quantum calculations predicted how strongly CO₂ would attach to different sites on molecules. The researchers shortlisted nearly 2,500 sites based on binding strength and how easy the molecules might be to make. Application to Carbon Removal A useful air filter must hold CO₂ even at low concentrations, then let it go for storage. Detailed calculations are slow. The model lets chemists compare many more designs before choosing which ones to make and test for both steps. Design of active sites for amine-functionalized direct air capture materials using integrated high-throughput calculations and machine learning Megan C. Davis, Wilton J. M. Kort-Kamp, Ivana Matanovic, Piotr Zelenay, Edward F. Holby Communications Chemistry · December 2025 · Abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal Moderate Scalability High Key barrier The shortlist contains predicted sites, not working filters. Chemists still need to make stable materials that capture CO₂ from air and release it repeatedly without excessive heat. AI ranked carbon samples using fewer measurements In a test using 841 published samples of activated carbon made from waste, a model combined 96 predictions with 13 checks against measured CO₂ uptake. It identified some of the best materials in the dataset. Application to Carbon Removal Instead of running an experiment at every step, labs could use predictions to decide when a measurement is worth the cost. In this replay of past research, the model needed over 75% fewer measured results. Actual lab savings remain unknown. From biomass waste to CO₂ capture: a multi-fidelity machine learning workflow for high-throughput screening of activated carbons Faezeh Hajiali, Naoko Ellis, Bhushan Gopaluni npj Computational Materials · November 2025 Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty Moderate Carbon removal Low Scalability High Key barrier The study reused published data. A fair test would give the model and human experts the same budget and compare how well their chosen materials capture CO₂ from air. What Comes Next AI could shorten the path from a molecular design to a working air filter. If models learn from each round of experiments, chemists could search millions of designs while reserving costly laboratory tests for the strongest candidates.</span>
+            <a href="https://doi.org/10.1038/s42004-025-01819-1" target="_blank" rel="noopener" aria-label="Design of active sites for amine-functionalized direct air capture materials using integrated high-throughput calculations and machine learning" style="left:7.02614%;top:36.43776%;width:51.30719%;height:5.18781%"></a>
+            <a href="https://doi.org/10.1038/s41524-025-01786-0" target="_blank" rel="noopener" aria-label="From biomass waste to CO₂ capture: a multi-fidelity machine learning workflow for high-throughput screening of activated carbons" style="left:7.02614%;top:72.14533%;width:51.30719%;height:5.18782%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#ocean-uptake" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>Six cycles reveal little about solvent life. Operators need to compare the cost of UV power and solvent replacement with the heating cost avoided per tonne of CO₂.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>A wood filter used sunlight to release CO₂</h4>
-            <p>A filter made from treated wood waste reached half its CO₂ capacity in seven minutes at 25 °C. Under solar illumination at 67 °C, it released half the captured gas in 22 minutes.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Solid filters often need an external heater to release CO₂. Some solar designs add a material that absorbs light. Here, lignin already in the wood supplied the heat, so a solar collector could use fewer additives and less purchased energy.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1021/acssuschemeng.5c12124" target="_blank" rel="noopener">Upcycling Wood Waste into Solar-Driven Regenerative Sorbent for Direct Air Capture ↗</a></cite>
-              <p>Man Qi, Bo Pang, Aji P. Mathew, Zoltán Bacsik, Niklas Hedin, Jiayin Yuan</p>
-              <i>ACS Sustainable Chemistry &amp; Engineering · March 2026 · Abstract reviewed</i>
-            </footer>
+          <div class="leaf" id="ocean-uptake" data-title="Wastewater and ocean carbon uptake">
+            <img src="../assets/carbon-removal-frontiers/pages/page-10.svg?v=c123aefed2" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 WATER AND MINERALS / 2 ARTICLES Wastewater and ocean carbon uptake Contents Methodology Next page › 10 / 12 Olivine raised alkalinity 20 times faster in wastewater In laboratory tests, the mineral olivine increased alkalinity 20 times faster in wastewater treated with oxygen than in seawater. The added mineral also helped remove phosphate from the wastewater. Application to Carbon Removal Adding olivine directly to the ocean leaves it to dissolve slowly. A coastal utility could use its treatment tanks to speed up that step before discharge. The extra alkalinity would help seawater take up CO₂ from air and hold it in dissolved form. The potential of wastewater treatment on carbon storage through ocean alkalinity enhancement Li-wen Zheng, Yubin Hu, Bei Su, Qian-ying Chen, Jihua Liu Science Advances · May 2025 · Abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability High Key barrier The 20× gain describes a chemical reaction, not CO₂ uptake. Utilities need to track how much alkalinity reaches the ocean, how much extra CO₂ enters the water and whether marine life is affected. A reactor turned dissolved carbon into a solid Inspired by coral, researchers used an electric field to bring calcium and carbonate ions together in seawater. Up to 34% of the dissolved inorganic carbon became solid calcium carbonate. The reactor ran for over 100 hours without deposits clogging it. Application to Carbon Removal Some ocean capture systems extract CO₂ gas, which must then be compressed and stored. Making a solid directly could avoid those steps. The team also tested minerals to restore the water’s alkalinity so it could absorb more CO₂ from air. Asymmetric Electrosorption in a Bio-Inspired Reactor Enables Energy Efficient Ocean Carbon Removal Yifang Zhu, Jundong Wang, Yang Ou, Jay Fuhrman, Haodong Ji, Meng Lin, Yandi Hu, Juan Liu, Kuichang Zuo, Huazhang Zhao, Zishuai Zhang Angewandte Chemie International Edition · October 2025 Abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal Moderate Scalability Moderate Key barrier Restoring alkalinity takes minerals and energy. A field test must measure how much CO₂ enters from air, subtract process emissions and check the effects on water quality. What Comes Next Coastal wastewater plants could eventually support ocean carbon removal. If mineral treatment adds enough alkalinity to offset the loss from carbonate formation, utilities could store carbon in solids while helping seawater absorb more CO₂ from the air.</span>
+            <a href="https://doi.org/10.1126/sciadv.ads0313" target="_blank" rel="noopener" aria-label="The potential of wastewater treatment on carbon storage through ocean alkalinity enhancement" style="left:7.02614%;top:38.81158%;width:51.30719%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1002/anie.202515007" target="_blank" rel="noopener" aria-label="Asymmetric Electrosorption in a Bio-Inspired Reactor Enables Energy Efficient Ocean Carbon Removal" style="left:7.02614%;top:70.67373%;width:51.30719%;height:3.62690%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#building-materials" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>Sunlight varies by season, and wood residues differ in composition. Outdoor trials need to measure how much concentrated CO₂ a collector can deliver per square metre over a full year.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>Sunlight could eventually power two distinct forms of direct air capture. Wood-based filters already use sunlight to generate heat, while the longer-term opportunity lies in developing <strong>solvents that respond to daylight</strong> without dedicated UV lamps.</p>
-        </footer>
-        <nav aria-label="After Light-driven capture chemistry">
-          <a href="#contents">↑ Contents</a>
-          <a href="#materials-discovery">AI for discovering capture materials →</a>
-        </nav>
-      </section>
-
-      <section id="materials-discovery" aria-labelledby="materials-discovery-title">
-        <p class="eyebrow">Research tools / 2 articles</p>
-        <h3 id="materials-discovery-title">AI for discovering capture materials</h3>
-
-        <article class="study">
-          <div>
-            <h4>AI screened 1.6 million ways to bind CO₂</h4>
-            <p>A model trained on quantum calculations predicted how strongly CO₂ would attach to different sites on molecules. The researchers shortlisted nearly 2,500 sites based on binding strength and how easy the molecules might be to make.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>A useful air filter must hold CO₂ even at low concentrations, then let it go for storage. Detailed calculations are slow. The model lets chemists compare many more designs before choosing which ones to make and test for both steps.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s42004-025-01819-1" target="_blank" rel="noopener">Design of active sites for amine-functionalized direct air capture materials using integrated high-throughput calculations and machine learning ↗</a></cite>
-              <p>Megan C. Davis, Wilton J. M. Kort-Kamp, Ivana Matanovic, Piotr Zelenay, Edward F. Holby</p>
-              <i>Communications Chemistry · December 2025 · Abstract reviewed</i>
-            </footer>
+          <div class="leaf" id="building-materials" data-title="Carbon-storing building materials">
+            <img src="../assets/carbon-removal-frontiers/pages/page-11.svg?v=064d5d159e" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 WATER AND MINERALS / 2 ARTICLES Carbon-storing building materials Contents Methodology Next page › 11 / 12 Kiln dust stored CO₂ and restored the capture liquid After a liquid absorbed CO₂ from air, researchers mixed it with waste dust from a cement kiln. The reaction formed calcite and allowed reuse of the liquid. Across six cycles, the team reported storage capacities of 92–172 grams of CO₂ per kilogram of dust. Application to Carbon Removal Many liquid capture systems release CO₂ as a gas for compression and transport to storage. A cement plant could skip that stage by transferring the carbon straight from the liquid into a stable mineral using waste already on site. Integrated direct air capture and CO₂ mineralization using amino acid salt solutions and alkaline solid wastes Liang Li, Hai Yu, Graeme Puxty, Ali Kiani, Paul Feron Chemical Engineering Journal · June 2026 · Abstract reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier Plants need enough reactive dust and low solvent losses. To calculate net removal, they must subtract process emissions and the CO₂ the dust would have absorbed on its own. A living gel formed minerals for 400 days Photosynthetic cells in a printed gel stored carbon as they grew and helped form carbonate minerals around them. After 400 days, the minerals alone held the equivalent of 26 ± 7 milligrams of CO₂ per gram of gel. Application to Carbon Removal Some concrete makers expose blocks to CO₂ while they harden in the factory. A living panel could keep adding mineral carbon after installation. Those deposits could outlast the cells, which release carbon as they decay. Dual carbon sequestration with photosynthetic living materials Dalia Dranseike, Yifan Cui, Andrea S. Ling, Felix Donat, Stéphane Bernhard, Margherita Bernero, Akhil Areeckal, Marco Lazic, Xiao-Hua Qin, John S. Oakey, Benjamin Dillenburger, André R. Studart, Mark W. Tibbitt Nature Communications · April 2025 · Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal Moderate Scalability Low Key barrier Some carbon may have come from water. Outdoor tests must separate uptake from air, check light and nutrient needs, and compare that uptake with emissions from making and maintaining the panels. What Comes Next Buildings could eventually serve as distributed carbon storage infrastructure. Industrial residues offer a route to storing carbon during manufacturing, while living materials raise the longer-term possibility of buildings that continue capturing carbon throughout their useful lives.</span>
+            <a href="https://doi.org/10.1016/j.cej.2026.177027" target="_blank" rel="noopener" aria-label="Integrated direct air capture and CO₂ mineralization using amino acid salt solutions and alkaline solid wastes" style="left:7.02614%;top:40.53932%;width:51.30719%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1038/s41467-025-58761-y" target="_blank" rel="noopener" aria-label="Dual carbon sequestration with photosynthetic living materials" style="left:7.02614%;top:70.72930%;width:51.30719%;height:3.62690%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
+            <a href="#mineral-storage" aria-label="Next page ›" style="left:70.75163%;top:94.94949%;width:11.43791%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The shortlist contains predicted sites, not working filters. Chemists still need to make stable materials that capture CO₂ from air and release it repeatedly without excessive heat.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>AI ranked carbon samples using fewer measurements</h4>
-            <p>In a test using 841 published samples of activated carbon made from waste, a model combined 96 predictions with 13 checks against measured CO₂ uptake. It identified some of the best materials in the dataset.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Instead of running an experiment at every step, labs could use predictions to decide when a measurement is worth the cost. In this replay of past research, the model needed over 75% fewer measured results. Actual lab savings remain unknown.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41524-025-01786-0" target="_blank" rel="noopener">From biomass waste to CO₂ capture: a multi-fidelity machine learning workflow for high-throughput screening of activated carbons ↗</a></cite>
-              <p>Faezeh Hajiali, Naoko Ellis, Bhushan Gopaluni</p>
-              <i>npj Computational Materials · November 2025 · Full-text sections reviewed</i>
-            </footer>
+          <div class="leaf" id="mineral-storage" data-title="Faster mineral reactions and storage">
+            <img src="../assets/carbon-removal-frontiers/pages/page-12.svg?v=dafc39d2d1" width="612" height="792" alt="" draggable="false">
+            <span class="sr-only">CARBON REMOVAL FRONTIERS HORIZON SCAN / DECEMBER 2026 WATER AND MINERALS / 2 ARTICLES Faster mineral reactions and storage Contents Methodology 12 / 12 A thin film sped up carbonation 16-fold Calcium hydroxide reacted with CO₂ about 16 times faster in a thin water film than in bulk water. In one test with concentrated CO₂, the film took seven hours to thin before the rapid one-hour reaction began. Application to Carbon Removal Instead of mixing alkaline waste into a tank of water, a plant could coat the particles with a film just nanometres thick. The process also worked on carbide slag, suggesting a way to turn industrial waste into solid carbonates faster. Confinement-induced acceleration of CO₂ mineralization through interfacial water thinning Min Su, Chunli Wang, Yufang Wang, Zhanxin Geng, Jing Zhang, Zhang Lin Nature Communications · December 2025 Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability High Key barrier The 16× gain excludes the initial delay. Operators need to show that forming the film across a large batch takes little enough time and energy to improve the full process. Basalt storage reused groundwater A Saudi pilot injected 131 tonnes of CO₂ into basalt while circulating water between wells. Two chemical tracers indicated that 70 ± 5% of the CO₂ became solid minerals within ten months. Application to Carbon Removal Dissolving CO₂ for storage in basalt can take 20–50 tonnes of water per tonne of CO₂. Using water from the rock itself eliminated the need to bring water to this dry site. The pilot tested storage, not air capture. CO₂ subsurface mineral storage by its co-injection with recirculating water Eric H. Oelkers, Serguey Arkadakskiy, Zeyad Ahmed, Noushad Kunnummal, Jakub Fedorik, Massimo Marchesi, Mouadh Addassi, Abdirizak Omar, Niccolo Menegoni, Sigurdur R. Gislason, Grimur Bjornsson, Davide Berno, Thomas Finkbeiner, Abdulkader Afifi, Hussein Hoteit Nature · March 2026 · Full-text sections reviewed BREAKTHROUGH POTENTIAL Novelty High Carbon removal High Scalability Moderate Key barrier The rock must let water flow between wells as new minerals form. Operators need to show that flow lasts for years without excessive pumping costs or water losses. What Comes Next Faster reactions and water recycling could expand mineral storage beyond regions with abundant water. The next challenge is demonstrating that these advantages translate into lower costs and greater storage capacity at industrial scale.</span>
+            <a href="https://doi.org/10.1038/s41467-025-67899-8" target="_blank" rel="noopener" aria-label="Confinement-induced acceleration of CO₂ mineralization through interfacial water thinning" style="left:7.02614%;top:36.32773%;width:51.30719%;height:3.62689%"></a>
+            <a href="https://doi.org/10.1038/s41586-026-10130-5" target="_blank" rel="noopener" aria-label="CO₂ subsurface mineral storage by its co-injection with recirculating water" style="left:7.02614%;top:69.35803%;width:51.30719%;height:3.62689%"></a>
+            <a href="#contents" aria-label="Contents" style="left:7.02614%;top:94.94949%;width:9.80392%;height:3.15657%"></a>
+            <a href="#methodology" aria-label="Methodology" style="left:18.13725%;top:94.94949%;width:12.09150%;height:3.15657%"></a>
           </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="1" aria-hidden="true"></meter>Low</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The study reused published data. A fair test would give the model and human experts the same budget and compare how well their chosen materials capture CO₂ from air.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>AI could shorten the path <strong>from a molecular design to a working air filter</strong>. If models learn from each round of experiments, chemists could search millions of designs while reserving costly laboratory tests for the strongest candidates.</p>
-        </footer>
-        <nav aria-label="After AI for discovering capture materials">
-          <a href="#contents">↑ Contents</a>
-          <a href="#ocean-uptake">Wastewater and ocean carbon uptake →</a>
-        </nav>
-      </section>
-
-      <section id="ocean-uptake" aria-labelledby="ocean-uptake-title">
-        <p class="eyebrow">Water and minerals / 2 articles</p>
-        <h3 id="ocean-uptake-title">Wastewater and ocean carbon uptake</h3>
-
-        <article class="study">
-          <div>
-            <h4>Olivine raised alkalinity 20 times faster in wastewater</h4>
-            <p>In laboratory tests, the mineral olivine increased alkalinity 20 times faster in wastewater treated with oxygen than in seawater. The added mineral also helped remove phosphate from the wastewater.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Adding olivine directly to the ocean leaves it to dissolve slowly. A coastal utility could use its treatment tanks to speed up that step before discharge. The extra alkalinity would help seawater take up CO₂ from air and hold it in dissolved form.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1126/sciadv.ads0313" target="_blank" rel="noopener">The potential of wastewater treatment on carbon storage through ocean alkalinity enhancement ↗</a></cite>
-              <p>Li-wen Zheng, Yubin Hu, Bei Su, Qian-ying Chen, Jihua Liu</p>
-              <i>Science Advances · May 2025 · Abstract reviewed</i>
-            </footer>
-          </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The 20× gain describes a chemical reaction, not CO₂ uptake. Utilities need to track how much alkalinity reaches the ocean, how much extra CO₂ enters the water and whether marine life is affected.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>A reactor turned dissolved carbon into a solid</h4>
-            <p>Inspired by coral, researchers used an electric field to bring calcium and carbonate ions together in seawater. Up to 34% of the dissolved inorganic carbon became solid calcium carbonate. The reactor ran for over 100 hours without deposits clogging it.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Some ocean capture systems extract CO₂ gas, which must then be compressed and stored. Making a solid directly could avoid those steps. The team also tested minerals to restore the water’s alkalinity so it could absorb more CO₂ from air.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1002/anie.202515007" target="_blank" rel="noopener">Asymmetric Electrosorption in a Bio-Inspired Reactor Enables Energy Efficient Ocean Carbon Removal ↗</a></cite>
-              <p>Yifang Zhu, Jundong Wang, Yang Ou, Jay Fuhrman, Haodong Ji, Meng Lin, Yandi Hu, Juan Liu, Kuichang Zuo, Huazhang Zhao, Zishuai Zhang</p>
-              <i>Angewandte Chemie International Edition · October 2025 · Abstract reviewed</i>
-            </footer>
-          </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>Restoring alkalinity takes minerals and energy. A field test must measure how much CO₂ enters from air, subtract process emissions and check the effects on water quality.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>Coastal wastewater plants could eventually support <strong>ocean carbon removal</strong>. If mineral treatment adds enough alkalinity to offset the loss from carbonate formation, utilities could store carbon in solids while helping seawater absorb more CO₂ from the air.</p>
-        </footer>
-        <nav aria-label="After Wastewater and ocean carbon uptake">
-          <a href="#contents">↑ Contents</a>
-          <a href="#building-materials">Carbon-storing building materials →</a>
-        </nav>
-      </section>
-
-      <section id="building-materials" aria-labelledby="building-materials-title">
-        <p class="eyebrow">Water and minerals / 2 articles</p>
-        <h3 id="building-materials-title">Carbon-storing building materials</h3>
-
-        <article class="study">
-          <div>
-            <h4>Kiln dust stored CO₂ and restored the capture liquid</h4>
-            <p>After a liquid absorbed CO₂ from air, researchers mixed it with waste dust from a cement kiln. The reaction formed calcite and allowed reuse of the liquid. Across six cycles, the team reported storage capacities of 92–172 grams of CO₂ per kilogram of dust.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Many liquid capture systems release CO₂ as a gas for compression and transport to storage. A cement plant could skip that stage by transferring the carbon straight from the liquid into a stable mineral using waste already on site.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1016/j.cej.2026.177027" target="_blank" rel="noopener">Integrated direct air capture and CO₂ mineralization using amino acid salt solutions and alkaline solid wastes ↗</a></cite>
-              <p>Liang Li, Hai Yu, Graeme Puxty, Ali Kiani, Paul Feron</p>
-              <i>Chemical Engineering Journal · June 2026 · Abstract reviewed</i>
-            </footer>
-          </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>Plants need enough reactive dust and low solvent losses. To calculate net removal, they must subtract process emissions and the CO₂ the dust would have absorbed on its own.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>A living gel formed minerals for 400 days</h4>
-            <p>Photosynthetic cells in a printed gel stored carbon as they grew and helped form carbonate minerals around them. After 400 days, the minerals alone held the equivalent of 26 ± 7 milligrams of CO₂ per gram of gel.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Some concrete makers expose blocks to CO₂ while they harden in the factory. A living panel could keep adding mineral carbon after installation. Those deposits could outlast the cells, which release carbon as they decay.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41467-025-58761-y" target="_blank" rel="noopener">Dual carbon sequestration with photosynthetic living materials ↗</a></cite>
-              <p>Dalia Dranseike, Yifan Cui, Andrea S. Ling, Felix Donat, Stéphane Bernhard, Margherita Bernero, Akhil Areeckal, Marco Lazic, Xiao-Hua Qin, John S. Oakey, Benjamin Dillenburger, André R. Studart, Mark W. Tibbitt</p>
-              <i>Nature Communications · April 2025 · Full-text sections reviewed</i>
-            </footer>
-          </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="1" aria-hidden="true"></meter>Low</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>Some carbon may have come from water. Outdoor tests must separate uptake from air, check light and nutrient needs, and compare that uptake with emissions from making and maintaining the panels.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>Buildings could eventually serve as <strong>distributed carbon storage infrastructure</strong>. Industrial residues offer a route to storing carbon during manufacturing, while living materials raise the longer-term possibility of buildings that continue capturing carbon throughout their useful lives.</p>
-        </footer>
-        <nav aria-label="After Carbon-storing building materials">
-          <a href="#contents">↑ Contents</a>
-          <a href="#mineral-storage">Faster mineral reactions and storage →</a>
-        </nav>
-      </section>
-
-      <section id="mineral-storage" aria-labelledby="mineral-storage-title">
-        <p class="eyebrow">Water and minerals / 2 articles</p>
-        <h3 id="mineral-storage-title">Faster mineral reactions and storage</h3>
-
-        <article class="study">
-          <div>
-            <h4>A thin film sped up carbonation 16-fold</h4>
-            <p>Calcium hydroxide reacted with CO₂ about 16 times faster in a thin water film than in bulk water. In one test with concentrated CO₂, the film took seven hours to thin before the rapid one-hour reaction began.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Instead of mixing alkaline waste into a tank of water, a plant could coat the particles with a film just nanometres thick. The process also worked on carbide slag, suggesting a way to turn industrial waste into solid carbonates faster.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41467-025-67899-8" target="_blank" rel="noopener">Confinement-induced acceleration of CO₂ mineralization through interfacial water thinning ↗</a></cite>
-              <p>Min Su, Chunli Wang, Yufang Wang, Zhanxin Geng, Jing Zhang, Zhang Lin</p>
-              <i>Nature Communications · December 2025 · Full-text sections reviewed</i>
-            </footer>
-          </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The 16× gain excludes the initial delay. Operators need to show that forming the film across a large batch takes little enough time and energy to improve the full process.</p>
-          </aside>
-        </article>
-
-        <article class="study">
-          <div>
-            <h4>Basalt storage reused groundwater</h4>
-            <p>A Saudi pilot injected 131 tonnes of CO₂ into basalt while circulating water between wells. Two chemical tracers indicated that 70 ± 5% of the CO₂ became solid minerals within ten months.</p>
-            <h5>Application to Carbon Removal</h5>
-            <p>Dissolving CO₂ for storage in basalt can take 20–50 tonnes of water per tonne of CO₂. Using water from the rock itself eliminated the need to bring water to this dry site. The pilot tested storage, not air capture.</p>
-            <footer>
-              <cite><a href="https://doi.org/10.1038/s41586-026-10130-5" target="_blank" rel="noopener">CO₂ subsurface mineral storage by its co-injection with recirculating water ↗</a></cite>
-              <p>Eric H. Oelkers, Serguey Arkadakskiy, Zeyad Ahmed, Noushad Kunnummal, Jakub Fedorik, Massimo Marchesi, Mouadh Addassi, Abdirizak Omar, Niccolo Menegoni, Sigurdur R. Gislason, Grimur Bjornsson, Davide Berno, Thomas Finkbeiner, Abdulkader Afifi, Hussein Hoteit</p>
-              <i>Nature · March 2026 · Full-text sections reviewed</i>
-            </footer>
-          </div>
-          <aside>
-            <h5 class="eyebrow">Breakthrough potential</h5>
-            <dl>
-              <dt>Novelty</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Carbon removal</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter>High</dd>
-              <dt>Scalability</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter>Moderate</dd>
-            </dl>
-            <h5>Key barrier</h5>
-            <p>The rock must let water flow between wells as new minerals form. Operators need to show that flow lasts for years without excessive pumping costs or water losses.</p>
-          </aside>
-        </article>
-
-        <footer class="outlook">
-          <h4>What Comes Next</h4>
-          <p>Faster reactions and water recycling could expand mineral storage beyond regions with abundant water. The next challenge is demonstrating that these advantages translate into <strong>lower costs and greater storage capacity</strong> at industrial scale.</p>
-        </footer>
-        <nav aria-label="After Faster mineral reactions and storage">
-          <a href="#contents">↑ Contents</a>
-          <a href="#cover">Back to top ↑</a>
-        </nav>
-      </section>
+          <!-- End PDF pages -->
+        </div>
+      </div>
+      <nav class="downloads" aria-label="Downloads">
+        <a href="../assets/carbon-removal-frontiers/Carbon-Removal-Frontiers-Expanded-2026.pdf" download="Carbon-Removal-Frontiers-Expanded-2026.pdf">Download PDF</a>
+        <a href="../assets/carbon-removal-frontiers/Carbon-Removal-Frontiers-Evidence-2026.xlsx" download="Carbon-Removal-Frontiers-Evidence-2026.xlsx">Evidence workbook (XLSX)</a>
+      </nav>
     </article>
   </main>
   <footer class="site-footer">
