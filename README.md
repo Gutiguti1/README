@@ -29,6 +29,7 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
    - [Startup Cash Runway](https://aguti.xyz/portfolio/runway.html)
 4. Research:
+   - [Carbon Removal Frontiers](https://aguti.xyz/portfolio/carbon-removal-frontiers.html), a scientific horizon scan of 18 studies across nine research themes, with the 12-page PDF and evidence workbook in `assets/carbon-removal-frontiers/`.
    - [Looe Key Reef: Before & After Hurricane Irma](https://aguti.xyz/portfolio/research.html), an independent interactive 3D visualization of [Yates et al. (2024)](https://doi.org/10.5194/os-20-661-2024) using USGS seafloor surveys of Looe Key Reef. The standalone viewer and survey data are in `assets/reef/`.
    - [Tree Cover Loss in Florida’s Protected Parks, 2001–2025](https://aguti.xyz/portfolio/forest.html), a satellite-based analysis with hurricane and wildfire case studies.
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to Reef Dive Game):
