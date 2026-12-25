@@ -2,7 +2,6 @@
   --navy: #0c2637;
   --teal: #006d66;
   --rule: #cbdcdb;
-  --height: clamp(15rem, 100svh - 9rem, 63rem);
   color: var(--navy);
   scroll-margin-top: .4rem;
 }
@@ -17,7 +16,10 @@
   font-weight: 600;
 }
 .book-controls {
-  background: linear-gradient(to right, var(--teal) var(--progress), var(--rule) var(--progress)) bottom left / 100% 3px no-repeat;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(to right, var(--teal) var(--progress), var(--rule) var(--progress)) bottom left / 100% 3px no-repeat white;
 }
 .book-controls :is(button, label) {
   display: inline-flex;
@@ -53,19 +55,16 @@
 .downloads { flex-wrap: wrap; gap: .4rem 1.5rem; padding-top: .9rem; }
 .downloads a { color: var(--teal); text-underline-offset: .2em; }
 
-.viewport {
-  background: #edf1ef;
-  padding: .8rem;
-  overflow: auto;
-}
-.stack { margin-inline: auto; max-width: 52rem; }
+.viewport { padding-block: .8rem; }
+.viewport.zoomed { overflow-x: auto; }
+.stack { margin-inline: auto; width: calc(75% * var(--zoom, 1)); }
 .leaf {
   position: relative;
   background: white;
   box-shadow: 1px 1px 0 #bacac6, 3px 3px 0 #fff, 4px 4px 0 #bacac6, 0 5px 12px #102c3321;
 }
 .leaf img { display: block; width: 100%; height: auto; }
-.leaf a { position: absolute; }
+.leaf a { position: absolute; scroll-margin-top: 4.5rem; }
 .leaf a:focus-visible { outline: 3px solid #df672e; outline-offset: -3px; }
 @media (hover: hover) {
   .book-controls button:enabled:hover { background: var(--navy); color: white; }
@@ -75,13 +74,11 @@
 
 /* Without JS the same twelve pages and their links remain in document order. */
 @media screen {
-  .bound .viewport { max-height: calc(var(--height) + 1.6rem); }
   .bound .stack {
     position: relative;
-    width: calc(min(100%, var(--height) * 17 / 22) * var(--zoom, 1));
-    max-width: none;
     aspect-ratio: 17 / 22;
     overflow: clip;
+    cursor: zoom-in;
     touch-action: pan-y pinch-zoom;
     box-shadow: 1px 1px 0 #bacac6, 3px 3px 0 #fff, 4px 4px 0 #bacac6, 0 5px 12px #102c3321;
   }
@@ -120,21 +117,21 @@
   .stack .turning, .turning::after { animation-duration: .001s; }
 }
 @media (max-width: 36rem) {
-  .frontiers { margin-inline: -.4rem; }
-  .viewport { padding: .45rem; }
-  .book-controls { justify-content: space-between; gap: .16rem; }
-  .book-controls .jump { font-size: .93rem; width: auto; gap: .4rem; }
+  .viewport { padding-block: .6rem; }
+  .book-controls { gap: clamp(.16rem, 1.3vw, .5rem); }
+  .book-controls .jump { font-size: .93rem; width: auto; gap: .4rem; white-space: nowrap; }
   .book-controls .fit { font-size: .94rem; min-width: 2.75rem; }
-  .book-controls .zoom-out { margin-left: auto; }
+  .book-controls .zoom-out { margin-left: .25rem; }
   .downloads { font-size: .93rem; gap: .4rem .9rem; }
 }
-@media (max-width: 22rem) {
-  .book-controls { flex-wrap: wrap; }
+@media (max-width: 23rem) {
+  .book-controls { gap: .14rem; flex-wrap: wrap; }
   .book-controls :is(button, label) { min-width: 2.2rem; }
   .book-controls .jump { font-size: .85rem; }
 }
 @media print {
   .site-header, .intro-card, .site-footer, .book-controls, .downloads { display: none; }
-  .viewport { padding: 0; overflow: visible; }
+  .viewport, .viewport.zoomed { padding: 0; overflow: visible; }
+  .stack { width: 100%; }
   .leaf { break-after: page; break-inside: avoid; box-shadow: none; }
 }

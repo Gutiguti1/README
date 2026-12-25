@@ -81,30 +81,42 @@
     else show(pages[0]);
   });
 
-  function scale(value) {
-    const ratio = value / zoom;
-    const x = viewport.scrollLeft;
-    const y = viewport.scrollTop;
+  function scale(value, point) {
+    const before = stack.getBoundingClientRect();
+    const top = controls.offsetHeight;
+    // Keep the current reading position when zooming, or center a tapped spot.
+    const x = point ? point.clientX - before.left : viewport.scrollLeft;
+    const y = point ? point.clientY - before.top : Math.max(0, top - before.top);
     zoom = value;
     stack.style.setProperty("--zoom", zoom);
     viewport.classList.toggle("zoomed", zoom > 1);
-    viewport.scrollTo(x * ratio, y * ratio);
+    const after = stack.getBoundingClientRect();
+    const ratio = after.width / before.width;
+    viewport.scrollLeft = x * ratio - (point ? viewport.clientWidth / 2 : 0);
+    window.scrollBy({
+      top: after.top + y * ratio - (point ? (innerHeight + top) / 2 : top + 12),
+      behavior: "instant",
+    });
     zoomOut.disabled = zoom === 1;
     zoomIn.disabled = zoom === 4;
-    fit.textContent = zoom === 1 ? "Fit" : `${zoom * 100}%`;
+    fit.textContent = `${zoom * 100}%`;
     controls.querySelector("[role=status]").textContent = `Zoom ${zoom * 100}%`;
     if (document.activeElement.matches(":disabled")) fit.focus({ preventScroll: true });
-    book.scrollIntoView({ block: "start", behavior: "instant" });
   }
   zoomIn.addEventListener("click", () => scale(zoom + .5));
   zoomOut.addEventListener("click", () => scale(zoom - .5));
   fit.addEventListener("click", () => scale(1));
+  stack.addEventListener("click", event => {
+    if (zoom !== 1 || !event.target.matches("img")) return;
+    const width = stack.clientWidth;
+    scale(Math.min(4, Math.max(1.5, Math.round(1700 / width) / 2)), event);
+  });
 
   // Touchscreens use native panning at zoom; dragging does the same with a mouse.
   let drag;
   stack.addEventListener("pointerdown", event => {
     if (zoom === 1 || event.pointerType !== "mouse" || event.button !== 0) return;
-    drag = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+    drag = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: window.scrollY };
   });
   stack.addEventListener("pointermove", event => {
     if (!drag || !event.buttons) return;
@@ -112,7 +124,8 @@
     const dy = event.clientY - drag.y;
     if (Math.hypot(dx, dy) < 4) return;
     stack.setPointerCapture(event.pointerId);
-    viewport.scrollTo(drag.left - dx, drag.top - dy);
+    viewport.scrollLeft = drag.left - dx;
+    window.scrollTo({ top: drag.top - dy, behavior: "instant" });
   });
   stack.addEventListener("pointerup", () => { drag = null; });
   stack.addEventListener("pointercancel", () => { drag = null; });
