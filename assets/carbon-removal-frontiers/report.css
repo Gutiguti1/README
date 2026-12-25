@@ -77,44 +77,26 @@
   .bound .stack {
     position: relative;
     aspect-ratio: 17 / 22;
-    overflow: clip;
     cursor: zoom-in;
     touch-action: pan-y pinch-zoom;
     box-shadow: 1px 1px 0 #bacac6, 3px 3px 0 #fff, 4px 4px 0 #bacac6, 0 5px 12px #102c3321;
   }
   .bound .leaf { display: none; box-shadow: none; }
-  .bound .open, .bound .leaving { display: block; }
+  .bound .open { display: block; }
   .bound .zoomed .stack { touch-action: auto; cursor: grab; user-select: none; }
   .bound .zoomed .stack:active { cursor: grabbing; }
 }
-.stack .leaving { position: absolute; inset: 0; pointer-events: none; }
-.stack .turning {
-  position: relative;
-  z-index: 1;
-  transform-origin: left center;
-  animation: turn-sheet .56s cubic-bezier(.42,.02,.48,1) reverse;
-}
-.stack .turning.leaving { position: absolute; animation-direction: normal; }
-.turning::after {
-  content: "";
+.turning {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, #091f394d, #ffffff42 22%, #091f3966 80%, #091f3980);
-  animation: shade-sheet .56s reverse;
-}
-.turning.leaving::after { animation-direction: normal; }
-@keyframes turn-sheet {
-  from { transform: perspective(3600px) rotateY(0); }
-  to { transform: perspective(3600px) rotateY(-91deg); box-shadow: 1.5rem 0 2rem #0c263755; }
-}
-@keyframes shade-sheet {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  right: 0;
+  bottom: 0;
+  /* Leave room for the paper to lift above the book and pass its spine. */
+  width: 115%;
+  height: 102%;
+  cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stack .turning, .turning::after { animation-duration: .001s; }
 }
 @media (max-width: 36rem) {
   .viewport { padding-block: .6rem; }
@@ -130,7 +112,7 @@
   .book-controls .jump { font-size: .85rem; }
 }
 @media print {
-  .site-header, .intro-card, .site-footer, .book-controls, .downloads { display: none; }
+  .site-header, .intro-card, .site-footer, .book-controls, .downloads, .turning { display: none; }
   .viewport, .viewport.zoomed { padding: 0; overflow: visible; }
   .stack { width: 100%; }
   .leaf { break-after: page; break-inside: avoid; box-shadow: none; }
