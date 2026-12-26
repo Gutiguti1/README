@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Alexander Gutierrez · LinkedIn</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; font: 500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #edf3ee; background: #000 }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center }
+  main { width: min(94vw, 590px, max(335px, 100svh - 153px)); padding: 8px 0 max(22px, env(safe-area-inset-bottom)); }
+  button, a { color: inherit; font: inherit; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; border: 0; border-radius: 12px; background: #171a18; transition: background .18s, transform .18s; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+  button { padding: 0 }
+  button:active, a:active { transform: scale(.98) }
+  :focus-visible { outline: 3px solid #98d880; outline-offset: 3px }
+  svg { width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+  #scene { position: relative; flex-direction: column; gap: 0; width: 100%; background: transparent; transform: none; user-select: none }
+  #scene .geometry { position: absolute; top: 0; left: 0; pointer-events: none }
+  canvas { display: block; width: 100%; aspect-ratio: 1 }
+  #hint { margin-top: 12px; border: 1px solid #39413b; padding: 9px 16px; border-radius: 40px; font-size: 13px; color: #d1dbd3; transition: background .2s }
+  .row { display: flex; gap: 8px; margin: 18px 0 8px; position: relative }
+  #profile { background: #101311; border: 1px solid #414941; height: 48px; flex: 1; min-width: 0; padding: 0 14px; justify-content: start; gap: 11px; font-size: clamp(13px, 3.35vw, 16px) }
+  #profile span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+  #profile svg:last-child { margin-left: auto; width: 16px; opacity: .66 }
+  #share { background: #23623f; color: white; width: 48px; flex-shrink: 0 }
+  #menu { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px; border-radius: 16px; background: #171a18; box-shadow: 0 6px 30px #0008; border: 1px solid #414941; min-width: 200px }
+  #menu button { width: 100%; padding: 13px; justify-content: start; font-size: 14px }
+  [hidden] { display: none !important }
+  #sound { flex: 0 0 48px }
+  #sound[aria-pressed=true] { background: #193e29; color: #b6efa7 }
+  #sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .waves { display: none }
+  @media (hover:hover) {
+    #scene:hover #hint, #profile:hover, #menu button:hover, #sound:hover { background: #262e28 }
+    #share:hover { background: #317c50 }
+  }
+  @media(max-width:480px) {
+    #profile { padding: 0 10px; gap: 7px }
+    .row { gap: 5px }
+  }
+  @media(max-width:370px) {
+    #profile svg:last-child { display: none }
+    #share, #sound { flex-basis: 44px }
+  }
+  /* Fit the portfolio's landscape panels without shrinking the tap targets. */
+  @media(max-height:540px) {
+    main { position: relative; width: 100%; height: 100svh; padding: 0; display: grid; place-items: center }
+    #scene { width: min(calc(100vw - 96px), calc(100svh - 48px)) }
+    #hint { margin-top: 4px; padding: 7px 12px; font-size: 12px; white-space: nowrap }
+    .row { position: absolute; inset: 6px; margin: 0; align-items: start; pointer-events: none }
+    .row > * { pointer-events: auto }
+    #profile, #sound, #share { flex: none; width: 38px; height: 38px; padding: 0; justify-content: center }
+    #profile span, #profile svg:last-child { display: none }
+    #sound { position: absolute; right: 0; bottom: 0 }
+    #share { margin-left: auto }
+    #menu { top: 44px; bottom: auto }
+  }
+  @media(prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body>
+<main aria-label="Alexander Gutierrez on LinkedIn">
+  <button id="scene" aria-pressed="false">
+    <canvas width="1200" height="1200" aria-hidden="true"></canvas>
+    <span id="hint">Tap the tree to see QR code</span>
+  </button>
+  <div class="row">
+    <a id="profile" href="https://www.linkedin.com/in/atgutierrez/" target="_blank" rel="noopener noreferrer" aria-label="Open Alexander Gutierrez’s LinkedIn profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2m1.5 8.5H8V20H4.5zM6.25 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8M10 9.5V20h3.5v-5.4c0-3.1 3.6-3.3 3.6 0V20h3.4v-6.4c0-5.1-5-5.3-7.1-2.8V9.5z"/></svg>
+      <span>linkedin.com/in/atgutierrez/</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+    <button id="sound" aria-label="Nature sounds" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+    </button>
+    <button id="share" aria-label="Share profile or save QR code" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24"><path d="M8 6l4-4 4 4m-4-4v13M6 10H4v11h16V10h-2"/></svg>
+    </button>
+    <div id="menu" hidden>
+      <button id="native" hidden>Share profile…</button>
+      <button id="copy" aria-live="polite">Copy profile link</button>
+      <button id="download">Save QR code as PNG</button>
+    </div>
+  </div>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const url = $('#profile').href;
+// Fixed QR (version 3, error correction M) for the profile above, generated with Core Image.
+// The same cells form the floor under the tree and the exported image.
+const qr = `11111110100110101111101111111
+10000010111101100010001000001
+10111010001011011010001011101
+10111010101111111100001011101
+10111010011000111001001011101
+10000010001001100011001000001
+11111110101010101010101111111
+00000000101110001111000000000
+10110111010100101100001001011
+01011100110011101111011110001
+10001011010101101010111110110
+11010101000001001010101110001
+10010111010011000101000001100
+11010101001111111001001100111
+11100110111100101001100110111
+00110100110010111000000110010
+11111011000100101011110011010
+00110101111110010100100101110
+10110111001011111100001100100
+00111100100001101100001000100
+01100111100111100101111111100
+00000000101000001110100011111
+11111110100100101011101011010
+10000010101111110010100011001
+10111010011000010100111110111
+10111010111101011101110011001
+10111010110001001000000100101
+10000010000111011000111101010
+11111110110011001011111001010`.split('\n');
+const n=qr.length, pi=Math.PI;
+// The garden and QR grid share one footprint, including the white margin.
+const screenMargin=3.5, platformWidth=398, qrWidth=580;
+const step=platformWidth/(n+2*screenMargin), side=n*step;
+const paper='#fffef6';
+const colors = ['#103e34','#11553b','#1b6b42','#308448','#529e46','#79b943','#a1cf4d','#c6df68','#e8ef91'];
+let seed=567;
+function rand() {
+  seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+  return seed/4294967296;
+}
+const between = (a,b) => a + (b-a)*rand();
+const clamp = x => Math.max(0,Math.min(1,x));
+const smooth = x => clamp(x)**2*(3-2*clamp(x));
+const color = level => colors[Math.max(0,Math.min(8,Math.round(level)))];
+function surface(size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  return c.getContext('2d');
+}
+function polygon(g, fill, ...points) {
+  g.fillStyle = fill;
+  g.beginPath();
+  for (let i=0;i<points.length;i+=2) g.lineTo(points[i],points[i+1]);
+  g.closePath();
+  g.fill();
+}
+
+// Keep the full four-module quiet zone for PNG exports.
+const inks = ['#174d33','#155739','#24633b','#306e3a','#36763e','#487e36'];
+const inkAt = (i,j) => inks[(i*13+j*17+i*j*7)%inks.length];
+function codeImage(margin) {
+  const width=n+2*margin;
+  const g = surface(width*36);
+  g.scale(36,36);
+  g.fillStyle = paper;
+  g.fillRect(0,0,width,width);
+  qr.forEach((row,j) => [...row].forEach((bit,i) => {
+    if (bit !== '1') return;
+    g.fillStyle = inkAt(i,j);
+    g.fillRect(margin+i,margin+j,1,1);
+  }));
+  return g.canvas;
+}
+const code = codeImage(screenMargin);
+
+function leaf(g,x,y,length,angle,light) {
+  g.save(); g.translate(x,y); g.rotate(angle); g.scale(length,length);
+  polygon(g,color(light),0,0,.26,-.32,.68,-.29,1,.1,.46,.05);
+  polygon(g,color(light-1.2),0,0,.46,.04,1,.1,.62,.32,.23,.23);
+  g.restore();
+}
+function flower(g,x,y,r) {
+  g.fillStyle = rand()<.4 ? '#ffe2bb' : '#fffef0';
+  for(let i=0;i<5;i++){
+    g.beginPath(); g.arc(x+r*Math.sin(1.257*i),y+r*Math.cos(1.257*i),r*.79,0,2*pi); g.fill();
+  }
+  g.fillStyle='#f5b53f'; g.beginPath(); g.arc(x,y,r*.65,0,2*pi); g.fill();
+}
+
+// Paint a shaded interior and small fans of pointed leaves on each twig.
+// The cached sprays can sway and move to QR tiles independently.
+function spray(light) {
+  const g=surface(224);
+  g.translate(112,112);g.scale(2.8,2.8);
+  const width=between(19,26), height=between(13,18);
+  for(let i=0;i<11;i++){
+    const a=i*2.4, x=Math.cos(a)*width*.54, y=Math.sin(a)*height*.57;
+    g.fillStyle=color(light-1.7-y/10);
+    g.beginPath();g.ellipse(x,y,width*.51,height*.54,a*.13,0,2*pi);g.fill();
+  }
+  for(let i=0;i<38;i++){
+    const a=i*2.4, r=Math.sqrt(1-i/39)*between(.8,i<6?1.32:1.12);
+    const x=Math.cos(a)*width*r,y=Math.sin(a)*height*r;
+    const direction=Math.atan2(y+7,x);
+    const value=light-y/10-x/28+between(-1,.7);
+    for(let j=-2;j<=2;j++){
+      const tilt=direction+j*.61+between(-.28,.28);
+      const size=between(4.8,10.2);
+      const shade=value+between(-.85,.85);
+      g.save();g.translate(x,y);g.rotate(tilt);g.scale(size,size*between(.68,1.17));
+      g.fillStyle=color(shade);
+      g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(.37,-.52,1,.12);
+      g.quadraticCurveTo(.54,.53,0,0);g.fill();
+      g.fillStyle=color(shade+(Math.cos(tilt)>.25?1:-1));
+      g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(.37,-.52,1,.12);
+      g.quadraticCurveTo(.44,-.06,0,0);g.fill();
+      g.restore();
+    }
+  }
+  return g.canvas;
+}
+
+let floor, grass, parts, sprays, drifting;
+// The camera starts 45 degrees to the left of the QR grid. Ground details,
+// column bases and the final bitmap must all use this same coordinate frame.
+function groundPoint(i,j) {
+  return [(i+j-n)*step*Math.SQRT1_2,(j-i)*step*Math.SQRT1_2,0];
+}
+const finder = (i,j) => (i<7 && j<7) || (i>=n-7 && j<7) || (j>=n-7 && i<7);
+function landscape() {
+  const g=surface(n*32);
+  g.scale(32,32);
+  grass=[];
+  qr.forEach((row,j) => [...row].forEach((bit,i)=>{
+    const dark=bit==='1', edge=Math.min(i,j,n-i-1,n-j-1);
+    const stone = dark ? ['#abb09d','#b6b8a7','#c1c1ad','#b7baa9'] : ['#d5d4bd','#e1dec9','#dbd9c5','#e6e2d0'];
+    g.fillStyle=stone[Math.floor(rand()*4)];g.fillRect(i,j,1,1);
+    const corner = finder(i,j);
+    const meadow = dark && (edge<2 || corner || (edge<5 && rand()<.55));
+    if(meadow || (dark && rand()<.06)) {
+      g.fillStyle=meadow ? color(between(3,5)) : '#98ad76';
+      g.fillRect(i,j,1,1);
+      for(let k=0;k<(meadow?9:2);k++){
+        const [x,d]=groundPoint(i+rand(),j+rand());
+        grass.push({x,d,h:between(4,17),l:between(2,6),tilt:between(-5,5),bloom:rand()<.028});
+      }
+    }
+  }));
+  grass.sort((a,b)=>a.d-b.d);
+  for(let i=0;i<65;i++){
+    const x=between(5,24),y=between(5,24);
+    if(qr[Math.floor(y)][Math.floor(x)]==='1') leaf(g,x,y,between(.45,.94),rand()*6.28,between(4,7));
+  }
+  const shade=g.createRadialGradient(14.5,14.5,0,16,16,13);
+  shade.addColorStop(0,'#152e1cda'); shade.addColorStop(.29,'#27402372'); shade.addColorStop(1,'#38422400');
+  g.fillStyle=shade;g.fillRect(0,0,n,n);
+  // Dappled shade spreading away from the sunlit side of the canopy.
+  for(let i=0;i<260;i++){
+    const a=rand()*pi*2, r=Math.sqrt(rand())*10;
+    g.fillStyle=rand()<.75?'#213c2210':'#fff3a72b';
+    g.beginPath();g.ellipse(15+r*Math.cos(a),17+r*Math.sin(a),between(.3,1.4),between(.2,.8),a,0,2*pi);g.fill();
+  }
+  for(let i=0;i<110;i++){
+    const a=rand()*pi*2,r=between(1.1,3.8);
+    const [x,d]=groundPoint(n/2+r*Math.cos(a),n/2+r*Math.sin(a));
+    grass.push({x,d,h:between(3,11),l:between(1,5),tilt:between(-4,4),bloom:rand()<.035});
+  }
+  floor=g.canvas;
+}
+
+// Art-direct the silhouette in the resting view, then lift it into the
+// same 3D coordinate system as the rotating floor and QR blocks.
+function tree() {
+  parts=[];
+  const point=(x,h,d)=>[x,d,(h+d*.5)/Math.cos(pi/6)];
+  function limb(depth,...nodes) {
+    const wood=nodes.map(([x,h,w],i)=>({pos:point(x,h,depth*i/(nodes.length-1)),w}));
+    parts.push({wood,depth,grain:rand(),w:nodes[0][2],root:depth>0});
+  }
+  // Sweeping primary limbs with smaller forks beneath the leaf masses.
+  limb(-18,[3,86,9],[-9,111,8],[-34,135,6],[-74,143,4.6],[-102,151,3],[-127,179,1.8],[-158,187,.4]);
+  limb(-15,[-46,138,4.5],[-63,157,3.4],[-67,182,2],[-87,219,.5]);
+  limb(-12,[-91,148,2.9],[-124,150,2],[-143,162,1],[-173,163,.3]);
+  limb(-17,[6,105,9],[32,126,7],[62,132,5],[87,144,4],[105,173,2.5],[145,193,.6]);
+  limb(-13,[48,130,4],[65,152,3],[66,174,2.5],[92,207,.6]);
+  limb(-14,[84,142,3.3],[119,151,2.6],[139,168,1.6],[174,171,.4]);
+  limb(-6,[-9,149,7],[-37,173,5],[-46,197,3.6],[-92,225,1],[-127,247,.4]);
+  limb(-7,[-4,184,6],[24,203,5],[61,218,3],[81,262,1],[106,273,.3]);
+  limb(-11,[-4,202,5],[-33,231,4],[-57,275,2],[-97,307,.3]);
+  limb(0,[0,0,20],[-6,17,14],[-7,42,11],[-5,66,10.4],[5,89,12],[8,109,11],[0,130,9],
+    [-12,153,8],[-12,175,7],[-4,198,6],[1,223,5],[18,254,4],[11,295,2],[-10,346,.4]);
+  limb(6,[-6,34,.1],[-7,22,6],[-4,4,7],[4,-7,3],[19,-10,.4]);
+  limb(7,[-9,36,.1],[-15,10,7],[-23,1,4],[-29,-3,2],[-38,-2,.3]);
+  limb(5,[1,26,.1],[9,8,6],[22,4,3],[33,6,.4]);
+  limb(8,[-2,31,.1],[-3,7,5],[-11,-8,3],[-12,-12,.4]);
+  // x, height above soil, depth, horizontal/vertical radius, light level.
+  const crowns=[
+    [-72,224,-100,59,42,2.3],[9,222,-120,63,36,1.9],[93,220,-91,61,44,2.1],
+    [-42,276,-85,63,52,3.3],[44,282,-77,68,53,2.8],
+    [-156,169,16,43,26,3.6],[-120,222,25,44,27,3.1],[-141,256,21,38,26,4.2],
+    [-90,294,11,53,33,4.6],[-49,335,15,55,32,5],[8,363,9,48,28,5.7],
+    [57,323,12,54,39,4.6],[111,278,19,49,36,3.9],[147,239,23,42,26,3.6],
+    [162,180,19,41,31,3],[117,171,60,36,30,2.7],[-105,179,75,36,25,3.3],
+    [-67,247,87,49,38,3.7],[77,228,84,57,36,3.1],[13,263,77,61,44,3.4],
+    [15,305,101,43,28,4.8],[-36,225,102,37,25,3.9],[54,194,118,31,29,3.4]
+  ];
+  function cluster(x,h,d,light,size){
+    const texture=Math.max(1,Math.min(7,Math.round(light)))*6+Math.floor(rand()*6);
+    parts.push({a:point(x,h,d),depth:d,texture,size,phase:rand()*2*pi});
+  }
+  for(const [x,h,d,rx,ry,light] of crowns){
+    const rotation=rand()*pi*2;
+    for(let i=0;i<12;i++){
+      const a=i*2.4+rotation, r=Math.sqrt(i/12);
+      const u=r*Math.cos(a), v=r*Math.sin(a);
+      const value=light+v*1.65-u*.85+between(-.6,.6);
+      cluster(x+rx*u,h+ry*v+between(-6,6),d+v*10+between(-6,6),value,between(60,94)-15*r);
+    }
+  }
+  for(const [x,d,h,count] of [[-174,36,162,6],[-118,92,170,4],[-80,104,175,4],[44,139,188,8],[136,85,163,5],[183,48,177,4],[-32,133,198,3]]){
+    for(let i=0;i<count;i++){
+      cluster(x+Math.sin(i*1.2)*6,h-i*9,d+i,between(2.5,4.8),55-i*4);
+    }
+  }
+  for(const part of parts){
+    if(!part.wood) continue;
+    part.furrows=[];
+    for(let i=1;i<part.wood.length;i++){
+      const w=part.wood[i-1].w;
+      for(let k=0;k<w*1.8;k++){
+        part.furrows.push({i,t:rand(),offset:between(-.86,.86),length:between(.12,.83),
+          width:between(.034,.16),fill:rand()<.68?'#361b166b':'#f4bc714f'});
+      }
+    }
+  }
+  parts.sort((a,b)=>a.depth-b.depth);
+}
+
+// Pair each spray with its own nearby dark module. The three finder squares
+// stay planted; their grass folds down as the canopy becomes columns.
+const blocks=[];
+qr.forEach((row,j)=>[...row].forEach((bit,i)=>{
+  if(bit!=='1') return;
+  const base=groundPoint(i+.5,j+.5);
+  const radius=Math.hypot(base[0],base[1])/(side/2);
+  const variation=((i*73+j*139+i*j*23)%101)/101;
+  const fixed=finder(i,j);
+  const height=(205+variation*108)*(1-smooth((radius-.54)/.52));
+  blocks.push({base,ink:inkAt(i,j),fixed,delay:variation*.08,
+    height:fixed ? 0 : height, face:inks[(i*3+j*5)%inks.length]});
+}));
+function connectCanopy(clusters) {
+  const free=blocks.filter(block=>!block.fixed);
+  for(const part of clusters){
+    if(part.wood) continue;
+    let nearest=0, best=Infinity;
+    for(let i=0;i<free.length;i++){
+      const [x,d]=free[i].base;
+      const distance=(x-part.a[0])**2+(d-part.a[1])**2;
+      if(distance<best) { best=distance; nearest=i; }
+    }
+    part.block=free.splice(nearest,1)[0];
+  }
+}
+function build() {
+  landscape();
+  try { if(!graphicsLost) model=createTreeModel(); }
+  catch(error) { console.warn('Using the illustrated tree:',error); }
+  if(!model) {
+    tree(); connectCanopy(parts);
+    sprays=Array.from({length:48},(_,i)=>spray(Math.floor(i/6)));
+  }
+  drifting=Array.from({length:22},()=>({x:between(-167,167),start:between(150,300),offset:rand(),rate:between(.08,.18),s:between(6,13),l:between(4,7)}));
+}
+
+// All geometry is local. The model and the QR floor share world coordinates
+// (right, toward viewer, up), an orthographic camera, and one animation clock.
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const mul=(a,k)=>a.map(v=>v*k);
+const unit=a=>mul(a,1/(Math.hypot(...a)||1));
+const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];
+const mix=(a,b,f)=>add(a,mul(sub(b,a),f));
+const radial=(a,r,h)=>[Math.cos(a)*r,Math.sin(a)*r,h];
+function createTreeModel(){
+  const layer=document.createElement('canvas');
+  layer.width=layer.height=1200;
+  layer.className='geometry';layer.setAttribute('aria-hidden','true');
+  const gl=layer.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
+  if(!gl) return null;
+  const program=gl.createProgram();
+  function shader(type,source){
+    const s=gl.createShader(type);
+    gl.shaderSource(s,source);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program,s);gl.deleteShader(s);
+  }
+  shader(gl.VERTEX_SHADER,`#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 position;
+    layout(location=1) in vec3 normal;
+    layout(location=2) in vec3 tint;
+    layout(location=3) in vec3 anchor;
+    layout(location=4) in vec4 target;
+    layout(location=5) in float kind;
+    uniform vec4 view;
+    uniform vec4 pose;
+    uniform bool sunlight;
+    out vec3 surfaceColor, lightUV, surfaceNormal;
+    flat out float material;
+    void main(){
+      vec3 v=position;
+      vec2 ground=v.xy+vec2(.43,-.26)*v.z;
+      lightUV=vec3(ground/720.+vec2(.39,.57),1.-v.z/520.);
+      surfaceColor=tint;surfaceNormal=normal;material=kind;
+      if(sunlight){
+        gl_Position=vec4(lightUV*2.-1.,1.);
+        return;
+      }
+      float p=pose.z;
+      if(kind==1.){
+        float align=smoothstep(.28,.69,p);
+        float size=1.-smoothstep(.38,.72,p-target.w);
+        float wave=sin(pose.w*1.45+v.x*.023+v.y*.015);
+        float rustle=sin(pose.w*3.1+v.y*.11+v.z*.14);
+        vec3 wind=vec3(2.3*wave+.65*rustle,.5*wave,.7*rustle);
+        vec3 tile=vec3(target.xy,target.z*(1.-smoothstep(.71,.98,p-target.w)));
+        v=mix(anchor,tile,align)+(v-anchor)*size+wind*(1.-align);
+      } else if(kind==0.){
+        float retract=smoothstep(.21,.54,p);
+        v=mix(v,vec3(0.,0.,110.),retract);
+      }
+      vec2 plane=mat2(view.x,view.y,-view.y,view.x)*v.xy;
+      float depth=plane.y*view.w+v.z*view.z;
+      vec2 screen=vec2(plane.x,v.z*view.w-plane.y*view.z)*pose.y;
+      gl_Position=vec4(screen.x/300.,(screen.y+300.-pose.x)/300.,-depth/660.,1.);
+    }`);
+  shader(gl.FRAGMENT_SHADER,`#version 300 es
+    precision highp float;
+    precision highp sampler2DShadow;
+    in vec3 surfaceColor, lightUV, surfaceNormal;
+    flat in float material;
+    uniform sampler2DShadow shadowMap;
+    uniform bool sunlight;
+    uniform vec4 pose;
+    out vec4 outColor;
+    float visibility(float radius){
+      vec3 q=lightUV-vec3(0.,0.,.003);
+      vec2 d=vec2(radius/720.,0.);
+      return (texture(shadowMap,q)+texture(shadowMap,q+d.xyy)+texture(shadowMap,q-d.xyy)
+        +texture(shadowMap,q+d.yxy)+texture(shadowMap,q-d.yxy))*.2;
+    }
+    void main(){
+      if(sunlight){outColor=vec4(0.);return;}
+      if(material==2.){
+        float shade=(1.-visibility(3.5))*.32*(1.-smoothstep(.05,.54,pose.z));
+        outColor=vec4(vec3(.055,.15,.095)*shade,shade);
+        return;
+      }
+      vec3 n=normalize(surfaceNormal);
+      vec3 sun=normalize(vec3(-.43,.26,1.));
+      float lit=visibility(1.25);
+      float lambert=dot(n,sun);
+      vec3 rgb;
+      if(material==1.){
+        float facing=.25+.75*abs(lambert);
+        float brightness=lit*facing;
+        vec3 ambient=vec3(.26,.44,.68)+.09*n.z;
+        rgb=surfaceColor*(ambient+vec3(.89,.67,.36)*brightness);
+        rgb+=vec3(.085,.063,.008)*brightness;
+      }else{
+        float direct=max(0.,lambert);
+        rgb=surfaceColor*(vec3(.48,.49,.52)+(.52+.67*lit)*direct);
+      }
+      outColor=vec4(rgb,1.);
+    }`);
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const uniform=name=>gl.getUniformLocation(program,name);
+  const view=uniform('view'),pose=uniform('pose'),sunlight=uniform('sunlight');
+  const stride=17;
+  let data=new Float32Array(stride*300000), cursor=0;
+  function vertex(pos,n,rgb,cluster){
+    if(cursor===data.length){
+      const more=new Float32Array(data.length*2);more.set(data);data=more;
+    }
+    data.set(pos,cursor);data.set(n,cursor+3);data.set(rgb,cursor+6);
+    if(cluster){
+      data.set(cluster.a,cursor+9);data.set(cluster.destination,cursor+12);
+    }
+    data[cursor+16]=cluster?1:0;cursor+=stride;
+  }
+
+  // Sweep tapered, ridged rings along curved centerlines. Each ring shares
+  // its orientation with the previous ring so the bark follows the branch.
+  function branch(nodes,radii,sides=9){
+    let axis,previous;
+    const grain=Array.from({length:sides},()=>between(.76,1.17));
+    const rings=(nodes.length-1)*3;
+    function spline(t){
+      const i=Math.min(nodes.length-2,Math.floor(t)), f=t-i;
+      const a=nodes[Math.max(0,i-1)],b=nodes[i],c=nodes[i+1],d=nodes[Math.min(nodes.length-1,i+2)];
+      return b.map((v,k)=>v+.5*f*((c[k]-a[k])+f*((2*a[k]-5*v+4*c[k]-d[k])+f*(3*v-3*c[k]+d[k]-a[k]))));
+    }
+    for(let k=0;k<=rings;k++){
+      const t=k/3,i=Math.min(nodes.length-2,Math.floor(t)),center=spline(t);
+      const tangent=unit(sub(spline(Math.min(rings/3,t+.04)),spline(Math.max(0,t-.04))));
+      if(!axis) axis=Math.abs(tangent[0])<.9?[1,0,0]:[0,1,0];
+      const other=unit(cross(tangent,axis));axis=cross(other,tangent);
+      const radius=radii[i]+(radii[i+1]-radii[i])*(t-i);
+      const ring=[];
+      for(let j=0;j<sides;j++){
+        const a=j*2*pi/sides+.035*Math.sin(k*.45+j);
+        const n=add(mul(axis,Math.cos(a)),mul(other,Math.sin(a)));
+        const pos=add(center,mul(n,radius*between(.95,1.05)));
+        pos[2]=Math.max(.1,pos[2]);
+        ring.push([pos,n,mul([.57,.344,.18],grain[j]*between(.88,1.12))]);
+      }
+      if(previous) for(let j=0;j<sides;j++){
+        const next=(j+1)%sides;
+        for(const v of [previous[j],previous[next],ring[j],ring[j],previous[next],ring[next]]) vertex(...v);
+      }
+      previous=ring;
+    }
+  }
+  const trunk=[[0,0,0],[-6,-2,25],[-7,-4,61],[5,0,104],[7,3,128],[-8,6,166],[-11,2,192],
+    [0,-7,226],[8,-11,268],[2,3,312],[-7,6,351],[4,0,385]];
+  branch(trunk,[21,14,11,12,11,9,8.5,7,5,4,2.4,.4],18);
+  for(let i=0;i<9;i++){
+    const a=i*2*pi/9;
+    branch([[-5,-2,between(17,36)],radial(a,11,11),radial(a+.17,24,4),radial(a+.1,between(31,49),0)],[5,8,4,0]);
+  }
+  // Each fork supports a solid, irregular volume of leaf clusters. The
+  // lower boughs spread farther from the trunk than the upper ones.
+  const clusters=[];
+  function bough(origin,angle,radius,height,width,count){
+    const center=radial(angle,radius,height);
+    const elbow=radial(angle+.13,radius*.49,origin[2]+(height-origin[2])*.32);
+    const fork=radial(angle-.04,radius*.78,height-width*.97);
+    branch([origin,add(mix(origin,elbow,.44),[0,0,8]),elbow,fork,center],[radius>90?7:4,5.6,4.2,2.8,.65]);
+    const phase=rand()*pi*2;
+    for(let i=0;i<count;i++){
+      const z=1-2*(i+.5)/count, r=Math.sqrt(1-z*z);
+      const offset=radial(phase+i*2.4,r*width*between(.66,1.08),z*width*.63);
+      const a=add(center,offset);
+      const joint=add(mix(fork,a,.58),[0,0,between(-5,9)]);
+      branch([fork,joint,a],[1.85,1.1,.14],5);
+      clusters.push({a,size:between(21,31),tone:between(-.08,.09)});
+    }
+  }
+  for(const [count,radius,h,width,phase,start] of [
+    [7,149,223,49,-.19,3],[6,119,274,49,.47,5],[5,85,324,46,.1,7],[3,39,366,35,.6,9]
+  ]){
+    for(let i=0;i<count;i++){
+      const a=phase+i*2*pi/count+between(-.13,.13);
+      const front=smooth((Math.sin(a)-.48)/.52);
+      const lift=start===3?front*64:start===5?front*30:0;
+      bough(trunk[start+i%2],a,radius+between(-12,12),h+lift+between(-17,17),width,14);
+    }
+  }
+  bough(trunk[10],1.4,9,388,25,10);
+  connectCanopy(clusters);
+  // Fold each leaf along its midrib. Both halves have real faces at different
+  // angles to the sun; depth testing handles occlusion from every viewpoint.
+  for(const cluster of clusters){
+    const {a,size,block}=cluster;
+    cluster.destination=[block.base[0],block.base[1],block.height,block.delay];
+    for(let i=0;i<64;i++){
+      const z=between(-1,1), outward=radial(rand()*2*pi,Math.sqrt(1-z*z),z);
+      const base=add(a,mul(outward,size*between(.18,.81)));
+      const direction=unit(add(outward,[between(-.65,.65),between(-.65,.65),-.28]));
+      const length=between(8,16);
+      const span=unit(cross(direction,[between(-.48,.48),between(-.48,.48),1]));
+      const normal=unit(cross(span,direction));
+      const end=add(add(base,mul(direction,length)),[0,0,-2]);
+      const mid=add(mix(base,end,.48),mul(normal,length*.13));
+      const tone=cluster.tone+between(-.1,.12)+.19*(a[2]-210)/190+.09*z;
+      const rgb=[.27+tone,.59+tone*.69,.245+tone*.16];
+      for(const side of [-1,1]){
+        const edge=add(mix(base,end,.47),mul(span,length*.31*side));
+        const face=unit(add(normal,mul(span,side*.44)));
+        for(const v of [base,edge,mid,mid,edge,end]) vertex(v,face,rgb,cluster);
+      }
+    }
+  }
+  const treeCount=cursor/stride;
+  for(const [x,y] of [[0,0],[n,0],[0,n],[0,n],[n,0],[n,n]]){
+    vertex(groundPoint(x,y),[0,0,1],[0,0,0]);data[cursor-1]=2;
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,cursor),gl.STATIC_DRAW);
+  data=null;
+  let offset=0;
+  [3,3,3,3,4,1].forEach((width,i)=>{
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i,width,gl.FLOAT,false,stride*4,offset*4);
+    offset+=width;
+  });
+
+  // Render a light-space depth map once. The shadow belongs to the model,
+  // so a camera orbit doesn't slide it across the leaves or the floor.
+  const depth=gl.createTexture(), fbo=gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D,depth);
+  gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,1536,1536);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depth,0);
+  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw Error('No depth buffer');
+  gl.bindTexture(gl.TEXTURE_2D,null);
+  gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.viewport(0,0,1536,1536);
+  gl.uniform1i(sunlight,1);gl.drawArrays(gl.TRIANGLES,0,treeCount);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  gl.deleteFramebuffer(fbo);
+  gl.bindTexture(gl.TEXTURE_2D,depth);
+  gl.uniform1i(sunlight,0);gl.viewport(0,0,layer.width,layer.height);
+  layer.addEventListener('webglcontextlost',()=>{
+    layer.remove();model=null;graphicsLost=true;seed=567;
+    build();updateHint();requestDraw();
+  },{once:true});
+  canvas.after(layer);
+  return {draw(cs,sn,sy,sz,center,scale,p,t){
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    if(p>=.8) return;
+    gl.uniform4f(view,cs,sn,sy,sz);gl.uniform4f(pose,center,scale,p,t);
+    gl.drawArrays(gl.TRIANGLES,0,treeCount+6);
+  }};
+}
+
+function drawBranch(part,project) {
+  // Tapered ribbons follow a common centerline, keeping the grain continuous
+  // through bends in the trunk even as the camera tilts overhead.
+  const path=part.wood.map(node=>project(node.pos));
+  const normals=path.map((_,i)=>{
+    const [x,y]=path[Math.max(0,i-1)], [u,v]=path[Math.min(path.length-1,i+1)];
+    const scale=part.wood[i].w/(Math.hypot(u-x,v-y)||1);
+    return [(v-y)*scale,(x-u)*scale];
+  });
+  function edge(amount,reverse){
+    const pts=path.map(([x,y],i)=>{
+      const offset=amount+Math.sin(i*2.3+part.grain*7+amount)*.09;
+      return [x+normals[i][0]*offset,y+normals[i][1]*offset];
+    });
+    if(reverse) pts.reverse();
+    ctx.lineTo(...pts[0]);
+    for(let i=1;i<pts.length-1;i++){
+      const [x,y]=pts[i],[u,v]=pts[i+1];
+      ctx.quadraticCurveTo(x,y,(x+u)/2,(y+v)/2);
+    }
+    ctx.lineTo(...pts[pts.length-1]);
+  }
+  function stripe(left,right,fill){
+    ctx.fillStyle=fill;ctx.beginPath();edge(left,false);edge(right,true);ctx.fill();
+  }
+  stripe(-1,1,'#422d22');
+  stripe(-.69,.97,'#65402b');
+  stripe(-.12,.84,'#805232');
+  stripe(.37,.78,part.root?'#835634':'#a26f44');
+  for(const {i,t,offset,length,width,fill} of part.furrows){
+    const [x,y]=path[i-1],[u,v]=path[i], [nx,ny]=normals[i-1];
+    const dx=u-x,dy=v-y;
+    const ax=x+t*dx+nx*offset, ay=y+t*dy+ny*offset;
+    const reach=Math.min(length,1-t);
+    polygon(ctx,fill,ax,ay,ax+dx*reach*.38+nx*width,ay+dy*reach*.38+ny*width,
+      ax+dx*reach-nx*.09,ay+dy*reach-ny*.09);
+  }
+}
+
+function drawBlocks(p,project,angle,scale,sy,sz) {
+  const c=Math.cos(angle), s=Math.sin(angle);
+  for(const block of blocks){
+    const [x,y]=project(block.base);
+    const phase=p-block.delay;
+    const height=block.height*(1-smooth((phase-.71)/.27))*sz*scale;
+    block.x=x; block.bottom=y; block.y=y-height;
+    block.width=block.fixed ? smooth((p-.12)/.41) : smooth((phase-.26)/.36);
+  }
+  // Painter's order changes continuously as the camera orbits the tree.
+  blocks.sort((a,b)=>a.bottom-b.bottom);
+  for(const block of blocks){
+    if(!block.width) continue;
+    const {x,y,ink}=block;
+    const bottom=Math.min(block.bottom,y+step*scale*sz*block.width*6);
+    const half=(step*scale+.45)*block.width/2;
+    const right=(c-s)*half, front=(c+s)*half;
+    const dy=right*sy, mid=front*sy;
+    if(bottom-y>.15){
+      polygon(ctx,'#143924',x+right,y+mid,x+front,y-dy,x+front,bottom-dy,x+right,bottom+mid);
+      polygon(ctx,block.face,x-front,y+dy,x+right,y+mid,x+right,bottom+mid,x-front,bottom+dy);
+    }
+    polygon(ctx,ink,x-right,y-mid,x+front,y-dy,x+right,y+mid,x-front,y+dy);
+    if(bottom-y>1){
+      ctx.globalAlpha=.36*smooth((bottom-y)/8);
+      polygon(ctx,'#a9de66',x-right,y-mid,x+front,y-dy,x+right,y+mid,x-front,y+dy);
+      ctx.globalAlpha=1;
+    }
+  }
+}
+function drawScene(t,p) {
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,600,600);
+  // Only the QR transition moves the camera.
+  const angle=-pi/4*(1-p);
+  // Frame the entire rim as the diamond turns into a square.
+  const center=425-125*p-24*Math.sin(pi*p);
+  const startWidth=platformWidth*Math.SQRT2;
+  const width=startWidth+(qrWidth-startWidth)*p*p;
+  const scale=width/(platformWidth*(Math.cos(angle)-Math.sin(angle)));
+  const tilt=pi/6+pi/3*p, sy=Math.sin(tilt), sz=Math.cos(tilt);
+  const cs=Math.cos(angle+pi/4), sn=Math.sin(angle+pi/4);
+  model?.draw(cs,sn,sy,sz,center,scale,p,t);
+  function project([x,d,h]) {
+    return [300+(x*cs-d*sn)*scale,center+((x*sn+d*cs)*sy-h*sz)*scale];
+  }
+  if(p===1){
+    ctx.drawImage(code,300-qrWidth/2,300-qrWidth/2,qrWidth,qrWidth);
+    return;
+  }
+  if(p<1) {
+    const edge=platformWidth/2;
+    ctx.save();ctx.translate(300,center);ctx.scale(scale,sy*scale);ctx.rotate(angle);
+    ctx.globalAlpha=1-smooth(p/.86);
+    ctx.shadowBlur=34;ctx.shadowOffsetY=24;ctx.shadowColor='#43512f42';
+    ctx.fillStyle='#898a76';ctx.fillRect(-edge,-edge,2*edge,2*edge);
+    ctx.shadowColor='transparent';
+    const inset=12*(1-p)/sy;
+    const dx=inset*Math.sin(angle), dy=inset*Math.cos(angle);
+    polygon(ctx,'#dadcd8',-edge,-edge,-edge+dx,-edge+dy,-edge+dx,edge+dy,-edge,edge);
+    polygon(ctx,'#afb4af',-edge,edge,-edge+dx,edge+dy,edge+dx,edge+dy,edge,edge);
+    ctx.globalAlpha=1;ctx.fillStyle=paper;
+    ctx.fillRect(-edge,-edge,2*edge,2*edge);
+    ctx.globalAlpha=1-smooth((p-.33)/.47);
+    if(ctx.globalAlpha) ctx.drawImage(floor,-side/2,-side/2,side,side);
+    ctx.restore();
+  }
+  if(p>0) drawBlocks(p,project,angle,scale,sy,sz);
+  if(p<.68) {
+    ctx.globalAlpha=1-smooth((p-.24)/.44);
+    for(const tuft of grass){
+      const [x,y]=project([tuft.x,tuft.d,0]);
+      const h=tuft.h*(1-p), bend=tuft.tilt+Math.sin(t*2.5+x*.05)*1.7;
+      polygon(ctx,color(tuft.l-1),x-3,y,x+bend-4,y-h*.72,x+1,y);
+      polygon(ctx,color(tuft.l),x-1,y,x+bend,y-h,x+2,y);
+      polygon(ctx,color(tuft.l+1),x,y,x+bend+6,y-h*.76,x+3,y);
+      if(tuft.bloom) flower(ctx,x+bend,y-h,1.9);
+    }
+    ctx.globalAlpha=1;
+  }
+  if(p<.8){
+    const bark=1-smooth((p-.25)/.3);
+    const align=smooth((p-.28)/.41);
+    for(const part of model?[]:parts){
+      if(part.wood) {
+        const opacity=part.w>5 ? bark : 1-smooth((p-.16)/.24);
+        if(opacity) { ctx.globalAlpha=opacity; drawBranch(part,project); ctx.globalAlpha=1; }
+        continue;
+      }
+      const [x,y]=project(part.a);
+      const block=part.block;
+      const breeze=Math.sin(t*1.42+x*.017+y*.01)+.42*Math.sin(t*2.3+x*.03);
+      const sway=(breeze*(1.9-y/320)+.42*Math.sin(part.phase+t*2.8))*(1-align);
+      const size=part.size*(1-smooth((p-block.delay-.38)/.34));
+      if(size<.5) continue;
+      const cx=align ? x+(block.x-x)*align : x;
+      const cy=align ? y+(block.y-y)*align : y;
+      ctx.drawImage(sprays[part.texture],cx-size/2+sway*2,cy-size/2+sway*.55,size,size);
+    }
+    for(const f of drifting){
+      const phase=(f.offset+t*f.rate)%1;
+      const x=300+f.x+Math.sin(phase*9+f.offset*18)*18+phase*22;
+      const y=f.start+phase*(475-f.start);
+      ctx.globalAlpha=bark*Math.sin(phase*pi);
+      leaf(ctx,x,y,f.s,phase*12+f.x,f.l);
+    }
+    ctx.globalAlpha=1;
+  }
+}
+
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let goal=0, progress=0, from=0, started=0, frame=0;
+let model=null, graphicsLost=false;
+const scene=$('#scene');
+function updateHint(){
+  $('#hint').textContent=goal?'Tap to see the tree':'Tap the tree to see QR code';
+}
+function render(time) {
+  frame=0;
+  // A quick camera sweep with a short settling tail in either direction.
+  const duration=420*Math.sqrt(Math.abs(goal-from));
+  const elapsed=duration && !motion.matches ? clamp((time-started)/duration) : 1;
+  progress=goal+(from-goal)*(1-elapsed)**2.6;
+  drawScene(motion.matches?0:time/1000,progress);
+  if(progress!==goal || (!goal && !motion.matches)) requestDraw();
+}
+function requestDraw() { if(!frame) frame=requestAnimationFrame(render); }
+scene.onclick=()=>{
+  from=progress;
+  started=performance.now();
+  goal=1-goal;
+  updateHint();
+  scene.setAttribute('aria-pressed',String(!!goal));
+  requestDraw();
+};
+motion.addEventListener('change',requestDraw);
+build();updateHint();requestDraw();
+
+const menu=$('#menu');
+function showMenu(open) {
+  menu.hidden=!open;
+  $('#share').setAttribute('aria-expanded',String(open));
+  $('#copy').textContent='Copy profile link';
+}
+$('#share').onclick=()=>showMenu(menu.hidden);
+document.addEventListener('click',e=>{ if(!e.target.closest('#share,#menu')) showMenu(false); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !menu.hidden){ showMenu(false); $('#share').focus(); }
+});
+$('#copy').onclick=async()=>{
+  try { await navigator.clipboard.writeText(url); $('#copy').textContent='Link copied'; }
+  catch { window.prompt('Copy this LinkedIn profile URL',url); }
+};
+$('#download').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=codeImage(4).toDataURL();link.download='atgutierrez-linkedin.png';link.click();
+  showMenu(false);
+};
+if(navigator.share){
+  $('#native').hidden=false;
+  $('#native').onclick=async()=>{
+    try { await navigator.share({title:document.title,url}); showMenu(false); }
+    catch(e) { if(e.name!=='AbortError') $('#native').hidden=true; }
+  };
+}
+
+// Quiet filtered wind with occasional paired birdsong. No network or autoplay.
+let audio, birdTimer;
+function chirp() {
+  for(const delay of [0,.21]) {
+    const start=audio.currentTime+delay, tone=audio.createOscillator(), volume=audio.createGain();
+    tone.frequency.setValueAtTime(between(1900,2500),start);
+    tone.frequency.exponentialRampToValueAtTime(3300,start+.07);
+    tone.frequency.exponentialRampToValueAtTime(2300,start+.15);
+    volume.gain.setValueAtTime(0,start);volume.gain.linearRampToValueAtTime(.022,start+.035);
+    volume.gain.linearRampToValueAtTime(0,start+.15);
+    tone.connect(volume).connect(audio.destination);tone.start(start);tone.stop(start+.16);
+  }
+  birdTimer=setTimeout(chirp,between(4500,9700));
+}
+$('#sound').onclick=async()=>{
+  if(!audio){
+    audio=new AudioContext();
+    const wind=audio.createBufferSource(), filter=audio.createBiquadFilter(), gain=audio.createGain();
+    wind.buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate);
+    const samples=wind.buffer.getChannelData(0);
+    for(let i=0;i<samples.length;i++) samples[i]=between(-1,1);
+    wind.loop=true;filter.frequency.value=650;gain.gain.value=.14;
+    wind.connect(filter).connect(gain).connect(audio.destination);wind.start();
+  }
+  const enable=$('#sound').getAttribute('aria-pressed')!=='true';
+  if(enable){ await audio.resume();chirp(); }
+  else { clearTimeout(birdTimer);await audio.suspend(); }
+  $('#sound').setAttribute('aria-pressed',String(enable));
+};
+</script>
+</body>
+</html>
