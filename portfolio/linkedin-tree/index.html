@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Alexander Gutierrez · LinkedIn</title>
+<title>The Networking Tree · Alexander Gutierrez</title>
 <style>
   * { box-sizing: border-box }
   :root { color-scheme: dark; font: 500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #edf3ee; background: #000 }
@@ -22,6 +22,7 @@
   .row { display: flex; gap: 8px; margin: 18px 0 8px; position: relative }
   #profile { background: #101311; border: 1px solid #414941; height: 48px; flex: 1; min-width: 0; padding: 0 14px; justify-content: start; gap: 11px; font-size: clamp(13px, 3.35vw, 16px) }
   #profile span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+  #profile .gallery-title { display: none }
   #profile svg:last-child { margin-left: auto; width: 16px; opacity: .66 }
   #share { background: #23623f; color: white; width: 48px; flex-shrink: 0 }
   #menu { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px; border-radius: 16px; background: #171a18; box-shadow: 0 6px 30px #0008; border: 1px solid #414941; min-width: 200px }
@@ -41,15 +42,29 @@
   }
   /* Fit the portfolio's landscape panels without shrinking the tap targets. */
   @media(max-height:540px) {
-    main { position: relative; width: 100%; height: 100svh; padding: 0; display: grid; place-items: center }
-    #scene { width: min(calc(100vw - 96px), calc(100svh - 48px)) }
+    main { --title-space: 12svh; position: relative; width: 100%; height: 100svh; padding: var(--title-space) 0 0; display: grid; place-items: center }
+    #scene { width: min(calc(100vw - 96px), calc(100svh - var(--title-space) - 48px)) }
     #hint { margin-top: 4px; padding: 7px 12px; font-size: 12px; white-space: nowrap }
-    .row { position: absolute; inset: 6px; margin: 0; align-items: start; pointer-events: none }
+    .row { position: absolute; inset: 0 6px auto 3.5vw; height: 16%; min-height: 44px; margin: 0; align-items: center; pointer-events: none }
     .row > * { pointer-events: auto }
-    #profile, #share { flex: none; width: 38px; height: 38px; padding: 0; justify-content: center }
-    #profile span, #profile svg:last-child { display: none }
-    #share { margin-left: auto }
-    #menu { top: 44px; bottom: auto }
+    #profile {
+      flex: 0 1 auto;
+      height: 38px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fafafa;
+      gap: .45em;
+      font: 500 clamp(16px, 4.3vw, 42px)/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: -.045em;
+      -webkit-font-smoothing: antialiased;
+    }
+    #profile:hover { color: #b5d9ff }
+    #profile svg:first-child { width: 1.12em; height: 1.12em }
+    #profile .gallery-title { display: block }
+    #profile .profile-url, #profile svg:last-child { display: none }
+    #share { flex: none; width: 38px; height: 38px; margin-left: auto }
+    #menu { top: calc(100% + 2px); bottom: auto }
   }
   @media(prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
@@ -61,9 +76,10 @@
     <span id="hint">Tap the tree to see QR code</span>
   </button>
   <div class="row">
-    <a id="profile" href="https://www.linkedin.com/in/atgutierrez/" target="_blank" rel="noopener noreferrer" aria-label="Open Alexander Gutierrez’s LinkedIn profile">
+    <a id="profile" href="https://www.linkedin.com/in/atgutierrez/" target="_blank" rel="noopener noreferrer" aria-label="The Networking Tree — open Alexander Gutierrez’s LinkedIn profile">
       <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2m1.5 8.5H8V20H4.5zM6.25 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8M10 9.5V20h3.5v-5.4c0-3.1 3.6-3.3 3.6 0V20h3.4v-6.4c0-5.1-5-5.3-7.1-2.8V9.5z"/></svg>
-      <span>linkedin.com/in/atgutierrez/</span>
+      <span class="gallery-title">The Networking Tree</span>
+      <span class="profile-url">linkedin.com/in/atgutierrez/</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
     </a>
     <button id="share" aria-label="Share profile or save QR code" aria-expanded="false" aria-controls="menu">
