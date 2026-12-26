@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T12:29:26Z",
+ "generated_at": "2026-12-26T11:50:15Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -16,14 +16,14 @@
    "name": "EUR-Lex / Cellar SPARQL: pending Commission proposals",
    "url": "https://publications.europa.eu/webapi/rdf/sparql",
    "ok": true,
-   "count": 3
+   "count": 1
   },
   {
    "key": "ep-oeil",
    "name": "European Parliament Legislative Observatory (Open Data API)",
    "url": "https://data.europarl.europa.eu/",
    "ok": true,
-   "count": 3
+   "count": 1
   },
   {
    "key": "eurlex-national",
@@ -36,22 +36,25 @@
    "key": "eurlex-oj",
    "name": "EUR-Lex RSS: Parliament and Council legislation",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "count": 0,
+   "error": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162: The read operation timed out"
   },
   {
    "key": "eurlex-ojl",
    "name": "EUR-Lex RSS: Official Journal L acts",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "count": 0,
+   "error": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165: The read operation timed out"
   },
   {
    "key": "eurlex-com",
    "name": "EUR-Lex RSS: Commission proposals",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161: HTTP Error 404: Not Found"
   },
   {
    "key": "hys",
@@ -453,26 +456,6 @@
    "change": "new",
    "hash": "aba2500f8d7bf32f",
    "source_key": "hys"
-  },
-  {
-   "id": "eurlex:52025PC0943",
-   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
-   "official_title": "COM(2025) 943",
-   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011… Parliament stage: first reading; latest step interinstitutional negotiation on 17 December 2026.",
-   "source": "EUR-Lex (Commission proposals)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
-   "date": "2026-12-17",
-   "jurisdiction": "EU",
-   "topic": "finance",
-   "status": "proposed",
-   "tags": [],
-   "procedure": "2025/0383(COD)",
-   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
-   "first_seen": "2026-12-25T12:29:26Z",
-   "last_changed": "2026-12-25T12:29:26Z",
-   "change": "new",
-   "hash": "1f119a264f2c1246",
-   "source_key": "eurlex-proposals"
   },
   {
    "id": "eurlex:32026R2751",
@@ -2051,28 +2034,6 @@
    "change": null,
    "hash": "b9bac252d768e662",
    "source_key": "hys"
-  },
-  {
-   "id": "eurlex:52025PC0565",
-   "title": "Proposal to amend the Social Climate Fund",
-   "official_title": "COM(2025) 565",
-   "summary": "Commission proposal COM(2025) 565 establishing the European Fund for economic, social and territorial cohesion, agriculture and rural, fisheries and maritime, prosperity and security for the period… Parliament stage: first reading; latest step committee adopting opinion on 2 September 2026.",
-   "source": "EUR-Lex (Commission proposals)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0565",
-   "date": "2026-09-02",
-   "jurisdiction": "EU",
-   "topic": "emissions",
-   "status": "proposed",
-   "tags": [
-    "Fit for 55"
-   ],
-   "procedure": "2025/0240(COD)",
-   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0240(COD)",
-   "first_seen": "2026-12-25T12:29:26Z",
-   "last_changed": "2026-12-25T12:29:26Z",
-   "change": "new",
-   "hash": "2c0a0d1fa6f2df90",
-   "source_key": "eurlex-proposals"
   },
   {
    "id": "hys:19132",
