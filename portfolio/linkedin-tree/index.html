@@ -27,11 +27,8 @@
   #menu { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px; border-radius: 16px; background: #171a18; box-shadow: 0 6px 30px #0008; border: 1px solid #414941; min-width: 200px }
   #menu button { width: 100%; padding: 13px; justify-content: start; font-size: 14px }
   [hidden] { display: none !important }
-  #sound { flex: 0 0 48px }
-  #sound[aria-pressed=true] { background: #193e29; color: #b6efa7 }
-  #sound[aria-pressed=true] .mute, #sound[aria-pressed=false] .waves { display: none }
   @media (hover:hover) {
-    #scene:hover #hint, #profile:hover, #menu button:hover, #sound:hover { background: #262e28 }
+    #scene:hover #hint, #profile:hover, #menu button:hover { background: #262e28 }
     #share:hover { background: #317c50 }
   }
   @media(max-width:480px) {
@@ -40,7 +37,7 @@
   }
   @media(max-width:370px) {
     #profile svg:last-child { display: none }
-    #share, #sound { flex-basis: 44px }
+    #share { flex-basis: 44px }
   }
   /* Fit the portfolio's landscape panels without shrinking the tap targets. */
   @media(max-height:540px) {
@@ -49,9 +46,8 @@
     #hint { margin-top: 4px; padding: 7px 12px; font-size: 12px; white-space: nowrap }
     .row { position: absolute; inset: 6px; margin: 0; align-items: start; pointer-events: none }
     .row > * { pointer-events: auto }
-    #profile, #sound, #share { flex: none; width: 38px; height: 38px; padding: 0; justify-content: center }
+    #profile, #share { flex: none; width: 38px; height: 38px; padding: 0; justify-content: center }
     #profile span, #profile svg:last-child { display: none }
-    #sound { position: absolute; right: 0; bottom: 0 }
     #share { margin-left: auto }
     #menu { top: 44px; bottom: auto }
   }
@@ -70,9 +66,6 @@
       <span>linkedin.com/in/atgutierrez/</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
     </a>
-    <button id="sound" aria-label="Nature sounds" aria-pressed="false">
-      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
-    </button>
     <button id="share" aria-label="Share profile or save QR code" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24"><path d="M8 6l4-4 4 4m-4-4v13M6 10H4v11h16V10h-2"/></svg>
     </button>
@@ -828,35 +821,6 @@ if(navigator.share){
   };
 }
 
-// Quiet filtered wind with occasional paired birdsong. No network or autoplay.
-let audio, birdTimer;
-function chirp() {
-  for(const delay of [0,.21]) {
-    const start=audio.currentTime+delay, tone=audio.createOscillator(), volume=audio.createGain();
-    tone.frequency.setValueAtTime(between(1900,2500),start);
-    tone.frequency.exponentialRampToValueAtTime(3300,start+.07);
-    tone.frequency.exponentialRampToValueAtTime(2300,start+.15);
-    volume.gain.setValueAtTime(0,start);volume.gain.linearRampToValueAtTime(.022,start+.035);
-    volume.gain.linearRampToValueAtTime(0,start+.15);
-    tone.connect(volume).connect(audio.destination);tone.start(start);tone.stop(start+.16);
-  }
-  birdTimer=setTimeout(chirp,between(4500,9700));
-}
-$('#sound').onclick=async()=>{
-  if(!audio){
-    audio=new AudioContext();
-    const wind=audio.createBufferSource(), filter=audio.createBiquadFilter(), gain=audio.createGain();
-    wind.buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate);
-    const samples=wind.buffer.getChannelData(0);
-    for(let i=0;i<samples.length;i++) samples[i]=between(-1,1);
-    wind.loop=true;filter.frequency.value=650;gain.gain.value=.14;
-    wind.connect(filter).connect(gain).connect(audio.destination);wind.start();
-  }
-  const enable=$('#sound').getAttribute('aria-pressed')!=='true';
-  if(enable){ await audio.resume();chirp(); }
-  else { clearTimeout(birdTimer);await audio.suspend(); }
-  $('#sound').setAttribute('aria-pressed',String(enable));
-};
 </script>
 </body>
 </html>
