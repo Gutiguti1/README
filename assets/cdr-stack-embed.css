@@ -12,10 +12,32 @@
   display: grid;
   /* Keep the canvas and line lengths stable while the copy changes. */
   grid-template-columns: 60% 1fr;
-  grid-template-rows: minmax(0, 1fr) 43px;
+  grid-template-rows: 16% minmax(0, 1fr) 43px;
   height: 100dvh;
   padding: 0 10px;
   gap: 0;
+}
+
+.compact .gallery-title {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: .45em;
+  margin: 0;
+  padding-left: max(2px, 3.5vw - 10px);
+  font: 500 clamp(16px, 4.3vw, 42px)/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.045em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.compact .gallery-title svg {
+  width: 1.12em;
+  height: 1.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
 }
 
 .compact .stage,
@@ -24,6 +46,8 @@
 }
 
 .compact .ambient,
+.compact .intro h1,
+.compact .author-mark,
 .compact .detail-resting,
 .compact .has-detail .intro,
 .compact .experience:not(.has-detail) .detail-column {
@@ -31,7 +55,7 @@
 }
 
 .compact .card-stack {
-  grid-area: 1 / 2;
+  grid-area: 1 / 2 / 3;
   position: relative;
   inset: auto;
   align-self: stretch;
@@ -43,10 +67,10 @@
 
 .compact .intro,
 .compact .detail-column {
-  grid-area: 1 / 1;
+  grid-area: 2 / 1;
   align-self: center;
   min-width: 0;
-  padding-left: 6px;
+  padding-left: max(2px, 3.5vw - 10px);
   text-align: left;
   transition: none;
 }
@@ -55,25 +79,15 @@
   max-width: 240px;
 }
 
-.compact .intro h1 {
-  font-size: clamp(18px, 5.4vw, 25px);
-}
-
 .compact .intro > p {
-  margin: 12px 0 16px;
+  margin: 0 0 16px;
   color: #d0d2d6;
   font-size: clamp(12px, 3vw, 14px);
   text-wrap: pretty;
 }
 
 .compact .author {
-  gap: 6px;
   font-size: 12px;
-}
-
-.compact .author-mark {
-  width: 15px;
-  height: 15px;
 }
 
 .compact .detail-column {
@@ -152,7 +166,7 @@
 }
 
 .compact .pathway-bar {
-  grid-area: 2 / 1 / 3 / -1;
+  grid-area: 3 / 1 / 4 / -1;
   border-top: 1px solid var(--line);
   padding-right: 84px;
   display: flex;
@@ -202,14 +216,15 @@
 @media (min-width: 680px) {
   .compact .experience {
     grid-template-columns: minmax(0, 48%) 1fr;
-    grid-template-rows: minmax(0, 1fr) 58px;
-    padding: 0 clamp(18px, 3vw, 36px);
+    grid-template-rows: 16% minmax(0, 1fr) 58px;
+    padding: 0 3.5vw;
   }
 
   .compact .card-stack {
     margin-right: 0;
   }
 
+  .compact .gallery-title,
   .compact .intro,
   .compact .detail-column {
     padding-left: 0;
@@ -220,25 +235,15 @@
     max-width: 460px;
   }
 
-  .compact .intro h1 {
-    font-size: clamp(32px, 4.3vw, 48px);
-  }
-
   .compact .intro > p {
-    margin: 18px 0 24px;
+    margin-bottom: 24px;
     max-width: 34ch;
     font-size: clamp(14.5px, 1.65vw, 18px);
     line-height: 1.5;
   }
 
   .compact .author {
-    gap: 9px;
     font-size: 14.5px;
-  }
-
-  .compact .author-mark {
-    width: 20px;
-    height: 20px;
   }
 
   .compact .detail-column {
