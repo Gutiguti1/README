@@ -233,6 +233,10 @@
   overflow: hidden;
 }
 
+.video-panels > #living-water {
+  width: min(100%, 512px);
+}
+
 .animation-panels > iframe {
   display: block;
   width: 100%;

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Videos · Marketing · Alexander Gutierrez</title>
-  <meta name="description" content="Marketing videos and motion clips, including the Pondwell Carbon isometric coastal algae farm animation and Particle Whale.">
+  <meta name="description" content="Marketing videos and motion clips, including Pondwell Carbon’s Living Water logo reveal, the coastal algae farm animation and Particle Whale.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
-  <link rel="stylesheet" href="../assets/pondwell.css?v=20261223e">
+  <link rel="stylesheet" href="../assets/pondwell.css?v=20261226-water">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -74,6 +74,9 @@
               </span>
             </figcaption>
           </figure>
+          <button type="button" id="living-water" class="pondwell-card" data-pondwell-view="living-water" data-pondwell-width="1280" data-pondwell-height="720" data-pondwell-label="Living Water — Pondwell Carbon" aria-label="Enlarge Living Water — Pondwell Carbon">
+            <video class="pondwell-poster" src="../assets/pondwell/living-water.mp4" poster="../assets/pondwell/living-water.jpg" width="1280" height="720" muted playsinline preload="none" aria-hidden="true"></video>
+          </button>
         </div>
       </div>
     </section>
@@ -84,6 +87,10 @@
           <video class="pondwell-poster" src="../assets/pondwell/algae-farm.mp4" poster="../assets/pondwell/algae-farm.jpg" width="1664" height="1248" muted playsinline preload="none" aria-hidden="true"></video>
           <span id="algae-farm-copy" hidden>Pondwell Carbon algae farm animation: an isometric coastal site with circular ponds and paddlewheels, solar panels, vehicles, and an ocean cutaway, ending on the pondwell carbon logo.</span>
         </button>
+        <button type="button" class="pondwell-playback" id="pondwell-dialog-living-water" aria-label="Play animation" aria-describedby="living-water-copy" hidden>
+          <video class="pondwell-poster" src="../assets/pondwell/living-water.mp4" poster="../assets/pondwell/living-water.jpg" width="1280" height="720" muted playsinline preload="none" aria-hidden="true"></video>
+          <span id="living-water-copy" hidden>Living Water: emerald ripples grow into a web of fine filaments that converge to form the Pondwell Carbon logo.</span>
+        </button>
       </div>
     </dialog>
   </main>
@@ -93,6 +100,6 @@
       <a href="https://www.linkedin.com/in/atgutierrez/">LinkedIn</a>
     </nav>
   </footer>
-  <script src="../assets/pondwell.js?v=20261222a" defer></script>
+  <script src="../assets/pondwell.js?v=20261226-water" defer></script>
 </body>
 </html>

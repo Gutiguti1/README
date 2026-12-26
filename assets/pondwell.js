@@ -26,6 +26,7 @@
   var views = {
     "ocean-carbon": document.getElementById("pondwell-dialog-ocean-carbon"),
     "algae-farm": document.getElementById("pondwell-dialog-algae-farm"),
+    "living-water": document.getElementById("pondwell-dialog-living-water"),
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
     pond: document.getElementById("pondwell-dialog-pond"),
