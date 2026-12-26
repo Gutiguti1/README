@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Earth — Pixel Stretch</title>
-<link rel="stylesheet" href="earth-stretch.css?v=5">
+<title>Earth Art · Pixel Stretch</title>
+<link rel="stylesheet" href="earth-stretch.css?v=6">
 </head>
 <body>
-<main aria-label="Interactive Earth animation">
+<main aria-labelledby="earth-title">
+  <h1 id="earth-title">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <g transform="rotate(23.4 16 16)">
+        <circle cx="16" cy="16" r="14.5"/>
+        <ellipse cx="16" cy="16" rx="7.6" ry="14.5"/>
+        <path d="M1.5 16h29M3.7 8.5h24.6M3.7 23.5h24.6M16 1.5v29"/>
+      </g>
+    </svg>
+    Earth Art
+  </h1>
   <aside aria-label="Pixel stretch controls">
     <div id="controls"></div>
     <div class="options">
-      <label><input id="grid" type="checkbox">Grid</label>
-      <label><input id="labels" type="checkbox" checked>Labels</label>
-    </div>
-    <div class="transport">
-      <button id="play" type="button" aria-label="Play" disabled><svg viewBox="0 0 24 24"><path id="symbol" d="M6 3l15 9-15 9Z"/></svg></button>
-      <input id="seek" type="range" aria-label="Animation position" min="0" max="796" value="0" disabled>
-      <button id="restart" type="button" title="Restart animation" aria-label="Restart animation" disabled>
-        <svg viewBox="0 0 24 24"><path d="M3 4v7h7M3 11a9 9 0 1 1 2.5 7" style="stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round"/></svg>
-      </button>
+      <label><input id="grid" type="checkbox" disabled>Grid</label>
+      <label><input id="labels" type="checkbox" checked disabled>Labels</label>
     </div>
     <div id="error" role="alert"></div>
   </aside>
   <canvas width="1080" height="1080" role="img" aria-label="Earth transformed into horizontal and vertical bands"></canvas>
 </main>
-<script src="earth-stretch.js?v=2"></script>
+<script src="earth-stretch.js?v=3"></script>
 </body>
 </html>

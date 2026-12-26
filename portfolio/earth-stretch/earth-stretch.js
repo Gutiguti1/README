@@ -1,7 +1,4 @@
 'use strict';
-// Frame, image scale, coverage, stretch, vertical share, borders, annotations.
-const cues = [[0,82,92,74,0,0,1],[51,83,92,74,0,0,1],[55,84,92,74,0,0,1],[59,85,92,74,0,0,1],[62,86,92,74,0,0,1],[63,87,92,74,0,0,1],[65,88,92,74,0,0,1],[67,89,92,74,0,0,1],[69,90,92,74,0,0,1],[72,91,92,74,0,0,1],[73,92,92,74,0,0,1],[75,93,92,74,0,0,1],[77,94,92,74,0,0,1],[79,95,92,74,0,0,1],[81,96,92,74,0,0,1],[84,97,92,74,0,0,1],[88,95,92,74,0,0,1],[89,93,92,74,0,0,1],[90,92,92,74,0,0,1],[91,91,92,74,0,0,1],[93,90,92,74,0,0,1],[94,89,92,74,0,0,1],[95,88,92,74,0,0,1],[97,87,92,74,0,0,1],[98,86,92,74,0,0,1],[100,85,92,74,0,0,1],[101,84,92,74,0,0,1],[102,83,92,74,0,0,1],[104,82,92,74,0,0,1],[106,80,92,74,0,0,1],[108,79,92,74,0,0,1],[109,78,92,74,0,0,1],[110,77,92,74,0,0,1],[112,76,92,74,0,0,1],[114,75,92,74,0,0,1],[115,74,92,74,0,0,1],[116,73,92,74,0,0,1],[119,72,92,74,0,0,1],[120,71,92,74,0,0,1],[122,70,92,74,0,0,1],[124,69,92,74,0,0,1],[125,68,92,74,0,0,1],[127,67,92,74,0,0,1],[129,66,92,74,0,0,1],[131,65,92,74,0,0,1],[133,64,92,74,0,0,1],[135,63,92,74,0,0,1],[136,62,92,74,0,0,1],[138,61,92,74,0,0,1],[140,60,92,74,0,0,1],[142,59,92,74,0,0,1],[144,58,92,74,0,0,1],[146,57,92,74,0,0,1],[148,56,92,74,0,0,1],[149,55,92,74,0,0,1],[150,54,92,74,0,0,1],[151,53,92,74,0,0,1],[153,52,92,74,0,0,1],[155,51,92,74,0,0,1],[156,50,92,74,0,0,1],[159,49,92,74,0,0,1],[160,48,92,74,0,0,1],[162,47,92,74,0,0,1],[164,46,92,74,0,0,1],[166,45,92,74,0,0,1],[168,44,92,74,0,0,1],[170,43,92,74,0,0,1],[172,42,92,74,0,0,1],[174,41,92,74,0,0,1],[176,40,92,74,0,0,1],[178,39,92,74,0,0,1],[182,38,92,74,0,0,1],[186,37,92,74,0,0,1],[205,37,92,73,0,0,1],[206,37,92,71,0,0,1],[207,37,92,70,0,0,1],[209,37,92,68,0,0,1],[210,37,92,64,0,0,1],[211,37,92,63,0,0,1],[212,37,92,60,0,0,1],[213,37,92,56,0,0,1],[214,37,92,53,0,0,1],[215,37,92,51,0,0,1],[216,37,92,49,0,0,1],[217,37,92,48,0,0,1],[218,37,92,46,0,0,1],[219,37,92,42,0,0,1],[220,37,92,41,0,0,1],[221,37,92,38,0,0,1],[222,37,92,33,0,0,1],[223,37,92,32,0,0,1],[224,37,92,31,0,0,1],[225,37,92,30,0,0,1],[226,37,92,27,0,0,1],[227,37,92,24,0,0,1],[228,37,92,21,0,0,1],[229,37,92,19,0,0,1],[230,37,92,17,0,0,1],[231,37,92,16,0,0,1],[232,37,92,11,0,0,1],[233,37,92,8,0,0,1],[234,37,92,5,0,0,1],[235,37,92,1,0,0,1],[236,37,92,0,0,0,1],[250,37,92,1,0,0,1],[251,37,92,3,0,0,1],[252,37,92,9,0,0,1],[253,37,92,15,0,0,1],[254,37,92,19,0,0,1],[255,37,92,21,0,0,1],[256,37,92,27,0,0,1],[257,37,92,31,0,0,1],[258,37,92,33,0,0,1],[259,37,92,42,0,0,1],[260,37,92,46,0,0,1],[261,37,92,49,0,0,1],[262,37,92,50,0,0,1],[272,37,92,50,0,1,1],[284,37,92,52,0,1,1],[285,37,92,57,0,1,1],[286,37,92,60,0,1,1],[287,37,92,63,0,1,1],[288,37,92,65,0,1,1],[313,37,90,65,0,1,1],[314,37,89,65,0,1,1],[316,37,88,65,0,1,1],[317,37,87,65,0,1,1],[319,37,86,65,0,1,1],[322,37,85,65,0,1,1],[325,37,84,65,0,1,1],[326,37,83,65,0,1,1],[327,37,82,65,0,1,1],[328,37,81,65,0,1,1],[330,37,80,65,0,1,1],[342,38,80,65,0,1,1],[343,40,80,65,0,1,1],[345,43,80,65,0,1,1],[346,44,80,65,0,1,1],[347,45,80,65,0,1,1],[348,47,80,65,0,1,1],[350,48,80,65,0,1,1],[351,49,80,65,0,1,1],[352,50,80,65,0,1,1],[353,51,80,65,0,1,1],[354,52,80,65,0,1,1],[355,53,80,65,0,1,1],[357,55,80,65,0,1,1],[359,56,80,65,0,1,1],[360,57,80,65,0,1,1],[361,58,80,65,0,1,1],[362,59,80,65,0,1,1],[364,60,80,65,0,1,1],[365,61,80,65,0,1,1],[366,62,80,65,0,1,1],[368,63,80,65,0,1,1],[369,64,80,65,0,1,1],[370,66,80,65,0,1,1],[384,66,80,66,0,1,1],[385,66,80,67,0,1,1],[386,66,80,68,0,1,1],[387,66,80,69,0,1,1],[388,66,80,70,0,1,1],[389,66,80,73,0,1,1],[390,66,80,78,0,1,1],[391,66,80,80,0,1,1],[392,66,80,83,0,1,1],[393,66,80,85,0,1,1],[395,66,80,77,0,1,1],[396,66,80,70,0,1,1],[397,66,80,63,0,1,1],[398,66,80,59,0,1,1],[399,66,80,54,0,1,1],[400,66,80,46,0,1,1],[401,66,80,39,0,1,1],[402,66,80,33,0,1,1],[403,66,80,28,0,1,1],[404,66,80,24,0,1,1],[405,66,80,22,0,1,1],[406,66,80,18,0,1,1],[407,66,80,13,0,1,1],[408,66,80,9,0,1,1],[409,66,80,5,0,1,1],[410,66,80,3,0,1,1],[411,66,80,1,0,1,1],[414,66,80,13,0,1,1],[415,66,80,20,0,1,1],[416,66,80,26,0,1,1],[417,66,80,31,0,1,1],[418,66,80,37,0,1,1],[419,66,80,42,0,1,1],[420,66,80,46,0,1,1],[421,66,80,51,0,1,1],[422,66,80,54,0,1,1],[423,66,80,62,0,1,1],[424,66,80,65,0,1,1],[425,66,80,67,0,1,1],[426,66,80,70,0,1,1],[427,66,80,73,0,1,1],[428,66,80,74,0,1,1],[442,66,81,74,0,1,1],[443,66,82,74,0,1,1],[444,66,83,74,0,1,1],[445,66,84,74,0,1,1],[448,66,85,74,0,1,1],[451,66,86,74,0,1,1],[453,66,87,74,0,1,1],[456,66,88,74,0,1,1],[459,66,89,74,0,1,1],[461,66,90,74,0,1,1],[476,66,90,74,2,1,1],[477,66,90,74,3,1,1],[478,66,90,74,7,1,1],[479,66,90,74,15,1,1],[480,66,90,74,24,1,1],[481,66,90,74,29,1,1],[482,66,90,74,-14,1,1],[483,66,90,74,39,1,1],[484,66,90,74,42,1,1],[485,66,90,74,54,1,1],[486,66,90,74,60,1,1],[487,66,90,74,64,1,1],[488,66,90,74,71,1,1],[489,66,90,74,78,1,1],[490,66,90,74,82,1,1],[491,66,90,74,87,1,1],[492,66,90,74,91,1,1],[493,66,90,74,97,1,1],[494,66,90,74,100,1,1],[503,66,91,74,100,1,1],[506,66,89,74,100,1,1],[507,66,87,74,100,1,1],[508,66,86,74,100,1,1],[510,66,85,74,100,1,1],[511,66,84,74,100,1,1],[512,66,83,74,100,1,1],[513,66,82,74,100,1,1],[515,66,80,74,100,1,1],[519,66,79,74,100,1,1],[520,66,78,74,100,1,1],[521,66,77,74,100,1,1],[522,66,76,74,100,1,1],[523,66,75,74,100,1,1],[524,66,74,74,100,1,1],[526,66,75,74,100,1,1],[528,66,76,74,100,1,1],[529,66,78,74,100,1,1],[530,66,79,74,100,1,1],[531,66,80,74,100,1,1],[532,66,82,74,100,1,1],[533,66,83,74,100,1,1],[534,66,84,74,100,1,1],[535,66,85,74,100,1,1],[536,66,86,74,100,1,1],[537,66,87,74,100,1,1],[538,66,88,74,100,1,1],[539,66,90,74,100,1,1],[541,66,91,74,100,1,1],[553,66,91,74,100,0,1],[564,66,91,74,95,0,1],[565,66,91,74,92,0,1],[566,66,91,74,88,0,1],[567,66,91,74,87,0,1],[568,66,91,74,86,0,1],[571,66,91,74,83,0,1],[572,66,91,74,65,0,1],[573,66,91,74,60,0,1],[574,66,91,74,47,0,1],[575,66,91,74,37,0,1],[576,66,91,74,29,0,1],[577,66,91,74,19,0,1],[578,66,91,74,9,0,1],[579,66,91,74,3,0,1],[580,66,91,74,0,0,1],[593,66,91,74,0,0,0],[611,68,91,74,0,0,0],[612,69,91,74,0,0,0],[614,70,91,74,0,0,0],[615,71,91,74,0,0,0],[617,72,91,74,0,0,0],[618,73,91,74,0,0,0],[619,74,91,74,0,0,0],[620,75,91,74,0,0,0],[622,76,91,74,0,0,0],[624,77,91,74,0,0,0],[626,78,91,74,0,0,0],[633,79,91,74,0,0,0],[638,80,91,74,0,0,0],[642,81,91,74,0,0,0],[660,81,91,72,0,0,0],[661,81,91,67,0,0,0],[662,81,91,65,0,0,0],[663,81,91,61,0,0,0],[664,81,91,59,0,0,0],[665,81,91,52,0,0,0],[666,81,91,51,0,0,0],[668,81,91,50,0,0,0],[669,81,91,59,0,0,0],[670,81,91,68,0,0,0],[671,81,91,71,0,0,0],[672,81,91,77,0,0,0],[673,81,91,80,0,0,0],[674,81,91,83,0,0,0],[675,81,91,84,0,0,0],[680,81,92,84,0,0,0],[682,81,91,84,0,0,0],[683,81,88,84,0,0,0],[684,81,85,84,0,0,0],[685,81,83,84,0,0,0],[686,81,82,84,0,0,0],[687,81,81,84,0,0,0],[688,81,80,84,0,0,0],[690,81,79,84,0,0,0],[692,81,78,84,0,0,0],[693,81,77,84,0,0,0],[695,81,76,84,0,0,0],[697,81,75,84,0,0,0],[698,81,74,84,0,0,0],[700,81,73,84,0,0,0],[701,81,71,84,0,0,0],[703,81,70,84,0,0,0],[704,81,69,84,0,0,0],[706,81,67,84,0,0,0],[707,81,66,84,0,0,0],[709,81,65,84,0,0,0],[710,81,64,84,0,0,0],[711,81,63,84,0,0,0],[713,81,62,84,0,0,0],[715,81,60,84,0,0,0],[725,81,60,84,0,1,0],[739,81,60,84,0,1,1],[744,81,60,84,0,0,1],[754,81,61,84,0,0,1],[755,81,63,84,0,0,1],[756,81,64,84,0,0,1],[758,81,65,84,0,0,1],[760,81,66,84,0,0,1],[762,81,67,84,0,0,1],[763,81,68,84,0,0,1],[765,81,69,84,0,0,1],[767,81,70,84,0,0,1],[769,81,71,84,0,0,1],[771,81,72,84,0,0,1],[775,81,73,84,0,0,1],[776,81,74,84,0,0,1],[781,82,92,74,0,0,1]];
-const fps = 30, frames = 797;
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d', {alpha:false});
 const plate = document.createElement('canvas');
@@ -182,11 +179,11 @@ function draw([scale,coverage,strength,vertical,grid,text],complexity=100) {
 
 const $=id=>document.getElementById(id);
 const settings=[
-  ['Zoom','Move right to make Earth larger, left to make it smaller.'],
-  ['Detail','Move right for more, smaller tiles or left for fewer, larger tiles.'],
-  ['Affected Area','Select how much of Earth can change. Turn on Grid to see the tiles.'],
-  ['Distortion','Set how many selected tiles stretch into stripes, from none to all.'],
-  ['Horizontal / Vertical','Move left for horizontal stripes, right for vertical, or center for both.']
+  ['Zoom',82,'Move right to make Earth larger, left to make it smaller.'],
+  ['Detail',100,'Move right for more, smaller tiles or left for fewer, larger tiles.'],
+  ['Affected Area',92,'Select how much of Earth can change. Turn on Grid to see the tiles.'],
+  ['Distortion',74,'Set how many selected tiles stretch into stripes, from none to all.'],
+  ['Horizontal / Vertical',0,'Move left for horizontal stripes, right for vertical, or center for both.']
 ];
 let openInfo=null;
 function closeInfo(){
@@ -207,7 +204,7 @@ document.addEventListener('keydown',e=>{
     closeInfo();
   }
 });
-const ranges=settings.map(([name,description],i)=>{
+const ranges=settings.map(([name,initial,description],i)=>{
   const row=document.createElement('div');
   row.className='control';
   row.innerHTML=`<div class="name">
@@ -220,7 +217,7 @@ const ranges=settings.map(([name,description],i)=>{
         </button>
         <span aria-hidden="true"></span>
       </div>
-      <input type="range" id="slider-${i}" min="${i===0?30:0}" max="100" aria-describedby="hint-${i}" disabled>
+      <input type="range" id="slider-${i}" min="${i===0?30:0}" max="100" value="${initial}" aria-describedby="hint-${i}" disabled>
       <div class="hint" id="hint-${i}" hidden>${description}</div>`;
   $('controls').append(row);
   const info=row.querySelector('.info');
@@ -233,79 +230,22 @@ const ranges=settings.map(([name,description],i)=>{
     $(`hint-${i}`).hidden=false;
   };
   const el=row.querySelector('input');
-  el.addEventListener('input',manual);
-  el.addEventListener('pointerdown',()=>setPlaying(false));
+  el.addEventListener('input',render);
   return el;
 });
-const grid=$('grid'), labels=$('labels'), seek=$('seek');
-const track=[];
-for (const key of cues) {
-  while(track.length<key[0])track.push(track[track.length-1]);
-  track.push(key);
-}
-while(track.length<frames)track.push(track[track.length-1]);
-let position=0, previous=null, playing=false, visible=true, ready=false, raf=0, start=0;
-function paint(el) {
-  el.style.setProperty('--p',`${100*(el.value-el.min)/(el.max-el.min)}%`);
-}
-function display() {
+const grid=$('grid'), labels=$('labels');
+function render() {
   ranges.forEach((el,i)=>{
-    paint(el);
+    el.style.setProperty('--p',`${100*(el.value-el.min)/(el.max-el.min)}%`);
     const value=Number(el.value);
     const text=i===4?`${100-value}H/${value}V`:`${value}%`;
     el.previousElementSibling.lastElementChild.textContent=text;
     el.setAttribute('aria-valuetext',i===4?`${100-value}% horizontal, ${value}% vertical`:text);
   });
+  const [scale,detail,coverage,strength,vertical]=ranges.map(el=>el.valueAsNumber);
+  draw([scale,coverage,strength,vertical,grid.checked,labels.checked],detail);
 }
-function show(frame) {
-  position=frame;
-  seek.value=frame;paint(seek);
-  seek.setAttribute('aria-valuetext',`${(frame/fps).toFixed(1)} seconds`);
-  const key=track[frame];
-  if(key===previous)return;
-  previous=key;
-  const [,scale,coverage,amount,vertical,g,l]=key;
-  [scale,100,coverage,amount,vertical].forEach((v,i)=>ranges[i].value=v);
-  grid.checked=!!g;labels.checked=!!l;
-  display();
-  draw(key.slice(1));
-}
-function manual(){
-  if(!ready)return;
-  setPlaying(false);previous=null;
-  const [s,k,c,a,v]=ranges.map(el=>Number(el.value));
-  display();draw([s,c,a,v,grid.checked,labels.checked],k);
-}
-function tick(t){
-  const frame=Math.floor(Math.max(0,t-start)*fps/1000)%frames;
-  if(frame!==position)show(frame);
-  raf=requestAnimationFrame(tick);
-}
-function schedule(){
-  cancelAnimationFrame(raf);
-  if(!playing||!visible||document.hidden)return;
-  start=performance.now()-position*1000/fps;
-  raf=requestAnimationFrame(tick);
-}
-function setPlaying(on){
-  playing=on;
-  if(on)show(position);
-  $('symbol').setAttribute('d',on?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3l15 9-15 9Z');
-  $('play').title=on?'Pause':'Play animation';
-  $('play').setAttribute('aria-label',$('play').title);
-  schedule();
-}
-$('play').onclick=()=>setPlaying(!playing);
-$('restart').onclick=()=>{show(0);setPlaying(true)};
-seek.onpointerdown=()=>setPlaying(false);
-seek.oninput=()=>{setPlaying(false);show(Number(seek.value))};
-grid.onchange=labels.onchange=manual;
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-motion.addEventListener?.('change',()=>{if(motion.matches)setPlaying(false)});
-document.addEventListener('visibilitychange',schedule);
-if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(document.querySelector('main'));
-}
+grid.onchange=labels.onchange=render;
 const image=new Image();
 image.onload=()=>{
   plate.width=plate.height=size;
@@ -316,9 +256,8 @@ image.onload=()=>{
   photo.drawImage(image,(size-w)/2,(size-h)/2,w,h);
   thumbnail.drawImage(plate,0,0,64,64);
   pixels=thumbnail.getImageData(0,0,64,64).data;
-  ready=true;
-  document.querySelectorAll('input,button').forEach(el=>el.disabled=false);
-  show(0);setPlaying(!motion.matches);
+  [...ranges,grid,labels].forEach(el=>el.disabled=false);
+  render();
 };
 image.onerror=()=>{$('error').textContent='Earth image could not load.'};
 image.src='earth.jpg?v=2';
