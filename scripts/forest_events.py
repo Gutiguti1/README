@@ -36,24 +36,19 @@ def display(geom, tolerance=.00015):
     return json.loads(shp.to_geojson(simple))
 
 
-def storms(cache, grid, parks, acres):
-    result = {}
-    region = shp.box(-88, 23.7, -79, 31.5)
-    for name, prefix, year in [("irma", "al112017", 2017), ("michael", "AL142018", 2018)]:
-        path = loss.fetch(cache, f"{name}.zip",
-                          f"https://www.nhc.noaa.gov/gis/best_track/{prefix.lower()}_best_track.zip")
-        wind = gpd.read_file(path, layer=prefix + "_windswath").to_crs(4326)
-        track = gpd.read_file(path, layer=prefix + "_lin").to_crs(4326)
-        swath = wind[wind.RADII == 64].geometry.make_valid().union_all().intersection(region)
-        shp.prepare(swath)
-
-        indices = parks[grid.flat[parks] == year - 2000]
-        mask = shp.contains_xy(swath, *centers(indices))
-        inside = acres[indices[mask] // loss.WIDTH].sum()
-        result[name] = dict(year=year, track=display(track.geometry.union_all().intersection(region)),
-                            wind=display(swath, .002),
-                            inside=round(inside, 2))
-    return result
+def irma(cache, grid, parks, acres):
+    region = shp.box(-84, 23, -78, 28)
+    path = loss.fetch(cache, "irma.zip",
+                      "https://www.nhc.noaa.gov/gis/best_track/al112017_best_track.zip")
+    wind = gpd.read_file(path, layer="al112017_windswath").to_crs(4326)
+    track = gpd.read_file(path, layer="al112017_lin").to_crs(4326)
+    swath = wind[wind.RADII == 64].geometry.make_valid().union_all().intersection(region)
+    shp.prepare(swath)
+    indices = parks[grid.flat[parks] == 17]
+    mask = shp.contains_xy(swath, *centers(indices))
+    inside = acres[indices[mask] // loss.WIDTH].sum()
+    return dict(year=2017, track=display(track.geometry.union_all().intersection(region)),
+                wind=display(swath, .002), inside=round(inside, 2))
 
 
 def mangroves(cache, grid, acres, ever):
@@ -104,8 +99,8 @@ def fires(cache, grid, acres, preserve):
 def main(cache):
     grid, parks = detail_grid()
     acres = loss.pixel_acres()
-    boundaries = gpd.read_file(cache / "federal.geojson").set_index("UNIT_CODE").geometry.make_valid()
-    events = dict(storms=storms(cache, grid, parks, acres),
+    boundaries = {code: shape for code, _, shape in loss.parks(cache)}
+    events = dict(irma=irma(cache, grid, parks, acres),
                   mangroves=mangroves(cache, grid, acres, boundaries["EVER"]),
                   fires=fires(cache, grid, acres, boundaries["BICY"]))
     (loss.OUT / "events.json").write_text(json.dumps(events, separators=(",", ":")) + "\n")

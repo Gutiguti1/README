@@ -31,7 +31,7 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
 4. Research:
    - [Carbon Removal Frontiers](https://aguti.xyz/portfolio/carbon-removal-frontiers.html), a scientific horizon scan of 18 studies across nine research themes, with the 12-page PDF and evidence workbook in `assets/carbon-removal-frontiers/`.
    - [Looe Key Reef: Before & After Hurricane Irma](https://aguti.xyz/portfolio/research.html), an independent interactive 3D visualization of [Yates et al. (2024)](https://doi.org/10.5194/os-20-661-2024) using USGS seafloor surveys of Looe Key Reef. The standalone viewer and survey data are in `assets/reef/`.
-   - [Tree Cover Loss in Florida’s Protected Parks, 2001–2025](https://aguti.xyz/portfolio/forest.html), a satellite-based analysis with hurricane and wildfire case studies.
+   - [Tree Cover Loss in the Everglades and Big Cypress, 2001–2025](https://aguti.xyz/portfolio/forest.html), a satellite-based analysis of Hurricane Irma and the Big Cypress fires.
 5. Just For Fun (`portfolio/just-for-fun.html` redirects to Reef Dive Game):
    - [Reef Dive Game](https://aguti.xyz/portfolio/walk.html)
    - [3D Biochar Model](https://aguti.xyz/portfolio/biochar.html)
@@ -46,13 +46,13 @@ The [EU climate policy tracker](https://aguti.xyz/portfolio/map.html) reads `por
 
 Summaries are trimmed from each source’s own abstract or official title. To add an LLM summarizer later, store an API key as a repository secret, pass it to the workflow step as an environment variable, and rewrite `item["summary"]` in `main()` of the script only for items whose `hash` changed, so each item is summarized once. Keep the original text link and the trimmed official text as a fallback for when the key is missing.
 
-[Tree Cover Loss in Florida’s Protected Parks, 2001–2025](portfolio/forest.html) covers the 179 named Florida state park system records (including trails and managed parcels) and all 11 Florida National Park Service sites. This is not an inventory of every protected area. Loss need not be permanent. The map uses Leaflet, Esri World Imagery and local [Hansen / UMD Global Forest Change v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html) detections with >30% canopy in 2000.
+[Tree Cover Loss in the Everglades and Big Cypress, 2001–2025](portfolio/forest.html) covers Everglades National Park (EVER) and Big Cypress National Preserve (BICY). Loss need not be permanent. The map uses Leaflet, Esri World Imagery and local [Hansen / UMD Global Forest Change v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html) detections with >30% canopy in 2000.
 
-`portfolio/forest-data/parks.bin` stores unique 32-bit pixel offsets grouped by detection year. The map uses the original in-park pixel centers at every zoom. Florida and county totals count overlapping parcels once. The Snake Bight study window is clipped to Everglades National Park. Hiding outlines or labels does not change which detections are shown. Serve the site over HTTP without `Content-Encoding: gzip` on the binary file; the browser decompresses it.
+`portfolio/forest-data/parks.bin` stores unique 32-bit pixel offsets grouped by detection year. The map uses the original in-park pixel centers at every zoom. The combined total counts each pixel once. Snake Bight is a close-up within Everglades National Park in the Irma story, not a third site. Hiding outlines or labels does not change which detections are shown. Serve the site over HTTP without `Content-Encoding: gzip` on the binary file; the browser decompresses it.
 
-“Most acres lost” shows the three parks or counties with the greatest detected loss for the selected year or cumulative period. Select a row to zoom to its boundaries. Pinch or use + and − to zoom. On a trackpad, two-finger scrolling moves the page.
+“Acres lost by site” compares the two sites for the selected year or cumulative period. Select a row to zoom to its boundaries. Pinch or use + and − to zoom. On a trackpad, two-finger scrolling moves the page.
 
-Major Loss Events replaces the Explore controls with three events: Hurricane Irma, Hurricane Michael and Big Cypress fires. Back, Next and the title picker change events. The buttons below the title switch among local comparisons for each event. With reduced motion enabled the map switches views immediately. Explore and Return to Explore restore the previous location, year, time mode and map view.
+Major Loss Events replaces the Explore controls with two events: Hurricane Irma and Big Cypress Fires. Back, Next and the title picker change events. The buttons below the title switch among local comparisons for each event. With reduced motion enabled the map switches views immediately. Explore and Return to Explore restore the previous location, year, time mode and map view.
 
 Each story’s “Related reporting” section links to reporting in a new tab, separate from the data sources for each view. The links are curated in `assets/forest.js` and shared across each story’s close-ups.
 
@@ -66,6 +66,6 @@ python3 scripts/forest_events.py /tmp/florida-sources
 python3 scripts/test_forest_loss.py
 ```
 
-Use the same cache for both builders. The event builder reads the first step’s park boundaries and park pixels. Start with an empty cache to refresh agency data; subsequent runs reuse downloaded files. Tests verify coverage, event figures and agreement between county sums, annual park totals and mapped pixels. Keep the large source GeoTIFFs outside the repository.
+Use the same cache for both builders. The event builder reads the first step’s park boundaries and park pixels. Start with an empty cache to refresh agency data; subsequent runs reuse downloaded files. Tests verify coverage, event figures and agreement between annual site totals, combined totals and mapped pixels. Keep the large source GeoTIFFs outside the repository.
 
 The photography gallery shows smaller copies of each original photo. After adding an original under `assets/photos/`, run `python3 scripts/photo_sizes.py assets/photos/macro/new-photo.jpg` and paste the line it prints into `photography.html`.

@@ -1,12 +1,20 @@
-/* Florida tree cover loss. The map and figures use the same clipped Hansen grid. */
+/* Everglades and Big Cypress. The map and figures use the same clipped Hansen grid. */
 (() => {
   "use strict";
 
   const $ = id => document.getElementById(id);
   const dataURL = new URL("../portfolio/forest-data/", document.currentScript.src);
-  const colors = { state: "#36ead1", federal: "#c39aff", county: "#f6fffa", focus: "#ffffff" };
+  const version = new URL(document.currentScript.src).search;
+  const colors = { EVER: "#36ead1", BICY: "#c39aff", focus: "#ffffff" };
   const cypress = "Big Cypress National Preserve";
   const everglades = "Everglades National Park";
+  // Reference labels only: cities are not selectable study areas.
+  const cities = [
+    { name: "Miami", point: [25.7617, -80.1918] },
+    { name: "Fort Lauderdale", point: [26.1224, -80.1373] },
+    { name: "Naples", point: [26.1420, -81.7948] },
+    { name: "Fort Myers", point: [26.6406, -81.8723] },
+  ];
   const stories = {};
   // Only the first view of each story is a tour stop. Local comparisons
   // can change the map, year and chart without advancing the tour.
@@ -20,16 +28,7 @@
       ],
     },
     {
-      name: "Hurricane Michael",
-      views: { michael: "Overview", torreya: "Torreya", caverns: "Florida Caverns" },
-      articles: [
-        ["WFSU · 2018", "Panhandle timber losses threaten local jobs", "https://news.wfsu.org/state-news/2018-10-19/with-timber-loss-in-the-panhandle-valued-at-1-3-billion-locals-fear-job-loss-and-plant-closings"],
-        ["WFSU · 2019", "Torreya State Park one year after Michael", "https://blog.wfsu.org/blog-coastal-health/2019/10/torreya-state-park-after-hurricane-michael-one-year-later/"],
-        ["WTXL · 2019", "Florida Caverns reopens after nine months", "https://www.wtxl.com/news/local-news/florida-caverns-state-park-re-opens-nine-months-after-hurricane-michael"],
-      ],
-    },
-    {
-      name: "Big Cypress fires",
+      name: "Big Cypress Fires",
       views: { fire17: "2017 fires", fire18: "2018 fires", cypress: "2016 baseline" },
       articles: [
         ["WINK News · 2017", "Crews contain 75% of the Cowbell fire", "https://www.winknews.com/news/collier/cowbell-fire-75-percent-contained/article_ce9dbd71-943d-58d1-991e-716b15e1c91b.html"],
@@ -40,33 +39,25 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
   const format = acres => acres > 0 && acres < 1 ? "<1" : number.format(acres);
-  const florida = "All Florida parks";
-  const mapBounds = [[23.8, -88.3], [31.75, -79.3]];
+  const both = "Both sites";
+  const mapBounds = [[23.7, -83.5], [27.4, -78.5]];
   const places = new Map();
+  const sites = [];
   let map, data, selected, year, timer, active, overlay, cumulative = false;
   const eventLabels = [];
 
-  function buildStories({ storms, fires, mangroves }) {
+  function buildStories({ irma, fires, mangroves }) {
     const studies = {
       "Mangrove study": "https://www.nature.com/articles/s41467-021-24253-y",
       "Study map": "https://doi.org/10.1594/PANGAEA.920522",
     };
-    const windShare = storm => Math.round(storm.inside / data.parks.loss[storm.year - data.first] * 100);
     stories.irma = {
-      name: florida, year: 2017, date: "September 10, 2017",
-      metric: `${format(places.get(everglades).loss[2017 - data.first])} acres`,
-      caption: "Tree cover loss in Everglades National Park in 2017",
-      storm: storms.irma, bounds: [[24.45, -82.25], [26.7, -80.2]],
-      text: `Water trapped behind coastal ridges drowned mangroves after Irma. The Everglades accounted for 83% of Florida’s park loss. Statewide, ${format(storms.irma.inside)} acres (${windShare(storms.irma)}%) fell inside the estimated hurricane-force wind zone. Overlap alone doesn’t prove cause.`,
+      name: both, year: irma.year, date: "September 10, 2017",
+      metric: `${format(irma.inside)} acres`,
+      caption: "Tree cover loss across both sites inside Irma’s estimated hurricane-force wind zone in 2017",
+      storm: irma, bounds: [[24.45, -82.25], [26.7, -80.2]],
+      text: `The wind zone covered all the loss detected at both sites in 2017, including ${format(places.get(everglades).loss[irma.year - data.first])} acres in the Everglades. Some loss in Big Cypress also fell within wildfire perimeters. Overlap alone doesn’t establish the cause.`,
       sources: { "NOAA report": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf", "Mangrove study": studies["Mangrove study"] },
-    };
-    stories.michael = {
-      name: florida, year: 2018, date: "October 10, 2018",
-      metric: `${format(storms.michael.inside)} acres`,
-      caption: "Park tree cover loss inside Michael’s estimated hurricane-force wind zone in 2018",
-      storm: storms.michael, bounds: [[29.6, -86.4], [31.06, -84.6]],
-      text: `Michael struck near Mexico Beach at Category 5 strength, uprooting trees as far inland as Torreya. The wind zone contained ${windShare(storms.michael)}% of Florida’s park loss. Overlap alone doesn’t prove cause.`,
-      sources: { "NOAA report": "https://www.nhc.noaa.gov/data/tcr/AL142018_Michael.pdf", "Forest study": "https://www.mdpi.com/2072-4292/12/7/1138" },
     };
     stories.bight = {
       name: "Snake Bight", year: 2017, date: "2017 · Everglades",
@@ -76,18 +67,8 @@
     };
     stories.ever = {
       name: everglades, year: 2018, date: "2018 · South Florida",
-      text: `A year after Irma, the Everglades accounted for 53% of Florida’s park loss. Here, ${format(mangroves.everglades2018)} acres of loss overlapped mangroves with poor recovery, compared with ${format(mangroves.everglades2017)} in 2017. Detection can lag damage.`,
+      text: `A year after Irma, ${format(mangroves.everglades2018)} acres of loss in the Everglades overlapped mangroves that recovered poorly, compared with ${format(mangroves.everglades2017)} in 2017. Satellites can detect damage months after it happens.`,
       sources: studies,
-    };
-    stories.torreya = {
-      name: "Torreya State Park", year: 2018, date: "2018 · Panhandle",
-      text: "Michael tore through this hardwood forest. Loss rose nearly sixfold from 339 acres in 2017. Another 1,534 acres registered in 2019. Annual detections alone can’t distinguish delayed storm effects from later activity.",
-      sources: { "Park recovery": "https://www.floridastateparks.org/learn/hurricane-recovery-torreya-state-park" },
-    };
-    stories.caverns = {
-      name: "Florida Caverns State Park", year: 2018, date: "2018 · Panhandle",
-      text: "Park staff documented widespread treefall when Michael struck in October. Satellites recorded more than twice as much loss in 2019, at 510 acres. Some damage can take months to show up in annual maps.",
-      sources: { "Florida DEP report": "https://floridadep.gov/sites/default/files/Florida%20Caverns_Post-Hurricane%20Redevelopment_ARC%20Approved%20Amendment%2006.2022.pdf" },
     };
     stories.cypress = {
       name: cypress, year: 2016, date: "2016 · Big Cypress",
@@ -113,7 +94,7 @@
   }
 
   async function load(file) {
-    const response = await fetch(new URL(file, dataURL));
+    const response = await fetch(new URL(file + version, dataURL));
     if (!response.ok) throw new Error(`${file}: ${response.status}`);
     return response;
   }
@@ -183,21 +164,17 @@
   }
 
   const labelGroup = new Set();
-  const groups = { state: "State parks and trails", federal: "National Park Service", focus: "Study area", county: "Parks by county" };
-  const isPark = p => p.kind === "state" || p.kind === "federal";
   function visible(p) {
-    if (isPark(p)) return $(p.kind).checked;
-    return p.kind === "county" || p === selected;
+    return p.kind === "focus" ? p === selected : $(p.kind).checked;
   }
 
   function style(p) {
     const active = p === selected;
-    const county = p.kind === "county";
     return {
       color: colors[p.kind], fillColor: colors[p.kind],
-      weight: active ? 2.5 : county ? .7 : 1.5,
-      opacity: active ? 1 : county ? .25 : .95,
-      fillOpacity: county ? .025 : p.kind === "focus" ? 0 : active ? .16 : .1,
+      weight: active ? 2.5 : 1.5,
+      opacity: active ? 1 : .95,
+      fillOpacity: p.kind === "focus" ? 0 : active ? .16 : .1,
       dashArray: p.kind === "focus" ? "7 5" : null,
       smoothFactor: .5,
     };
@@ -209,7 +186,7 @@
       if (visible(p)) p.layer.setStyle(style(p)).addTo(map);
       else p.layer.remove();
     }
-    if (isPark(selected) && visible(selected)) selected.layer.bringToFront();
+    if (selected.layer && visible(selected)) selected.layer.bringToFront();
     drawLabels();
   }
 
@@ -246,9 +223,7 @@
   }
 
   function shortName(p) {
-    return p.name.replace(/ National (Park|Preserve|Seashore|Monument|Memorial)$/, "")
-      .replace(/ (Preserve |Historic )?State (Park|Trail)$/, "")
-      .replace("Timucuan Ecological and Historic Preserve", "Timucuan");
+    return p.name.replace(/ National (Park|Preserve)$/, "");
   }
 
   function drawLabels() {
@@ -257,35 +232,35 @@
     if (!$("labels").checked) return;
     const size = map.getSize();
     const blocked = [[size.x - 120, 0, size.x, 52], [0, 0, 49, 89]];
-    const candidates = [...places.values()].filter(p => p.layer && visible(p) &&
-      (p === selected || isPark(p)) && map.getBounds().contains(p.point));
+    const candidates = [...places.values()].filter(p => p.layer && visible(p) && map.getBounds().contains(p.point));
     if ($("evidence").checked) candidates.push(...eventLabels.filter(p => map.getBounds().contains(p.point)));
-    const priority = p => p === selected ? 100 : p.priority;
+    const priority = p => p === selected ? 100 : p.priority || 0;
     candidates.sort((a, b) => priority(b) - priority(a));
+    candidates.push(...cities.filter(city => map.getBounds().contains(city.point)));
     const zoom = map.getZoom();
     for (const p of candidates) {
       const active = p === selected;
-      if (!active && zoom < 8 && labelGroup.size >= (size.x < 460 ? 8 : 13)) break;
       const point = map.latLngToContainerPoint(p.point);
       const event = p.kind === "event";
-      const node = document.createElement(event ? "span" : "button");
+      const city = cities.includes(p);
+      const interactive = sites.includes(p);
+      const node = document.createElement(interactive ? "button" : "span");
       node.className = "park-label" + (active ? " active" : "");
-      node.style.setProperty("--color", p.color || colors[p.kind]);
+      if (city) node.classList.add("city-label");
+      else node.style.setProperty("--color", p.color || colors[p.kind]);
       node.title = p.name;
       node.setAttribute("aria-label", p.name);
       node.textContent = active || zoom >= 10 ? p.name : shortName(p);
-      if (node.textContent.length > 29 && !active && zoom < 10) continue;
       map.getPane("parkNames").append(node);
       const w = node.offsetWidth, h = node.offsetHeight;
-      const gap = zoom < 8 && !active ? 10 : 5;
+      const gap = zoom < 8 && !active && !city ? 10 : 5;
       // Try either side of the anchor; keep text out of map controls and other labels.
-      const leftFirst = point.x > size.x * .66;
+      const leftFirst = city ? point.x < size.x / 2 : point.x > size.x * .66;
       let placed = false;
       const sides = [leftFirst, !leftFirst];
-      // A fire can share an anchor with the preserve label. Move the text
-      // above or below the point before suppressing a conflicting label.
+      // Keep the marker in place if a nearby site label crowds the text.
       const positions = sides.map(left => [left, 0]);
-      if (event) for (const dy of [-20, 20]) sides.forEach(left => positions.push([left, dy]));
+      if (event || city) for (const dy of [-20, 20]) sides.forEach(left => positions.push([left, dy]));
       for (const [left, dy] of positions) {
         const x = Math.round(point.x - (left ? w : 0));
         const y = Math.round(point.y - h / 2 + dy);
@@ -313,7 +288,7 @@
         node.remove();
         continue;
       }
-      if (event) node.style.pointerEvents = "none";
+      if (!interactive) node.style.pointerEvents = "none";
       else {
         L.DomEvent.disableClickPropagation(node);
         node.addEventListener("click", () => choose(p));
@@ -323,9 +298,14 @@
   }
 
   function fit(animate = false) {
-    const bounds = active?.bounds || selected.layer?.getBounds() || [[24.48, -87.65], [31.03, -80]];
-    const padding = selected.layer ? [28, 39] : [15, 21];
-    const options = { padding, maxZoom: 16 };
+    let bounds = active?.bounds || selected.layer?.getBounds();
+    const options = { padding: selected.layer ? [28, 39] : [15, 21], maxZoom: 16 };
+    if (!bounds) {
+      bounds = L.latLngBounds(sites.map(p => p.layer.getBounds()));
+      cities.forEach(city => bounds.extend(city.point));
+      // Keep Fort Myers clear of the zoom controls on narrow screens.
+      options.paddingTopLeft = [60, 21];
+    }
     // The loss canvas is projected for a single zoom. Don't display old
     // pixels over a moving basemap. Leaflet cancels the previous flight.
     if (animate && !reduceMotion.matches && L.Browser.any3d) {
@@ -390,9 +370,14 @@
   function makeMap() {
     map = L.map("map", {
       maxBounds: mapBounds, maxBoundsViscosity: 1,
-      minZoom: 5.25, maxZoom: 17, zoomSnap: .125, zoomAnimation: false,
+      minZoom: 7, maxZoom: 17, zoomSnap: .125, zoomAnimation: false,
       scrollWheelZoom: false, attributionControl: false, fadeAnimation: false,
     });
+    for (const feature of data.features) {
+      const p = feature.properties;
+      p.layer = L.geoJSON(feature, { style: style(p), interactive: p.kind !== "focus" });
+      if (p.kind !== "focus") p.layer.on("click", () => choose(p));
+    }
     fit();
     enableTrackpadPinch();
     L.control.attribution({ prefix: false }).addTo(map);
@@ -417,16 +402,6 @@
     map.createPane("events").style.zIndex = 420;
     overlay = L.layerGroup().addTo(map);
     map.createPane("parkNames").style.zIndex = 550;
-    for (const feature of data.features) {
-      const p = feature.properties;
-      p.layer = L.geoJSON(feature, { style: style(p) }).on("click", () => choose(p));
-      const bounds = p.layer.getBounds();
-      const span = bounds.getNorth() - bounds.getSouth() + bounds.getEast() - bounds.getWest();
-      // Keep representatives from both systems visible across the peninsula.
-      const landmarks = ["Big Cypress", "Florida Caverns", "Everglades", "Paynes Prairie", "Myakka River", "Gulf Islands", "Canaveral"];
-      const priority = landmarks.indexOf(shortName(p));
-      p.priority = priority < 0 ? span : 10 - priority;
-    }
     map.on("zoom", event => {
       if (event.pinch) drawLoss();
     });
@@ -473,10 +448,7 @@
   }
 
   function rank() {
-    const group = $("group").value;
-    const items = [...places.values()].filter(p => (group === "parks" ? isPark(p) : p.kind === group) && total(p) > 0)
-      .sort((a, b) => total(b) - total(a)).slice(0, 3);
-    $("ranking").replaceChildren(...items.map(p => {
+    $("ranking").replaceChildren(...sites.map(p => {
       const item = document.createElement("li");
       const button = document.createElement("button");
       const value = document.createElement("strong");
@@ -551,23 +523,19 @@
 
   function context() {
     $("context").hidden = false;
-    if (selected.name === florida && !cumulative && [2017, 2018].includes(year)) {
-      $("context").textContent = year === 2017
-        ? "Park loss rose from 4,408 acres in 2016 to 53,093 in 2017. Everglades National Park accounted for 83% of that year’s park loss."
-        : "Of 24,663 acres lost in parks, 53% were in the Everglades and 21% in Big Cypress.";
-    } else if (selected.kind === "county") {
-      $("context").textContent = `Only loss within state parks and National Park Service sites in ${selected.name} is counted.`;
-    } else if (selected.kind === "focus") {
-      $("context").textContent = "The dashed study window includes Snake Bight and nearby shores in Everglades National Park. Loss peaked in 2017 after a quiet 2016.";
-    } else if (selected.name === florida) {
-      $("context").textContent = "Choose a park or county to see its record. Zoom in for more park names and individual loss pixels.";
+    if (!cumulative && year > data.first) {
+      const previous = selected.loss[year - data.first - 1];
+      const current = total(selected);
+      $("context").textContent = `Tree cover loss ${current > previous ? "rose" : "fell"} from ${format(previous)} acres in ${year - 1} to ${format(current)} acres in ${year}.`;
+    } else if (selected.name === both) {
+      $("context").textContent = "Select the Everglades or Big Cypress to see its annual record.";
     } else {
-      $("context").textContent = "Figures cover this site only. The map also shows loss in nearby protected parks.";
+      $("context").textContent = "The chart covers this site only. The map shows loss in both sites.";
     }
   }
 
   function render() {
-    $("loss-key").textContent = `${year} park loss`;
+    $("loss-key").textContent = `${year} loss`;
     $("past-key").hidden = !cumulative || year === data.first;
     if (active) return;
     context();
@@ -580,7 +548,7 @@
     $("later").disabled = year === data.last;
     $("place").textContent = selected.name;
     $("total").textContent = format(total(selected));
-    $("period").textContent = `Tree cover loss in parks · ${cumulative && year !== data.first ? `${data.first}–` : ""}${year}`;
+    $("period").textContent = `Tree cover loss · ${cumulative && year !== data.first ? `${data.first}–` : ""}${year}`;
     [...$("bars").children].forEach((bar, i) => {
       bar.setAttribute("aria-pressed", i === year - data.first);
       bar.classList.toggle("past", cumulative && i < year - data.first);
@@ -613,7 +581,7 @@
   }
 
   let priorView;
-  const layerControls = ["state", "federal", "labels"];
+  const layerControls = ["EVER", "BICY", "labels"];
   function exitTour() {
     if (!active) return;
     year = priorView.year;
@@ -644,7 +612,7 @@
     const wasTour = !!active;
     selected = place;
     $("area").value = place.name;
-    if (isPark(place) && !restore) $(place.kind).checked = true;
+    if (sites.includes(place) && !restore) $(place.kind).checked = true;
     if (story) {
       cumulative = false;
       year = story.year;
@@ -674,19 +642,10 @@
   }
 
   function controls() {
-    $("area").replaceChildren(new Option(florida, florida));
-    for (const [kind, title] of Object.entries(groups)) {
-      const group = document.createElement("optgroup");
-      group.label = title;
-      for (const p of places.values()) {
-        if (p.kind === kind) group.append(new Option(p.name, p.name));
-      }
-      $("area").append(group);
-    }
+    $("area").replaceChildren(new Option(both, both), ...sites.map(p => new Option(p.name, p.name)));
     $("area").disabled = false;
     $("area").onchange = () => choose(places.get($("area").value));
-    $("group").onchange = rank;
-    $("reset").onclick = () => choose(places.get(florida));
+    $("reset").onclick = () => choose(places.get(both));
     $("year").oninput = () => { play(false); year = +$("year").value; render(); };
     $("earlier").onclick = () => { play(false); year--; render(); };
     $("later").onclick = () => { play(false); year++; render(); };
@@ -713,9 +672,12 @@
     data = areas;
     if (pixels.length !== data.parks.ends.at(-1)) throw new Error("Incomplete park layer");
     parkPixels = pixels;
-    selected = { name: florida, loss: data.parks.loss };
-    places.set(florida, selected);
-    for (const feature of data.features) places.set(feature.properties.name, feature.properties);
+    selected = { name: both, loss: data.parks.loss };
+    places.set(both, selected);
+    for (const { properties } of data.features) {
+      places.set(properties.name, properties);
+      if (properties.kind !== "focus") sites.push(properties);
+    }
     buildStories(events);
     year = data.first + selected.loss.indexOf(Math.max(...selected.loss));
     makeMap();
@@ -726,6 +688,6 @@
 
   init().catch(error => {
     console.error(error);
-    status("The Florida monitor could not load. Check your connection and refresh.");
+    status("The map could not load. Check your connection and refresh.");
   });
 })();

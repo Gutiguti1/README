@@ -3,7 +3,6 @@
 import gzip
 import json
 import unittest
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -17,18 +16,21 @@ EVENTS = json.loads((ROOT / "events.json").read_text())
 PLACES = {f["properties"]["name"]: f["properties"] for f in DATA["features"]}
 
 
-class FloridaLoss(unittest.TestCase):
+class EvergladesAndBigCypressLoss(unittest.TestCase):
     def test_places(self):
         self.assertEqual(len(PLACES), len(DATA["features"]))
-        self.assertEqual(Counter(p["kind"] for p in PLACES.values()),
-                         {"state": 179, "federal": 11, "county": 67, "focus": 1})
+        self.assertEqual({name: p["kind"] for name, p in PLACES.items()}, {
+            "Everglades National Park": "EVER",
+            "Big Cypress National Preserve": "BICY",
+            "Snake Bight": "focus",
+        })
+        self.assertEqual((DATA["first"], DATA["last"]), (2001, 2025))
         for f in DATA["features"]:
             polygon = shape(f["geometry"])
             self.assertTrue(polygon.is_valid and not polygon.is_empty, f["properties"]["name"])
-            self.assertGreaterEqual(polygon.bounds[0], -87.64)  # no Mississippi
             self.assertEqual(len(f["properties"]["loss"]), DATA["last"] - DATA["first"] + 1)
-        counties = np.array([p["loss"] for p in PLACES.values() if p["kind"] == "county"])
-        np.testing.assert_allclose(counties.sum(axis=0), DATA["parks"]["loss"], atol=.34, rtol=0)
+        sites = [p["loss"] for p in PLACES.values() if p["kind"] != "focus"]
+        np.testing.assert_allclose(np.sum(sites, axis=0), DATA["parks"]["loss"], atol=.011, rtol=0)
 
     def test_stories(self):
         # Guard the independent detection years, not the dates of nearby events.
@@ -37,19 +39,16 @@ class FloridaLoss(unittest.TestCase):
         bight = PLACES["Snake Bight"]["loss"]
         self.assertEqual((np.argmax(bight) + DATA["first"], round(max(bight))), (2017, 3079))
         self.assertTrue(np.all(np.array(bight) <= PLACES["Everglades National Park"]["loss"]))
-        caverns = PLACES["Florida Caverns State Park"]["loss"]
-        self.assertEqual([round(x) for x in caverns[17:19]], [232, 510])
 
     def test_storm_comparisons(self):
-        for name, year, inside in [("irma", 2017, 48633), ("michael", 2018, 2650)]:
-            record = EVENTS["storms"][name]
-            self.assertEqual(record["year"], year)
-            self.assertEqual(round(record["inside"]), inside)
-            self.assertTrue(shape(record["wind"]).intersects(shape(record["track"])))
-            self.assertLessEqual(inside, DATA["parks"]["loss"][year - DATA["first"]])
-        for i, percent in [(16, 83), (17, 53)]:
+        self.assertEqual(set(EVENTS), {"irma", "mangroves", "fires"})
+        record = EVENTS["irma"]
+        self.assertEqual(record["year"], 2017)
+        self.assertEqual(record["inside"], DATA["parks"]["loss"][2017 - DATA["first"]])
+        self.assertTrue(shape(record["wind"]).intersects(shape(record["track"])))
+        for i, expected in [(16, 44198), (17, 13164)]:
             loss = PLACES["Everglades National Park"]["loss"][i]
-            self.assertEqual(round(loss / DATA["parks"]["loss"][i] * 100), percent)
+            self.assertEqual(round(loss), expected)
             low = EVENTS["mangroves"][f"everglades{i + DATA['first']}"]
             local = EVENTS["mangroves"][f"bight{i + DATA['first']}"]
             self.assertTrue(0 < local < low < loss)
@@ -73,9 +72,6 @@ class FloridaLoss(unittest.TestCase):
         self.assertEqual(parks["ends"][0], 0)
         self.assertEqual(parks["ends"][-1], len(cells))
         self.assertTrue(np.all(np.diff(parks["ends"]) > 0))
-        for kind in ("state", "federal"):
-            records = [p["loss"] for p in PLACES.values() if p["kind"] == kind]
-            self.assertTrue(np.all(np.max(records, axis=0) <= parks["loss"]))
 
     def test_map_matches_park_totals(self):
         self.assertNotIn("statewide", DATA)
@@ -87,7 +83,7 @@ class FloridaLoss(unittest.TestCase):
         ends = DATA["parks"]["ends"]
         annual = np.add.reduceat(pixel_acres()[cells // WIDTH], ends[:-1])
         np.testing.assert_allclose(annual, DATA["parks"]["loss"], atol=.005, rtol=0)
-        self.assertEqual(annual[16:18].round().tolist(), [53093, 24663])
+        self.assertEqual(annual[16:18].round().tolist(), [47240, 18298])
 
 
 if __name__ == "__main__":
