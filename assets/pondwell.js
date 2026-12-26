@@ -1,21 +1,6 @@
 /* Pondwell Carbon lightbox (portfolio/pondwell.html). Matches the Photography tab dialog behavior. */
 (function () {
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var whale = document.querySelector("#particle-whale video");
-  if (whale && !reducedMotion.matches && "IntersectionObserver" in window) {
-    // Start once, in view. Native controls take over after that, including pause.
-    var observer = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      if (whale.paused && whale.currentTime === 0 && !reducedMotion.matches) {
-        whale.play().catch(function () { /* Use the native play button. */ });
-      }
-    });
-    observer.observe(whale);
-    reducedMotion.addEventListener("change", function () {
-      if (reducedMotion.matches) whale.pause();
-    });
-  }
 
   var grid = document.getElementById("pondwell-grid");
   var dialog = document.getElementById("pondwell-dialog");
