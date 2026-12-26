@@ -18,7 +18,7 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
 
 1. Marketing (`portfolio/marketing.html` redirects to Design):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
-   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Earth Pixel Stretch, Birds of Florida, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), The Climate Hourglass, and [The CDR Stack](https://aguti.xyz/portfolio/animations.html#cdr-stack), an interactive guide to five carbon dioxide removal pathways.
+   - [Animations](https://aguti.xyz/portfolio/animations.html), featuring Planet in Pixels, Birds of Florida, [Climate Stripes](https://aguti.xyz/portfolio/animations.html#climate-stripes), The Climate Hourglass, and [The CDR Stack](https://aguti.xyz/portfolio/animations.html#cdr-stack), an interactive guide to five carbon dioxide removal pathways.
    - [Videos](https://aguti.xyz/portfolio/videos.html), featuring Pondwell Carbon’s coastal algae farm animation and Living Water logo reveal.
 2. Business Intelligence:
    - [PortMiami Digital Twin](https://aguti.xyz/portfolio/portmiami.html), an interactive 3D harbor with recent vessel reports, crane availability, cameras, conditions and browser-local replay.
