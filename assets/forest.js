@@ -231,7 +231,7 @@
     labelGroup.clear();
     if (!$("labels").checked) return;
     const size = map.getSize();
-    const blocked = [[size.x - 120, 0, size.x, 52], [0, 0, 49, 89]];
+    const blocked = [[0, 0, 49, 89]];
     const candidates = [...places.values()].filter(p => p.layer && visible(p) && map.getBounds().contains(p.point));
     if ($("evidence").checked) candidates.push(...eventLabels.filter(p => map.getBounds().contains(p.point)));
     const priority = p => p === selected ? 100 : p.priority || 0;
@@ -645,7 +645,6 @@
     $("area").replaceChildren(new Option(both, both), ...sites.map(p => new Option(p.name, p.name)));
     $("area").disabled = false;
     $("area").onchange = () => choose(places.get($("area").value));
-    $("reset").onclick = () => choose(places.get(both));
     $("year").oninput = () => { play(false); year = +$("year").value; render(); };
     $("earlier").onclick = () => { play(false); year--; render(); };
     $("later").onclick = () => { play(false); year++; render(); };

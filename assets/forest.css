@@ -25,7 +25,7 @@
 .forest :focus-visible { outline: 3px solid #975000; outline-offset: -2px; }
 .forest a { color: var(--accent); text-underline-offset: 2px; }
 .forest-header, .forest-header h2, .forest-playback, .forest-modes, .forest-tools button,
-.forest-axis, .forest-rank button, #reset {
+.forest-axis, .forest-rank button {
   display: flex;
   align-items: center;
 }
@@ -272,7 +272,7 @@
   border-color: #fff;
 }
 .forest-stage .leaflet-bar { border: 0; box-shadow: 0 2px 5px #0004; }
-.forest-stage .leaflet-bar a, .forest-stage .leaflet-bar a:hover, #reset {
+.forest-stage .leaflet-bar a, .forest-stage .leaflet-bar a:hover {
   background: #0c2637f5;
   color: #f5fdff;
   border: 1px solid #ffffff40;
@@ -282,7 +282,7 @@
   height: 34px;
   width: 34px;
 }
-.forest-stage .leaflet-bar a:hover, #reset:hover { background: var(--accent); }
+.forest-stage .leaflet-bar a:hover { background: var(--accent); }
 .forest-stage .leaflet-interactive:focus { outline: none; }
 .forest-stage .park-label {
   display: flex;
@@ -333,18 +333,6 @@
   text-shadow: 0 1px 2px #061622, 0 0 4px #061622, 0 0 6px #061622;
 }
 .city-label::before { width: 6px; height: 6px; }
-#reset {
-  position: absolute;
-  z-index: 401;
-  top: 10px;
-  right: 10px;
-  width: auto;
-  padding: 0 11px;
-  font-size: 14px;
-  gap: 6px;
-  font-weight: 600;
-}
-#reset svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 2; }
 #status, .forest-stage noscript {
   position: absolute;
   z-index: 402;
@@ -392,7 +380,7 @@
   grid-template-rows: minmax(0, 1fr);
   height: clamp(660px, 78svh, 740px);
 }
-.touring :is(.forest-tools, .forest-stats, .forest-rank, #reset) { display: none; }
+.touring :is(.forest-tools, .forest-stats, .forest-rank) { display: none; }
 /* A close-up can omit the event layer. Keep its legend row from resizing the map. */
 .touring .forest-legend { min-height: 76px; align-content: center; }
 @container (width < 660px) {
