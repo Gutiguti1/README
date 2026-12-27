@@ -67,36 +67,36 @@
         "report": "In service"
       }
     ],
-    "fetched": 1798389344
+    "fetched": 1798405411
   },
   "sky": {
     "data": {
-      "obsTime": 1798386780,
+      "obsTime": 1798404780,
       "visib": "10+",
       "cover": "OVC",
       "wxString": null
     },
-    "fetched": 1798389348
+    "fetched": 1798405411
   },
   "storms": {
     "data": [],
-    "fetched": 1798389348
+    "fetched": 1798405411
   },
   "aqi": {
     "data": [
       {
-        "observed": "2026-12-27T11:00:00-05:00",
+        "observed": "2026-12-27T15:00:00-05:00",
         "pollutant": "PM2.5",
         "aqi": 39,
         "category": "Good"
       },
       {
-        "observed": "2026-12-27T11:00:00-05:00",
+        "observed": "2026-12-27T15:00:00-05:00",
         "pollutant": "OZONE",
         "aqi": 35,
         "category": "Good"
       }
     ],
-    "fetched": 1798389348
+    "fetched": 1798405411
   }
 }
