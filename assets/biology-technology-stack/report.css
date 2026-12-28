@@ -102,7 +102,7 @@
   .book-controls .jump { font-size: .85rem; }
 }
 @media print {
-  .site-header, .intro-card, .site-footer, .book-controls, .downloads { display: none; }
+  .site-header, .books-intro, .site-footer, .book-controls, .downloads { display: none; }
   .viewport, .viewport.zoomed { padding: 0; overflow: visible; }
   .stack { width: 100%; }
   .leaf { break-after: page; break-inside: avoid; box-shadow: none; }

@@ -14,7 +14,7 @@ Live site: https://aguti.xyz/
 
 The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
-The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists its projects by name, and each project page links back to the directory with **All projects**.
+The AI Portfolio opens a directory at `portfolio/index.html`. Keep the green portfolio introduction on the directory only. Each project page has a screen-reader heading with the project name, an **All projects** link back to the directory, and a short `books-intro` description below the breadcrumb.
 
 1. Marketing (`portfolio/marketing.html` redirects to Design):
    - [Design](https://aguti.xyz/portfolio/pondwell.html), brand design visuals with a click-to-enlarge lightbox (ocean carbon removal animation, animated rotating diatom graphic, carbon capture poster, painted algae pond visual, Pondwell Carbon liquid mark poster, A new kind of agriculture poster, Algae Carbon Capture poster, Algae Carbon Capture billboard mockup, Reforestation Carbon Credits webinar poster, and Carbon Credit Webinar poster).
