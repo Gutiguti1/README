@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T11:50:15Z",
+ "generated_at": "2026-12-28T14:42:20Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -22,8 +22,9 @@
    "key": "ep-oeil",
    "name": "European Parliament Legislative Observatory (Open Data API)",
    "url": "https://data.europarl.europa.eu/",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "count": 0,
+   "error": "https://data.europarl.europa.eu/api/v2/procedures/2021-0213?format=application%2Fld%2Bjson: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "key": "eurlex-national",
@@ -36,25 +37,22 @@
    "key": "eurlex-oj",
    "name": "EUR-Lex RSS: Parliament and Council legislation",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162",
-   "ok": false,
-   "count": 0,
-   "error": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162: The read operation timed out"
+   "ok": true,
+   "count": 3
   },
   {
    "key": "eurlex-ojl",
    "name": "EUR-Lex RSS: Official Journal L acts",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165",
-   "ok": false,
-   "count": 0,
-   "error": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=165: The read operation timed out"
+   "ok": true,
+   "count": 3
   },
   {
    "key": "eurlex-com",
    "name": "EUR-Lex RSS: Commission proposals",
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161",
-   "ok": false,
-   "count": 0,
-   "error": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161: HTTP Error 404: Not Found"
+   "ok": true,
+   "count": 0
   },
   {
    "key": "hys",
@@ -103,7 +101,7 @@
    "name": "Germany: Bundesgesetzblatt",
    "url": "https://www.recht.bund.de/",
    "ok": true,
-   "count": 19
+   "count": 20
   },
   {
    "key": "de-bmukn",
@@ -169,6 +167,24 @@
   }
  ],
  "items": [
+  {
+   "id": "bgbl:2026/427",
+   "title": "Gesetz zur Änderung des Wärmeplanungsgesetzes",
+   "summary": "Gesetz published in the Federal Law Gazette (BGBl. 2026 I Nr. 427 vom 28.12.2026), subject area Energieversorgung.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/427",
+   "date": "2026-12-28",
+   "jurisdiction": "DE",
+   "topic": "energy",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-28T14:42:20Z",
+   "last_changed": "2026-12-28T14:42:20Z",
+   "change": "new",
+   "hash": "83649198c9d7bb31",
+   "source_key": "de-bgbl"
+  },
   {
    "id": "senat:7e5c5b8846cc",
    "title": "Lutte contre les dépôts illégaux de déchets - texte N° 44",
@@ -780,7 +796,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-14T23:06:27Z",
-   "change": "new",
+   "change": "updated",
    "hash": "3d8edd1b2b2edd17",
    "source_key": "hys"
   },
@@ -798,7 +814,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:40:09Z",
-   "change": "new",
+   "change": null,
    "hash": "9438e9c483773971",
    "source_key": "press"
   },
@@ -816,7 +832,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "f377bbe600c022f9",
    "source_key": "news-env"
   },
@@ -834,7 +850,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "f57cd4a6292bc1b9",
    "source_key": "eurlex-ojl"
   },
@@ -852,7 +868,7 @@
    "procedure_url": null,
    "first_seen": "2026-11-13T06:00:00Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "updated",
+   "change": null,
    "hash": "bb567401357021e1",
    "source_key": "hys"
   },
@@ -870,7 +886,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "88fdfaa56b54ea16",
    "source_key": "de-bmukn"
   },
@@ -888,7 +904,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "ad89299b7ffaadc4",
    "source_key": "news-env"
   },
@@ -906,7 +922,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "31b63062cc4a638c",
    "source_key": "de-bgbl"
   },
@@ -924,7 +940,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "0d3c77e6026e70f6",
    "source_key": "fr-senat"
   },
@@ -942,7 +958,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "da070c8ecbdd568d",
    "source_key": "de-bmukn"
   },
@@ -960,7 +976,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "9b1248b66b5b7779",
    "source_key": "news-env"
   },
@@ -978,7 +994,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "a55b900a2eedbdc3",
    "source_key": "es-boe"
   },
@@ -996,7 +1012,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "b3af667b4e2813e9",
    "source_key": "de-bgbl"
   },
@@ -1014,7 +1030,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "59ed4d845bbd7cdd",
    "source_key": "de-bgbl"
   },
@@ -1032,7 +1048,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "b37af80559b687a2",
    "source_key": "news-env"
   },
@@ -1050,7 +1066,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "3d56c3efdcfe9df7",
    "source_key": "news-env"
   },
@@ -1068,7 +1084,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "099ff71dd206a0ec",
    "source_key": "es-boe"
   },
@@ -1086,7 +1102,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "1fe81d2e8b3ff6df",
    "source_key": "es-boe"
   },
@@ -1104,7 +1120,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "474c16e408561045",
    "source_key": "es-boe"
   },
@@ -1122,7 +1138,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "2b9380da3aa7411f",
    "source_key": "news-clima"
   },
@@ -1140,7 +1156,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "3be1796471dfb905",
    "source_key": "eurlex-oj"
   },
@@ -1158,7 +1174,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "959fcc24b62f5fa9",
    "source_key": "es-boe"
   },
@@ -1176,7 +1192,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "3de5cb7e82e49d5a",
    "source_key": "es-boe"
   },
@@ -1194,7 +1210,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "a2bfec62dde819b2",
    "source_key": "es-boe"
   },
@@ -1212,7 +1228,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "a08780cd4d3d69df",
    "source_key": "es-boe"
   },
@@ -1230,7 +1246,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "132749a0524f6745",
    "source_key": "nl-stb"
   },
@@ -1248,7 +1264,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "95d59b2de31694bd",
    "source_key": "nl-stb"
   },
@@ -1266,7 +1282,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "2dd47d9bed0d37f3",
    "source_key": "news-env"
   },
@@ -1284,7 +1300,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "e7149fd15015d196",
    "source_key": "hys"
   },
@@ -1302,7 +1318,7 @@
    "procedure_url": null,
    "first_seen": "2026-11-13T06:00:00Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "updated",
+   "change": null,
    "hash": "b4861ecf1739b67f",
    "source_key": "hys"
   },
@@ -1320,7 +1336,7 @@
    "procedure_url": null,
    "first_seen": "2026-11-13T06:00:00Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "updated",
+   "change": null,
    "hash": "9ce876c66e64e3da",
    "source_key": "hys"
   },
@@ -1338,7 +1354,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "1a28357123204ac8",
    "source_key": "hys"
   },
@@ -1356,7 +1372,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "2545f7b2c6efc245",
    "source_key": "efrag"
   },
@@ -1374,7 +1390,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "11c975cd53ca8472",
    "source_key": "de-bgbl"
   },
@@ -1395,7 +1411,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "ab11625c5796623a",
    "source_key": "eurlex-national"
   },
@@ -1413,7 +1429,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "03f63d41e93884b6",
    "source_key": "es-boe"
   },
@@ -1431,7 +1447,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "c5730ac3cb8ac111",
    "source_key": "es-boe"
   },
@@ -1449,7 +1465,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-13T22:36:54Z",
-   "change": "new",
+   "change": null,
    "hash": "8f34732ad2bfab10",
    "source_key": "es-boe"
   },
@@ -3459,28 +3475,6 @@
    "source_key": "nl-stb"
   },
   {
-   "id": "eurlex:52021PC0563",
-   "title": "Proposal to amend the Energy Taxation Directive",
-   "official_title": "COM(2021) 563",
-   "summary": "Commission proposal COM(2021) 563 Proposal for a COUNCIL DIRECTIVE restructuring the Union framework for the taxation of energy products and electricity (recast). Parliament stage: first reading; latest step committee adopting opinion on 5 November 2025.",
-   "source": "EUR-Lex (Commission proposals)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0563",
-   "date": "2025-11-05",
-   "jurisdiction": "EU",
-   "topic": "energy",
-   "status": "proposed",
-   "tags": [
-    "Fit for 55"
-   ],
-   "procedure": "2021/0213(CNS)",
-   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0213(CNS)",
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "4b1744c9f7ac1790",
-   "source_key": "eurlex-proposals"
-  },
-  {
    "id": "nim:b91310bc-c9be-4683-893f-4c57864fcc45",
    "title": "Décret n° 2025-1048 du 30 octobre 2025 relatif à la sixième période du dispositif des certificats d'économies d'énergie",
    "summary": "French measure transposing the Energy Efficiency Directive, published in Journal Officiel de la République Française (JORF) on 4 November 2025.",
@@ -5288,6 +5282,28 @@
    "change": null,
    "hash": "7a687fe8f1a54511",
    "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:52021PC0563",
+   "title": "Proposal to amend the Energy Taxation Directive",
+   "official_title": "COM(2021) 563",
+   "summary": "Commission proposal COM(2021) 563 Proposal for a COUNCIL DIRECTIVE restructuring the Union framework for the taxation of energy products and electricity (recast).",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0563",
+   "date": "2021-07-14",
+   "jurisdiction": "EU",
+   "topic": "energy",
+   "status": "proposed",
+   "tags": [
+    "Fit for 55"
+   ],
+   "procedure": "2021/0213(CNS)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0213(CNS)",
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-28T14:42:20Z",
+   "change": "updated",
+   "hash": "82d0c65f32001333",
+   "source_key": "eurlex-proposals"
   },
   {
    "id": "eurlex:32021R1416",
