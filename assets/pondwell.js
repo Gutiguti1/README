@@ -15,7 +15,7 @@
     diatom: document.getElementById("pondwell-dialog-diatom"),
     poster: document.getElementById("pondwell-dialog-poster"),
     pond: document.getElementById("pondwell-dialog-pond"),
-    reforestation: document.getElementById("pondwell-dialog-reforestation"),
+    "algae-credits": document.getElementById("pondwell-dialog-algae-credits"),
     agriculture: document.getElementById("pondwell-dialog-agriculture"),
     "algae-capture": document.getElementById("pondwell-dialog-algae-capture"),
     "algae-billboard": document.getElementById("pondwell-dialog-algae-billboard"),
