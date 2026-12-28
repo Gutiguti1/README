@@ -1,4 +1,4 @@
-"""Regenerate a flipbook: python3 scripts/carbon_booklet.py [biology-technology-stack]
+"""Regenerate a flipbook: python3 scripts/carbon_booklet.py biology-technology-stack
 
 Requires PyMuPDF. Outlined glyphs keep the PDF's embedded fonts and positioning
 at any zoom. The original text and link annotations remain accessible in HTML.
@@ -15,11 +15,6 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 # Preserve existing links into the report, in the order of the PDF bookmarks.
 REPORTS = {
-    "carbon-removal-frontiers": ("Carbon-Removal-Frontiers-Expanded-2026.pdf", (
-        "cover", "contents", "methodology", "photosynthesis", "soil-carbon",
-        "air-capture", "electric-capture", "light-driven-capture", "materials-discovery",
-        "ocean-uptake", "building-materials", "mineral-storage",
-    )),
     "biology-technology-stack": ("Biology-Technology-Stack.pdf", (
         "cover", "technology-stack", "read", "predict", "design", "edit", "build", "test",
     )),
@@ -69,7 +64,7 @@ def render(page, title, assets, ids):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("report", nargs="?", choices=REPORTS, default="carbon-removal-frontiers")
+    parser.add_argument("report", choices=REPORTS)
     report = parser.parse_args().report
     filename, ids = REPORTS[report]
     assets = ROOT / "assets" / report
