@@ -11,6 +11,7 @@
   <link rel="preload" href="../assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=20261223x">
   <style>
+    .books-intro p + p { margin-top: .75em; }
     .harbor-view { display: block; width: 100%; height: clamp(560px, 80svh, 820px); border: 0; background: #123f50; }
     .harbor-link { margin: .6rem 0 0; text-align: right; }
     @media (max-width: 900px) { .harbor-view { height: clamp(660px, 86svh, 850px); } }
@@ -41,7 +42,9 @@
     </nav>
 
     <article class="books-intro" aria-label="About PortMiami Digital Twin">
-      <p>You can watch a ship come into PortMiami, but it’s hard to see what’s happening across the whole port. I built this 3D view to put vessel traffic, crane availability, and weather in one place.</p>
+      <p>As a resident of Miami and former employee of Carnival Cruise Lines, I’ve always been interested in the city’s port system.</p>
+      <p>To explore this interest, I’ve used public data to build a “Digital Twin” of Miami’s port, bringing vessel movements, crane operations, and weather conditions into a single virtual 3D model.</p>
+      <p>A port manager could use a more developed version of this model to coordinate daily operations, solve bottlenecks, and improve the port’s overall productivity.</p>
     </article>
 
     <iframe class="harbor-view" title="PortMiami Digital Twin" src="../assets/portmiami/index.html" allowfullscreen></iframe>
