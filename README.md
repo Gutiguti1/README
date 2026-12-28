@@ -29,7 +29,6 @@ The AI Portfolio opens a directory at `portfolio/index.html`. Each section lists
    - [Carbon Credit Cash Flows](https://aguti.xyz/portfolio/cash-flow.html), an illustrative reforestation model with adjustable assumptions, payback, net present value, break-even pricing, scenario comparisons and CSV export.
    - [Startup Cash Runway](https://aguti.xyz/portfolio/runway.html)
 4. Research:
-   - [Carbon Removal Frontiers](https://aguti.xyz/portfolio/carbon-removal-frontiers.html), a scientific horizon scan of 18 studies across nine research themes, with the 12-page PDF and evidence workbook in `assets/carbon-removal-frontiers/`.
    - [AI, Engineered Biology & Carbon Removal](https://aguti.xyz/portfolio/biology-technology-stack.html), an eight-page research booklet on the six layers of bioengineering. After replacing `assets/biology-technology-stack/Biology-Technology-Stack.pdf`, run `python3 scripts/carbon_booklet.py biology-technology-stack` with PyMuPDF installed to refresh the pages and links.
    - [Looe Key Reef: Before & After Hurricane Irma](https://aguti.xyz/portfolio/research.html), an independent interactive 3D visualization of [Yates et al. (2024)](https://doi.org/10.5194/os-20-661-2024) using USGS seafloor surveys of Looe Key Reef. The standalone viewer and survey data are in `assets/reef/`.
    - [Tree Cover Loss in the Everglades and Big Cypress, 2001–2025](https://aguti.xyz/portfolio/forest.html), a satellite-based analysis of Hurricane Irma and the Big Cypress fires.
