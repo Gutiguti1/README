@@ -35,6 +35,18 @@
   text-align: left;
 }
 
+/* Keep the poster and billboard together on the last row. */
+.pondwell-card[data-pondwell-view="algae-capture"] {
+  grid-column-start: 1;
+}
+
+/* In two- and three-column grids, start a fresh row for the webinar pair. */
+@media (width < 1000px) {
+  .pondwell-card[data-pondwell-view="agriculture"] {
+    grid-column-start: 1;
+  }
+}
+
 .pondwell-card.is-compact {
   width: 70%;
   justify-self: start;
