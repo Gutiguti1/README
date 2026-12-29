@@ -179,7 +179,8 @@ chartModes(next => {
   drawChart();
 });
 form.oninput = update;
-form.onreset = () => queueMicrotask(update);
+// The reset event fires before the browser restores the default values.
+form.onreset = () => requestAnimationFrame(update);
 form.onsubmit = event => event.preventDefault();
 update();
 new ResizeObserver(drawChart).observe(chart);
