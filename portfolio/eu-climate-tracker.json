@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T14:42:20Z",
+ "generated_at": "2026-12-29T13:49:38Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -9,14 +9,14 @@
    "name": "EUR-Lex / Cellar SPARQL: key acts and amendments",
    "url": "https://publications.europa.eu/webapi/rdf/sparql",
    "ok": true,
-   "count": 77
+   "count": 79
   },
   {
    "key": "eurlex-proposals",
    "name": "EUR-Lex / Cellar SPARQL: pending Commission proposals",
    "url": "https://publications.europa.eu/webapi/rdf/sparql",
    "ok": true,
-   "count": 1
+   "count": 3
   },
   {
    "key": "ep-oeil",
@@ -167,6 +167,24 @@
   }
  ],
  "items": [
+  {
+   "id": "eurlex:32026D2826",
+   "title": "Commission Implementing Decision (EU) 2026/2826",
+   "summary": "amending Implementing Decision (EU) 2016/2323 as regards updates to the European List of ship recycling facilities",
+   "source": "EUR-Lex (Official Journal feed)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2826",
+   "date": "2026-12-29",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-29T13:49:38Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "new",
+   "hash": "64880c9979fab7f8",
+   "source_key": "eurlex-ojl"
+  },
   {
    "id": "bgbl:2026/427",
    "title": "Gesetz zur Änderung des Wärmeplanungsgesetzes",
@@ -546,6 +564,24 @@
    "source_key": "hys"
   },
   {
+   "id": "eurlex:32026R2835",
+   "title": "Regulation (EU) 2026/2835",
+   "summary": "Amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to… Changes the Batteries Regulation and the Fluorinated Gases Regulation.",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2835",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-29T13:49:38Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "new",
+   "hash": "aceeb4be66cdb31c",
+   "source_key": "eurlex-acts"
+  },
+  {
    "id": "eurlex:32026R2825",
    "title": "Regulation (EU) 2026/2825",
    "summary": "Amending Regulation (EU) 2024/1787 on the reduction of methane emissions in the energy sector as regards the postponement of certain obligations. Changes the Methane Emissions Regulation.",
@@ -561,6 +597,24 @@
    "last_changed": "2026-12-18T11:30:37Z",
    "change": "new",
    "hash": "efcc1d7528646147",
+   "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:32026R2810",
+   "title": "Regulation (EU) 2026/2810",
+   "summary": "Amending Regulations (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 and (EU) 2024/1781 as regards digitalisation and common specifications. Changes the Batteries Regulation and the Ecodesign for Sustainable Products Regulation (ESPR).",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2810",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-29T13:49:38Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "new",
+   "hash": "a8137c0f5d8bb7b9",
    "source_key": "eurlex-acts"
   },
   {
@@ -618,6 +672,69 @@
    "last_changed": "2026-12-18T11:30:37Z",
    "change": "updated",
    "hash": "1138e5cd14db38e4",
+   "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:32024R1781",
+   "title": "Ecodesign for Sustainable Products Regulation (ESPR)",
+   "official_title": "Regulation (EU) 2024/1781",
+   "summary": "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products, amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542 and repealing Directive 2009/125/EC. Amended once, most recently by Regulation (EU) 2026/2810 of 16 December 2026.",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1781",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "amended",
+   "tags": [
+    "Key regulation"
+   ],
+   "procedure_url": null,
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "updated",
+   "hash": "6f4a5b770b68ac77",
+   "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:32024R0573",
+   "title": "Fluorinated Gases Regulation",
+   "official_title": "Regulation (EU) 2024/573",
+   "summary": "Regulation (EU) 2024/573 on fluorinated greenhouse gases, amending Directive (EU) 2019/1937 and repealing Regulation (EU) No 517/2014. Amended once, most recently by Regulation (EU) 2026/2835 of 16 December 2026.",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R0573",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "amended",
+   "tags": [
+    "Key regulation"
+   ],
+   "procedure_url": null,
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "updated",
+   "hash": "d1917bd75228c695",
+   "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:32023R1542",
+   "title": "Batteries Regulation",
+   "official_title": "Regulation (EU) 2023/1542",
+   "summary": "Regulation (EU) 2023/1542 concerning batteries and waste batteries, amending Directive 2008/98/EC and Regulation (EU) 2019/1020 and repealing Directive 2006/66/EC. Amended 5 times, most recently by Regulation (EU) 2026/2810 of 16 December 2026.",
+   "source": "EUR-Lex (Publications Office)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542",
+   "date": "2026-12-16",
+   "jurisdiction": "EU",
+   "topic": "circular",
+   "status": "amended",
+   "tags": [
+    "Key regulation"
+   ],
+   "procedure_url": null,
+   "first_seen": "2026-11-13T06:00:00Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "updated",
+   "hash": "f3c3b76a21a32182",
    "source_key": "eurlex-acts"
   },
   {
@@ -796,7 +913,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-13T22:36:54Z",
    "last_changed": "2026-12-14T23:06:27Z",
-   "change": "updated",
+   "change": null,
    "hash": "3d8edd1b2b2edd17",
    "source_key": "hys"
   },
@@ -2358,27 +2475,6 @@
    "source_key": "eurlex-acts"
   },
   {
-   "id": "eurlex:32023R1542",
-   "title": "Batteries Regulation",
-   "official_title": "Regulation (EU) 2023/1542",
-   "summary": "Regulation (EU) 2023/1542 concerning batteries and waste batteries, amending Directive 2008/98/EC and Regulation (EU) 2019/1020 and repealing Directive 2006/66/EC. Amended 3 times, most recently by Commission Delegated Regulation (EU) 2026/1770 of 14 July 2026.",
-   "source": "EUR-Lex (Publications Office)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542",
-   "date": "2026-07-14",
-   "jurisdiction": "EU",
-   "topic": "circular",
-   "status": "amended",
-   "tags": [
-    "Key regulation"
-   ],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "642d63a9c0dcc941",
-   "source_key": "eurlex-acts"
-  },
-  {
    "id": "bgbl:2026/202",
    "title": "Verordnung zur Überführung der jährlichen Minderungsziele in Jahresemissionsgesamtmengen für die Jahre 2031 bis 2040",
    "summary": "Verordnung published in the Federal Law Gazette (BGBl. 2026 I Nr. 202 vom 14.07.2026), subject area Umweltschutz.",
@@ -3418,6 +3514,26 @@
    "source_key": "eurlex-acts"
   },
   {
+   "id": "eurlex:52025PC0943",
+   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
+   "official_title": "COM(2025) 943",
+   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011, 2017/2402, 2023/2631 and 2024/3005 as regards the further development of capital market…",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
+   "date": "2025-12-04",
+   "jurisdiction": "EU",
+   "topic": "finance",
+   "status": "proposed",
+   "tags": [],
+   "procedure": "2025/0383(COD)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
+   "first_seen": "2026-12-29T13:49:38Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "new",
+   "hash": "e65b17952b39a7e1",
+   "source_key": "eurlex-proposals"
+  },
+  {
    "id": "nim:66b0d405-8a57-44b7-91e7-f9a310b2bae0",
    "title": "Energieregeling",
    "summary": "Dutch measure transposing the Energy Efficiency Directive, published in Staatscourant (37730) on 19 November 2025.",
@@ -3692,6 +3808,28 @@
    "change": null,
    "hash": "49a6aff87215dcb3",
    "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:52025PC0565",
+   "title": "Proposal to amend the Social Climate Fund",
+   "official_title": "COM(2025) 565",
+   "summary": "Commission proposal COM(2025) 565 establishing the European Fund for economic, social and territorial cohesion, agriculture and rural, fisheries and maritime, prosperity and security for the period 2028-2034 and amending Regulation (EU) 2023/955 and Regulation (EU, Euratom)…",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0565",
+   "date": "2025-07-16",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "proposed",
+   "tags": [
+    "Fit for 55"
+   ],
+   "procedure": "2025/0240(COD)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0240(COD)",
+   "first_seen": "2026-12-29T13:49:38Z",
+   "last_changed": "2026-12-29T13:49:38Z",
+   "change": "new",
+   "hash": "2f3ce205c30ad586",
+   "source_key": "eurlex-proposals"
   },
   {
    "id": "eurlex:32025R1416",
@@ -4282,27 +4420,6 @@
    "source_key": "eurlex-acts"
   },
   {
-   "id": "eurlex:32024R1781",
-   "title": "Ecodesign for Sustainable Products Regulation (ESPR)",
-   "official_title": "Regulation (EU) 2024/1781",
-   "summary": "Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products, amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542 and repealing Directive 2009/125/EC. In force.",
-   "source": "EUR-Lex (Publications Office)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1781",
-   "date": "2024-06-13",
-   "jurisdiction": "EU",
-   "topic": "circular",
-   "status": "enacted",
-   "tags": [
-    "Key regulation"
-   ],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "b943fa6291739e18",
-   "source_key": "eurlex-acts"
-  },
-  {
    "id": "eurlex:32024L1788",
    "title": "Directive (EU) 2024/1788",
    "summary": "On common rules for the internal markets for renewable gas, natural gas and hydrogen, amending Directive (EU) 2023/1791 and repealing Directive 2009/73/EC (recast). Changes the Energy Efficiency Directive.",
@@ -4551,27 +4668,6 @@
    "change": null,
    "hash": "da6e861fb1583b83",
    "source_key": "eurlex-national"
-  },
-  {
-   "id": "eurlex:32024R0573",
-   "title": "Fluorinated Gases Regulation",
-   "official_title": "Regulation (EU) 2024/573",
-   "summary": "Regulation (EU) 2024/573 on fluorinated greenhouse gases, amending Directive (EU) 2019/1937 and repealing Regulation (EU) No 517/2014. In force.",
-   "source": "EUR-Lex (Publications Office)",
-   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R0573",
-   "date": "2024-02-07",
-   "jurisdiction": "EU",
-   "topic": "emissions",
-   "status": "enacted",
-   "tags": [
-    "Key regulation"
-   ],
-   "procedure_url": null,
-   "first_seen": "2026-11-13T06:00:00Z",
-   "last_changed": "2026-11-13T06:00:00Z",
-   "change": null,
-   "hash": "d9bd7e12a9bd9ebc",
-   "source_key": "eurlex-acts"
   },
   {
    "id": "nim:6561f47d-eddf-4e96-837e-58446c410036",
