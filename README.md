@@ -8,11 +8,13 @@ Live site: https://aguti.xyz/
 - [Resume](https://aguti.xyz/resume.html)
 - [AI Portfolio](https://aguti.xyz/portfolio/)
 - [Interests](https://aguti.xyz/interests.html) opens a directory with links to:
-  - [Photography](https://aguti.xyz/photography.html)
-  - [Reading](https://aguti.xyz/books.html)
-  - Writing: [LinkedIn Posts](https://aguti.xyz/posts.html)
+  - Photography: [Macro](photography.html?category=macro), [Nature](photography.html?category=nature), [City](photography.html?category=city)
+  - Reading: [My Bookshelf](books.html)
+  - Writing: [LinkedIn Posts](posts.html)
 
-The photography page links to https://www.instagram.com/alexguti_nature/ and reads follower and like counts from `instagram.json`. A GitHub Action fills that file from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
+Keep the green Interests introduction on the directory only. Each detail page has a screen-reader heading, an **All interests** link, and a `books-intro` description below the breadcrumb. The photography page uses the same category for the heading, breadcrumb, description, and gallery, defaulting to Macro.
+
+A GitHub Action fills `instagram.json` with follower and like counts from the Instagram Graph API when the repository secret `INSTAGRAM_ACCESS_TOKEN` is set. The secret’s value is not stored in this repository. If the secret is absent, the action leaves the site unchanged.
 
 The AI Portfolio opens a directory at `portfolio/index.html`. Keep the green portfolio introduction on the directory only. Each project page has a screen-reader heading with the project name, an **All projects** link back to the directory, and a short `books-intro` description below the breadcrumb.
 

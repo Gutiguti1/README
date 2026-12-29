@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photography · Interests · Alexander Gutierrez</title>
-  <meta name="description" content="Nature photographs by Alexander Gutierrez, and a link to @alexguti_nature on Instagram.">
+  <meta name="description" content="Macro, nature, and city photographs by Alexander Gutierrez.">
   <meta name="theme-color" content="#1d3c32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,17 +29,18 @@
     </nav>
   </header>
   <main id="content" tabindex="-1">
-    <article class="intro-card resume-card" aria-labelledby="interests-heading">
-      <div class="intro-copy">
-        <h1 id="interests-heading" class="sr-only">Interests</h1>
-        <p>Outside of work, I have a huge number of hobbies and interests.</p>
-        <p class="is-regular">I love tennis, volleyball, sailing, snowboarding, reading, writing, photography, podcasts, plant keeping, fish aquariums, and most recently 3D printing.</p>
-      </div>
-    </article>
+    <h1 class="sr-only" id="photo-heading">Macro Photography</h1>
     <nav class="project-path" aria-label="Interests">
       <a href="interests.html"><span aria-hidden="true">←&nbsp;</span>All interests</a>
-      <span aria-current="page">Photography</span>
+      <span aria-current="page" id="photo-path">Photography / Macro</span>
     </nav>
+
+    <article class="books-intro" aria-label="About my photography">
+      <p data-group="macro">What I love about macro photography is how much I’d otherwise miss. Take a look at the tiny hairs on the jumping spider’s legs or the individual facets of the dragonfly’s eyes.</p>
+      <p data-group="nature" hidden>I started photography in 2021 and hope to use it to support biodiversity conservation efforts. Here are a few of the animals I’ve photographed, from herons and iguanas to lions and cheetahs.</p>
+      <p data-group="city" hidden>When I photograph a city, I’m just as interested in the traffic as I am in the landmarks. I love the mix of colors in the motorbike helmets and the beach umbrellas.</p>
+    </article>
+
     <div class="photo-grid" id="photo-grid" data-filter="macro">
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/01-heron.jpg" data-full-width="1636" data-full-height="2000"><picture><source type="image/webp" srcset="assets/photos/thumbs/01-heron.webp"><img src="assets/photos/thumbs/01-heron.jpg" width="480" height="587" alt="Heron" loading="lazy" decoding="async"></picture></button>
       <button type="button" class="photo-card" data-group="nature" hidden data-full="assets/photos/large/02-night-heron.jpg" data-full-width="2000" data-full-height="1473"><picture><source type="image/webp" srcset="assets/photos/thumbs/02-night-heron.webp"><img src="assets/photos/thumbs/02-night-heron.jpg" width="480" height="354" alt="Night heron" loading="lazy" decoding="async"></picture></button>
@@ -92,6 +93,14 @@
             card.hidden = card.dataset.group !== category;
           });
         }
+        var active = grid.dataset.filter;
+        var label = active.charAt(0).toUpperCase() + active.slice(1);
+        document.title = label + " " + document.title;
+        document.getElementById("photo-heading").textContent = label + " Photography";
+        document.getElementById("photo-path").textContent = "Photography / " + label;
+        document.querySelectorAll(".books-intro [data-group]").forEach(function (description) {
+          description.hidden = description.dataset.group !== active;
+        });
         var lastWidth = 0;
 
         function layout() {
