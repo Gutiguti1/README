@@ -101,7 +101,7 @@
     if (s.changed) params.set("changed", "1");
     var query = params.toString();
     var url = window.location.pathname + (query ? "?" + query : "");
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(null, "", url + window.location.hash);
   }
 
   function haystack(item) {
