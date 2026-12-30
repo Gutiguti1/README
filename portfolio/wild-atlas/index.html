@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#185753">
+  <meta name="description" content="Explore Wild Atlas, a nature game by Alexander Gutierrez. Photograph wildlife, dive among coral reefs, and help injured animals return to the wild.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <title>Wild Atlas · Nature Explorer</title>
+  <link rel="stylesheet" href="style.css?v=30.6">
+  <link rel="stylesheet" href="journal.css?v=29.2">
+  <link rel="stylesheet" href="market.css?v=34.1">
+  <link rel="stylesheet" href="tracking.css?v=23">
+  <link rel="stylesheet" href="cabin-decor.css?v=34.2">
+  <link rel="stylesheet" href="exploration.css?v=34.0">
+  <link rel="stylesheet" href="worlds.css?v=36">
+</head>
+<body class="starting">
+  <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5Q16 3 12 6v15M6 9l2 .3M6 13l2 .3M16 9.3l2-.3m-2 4.3 2-.3"/>
+      </symbol>
+      <symbol id="audio" viewBox="0 0 24 24">
+        <path d="M11 4 6 9H3v6h3l5 5zM15 8q4 4 0 8m3-11q7 7 0 14"/>
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 6 9H3v6h3l5 5zM16 10l5 5m0-5-5 5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+      <symbol id="addIcon" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M4 3h12l5 5v12q0 1-1 1H4q-1 0-1-1V4q0-1 1-1ZM8 3v6h8V3M7 21v-8h10v8"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="bag" viewBox="0 0 24 24"><path d="M9 5V3h6v2M4 20V11C4 2 20 2 20 11v9q0 2-2 2H6q-2 0-2-2ZM7 21v-7h10v7M10 10h4"/></symbol>
+      <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-8M12 15C5 16 3 12 3 8c6 0 9 2 9 7Zm0-3c0-6 3-9 9-9 0 6-3 9-9 9ZM6 21h12"/></symbol>
+      <symbol id="antlerCoral" viewBox="0 0 24 24"><path d="M6 21h12M12 21V4m0 10-6-4V5m0 5L3 8m9 9 6-4V8m0 5 3-2M12 9l4-4V2M9 12v-4"/></symbol>
+      <symbol id="seaFan" viewBox="0 0 24 24"><path d="M7 21h10M12 21V4m0 15L4 13l-2-6m10 12 8-6 2-6M12 17 6 4m6 13 6-13M4 9q8 7 16 0M6 5q6 4 12 0"/></symbol>
+      <symbol id="shelfCoral" viewBox="0 0 24 24"><path d="M6 21h12M12 21V7M4 5Q12 1 20 5Q12 10 4 5Zm8 9q-8 0-10-4 6-2 10 4Zm0 4q8 0 10-5-7-1-10 5Z"/></symbol>
+      <symbol id="pool" viewBox="0 0 24 24"><path d="M2 9q10-12 20 0Q12 21 2 9ZM2 19q3 3 6 0t6 0 8 0"/><circle cx="12" cy="9" r="3"/></symbol>
+      <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></symbol>
+      <symbol id="coat" viewBox="0 0 24 24"><path d="m8 3 4 4 4-4 6 4-3 6-2-1v9H7v-9l-2 1-3-6zM12 7v14"/></symbol>
+      <symbol id="light" viewBox="0 0 24 24"><path d="m3 18 9-9V5l2-2 7 7-2 2h-4l-9 9zM12 9l3 3M18 2l1-1m2 5 2-1"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20 16A9 9 0 0 1 9 3a9 9 0 1 0 11 13Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+      <symbol id="rain" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 1 1 1 7zM8 17l-2 4m7-4-2 4m7-4-2 4"/></symbol>
+      <symbol id="sailboat" viewBox="0 0 24 24"><path d="M2 16h20l-4 5H6zM11 2v11H3zM14 5v8h7z"/></symbol>
+      <symbol id="balloon" viewBox="0 0 24 24"><path d="M9 17C-7-3 31-3 15 17ZM9 17v4h6v-4M12 2Q5 7 11 17m1-15q7 5 1 15M5 10h14"/></symbol>
+      <symbol id="tower" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5H3Zm2 0v6h14V7M3 13h18M8 13l-3 9m11-9 3 9m-4-9-8 8m2-8 8 8M12 7v6"/></symbol>
+      <symbol id="summit" viewBox="0 0 24 24"><path d="M2 19 10 4l5 9 3-5 5 11ZM7 10l3 2 2-3"/></symbol>
+      <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol>
+      <symbol id="waves" viewBox="0 0 24 24">
+        <path d="M2 8q3 3 6 0t6 0 8 0M2 14q3 3 6 0t6 0 8 0"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="launch">
+    <div class="launchPanel">
+      <h1>Wild <em>Atlas</em></h1>
+      <div id="worldHome">
+        <button id="continueWorld" class="sunButton" hidden><svg><use href="#playIcon"/></svg><span>Continue<small></small></span></button>
+        <button id="newWorld"><svg><use href="#addIcon"/></svg>Create new world</button>
+        <button id="chooseWorld" hidden><svg><use href="#book"/></svg>My worlds</button>
+      </div>
+      <form id="createWorld" hidden>
+        <label for="worldName">Name your world</label>
+        <input id="worldName" required maxlength="32" autocomplete="off" spellcheck="false">
+        <button class="sunButton" type="submit">Create &amp; play <svg><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </form>
+      <section id="worldList" hidden aria-label="My worlds"></section>
+      <button id="worldBack" hidden>← Back</button>
+      <p id="worldError" role="alert" hidden></p>
+      <p class="saveNote">Worlds are saved in this browser on this device.</p>
+      <a href="../" style="display:inline-block;color:inherit;margin-top:20px;text-underline-offset:4px">← All projects</a>
+    </div>
+  </main>
+  <canvas id="beach" tabindex="0" aria-label="Wild Atlas nature explorer. Move with arrow keys, WASD, or click or tap to walk. Hold Shift or double-tap a destination or movement key to sprint. Space to jump. M to plan a hike. E to interact. H for tracks and dog. K for Backpack. T to talk to a visitor. Right-drag or use two fingers to look around. R resets the view."></canvas>
+  <div id="loading">Wild Atlas · Exploring nature…</div>
+  <header>
+    <div class="status"><button id="locations" class="place paper" aria-haspopup="dialog" aria-keyshortcuts="M" title="Discovery map (M)">
+      <svg class="shell" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="26" fill="#abdcd0"/>
+        <circle cx="37" cy="16" r="8" fill="#ffbc51"/>
+        <path fill="#558e84" d="M6 38 21 10 40 38z"/>
+        <path fill="#fff7e5" d="M14 23 21 10 30 23 24 20 21 24 18 20Z"/>
+        <path fill="#22635a" d="M5 39Q16 31 29 36L40 21 53 36Q44 56 25 54 11 52 5 39Z"/>
+        <path fill="#cae4af" d="M9 42Q30 45 48 38 40 50 24 50Z"/>
+        <path fill="#103f37" d="m11 17-7 13h4l-7 10h8v6h4v-6h8l-7-10h4Z"/>
+      </svg>
+      <span><span id="location-name">Fern Falls</span><span class="label tide"><svg><use id="regionIcon" href="#summit"/></svg><span id="phase">Wild Atlas</span></span></span>
+      <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button><button id="weather" title="Time and weather · Open Backpack"><svg><use id="weatherIcon" href="#sun"/></svg><span id="clock"></span></button>
+    <div id="depthGauge" hidden><span id="depth"></span> <label for="air">Air</label><meter id="air" min="0" max="100" low="24" high="48" optimum="100" value="100"></meter></div></div>
+    <div class="actions">
+      <button id="sound" class="round paper" aria-label="Nature sounds" aria-pressed="false" title="Nature sounds"><svg><use href="#mute"/></svg></button>
+      <button id="cameraButton" class="round paper" aria-label="Camera" title="Camera (C)" aria-keyshortcuts="C"><svg><use href="#camera"/></svg></button>
+      <button id="kit" class="round paper" aria-label="Backpack" title="Backpack and map (K)"><svg><use href="#bag"/></svg></button>
+      <button id="guide" class="paper" aria-label="Field guide (G)"><svg><use href="#book"/></svg><span>Field guide</span><b id="count">–</b></button>
+    </div>
+  </header>
+  <button id="pauseGame" class="round paper" aria-label="Pause game" title="Pause game (Esc)" aria-haspopup="dialog">
+    <svg aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+  </button>
+  <dialog id="pauseMenu" aria-labelledby="pauseTitle">
+    <div class="label" id="pausedWorld"></div>
+    <h2 id="pauseTitle">Game paused</h2>
+    <button class="primary" id="resumeGame"><svg><use href="#playIcon"/></svg>Resume</button>
+    <button id="saveGame"><svg><use href="#saveIcon"/></svg>Save game</button>
+    <button id="exitGame"><svg><path d="M10 4H4v16h6m-1-8h12m-6-6 6 6-6 6"/></svg>Exit game</button>
+    <p id="saveStatus" role="status"></p>
+    <small>Exiting saves this world and returns to the title screen.</small>
+  </dialog>
+  <div id="marker" hidden></div>
+  <button id="talk" class="paper" hidden aria-keyshortcuts="T" aria-haspopup="dialog"><kbd class="desktop">T</kbd><span>Talk</span></button>
+  <div id="guidedWalk" class="paper" hidden>
+    <button id="walkControl"><img id="walkPortrait" alt=""><svg id="tourIcon" hidden aria-hidden="true"><use href="#summit"/></svg><span><small id="walkStatus"></small><b id="walkSpecies"></b></span></button>
+    <button id="leaveWalk" class="round" aria-label="End guided walk" title="End guided walk"><svg><use href="#close"/></svg></button>
+  </div>
+  <button id="landings" class="paper" title="Choose a pier for automatic return"><svg><use href="#sailboat"/></svg>Landings</button>
+  <div id="waterActions">
+    <button id="diveAction" class="paper" hidden aria-keyshortcuts="Q"><svg><use href="#waves"/></svg><span id="diveLabel">Dive</span><kbd class="desktop">Q</kbd></button>
+    <button id="parkBoat" class="paper" hidden aria-keyshortcuts="P"><svg><use href="#sailboat"/></svg><span id="parkLabel">Park &amp; exit</span><kbd class="desktop">P</kbd></button>
+    <button id="returnSwim" class="paper" hidden title="Swim back to your sailboat"><svg><use href="#sailboat"/></svg>Boat</button>
+    <button id="toShore" class="paper" hidden title="Swim to nearest shore (Space)"><svg><use href="#summit"/></svg>Shore</button>
+  </div>
+  <button id="jump" class="paper" aria-keyshortcuts="Space" title="Jump forward, onto a rock, or out of deep water">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h5m8 0h5M4 15C7 2 16 2 20 15m-6-2 6 2 1-6"/></svg>
+    Jump <kbd class="desktop">Space</kbd>
+  </button>
+  <div id="controls">
+    <button id="projectCompass" class="waypointCompass" hidden title="Show conservation project on the map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg><span></span>
+    </button>
+    <button id="releaseCompass" class="waypointCompass" hidden title="Show release site on the map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg><span></span>
+    </button>
+    <div id="hint"><span class="desktop"><kbd>W A S D</kbd> or click to walk</span><span class="touch">Tap to walk</span><i></i><span class="desktop"><kbd>Shift</kbd> Sprint</span><span class="touch">Double-tap for brisk pace</span><i class="desktop"></i><span class="desktop"><kbd>K</kbd> Backpack</span></div>
+    <button id="inspect" hidden><kbd class="desktop">E</kbd><span>Observe</span></button>
+    <button id="tracking" hidden><span>↑</span><b></b><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="campActions" class="paper" hidden>
+    <button id="sleepOutside"><svg><use href="#moon"/></svg>Sleep</button>
+    <button id="packTent">Pack tent</button>
+  </div>
+  <div id="gearControls" class="paper" hidden>
+    <span id="gearHint" role="status"></span>
+    <button id="cancelGear">Cancel</button>
+    <button id="placeGear">Place here</button>
+  </div>
+  <div id="restoreControls" class="paper" hidden>
+    <span id="restoreHint" role="status"></span>
+    <button id="cancelRestore">Cancel</button>
+    <button id="plantHere">Plant here</button>
+  </div>
+  <div id="rideControls" class="paper" hidden>
+    <button id="changeHeight" hidden>Fly higher</button>
+    <button id="watchBirds" hidden>Watch wildlife</button>
+    <button id="endRide" aria-keyshortcuts="E">Go ashore</button>
+  </div>
+  <div id="cabinControls">
+    <button id="leaveCabin" class="paper" aria-keyshortcuts="Escape">Go outside <kbd class="desktop">Esc</kbd></button>
+    <button id="backDoor" class="paper">Backyard</button>
+    <button id="cabinAction" class="paper" hidden aria-keyshortcuts="E"><kbd class="desktop">E</kbd><span></span></button>
+    <span id="cabinHint">Tap to walk or interact · Decorate to arrange your cabin</span>
+  </div>
+  <button id="leaveGreenhouse" class="paper" hidden>Exit collection</button>
+  <div id="plotControls" hidden>
+    <span id="plotText" role="status"></span>
+    <button id="cancelPlant" class="paper">Cancel</button>
+    <button id="rotateGarden" class="paper" hidden>Rotate</button>
+    <button id="setPlant" class="paper" disabled>Place here</button>
+  </div>
+  <div id="finder" hidden><span id="lensName"></span></div>
+  <div id="lensBar" class="paper" hidden>
+    <button class="round" data-zoom=".8" aria-label="Zoom out">−</button>
+    <button class="round" data-zoom="1.25" aria-label="Zoom in">+</button>
+    <button class="round" id="shutter" aria-label="Take photo" title="Take photo (Space)"><svg><use href="#camera"/></svg></button>
+    <button class="round" id="dive" aria-label="Underwater view" title="Look underwater"><svg><use href="#waves"/></svg></button>
+    <button class="round" id="lampButton" aria-pressed="false" aria-label="Flashlight"><svg><use href="#light"/></svg></button>
+    <button class="round" id="leaveLens" aria-label="Close lens"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="journal" aria-labelledby="title">
+    <button class="round" id="exit" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <div id="page"></div>
+  </dialog>
+  <script src="worlds.js?v=36"></script>
+  <script>
+    // On repeated beach changes, a cached script can occasionally be empty.
+    // Retry just the missing dependency before starting a new world.
+    (async()=>{
+      function load(src){
+        return new Promise((resolve,reject)=>{
+          const script=document.createElement('script');
+          script.onload=resolve;script.onerror=reject;script.src=src;
+          document.body.appendChild(script);
+        });
+      }
+      await worldStorage.choose();
+      document.body.classList.remove('starting');
+      document.getElementById('launch').remove();
+      const engine=load('three.min.js');
+      const required={'three.min':'THREE',coasts:'shoreLine',surf:'createSurf',shore:'createShore',
+        archipelago:'regionAt',wilderness:'createInterior','wild-liquids':'createWildLiquids',
+        models:'landscape',fauna:'createFauna',scenery:'buildHarbor',
+        'wild-flora':'growWilderness','wild-effects':'createWildEffects',
+        'land-life':'landCatalog','habitat-life':'habitatCatalog',
+        intertidal:'tidepoolCatalog',birds:'birdCatalog','ocean-life':'oceanCatalog',
+        'reef-life':'reefCatalog','reef-gardens':'plantReefs',diving:'createDiver',
+        nocturnal:'nocturnalCatalog',temperament:'assignTemperaments',wildlife:'registerWildlife',visitors:'createVisitors',
+        journal:'createJournal',fieldkit:'initKit',travel:'goDock',minimap:'createMinimap',camera:'createTrailCamera',
+        'first-person':'createEyeView',cabin:'createCabin','market-plaza':'buildPlaza','market-square':'buildMarket',market:'createMarket',
+        'cabin-decor':'createCabinDecor','cabin-plants':'createCabinPlants',conservation:'createConservation',
+        tracking:'createTracking',families:'createFamilies',hunts:'createHunts',
+        'rehab-center':'buildRehabCenter',rescue:'createRescue',
+        'photo-gear':'buildPhotoGear',photography:'createPhotography',
+        'exploration-models':'buildExplorationModels',wonders:'createWonders',exploration:'createExploration',
+        'restoration-models':'buildNursery',aquariums:'createAquariums',restoration:'createRestoration',
+        'garden-models':'buildGardenModel',collection:'createCollection',garden:'createGarden',botany:'createBotany',residents:'createResidents',
+        'hidden-places':'createHiddenPlaces',expeditions:'createExpedition',camping:'createCamp',seasons:'advanceDay',session:'createSession'};
+      // Fetch over the network in parallel, then execute in dependency order.
+      for(const file of [...Object.keys(required).slice(1),'game']){
+        const link=document.createElement('link');
+        link.rel='preload';link.as='script';link.href=`${file}.js?v=36`;
+        document.head.appendChild(link);
+      }
+      await engine;
+      for(const [file,symbol] of Object.entries(required)){
+        if(file!=='three.min')await load(`${file}.js?v=36`);
+        if(!window[symbol])await load(`${file}.js?retry=${Date.now()}`);
+      }
+      await load('game.js?v=36');
+    })().catch(()=>{document.getElementById('loading').textContent='Could not load Wild Atlas. Refresh to try again.'});
+  </script>
+</body>
+</html>

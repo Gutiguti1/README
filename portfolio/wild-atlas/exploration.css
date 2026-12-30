@@ -1,0 +1,32 @@
+.atlasHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding-right:44px;margin-bottom:12px}
+dialog:has(#chart) .atlasHeading h2{margin:4px 0 0}
+#exploreMap{background:#285f70;color:#fff9e9;gap:6px;min-height:42px;padding:0 14px;font-size:14px;flex:none}
+#exploreMap svg{width:19px;height:19px}
+.journeys h3{margin:18px 0 5px;text-align:left;font-size:17px}
+.journeys .shopRows>div{padding:12px}
+.journeys .shopRows button{min-width:75px}
+.map-key{gap:6px 14px;flex-wrap:wrap}
+.map-key .putIn:before{background:#176c9d}
+.map-key .wonder:before{background:#675685}
+#rideControls{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));font-size:15px;left:50%;transform:translateX(-50%);border-radius:30px;display:flex;padding:5px;gap:6px;white-space:nowrap}
+#rideControls button{font-size:15px;min-height:42px;padding:0 15px}
+#rideControls button:disabled{cursor:default;opacity:.6;transform:none}
+#endRide{background:var(--lagoon);color:white}
+body.exploring :is(#kit,#jump,#controls,#talk,#waterActions,#campActions,#landings,#guidedWalk),
+body:is(.looking,.indoors,.placingGear,.sailing,.camping,.swimming) #rideControls{display:none}
+body.exploring #weather{pointer-events:none}
+body.exploring .actions #cameraButton{background:#ffefc0}
+@media(max-width:760px){
+  #rideControls{bottom:max(16px,env(safe-area-inset-bottom));right:12px;left:auto;transform:none}
+  #rideControls button{padding:0 12px;font-size:14px}
+  .map-key{gap:5px 10px;font-size:12px}
+}
+@media(max-width:490px){
+  dialog:has(#chart) .atlasHeading h2{font-size:23px}
+  #exploreMap{padding:0 10px}
+  #rideControls{bottom:max(105px,env(safe-area-inset-bottom))}
+  .journeys .shopRows>div{padding:10px;gap:8px}
+}
+@media(max-width:360px){
+  #exploreMap svg{display:none}
+}

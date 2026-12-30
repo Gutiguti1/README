@@ -1,0 +1,31 @@
+.trail-page .trail-pup {
+  padding:15px;
+  margin:18px 0;
+  background:#e2efdf;
+  border-radius:22px;
+  text-align:left;
+}
+.trail-pup>div,.trail-active {display:flex;align-items:center;gap:14px}
+.trail-pup .pip {width:76px;height:76px;flex:none;stroke:none}
+.trail-pup strong {font:bold 24px Georgia;letter-spacing:-.03em}
+.trail-pup small {display:inline-block;margin-left:9px;color:var(--lagoon);font-weight:700}
+.trail-page p {font-size:14px;line-height:1.42;margin:14px auto 0}
+.trail-pup p {margin:3px 0 0}
+.trail-pup .trail-commands {margin-top:13px;gap:7px;flex-wrap:wrap}
+.trail-commands button {flex:1;min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap;background:var(--paper)}
+.trail-commands .primary {margin:0;flex:2;background:var(--lagoon)}
+.trail-commands :disabled {opacity:.5;cursor:default;transform:none;filter:none}
+.trail-active {justify-content:space-between;width:100%;margin:0 0 17px;font-size:14px;background:#ffebbd}
+.trail-active span {text-align:left;font-weight:500}
+.trail-page .tool-list {margin-top:10px}
+.trail-page .tool-list button {padding:9px 15px;gap:12px}
+.trail-page .tool-list img {width:37px;height:37px}
+.trail-page .tool-list b {color:var(--lagoon);font-size:14px}
+@media(max-width:430px){
+  .trail-pup .pip {width:59px;height:59px}
+  .trail-page .trail-pup {padding:12px}
+  .trail-pup>div {gap:10px}
+  .trail-commands button {padding:0 10px}
+  .trail-page .tool-list button {font-size:15px;gap:9px;padding:9px 11px}
+  .trail-page .tool-list img {width:32px;height:32px}
+}

@@ -1,0 +1,75 @@
+body.starting > :not(#launch,svg,script){display:none!important}
+#launch{
+  position:fixed;inset:0;overflow:auto;display:flex;align-items:safe center;
+  background:linear-gradient(90deg,#082e32dd,#0b32378c 30%,transparent 63%),
+    url('valley.svg') 63% center/cover no-repeat,#194947;
+  color:var(--paper);padding: max(30px,env(safe-area-inset-top)) 8vw max(30px,env(safe-area-inset-bottom));
+}
+.launchPanel{width:min(380px,84vw)}
+#launch h1{
+  margin:0 0 clamp(24px,6vh,58px);white-space:nowrap;
+  font:bold clamp(58px,7.5vw,132px)/1 Georgia,serif;letter-spacing:-.054em;
+  text-shadow:0 3px 14px #092b3444;
+}
+#launch em{font-weight:normal;letter-spacing:-.058em;margin-left:.05em}
+#worldHome,#worldList,#createWorld{display:grid;gap:12px}
+#launch button,#worldName{
+  width:100%;min-height:56px;padding:12px 22px;border-radius:19px;
+  color:var(--ink);background:var(--paper);font-size:17px;
+}
+#launch button{box-shadow:0 3px 0 #09292c45,0 6px 20px #09292c25}
+#launch button:focus-visible,#worldName:focus-visible{outline:3px solid #ffcf74;outline-offset:4px}
+#launch button.sunButton{background:#ffcc72;box-shadow:0 3px 0 #bd793b,0 8px 24px #09292c33;margin-bottom:3px}
+#launch svg{flex:none}
+#launch button:disabled,#pauseMenu button:disabled{opacity:.64;cursor:wait;transform:none}
+#launch #continueWorld{padding-block:14px;font-size:19px}
+#continueWorld span,#worldList button{min-width:0;overflow-wrap:anywhere}
+#launch small{display:block;font-size:14px;font-weight:550;color:#42554a}
+#worldList{max-height:46dvh;overflow:auto;padding:7px;margin:-7px}
+#worldList button{display:block;text-align:left}
+#launch #worldBack{width:auto;color:inherit;padding:0;background:none;box-shadow:none;margin-top:10px;font-size:15px}
+#worldName{border:none;user-select:text;font:inherit}
+#createWorld label{font-size:20px;font-weight:650}
+#worldError,.saveNote{line-height:1.5;font-size:14px;margin:20px 0 0;color:#fff9e9;text-shadow:0 1px 4px #0f3537}
+#worldError{color:#ffdaa6;font-weight:bold}
+#pauseGame{position:fixed;right:2.3vw;top:calc(max(26px,env(safe-area-inset-top)) + 3px);pointer-events:auto}
+.actions{margin-right:60px}
+body.indoors #pauseGame{top:76px}
+body.sleeping #pauseGame,body.camping #pauseGame{visibility:hidden}
+#pauseMenu{width:min(365px,92vw);padding:32px}
+#pauseMenu button{width:100%;margin:10px auto 0;min-height:48px;pointer-events:auto}
+#pauseMenu h2{margin:9px 0 21px}
+#pausedWorld{overflow-wrap:anywhere}
+#saveStatus,#pauseMenu small{font-size:14px;color:#43625e}
+#saveStatus{margin:20px 0 7px;font-weight:650}
+#saveStatus.error{color:#a13820}
+#pauseMenu small{display:block;line-height:1.45}
+@media(max-width:760px){
+  #pauseGame{right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 3px)}
+  .actions{margin-right:49px}
+}
+@media(max-width:560px){
+  #pauseGame{top:74px}
+  #sound{right:63px}
+  body.looking #pauseGame{top:14px}
+  .actions{margin-right:0}
+}
+@media(max-aspect-ratio:1/1){
+  #launch{
+    align-items:safe end;justify-content:center;
+    background:linear-gradient(0deg,#082e32 0%,#092d32c9 40%,transparent 83%),
+      url('valley.svg') 75% top/auto 78% no-repeat,#082e32;
+    padding-bottom:max(7dvh,env(safe-area-inset-bottom),24px);
+  }
+  #launch h1{font-size:min(16vw,86px);text-align:center;margin-bottom:30px}
+  .saveNote{text-align:center}
+}
+@media(max-height:500px){
+  #launch{padding-block:16px}
+  #launch h1{font-size:52px;margin-bottom:16px}
+  .launchPanel{width:min(320px,84vw)}
+  #launch button,#worldName{min-height:42px;padding-block:8px}
+  .saveNote{margin-top:12px}
+  #pauseMenu{padding:18px 24px}
+  #pauseMenu h2{font-size:26px;margin-bottom:12px}
+}

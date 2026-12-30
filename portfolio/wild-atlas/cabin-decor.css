@@ -1,0 +1,116 @@
+#wallPhotos{
+  position:fixed;
+  right:max(12px,2.3vw);
+  bottom:max(26px,env(safe-area-inset-bottom));
+  gap:8px;
+}
+#wallPhotos:disabled{opacity:.6;pointer-events:none}
+@media(min-width:650px){
+  body.indoors .status{display:flex;align-items:flex-start;gap:8px}
+  body.indoors header,body.indoors #leaveCabin{top:max(12px,env(safe-area-inset-top))}
+}
+@media(max-height:620px) and (orientation:landscape){
+  body.indoors header{display:none}
+  body.indoors #leaveCabin{top:6px;min-height:36px;font-size:14px;padding:0 12px}
+  body.indoors #cabinHint{display:none}
+  body.indoors :is(#backDoor,#wallPhotos,#cabinAction){bottom:6px;min-height:38px}
+}
+#backDoor{position:fixed;left:max(12px,2.3vw);bottom:max(26px,env(safe-area-inset-bottom))}
+#leaveGreenhouse{position:fixed;right:max(12px,2.3vw);bottom:calc(max(28px,env(safe-area-inset-bottom)) + 66px);gap:7px}
+body:has(#leaveGreenhouse:not([hidden])) #jump{display:none}
+#leaveGreenhouse{bottom:max(28px,env(safe-area-inset-bottom));font-size:15px}
+@media(max-width:760px){
+  #leaveGreenhouse{bottom:calc(max(28px,env(safe-area-inset-bottom)) + 68px);font-size:14px}
+}
+body.placing>:not(#plotControls,#beach,script,dialog){display:none!important}
+body.placing #beach{cursor:crosshair}
+#plotControls{
+  position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  width:max-content;max-width:96vw;padding:7px;border-radius:28px;background:#103c3ce8;color:var(--paper);
+}
+#plotText{font-size:14px;padding:0 12px;text-align:center}
+#plotControls button{color:var(--ink)}
+#setPlant{background:#ffe29b}
+#setPlant:disabled{opacity:.58;cursor:default;transform:none}
+#journal:has(.furnitureActions){
+  width:min(94vw,390px);margin:auto auto max(18px,env(safe-area-inset-bottom));
+  padding:17px;border-radius:23px;text-align:left
+}
+#journal:has(.furnitureActions.above){margin:max(18px,env(safe-area-inset-top)) auto auto}
+#journal:has(.furnitureActions)::backdrop{background:#062a3026;backdrop-filter:none}
+body:has(#journal[open] .furnitureActions) :is(#controls,#jump,#talk,#toast){visibility:hidden}
+.furnitureActions h2{display:flex;align-items:center;gap:10px;font-size:24px;margin:3px 42px 16px 3px}
+.furnitureActions .yardIcon{width:26px;height:26px;color:var(--lagoon)}
+.furnitureButtons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.furnitureButtons button{font-size:15px;padding:0 5px;background:#e1ebdc}
+.furnitureButtons #pickUpItem{background:var(--lagoon);color:var(--paper)}
+.shopRows button.storePot{background:transparent;color:var(--lagoon);padding:0 4px}
+#cabinAlbum h2{margin:6px 0 18px}
+#cabinAlbum p{font-size:15px;line-height:1.4;margin:16px auto}
+#cabinAlbum .wallNote{margin-bottom:0;font-size:14px;color:#45615c}
+.wallSlots,.wallPrints{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.wallSlots button,.wallPrints button{
+  flex-direction:column;
+  gap:6px;
+  padding:10px 4px;
+  border-radius:16px;
+  font-size:14px;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.wallSlots button[aria-pressed=true]{background:var(--lagoon);color:var(--paper)}
+.wallSlots img,.wallSlots span{
+  display:grid;
+  place-items:center;
+  width:clamp(42px,12vw,60px);
+  height:clamp(42px,12vw,60px);
+  border:4px solid #fff9e9;
+  box-shadow:0 0 0 2px #90562f;
+  background:#f4e7cc;
+  color:#684529;
+  font-size:13px;
+}
+#removePrint{
+  margin:8px auto 0;
+  min-height:40px;
+  font-size:14px;
+  background:#f6e6d4;
+  color:#853921;
+}
+.wallPrints{grid-template-columns:repeat(auto-fit,minmax(min(108px,100%),1fr))}
+.wallPrints button{justify-content:flex-start;padding:5px 5px 9px;max-width:170px}
+.wallPrints img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media(max-width:690px){
+  #plotText{width:100%;padding:4px}
+  body.indoors #cabinControls{
+    position:fixed;
+    inset:auto 6px max(12px,env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    pointer-events:none;
+  }
+  #wallPhotos,#cabinAction,#backDoor{
+    position:static;
+    transform:none;
+    padding:0 9px;
+    font-size:14px;
+    gap:6px;
+    white-space:nowrap;
+  }
+  #cabinAction kbd,#wallPhotos svg{display:none}
+  #cabinHint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px)}
+}
+@media(max-width:610px) and (max-height:530px){
+  #cabinHint{display:none}
+}
+@media(max-width:390px){
+  #wallPhotos,#cabinAction,#backDoor{font-size:13px;padding:0 7px}
+  .shopRows:has(.storePot) img{width:36px;height:36px}
+}
