@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T13:00:23Z",
+ "generated_at": "2026-12-31T13:21:32Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -101,7 +101,7 @@
    "name": "Germany: Bundesgesetzblatt",
    "url": "https://www.recht.bund.de/",
    "ok": true,
-   "count": 21
+   "count": 22
   },
   {
    "key": "de-bmukn",
@@ -129,7 +129,7 @@
    "name": "Spain: Boletín Oficial del Estado",
    "url": "https://www.boe.es/",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "key": "it-governo",
@@ -167,6 +167,42 @@
   }
  ],
  "items": [
+  {
+   "id": "boe:BOE-A-2026-27600",
+   "title": "Sentencia de 2 de diciembre de 2026, de la Sala Tercera del Tribunal Supremo, que estima parcialmente el recurso contencioso-administrativo 1/175/2024, interpuesto por la representación de Iberenergia, SAU, contra el…",
+   "summary": "Published in the Boletín Oficial del Estado on 31 December 2026 by Tribunal Supremo: Sentencia de 2 de diciembre de 2026, de la Sala Tercera del Tribunal Supremo, que estima parcialmente el recurso contencioso-administrativo 1/175/2024, interpuesto por la representación de…",
+   "source": "Boletín Oficial del Estado (BOE)",
+   "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27600",
+   "date": "2026-12-31",
+   "jurisdiction": "ES",
+   "topic": "circular",
+   "status": "enacted",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-31T13:21:32Z",
+   "last_changed": "2026-12-31T13:21:32Z",
+   "change": "new",
+   "hash": "bbf79d1b9d7d0db8",
+   "source_key": "es-boe"
+  },
+  {
+   "id": "bgbl:2026/439",
+   "title": "Gesetz zur Änderung des Energiewirtschaftsgesetzes und weiterer energierechtlicher Vorschriften zur Umsetzung des Europäischen Gas- und Wasserstoff-Binnenmarktpakets",
+   "summary": "Gesetz published in the Federal Law Gazette (BGBl. 2026 I Nr. 439 vom 31.12.2026), subject area Bergbau; Elektrizität und Gas; Kartellrecht.",
+   "source": "Bundesgesetzblatt (Federal Law Gazette)",
+   "source_url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/439",
+   "date": "2026-12-31",
+   "jurisdiction": "DE",
+   "topic": "energy",
+   "status": "amended",
+   "tags": [],
+   "procedure_url": null,
+   "first_seen": "2026-12-31T13:21:32Z",
+   "last_changed": "2026-12-31T13:21:32Z",
+   "change": "new",
+   "hash": "68bfae2348998f23",
+   "source_key": "de-bgbl"
+  },
   {
    "id": "boe:BOE-A-2026-27476",
    "title": "Resolución de 21 de diciembre de 2026, de la Dirección General de Política Energética y Minas, por la que se aprueba el perfil de consumo y el método de cálculo a efectos de liquidación de energía, aplicables para…",
@@ -523,7 +559,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-17T11:50:41Z",
    "last_changed": "2026-12-17T11:50:41Z",
-   "change": "new",
+   "change": null,
    "hash": "aba2500f8d7bf32f",
    "source_key": "hys"
   },
@@ -541,7 +577,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-17T11:50:41Z",
    "last_changed": "2026-12-17T11:50:41Z",
-   "change": "new",
+   "change": null,
    "hash": "3fa06a1145f38e93",
    "source_key": "eurlex-ojl"
   },
@@ -559,7 +595,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-16T16:12:39Z",
    "last_changed": "2026-12-16T16:12:39Z",
-   "change": "new",
+   "change": null,
    "hash": "b4960488ec3a0a42",
    "source_key": "press"
   },
@@ -577,7 +613,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-17T11:50:41Z",
    "last_changed": "2026-12-17T11:50:41Z",
-   "change": "new",
+   "change": null,
    "hash": "3e18fd88a0d0f24a",
    "source_key": "press"
   },
@@ -595,7 +631,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-16T16:12:39Z",
    "last_changed": "2026-12-16T16:12:39Z",
-   "change": "new",
+   "change": null,
    "hash": "20a7806ac252be9c",
    "source_key": "hys"
   },
@@ -667,7 +703,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-16T16:12:39Z",
    "last_changed": "2026-12-16T16:12:39Z",
-   "change": "new",
+   "change": null,
    "hash": "b4596c1aed79f81c",
    "source_key": "eurlex-ojl"
   },
@@ -685,7 +721,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-16T16:12:39Z",
    "last_changed": "2026-12-16T16:12:39Z",
-   "change": "new",
+   "change": null,
    "hash": "67ed173c221fbde9",
    "source_key": "eurlex-oj"
   },
@@ -805,7 +841,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-16T16:12:39Z",
    "last_changed": "2026-12-16T16:12:39Z",
-   "change": "new",
+   "change": null,
    "hash": "ff3172a06dada1cf",
    "source_key": "press"
   },
