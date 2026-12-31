@@ -72,7 +72,7 @@ function traffic(){
     <p class="meta ${ais.error?'warn':''}">Open Waters AIS · ${ais.error?'Last known':'Checked'} ${time(ais.fetched*1000)} ET</p>`;
 }
 function overview(){
-  return title('Miami, Florida','PortMiami — Digital Twin',
+  return title('Miami, Florida','PortMiami Digital Twin',
     'Explore the cruise terminals and cargo yards of Dodge and Lummus islands in 3D. Select a vessel to follow its latest reported position, or open Replay to watch past traffic.')+
     article('Map & sources',`<p>The model combines OpenStreetMap geography and NOAA elevation data with vessel reports from Open Waters AIS, crane availability from PMCM and local weather observations.</p>
       <p>Buildings, container stacks and crane movements are illustrative.</p>
