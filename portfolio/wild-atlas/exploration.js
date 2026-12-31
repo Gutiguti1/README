@@ -6,6 +6,8 @@ function createExploration(scene,shore,wonders){
   const models=buildExplorationModels(scene),{kayak,balloon}=models;
   const hud=$('rideControls'),action=$('endRide'),altitude=$('changeHeight');
   const key='wild-atlas:wonders:v1';
+  const compass=createWaypointCompass('wonderCompass','wonder');
+  let waypoint=null;
   let found=new Set();
   try{found=new Set(JSON.parse(worldStorage.getItem(key))||[])}catch{}
   const dist=(p,q=player)=>Math.hypot(p.x-q.x,p.z-q.z);
@@ -276,7 +278,14 @@ function createExploration(scene,shore,wonders){
     }
     if(best)watch(best);
   }
+  function markWonder(site){
+    stop();
+    waypoint=site;
+    journal.close();
+    compass(site,site?.name);
+  }
   function hike(site){
+    if(wonders.sites.includes(site))return markWonder(site);
     if(journal.open)journal.close();
     if(mode==='balloon')return steer(site);
     if(!free()||beach.island!==0){toast('Return to the mainland on foot to start a hike');return}
@@ -285,15 +294,16 @@ function createExploration(scene,shore,wonders){
     toast(`Hiking to ${site.name}`);
   }
   function open(backToMap){
-    const canHike=free()&&beach.island===0;
     openPage(`<section class="marketPage journeys"><div class="label">Map</div><h2 id="title">Explore</h2>
       <h3>Natural wonders · ${wonders.sites.filter(s=>found.has(s.name)).length} / ${wonders.sites.length}</h3>
-      ${canHike?'':'<p>Finish your current activity and return to the mainland on foot to start a hike.</p>'}
       <div class="shopRows">${wonders.sites.map((s,i)=>`<div><span>${s.name}<small>${found.has(s.name)?s.description:regionAt(s.x,s.z).name+' · Unvisited'}</small></span>
-      <button data-wonder="${i}" ${canHike?'':'disabled'}>Hike</button></div>`).join('')}</div>
+      <button data-wonder="${i}">${s===waypoint?'Clear':'Track'}</button></div>`).join('')}</div>
       <button class="plain" id="backToMap">Back to Map</button></section>`,true);
     $('backToMap').onclick=backToMap;
-    for(const b of journal.querySelectorAll('[data-wonder]'))b.onclick=()=>hike(wonders.sites[+b.dataset.wonder]);
+    for(const b of journal.querySelectorAll('[data-wonder]'))b.onclick=()=>{
+      const site=wonders.sites[+b.dataset.wonder];
+      markWonder(waypoint===site?null:site);
+    };
   }
   function update(dt){
     wonders.update(dt);
@@ -310,11 +320,17 @@ function createExploration(scene,shore,wonders){
       model.rotation.set(.015*Math.cos(time*2),spot.angle,.025*Math.sin(time*2.8),'YXZ');
     }
     for(const s of wonders.sites){
-      if(found.has(s.name)||dist(s)>(mode==='balloon'?9:4))continue;
+      if(dist(s)>(mode==='balloon'?9:4))continue;
+      if(waypoint===s){
+        waypoint=null;
+        if(found.has(s.name))toast(`Arrived at ${s.name}`);
+      }
+      if(found.has(s.name))continue;
       found.add(s.name);
       try{worldStorage.setItem(key,JSON.stringify([...found]))}catch{}
       toast(`Discovered ${s.name} · ${found.size} of ${wonders.sites.length} wonders`);
     }
+    compass(waypoint,waypoint?.name);
   }
   action.onclick=dismount;
   altitude.onclick=()=>{high=!high;altitude.textContent=high?'Fly lower':'Fly higher'};
@@ -347,6 +363,7 @@ function createExploration(scene,shore,wonders){
     }
   }
   return {models,sites,checkpoint,restore,open,hike,climb,steer,move,update,pick,dismount,startBalloon,startKayak,nearbyKayak,pickKayak,
+    get waypoint(){return waypoint},clearWaypoint:()=>markWonder(null),
     visited:s=>found.has(s.name),get mode(){return mode},get busy(){return !!transition},
     get height(){return Math.max(0,distanceToGround())},get status(){
       return mode==='balloon'?`${label()} · ${Math.round(distanceToGround())} m above ground`:label();

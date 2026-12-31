@@ -8,11 +8,17 @@ dialog:has(#chart) .atlasHeading h2{margin:4px 0 0}
 .map-key{gap:6px 14px;flex-wrap:wrap}
 .map-key .putIn:before{background:#176c9d}
 .map-key .wonder:before{background:#675685}
+#controls #wonderCompass{background:#50416f}
+#wonderCompass svg{fill:#ffdf8a}
+#controls #jobCompass{background:#80422b}
+#jobCompass svg{fill:#ffdf8a}
 #rideControls{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));font-size:15px;left:50%;transform:translateX(-50%);border-radius:30px;display:flex;padding:5px;gap:6px;white-space:nowrap}
 #rideControls button{font-size:15px;min-height:42px;padding:0 15px}
 #rideControls button:disabled{cursor:default;opacity:.6;transform:none}
 #endRide{background:var(--lagoon);color:white}
-body.exploring :is(#kit,#jump,#controls,#talk,#waterActions,#campActions,#landings,#guidedWalk),
+body.exploring #controls{bottom:max(88px,env(safe-area-inset-bottom))}
+body.exploring #controls>:not(#wonderCompass,#jobCompass),
+body.exploring :is(#kit,#jump,#talk,#waterActions,#campActions,#landings,#guidedWalk),
 body:is(.looking,.indoors,.placingGear,.sailing,.camping,.swimming) #rideControls{display:none}
 body.exploring #weather{pointer-events:none}
 body.exploring .actions #cameraButton{background:#ffefc0}
@@ -25,6 +31,7 @@ body.exploring .actions #cameraButton{background:#ffefc0}
   dialog:has(#chart) .atlasHeading h2{font-size:23px}
   #exploreMap{padding:0 10px}
   #rideControls{bottom:max(105px,env(safe-area-inset-bottom))}
+  body.exploring #controls{bottom:max(165px,env(safe-area-inset-bottom))}
   .journeys .shopRows>div{padding:10px;gap:8px}
 }
 @media(max-width:360px){

@@ -7,6 +7,7 @@ function registerWildlife(){
   }
   // Saved observations use the catalog index. New catalogs go at the end.
   for(const entry of [...landCatalog(),...habitatCatalog(),...nocturnalCatalog()])species.push({...entry,kind:'land'});
+  species.push(...atlasCatalog());
 }
 registerWildlife();
 
@@ -47,7 +48,7 @@ function classifyWildlife(sites){
   species.forEach((animal,id)=>{
     animal.abundance=abundance[id];
     animal.rarity=abundance[id]>=4?0:abundance[id]>=2?1:2;
-    animal.conservation=status.get(animal.name)??'unknown';
+    animal.conservation??=status.get(animal.name)??'unknown';
   });
 }
 

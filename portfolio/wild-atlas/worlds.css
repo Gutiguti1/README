@@ -12,6 +12,10 @@ body.starting > :not(#launch,svg,script){display:none!important}
   text-shadow:0 3px 14px #092b3444;
 }
 #launch em{font-weight:normal;letter-spacing:-.058em;margin-left:.05em}
+#launch h1 span{
+  display:block;margin:12px 0 0 .24em;font:700 clamp(12px,1.15vw,19px)/1.4 system-ui,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;color:#ffdf9d;text-shadow:0 1px 5px #092b34;
+}
 #worldHome,#worldList,#createWorld{display:grid;gap:12px}
 #launch button,#worldName{
   width:100%;min-height:56px;padding:12px 22px;border-radius:19px;
@@ -39,11 +43,54 @@ body.sleeping #pauseGame,body.camping #pauseGame{visibility:hidden}
 #pauseMenu{width:min(365px,92vw);padding:32px}
 #pauseMenu button{width:100%;margin:10px auto 0;min-height:48px;pointer-events:auto}
 #pauseMenu h2{margin:9px 0 21px}
+#audioLevels{margin-top:16px;padding:10px 0;border-block:1px solid #d2dfd3}
+#audioLevels label{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:8px;text-align:left;font-size:14px;font-weight:650}
+#audioLevels input{width:100%;min-width:0;height:36px;accent-color:var(--lagoon);cursor:pointer;margin:0}
 #pausedWorld{overflow-wrap:anywhere}
 #saveStatus,#pauseMenu small{font-size:14px;color:#43625e}
 #saveStatus{margin:20px 0 7px;font-weight:650}
 #saveStatus.error{color:#a13820}
 #pauseMenu small{display:block;line-height:1.45}
+#pauseMenu:has(#controlGuide:not([hidden])){width:min(430px,94vw);padding:24px}
+#controlGuide p{font-size:14px;color:#43625e;margin:12px 0}
+#controlGuide dl{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  text-align:left;gap:6px 10px;font-size:15px;margin:16px 0;
+}
+#controlGuide dd{margin:0;text-align:right;font-size:13px}
+#controlGuide kbd{background:#edf0df;border-color:#b4c4af;margin:0}
+#guideBearing{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#5646a2}
+#guideBearing svg{fill:var(--paper);color:var(--paper);width:25px;height:25px}
+.map-key .guideKey:before{background:#5646a2}
+#miniMap{
+  --size:clamp(122px,min(14vw,23vh),184px);
+  position:fixed;left:max(2.3vw,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom));
+  width:var(--size);height:var(--size);padding:0;overflow:hidden;border-radius:50%;
+  background:#102e39;border:4px solid var(--paper);box-shadow:0 2px 0 #143d46a1,0 5px 18px #112e3255;
+}
+#miniChart{width:100%;height:100%;display:block}
+#miniMap span{
+  position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:12px;
+  font-weight:800;color:var(--paper);text-shadow:0 1px 3px #0a2828;
+}
+body:is(.indoors,.looking,.placingGear,.restoring,.camping) #miniMap{display:none}
+@media(max-width:900px),(max-height:540px){
+  #miniMap{--size:clamp(86px,min(18vw,25vh),124px);left:max(12px,env(safe-area-inset-left));border-width:3px}
+  #miniMap span{font-size:10px}
+  #controls,body.cruising #controls{left:50%}
+}
+@media(max-width:570px){
+  #miniMap{bottom:max(16px,env(safe-area-inset-bottom))}
+  #hint i,#hint .touch:last-child{display:none}
+  #controls{max-width:calc(100vw - 236px)}
+  #controls :is(#inspect,#tracking,.waypointCompass){max-width:100%;white-space:normal;font-size:13px;padding:5px 10px;gap:4px}
+  #controls .waypointCompass svg{flex:none}
+  #controls .waypointCompass span{text-wrap:balance}
+  #controls #inspect kbd{display:none}
+  body:is(.swimming,.cruising) #controls{bottom:126px}
+  #controlGuide dl{font-size:14px}
+  #controlGuide kbd{padding:3px 5px}
+}
 @media(max-width:760px){
   #pauseGame{right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 3px)}
   .actions{margin-right:49px}

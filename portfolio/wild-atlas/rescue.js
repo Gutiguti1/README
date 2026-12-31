@@ -38,13 +38,16 @@ function createRescue(scene,shore){
   const patient=p=>phase(p)==='care';
   const carrier=()=>cases.find(p=>phase(p)==='travel'||phase(p)==='rescue');
   const releaseTarget=()=>cases.find(p=>phase(p)==='travel');
+  const inboundPatient=()=>cases.find(p=>phase(p)==='rescue');
   const releaseGuide=createWaypointCompass('releaseCompass','release');
+  const rehabGuide=createWaypointCompass('rehabCompass','rehab');
   function showReleaseMap(){
     if(releaseTarget())minimap.open(false,'release');
   }
-  function guideRelease(){
+  function guideCarrier(){
     const p=releaseTarget();
     releaseGuide(p,p?.region.name,p&&distance(p)<2.55&&isFree());
+    rehabGuide(inboundPatient()&&!nearby()?desk:null,'Wildlife Rehab');
   }
   const remaining=p=>Math.max(0,saved[p.id].day+(saved[p.id].helped?2:3)-fieldDay);
   const distance=p=>Math.hypot(player.x-p.x,player.z-p.z);
@@ -92,6 +95,7 @@ function createRescue(scene,shore){
   let destination=null,alertDay=fieldDay;
   function travel(where){
     if(where===releaseTarget())return showReleaseMap();
+    if(where===desk&&inboundPatient())return minimap.open(false,'rehab');
     if(journal.open)journal.close();
     stop();
     if(!isFree()||beach.island!==0){toast('Return to the mainland to start this walk');return}
@@ -117,7 +121,7 @@ function createRescue(scene,shore){
     const count=restoration.carriedCorals();
     const atSite=p&&!inbound&&localCase()===p;
     const action=atSite?'Open carrier':atDesk&&inbound?'Admit to Wildlife Rehab':
-      p&&!inbound?`View ${p.region.name} on map`:atDesk?'Visit Wildlife Rehab':'Walk to Wildlife Rehab';
+      p&&!inbound?`View ${p.region.name} on map`:atDesk?'Visit Wildlife Rehab':'View Wildlife Rehab on map';
     openPage(`<section class="rehab marketPage restorePage"><div class="label">Backpack</div><h2 id="title">Animal carrier</h2>
       ${aquarium?'':`<div class="garmentTabs restoreTabs" role="group" aria-label="Carrier contents">
         <button id="carrierWildlife">Wildlife${p?' · 1':''}</button>
@@ -127,7 +131,7 @@ function createRescue(scene,shore){
       <div id="carriedWildlife" hidden>
       ${p?`<img class="patientPortrait" src="${portraits[p.animal]}" alt="">
         <h3>${p.name} · ${inbound?p.injury:'Recovered'}</h3>
-        <p>${inbound?'Bring this animal to Wildlife Rehab, just right of the Botanical Collection. Recovery starts at check-in.':
+        <p>${inbound?'Follow the arrow to Wildlife Rehab, just right of the Botanical Collection. Recovery starts at check-in.':
           `Release this animal at the green cross in ${p.region.name}.`}</p>`:
         '<p>No wildlife in your carrier. Look for the orange cross over an injured animal, or check the field reports at Wildlife Rehab.</p>'}
       <button class="primary" id="carrierAction">${action}</button></div>
@@ -152,12 +156,12 @@ function createRescue(scene,shore){
       if(inbound&&atDesk)return admit(p);
       if(p&&!inbound)return showReleaseMap();
       if(atDesk)return open();
-      travel(desk);
+      minimap.open(false,'rehab');
     };
   }
   function admit(p){
     if(!nearby()||phase(p)!=='rescue'||cases.filter(patient).length>=beds.length)return;
-    if(save(p,{phase:'care',day:fieldDay}))open();
+    if(save(p,{phase:'care',day:fieldDay})){guideCarrier();open()}
   }
   function showCase(p){
     const release=phase(p)==='travel',full=cases.filter(patient).length>=beds.length,busy=!!carrier();
@@ -168,19 +172,20 @@ function createRescue(scene,shore){
       <p>${release?'':busy?'Your animal carrier is already occupied. Finish the current trip first.':
         full?'All three beds are occupied. Release a recovered animal to make space.':
         'Carry this animal to Wildlife Rehab, just right of the Botanical Collection. Recovery takes two to three in-game days.'}</p>
-      <button id="patientAction" class="primary">${release?'Open carrier':busy?'View carrier':full?'Walk to rehab':'Place in carrier'}</button>
+      <button id="patientAction" class="primary">${release?'Open carrier':busy?'View carrier':full?'View Wildlife Rehab on map':'Place in carrier'}</button>
       <button class="plain" id="later">Not now</button></section>`);
     $('later').onclick=()=>journal.close();
     $('patientAction').onclick=()=>{
       if(!journal.open||localCase()!==p)return;
       if(!release&&carrier())return openCarrier();
-      if(!release&&full)return travel(desk);
+      if(!release&&full)return minimap.open(false,'rehab');
       if(release){
         if(!save(p,{phase:'released',day:fieldDay}))return;
         p.start=time;
         journal.close();toast(`${p.name} released · ${p.region.name}`);
-      }else{
-        if(save(p,{phase:'rescue',day:fieldDay}))openCarrier();
+      }else if(save(p,{phase:'rescue',day:fieldDay})){
+        destination=null;stop();guideCarrier();journal.close();
+        toast(`${p.name} in carrier · Follow the arrow to Wildlife Rehab`);
       }
     };
   }
@@ -216,7 +221,7 @@ function createRescue(scene,shore){
       if(remaining(p)){
         if(save(p,{...saved[p.id],helped:true}))open();
       }else if(!carrier()&&save(p,{...saved[p.id],phase:'travel'})){
-        destination=null;stop();guideRelease();showReleaseMap();
+        destination=null;stop();guideCarrier();showReleaseMap();
       }
     };
   }
@@ -249,7 +254,7 @@ function createRescue(scene,shore){
     return false;
   }
   function update(){
-    guideRelease();
+    guideCarrier();
     center.visible=distance(desk)<62;
     if(destination){
       if(destination.route!==route)destination=null;
@@ -318,7 +323,7 @@ function createRescue(scene,shore){
       body.rotation.set(free?0:.16,free?(age<2.3?2.14:Math.PI/2-t*.92):.7,free?0:-.16);
     }
   }
-  return {update,pick,interact,releasedAnimals,hike:()=>travel(desk),carrier,openCarrier,releaseTarget,
+  return {update,pick,interact,releasedAnimals,hike:()=>travel(desk),carrier,openCarrier,releaseTarget,inboundPatient,desk,
     get prompt(){
       if(nearby())return 'Wildlife Rehab';
       const p=localCase();

@@ -66,8 +66,6 @@
 .fieldActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:18px 0 0}
 .fieldActions button{min-width:0;line-height:1.16;overflow-wrap:anywhere;border-radius:14px;padding:5px 8px;background:#dcead9;font-size:15px;gap:5px}
 .fieldActions.jobSummary{align-items:center;font-size:14px;text-align:left}
-.fieldActions kbd{border-color:#a4bcae;margin:0}
-.fieldActions #mapKit{background:#dcebec;color:#194e5b}
 .shopRows .tourIcon{width:34px;height:34px;color:var(--lagoon);flex:none}
 .shopRows .hireGuide{white-space:nowrap}
 .tourNotes{font-size:14px;text-align:left;margin:12px 0}
@@ -76,7 +74,7 @@
 .fieldActions #jobLink{background:#f5e5c5;color:#74401f}
 .fieldActions #gearKit{background:#295c4c;color:var(--paper)}
 .fieldActions #cuttingsKit{color:#2d603a}
-.fieldActions #inventoryKit{grid-column:1/-1;justify-self:center;width:calc(50% - 4px);background:#efe1ca;color:#654523}
+.fieldActions #inventoryKit{background:#efe1ca;color:#654523}
 .collectionPage .shopRows .specimen{width:52px;height:52px}
 .shopRows :is(.plantCount,.kitCount){display:inline-block;color:#205949;background:#d8e8cd;border-radius:9px;padding:2px 6px;font-size:14px;white-space:nowrap}
 .shopRows :is([data-plant-index],[data-kit]) span{min-width:0}
@@ -172,7 +170,6 @@ body.camping :is(header,#controls,#jump,#guidedWalk,#talk,#toast){visibility:hid
 @keyframes campNight{0%,20%{opacity:0}65%,100%{opacity:1}}
 @media(max-width:480px){
   .fieldActions button{font-size:14px}
-  .fieldActions kbd{display:none}
   #campActions button{padding:0 12px;font-size:13px}
   .shopRows>div{padding:8px;gap:8px}
   .shopRows img{width:50px;height:50px}

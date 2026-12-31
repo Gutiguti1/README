@@ -115,14 +115,36 @@ function trailEnd(region){
   if(region.id==='volcano')return {x:128,z:-148};
   return region;
 }
-function wildCoordinates(x,z){
-  return [clamp((x+3.8*Math.sin(z*.12)+1.6*Math.sin(z*.32))/64+2,0,4),
-    clamp((-z-92+3.6*Math.sin(x*.14)+1.85*Math.sin(x*.33))/58,0,2)];
-}
-function wildRegion(x,z){
+// Keep the trail destinations fixed, but give each habitat a different
+// footprint. The same distance field drives terrain, labels and plantings.
+const territory=inland.map((r,i)=>({
+  x:r.x+7*Math.sin(i*4.27),z:r.z+6*Math.cos(i*2.38),
+  stretch:1+.19*Math.sin(i*2.4+.6),tilt:.35*Math.cos(i*3.69)
+}));
+function wildRegion(x,z,weights){
+  const u=x+23*(noise(x*.021+17,z*.024)-.5)+7*(noise(x*.065,z*.071)-.5);
+  const v=z+21*(noise(x*.025,z*.019+7)-.5)+6*(noise(x*.069+4,z*.062)-.5);
+  let nearest=Infinity,index=0;
+  for(let i=0;i<territory.length;i++){
+    const t=territory[i],dx=u-t.x,dz=v-t.z;
+    let d=dx*dx*t.stretch+dz*dz/t.stretch+dx*dz*t.tilt;
+    if(inland[i]===homeBase){
+      // Fern Falls follows the river and the two arms of the village.
+      d=Math.min(d,sq(.74*x)+sq(z+96),sq(u+36)+sq(v+83)+240,sq(u-33)+sq(v+86)+220);
+    }
+    if(weights)weights[i]=d;
+    if(d<nearest){nearest=d;index=i}
+  }
+  if(weights){
+    let total=0;
+    for(let i=0;i<weights.length;i++){
+      weights[i]=smooth(1550,0,weights[i]-nearest);
+      total+=weights[i];
+    }
+    for(let i=0;i<weights.length;i++)weights[i]/=total;
+  }
   if(inMarketSquare(x,z,1)||lawnEdge(x,z)<1||inGarden(x,z))return homeBase;
-  const [u,v]=wildCoordinates(x,z);
-  return inland[Math.round(u)+5*Math.round(v)];
+  return inland[index];
 }
 const peakDistance=(x,z)=>Math.hypot(x-128,z+155);
 function lavaWidth(x,z){
@@ -138,6 +160,15 @@ function riverX(z){
   if(z< -96)return 2.9*Math.sin((z+97.54)*.22);
   const bend=3.1*Math.sin((z+93)*.25)-1.4;
   return mix(bend,-11+2.3*Math.sin((z+47)*.23),smooth(-56,-31,z));
+}
+const fernSpring={x:-3.4,z:-124.3,level:10.04};
+// Round the confluence of the spring pool and the first bend of the river.
+function headwaterBank(x,z,n,f){
+  const pool=Math.min(Math.hypot((x+.65)*.78,z+122)-5.55,
+    Math.hypot(x-fernSpring.x,z-fernSpring.z)-3.8);
+  const v=Math.max(z,-118.5),channel=Math.hypot(x-riverX(v),z-v)-4.2;
+  const round=Math.max(0,2.4-Math.abs(pool-channel));
+  return Math.min(pool,channel)-round*round/9.6+.6*n+.12*f+.29*Math.sin(.52*x-.61*z);
 }
 // Both terrain grids meet at z = -64. Cut the same channel through both,
 // widening it into a tidal inlet west of the mainland pier.
@@ -182,8 +213,9 @@ function easternBank(x,z,n,f){
   return d+.85*n+.16*f+.35*Math.sin(.34*x+.27*z);
 }
 function wildWater(x,z){
-  if(Math.abs(x)<17&&z<=frontier&&z> -127){
-    if(z<=-97.3&&Math.abs(x-riverX(z))<6.1*smooth(-119,-114,z))return 10.04;
+  if(Math.abs(x)<17&&z<=frontier&&z> -131){
+    if(z<=-97.3&&(Math.hypot((x+.5)*.8,z+122)<8.5||
+      z> -121&&Math.abs(x-riverX(z))<6.1))return fernSpring.level;
     if(z>=-94.15)return riverLevel(z);
   }
   if(x>35&&x<158&&z< -68&&z>(x<96?-188:-125))return reedLevel;
@@ -297,25 +329,37 @@ function createInterior(scene){
   const flat=new THREE.PlaneGeometry(width,length,cols-1,rows-1);
   flat.rotateX(-Math.PI/2);flat.translate(0,0,frontier-length/2);
   const pos=flat.attributes.position,colors=new THREE.BufferAttribute(new Float32Array(pos.count*3),3);
-  const c=new THREE.Color(),b=new THREE.Color(),d=new THREE.Color(),path=new THREE.Color(0xba9059);
+  const c=new THREE.Color(),d=new THREE.Color(),path=new THREE.Color(0xba9059);
+  const weights=new Float32Array(inland.length);
   const grass=new THREE.Color(0x96a45f),green=new THREE.Color(0x72ac52),stone=new THREE.Color(0x665a50);
   const sunGrass=new THREE.Color(0xb4c75f);
   const gravel=new THREE.Color(0xe0bd7b),silt=new THREE.Color(0x447271);
   for(let i=0;i<pos.count;i++){
     const x=pos.getX(i),z=pos.getZ(i);
-    const [u,v]=wildCoordinates(x,z),a=Math.floor(u),j=Math.floor(v);
-    const s=smooth(.32,.68,u-a),t=smooth(.32,.68,v-j);
+    wildRegion(x,z,weights);
     const n=(noise(x*.14,z*.13)-.5)*1.75,f=(noise(x*1.1,z*1.1)-.5)*1.76;
-    function band(row,out){
-      const left=wildSample(inland[row*5+a],x,z,n,f,out);
-      if(!s)return left;
-      const right=wildSample(inland[row*5+a+1],x,z,n,f,d);
-      out.lerp(d,s);return mix(left,right,s);
+    let y=0;
+    c.setRGB(0,0,0);
+    for(let k=0;k<weights.length;k++){
+      if(!weights[k])continue;
+      y+=weights[k]*wildSample(inland[k],x,z,n,f,d);
+      c.add(d.multiplyScalar(weights[k]));
     }
-    let y=band(j,c);
-    if(t){y=mix(y,band(j+1,b),t);c.lerp(b,t)}
-    const seam=smooth(frontier,frontier-11,z);
-    y=mix(1.18,y,seam);c.lerp(grass,1-seam);
+    const seam=smooth(frontier,frontier-15-6*Math.sin(.09*x)-4*n,z);
+    const coast=coastalRise(x,z);
+    y=mix(coast,y,seam);c.lerp(grass,1-seam);
+    // A broad, shallow wash runs south from the crystal arch. Lower only the
+    // obstructing ridge, leaving the floor and the low ground on either side.
+    const u=x-prismCave.x,v=z-prismCave.z;
+    if(v>3&&v<34&&Math.abs(u)<17){
+      const bend=1.4*Math.sin((v-5)*.24);
+      const across=Math.abs(u-bend)+.55*n;
+      const width=4.4+2.2*smooth(5,15,v);
+      const wash=smooth(3,5.5,v)*smooth(34,21,v)*smooth(width+7,width,across);
+      const floor=3.04+2.56*smooth(7,31,v)+.13*n+.045*f+.014*across*across;
+      y=mix(y,Math.min(y,floor),wash);
+      c.lerp(gravel,wash*(.25+.24*smooth(3.5,.6,across)+.08*f));
+    }
     // Ease the green into the riverbank and forest over broad, uneven slopes.
     // Fade the ripples out at the building foundations and the coastal seam.
     const bank=lawnEdge(x,z);
@@ -339,7 +383,7 @@ function createInterior(scene){
       const folds=.55*Math.sin(.29*x+.23*z)+.28*Math.cos(.48*x-.16*z)+.28*n;
       const crest=11.7+folds-2.7*smooth(26,37,x);
       y=mix(y,crest,hillside*rise*smooth(-120,-108,z));
-      y=mix(y,mix(1.18,cabinSite.y+front*ripple+rise*hillside*folds*.53,terrace),level);
+      y=mix(y,mix(coast,cabinSite.y+front*ripple+rise*hillside*folds*.53,terrace),level);
       const patch=noise(x*.26+3,z*.25);
       const tint=(front*terrace+rise*hillside)*level;
       c.lerp(grass,.6*level).lerp(green,tint*(.7-.32*n));
@@ -374,12 +418,25 @@ function createInterior(scene){
       c.lerp(path,.9*weight);
     }
     y=riverBed(x,z,y);
+    // Carve the pool after biome blending: the valley beyond the spring is
+    // lower than its waterline, so lift a continuous, uneven rim around it.
+    if(Math.abs(x)<18&&z> -139&&z< -108){
+      const edge=headwaterBank(x,z,n,f);
+      const blend=smooth(7,2,edge)*smooth(-108,-115,z);
+      const ridge=smooth(8,1,Math.hypot((x+3)*.74,z+129))*smooth(-1,2.7,edge);
+      const depth=mix(1.33,.64,smooth(-120,-113,z));
+      const shelf=mix(-depth,1.05,smooth(-2.55,2.55,edge))+.12*n+.04*f;
+      y=mix(y,fernSpring.level+shelf+1.86*ridge,blend);
+      c.lerp(silt,blend*smooth(.6,-1.6,edge)*.8);
+      c.lerp(gravel,blend*smooth(1.55,.1,Math.abs(edge+.22*n))*.72);
+    }
     if(Math.abs(x)<13&&Math.abs(z+96)<4){
       const cliff=smooth(3.45,1.3,Math.abs(z+96)+n+.32*f)*smooth(13,8,Math.abs(x));
       c.lerp(stone,cliff*.93).multiplyScalar(1+cliff*(.36*f+.18*Math.sin(y*4)));
     }
     const level=wildWater(x,z);
     if(level===reedLevel){
+      y=mix(y,Math.max(y,level+.35+.17*n),smooth(-77,-71,z));
       const edge=easternBank(x,z,n,f);
       if(edge<8){
         const blend=smooth(8,1.7,edge)*smooth(35,39,x)*smooth(158,154,x);

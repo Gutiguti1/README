@@ -199,18 +199,18 @@ function createVisitors(scene,shore,rocks){
       prompt.style.top=Math.max(105,y)+'px';
     }
   }
-  return {update,talk,pick,followSpeed:walk.followSpeed,record:walk.record,
-    get onWalk(){return !!walk.leader},get following(){return walk.following},
+  return {update,talk,pick,record:walk.record,
+    get onWalk(){return !!walk.leader},get leader(){return walk.leader},
     get subject(){return walk.subject}};
 }
 
 // A tour belongs to a real encounter, not a second copy of the animal.
-// Both walkers use the same path until the guide steps aside at the lookout.
+// Only the guide owns a path. The player can take any route to the lookout.
 function createGuidedWalk(shore){
   const hud=$('guidedWalk'),control=$('walkControl'),status=$('walkStatus');
+  const arrow=$('guideBearing'),portrait=$('walkPortrait');
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
   let tour=null;
-  const following=()=>!!tour&&tour.route===route&&route.length>0;
   function passable(x,z,margin){
     if(!canWalk(x,z,margin)||pierAt(x,z))return false;
     const water=z<frontier?wildWater(x,z):shore.tide;
@@ -252,8 +252,6 @@ function createGuidedWalk(shore){
     }
     candidates.sort((a,b)=>score(a)-score(b));
     if(!candidates.length)return;
-    const approach=trail(player,from);
-    if(!approach.length)return;
     for(const animal of candidates.slice(0,5)){
       const stop=lookout(from,animal);
       if(!stop)continue;
@@ -265,25 +263,27 @@ function createGuidedWalk(shore){
         `I’ve been keeping an eye on the ${subject} around here. Want to come look with me? I’ll show you where to stand.`,
         `Want to help me spot the ${subject}? I’ll take you to a good lookout. Keep an eye out for movement.`
       ][person.index];
-      return {rig,animal,text,approach,path,...stop};
+      return {rig,animal,text,path,aside:stop.aside};
     }
   }
   function start(offer){
     journal.close();
-    const {rig,animal,approach,path,aside}=offer;
+    const {rig,animal,path,aside}=offer;
     rig.person.last=animal;
-    route=[...approach,...path];
-    tour={...offer,route,steps:[...path,aside],stride:0,arrived:false};
+    tour={rig,animal,steps:[...path,aside],stride:0,arrived:false};
     $('walkSpecies').textContent=species[animal.id].name;
-    $('walkPortrait').src=portraits[animal.id];
+    portrait.src=portraits[animal.id];
+    control.disabled=false;
+    control.title=`Show ${rig.person.name} on the map`;
     hud.hidden=false;
     refresh();
+    toast(`${rig.person.name}: Follow me! I’ll wait at the lookout.`);
   }
   function end(){
     if(!tour)return;
-    if(following())stop();
     tour.rig.visit={resting:true};
     tour.rig.until=time+3;
+    arrow.hidden=true;portrait.hidden=false;
     tour=null;hud.hidden=true;
   }
   function record(animal){
@@ -296,59 +296,39 @@ function createGuidedWalk(shore){
     const {animal,arrived}=tour;
     if(arrived&&animal.hidden)return `Look under the cover by that glint. I think the ${commonName(animal)} is hiding there.`;
     return arrived?`There’s the ${commonName(animal)}! ${species[animal.id].fact}`:
-      `We’re looking for the ${commonName(animal)}. I’ll wait here if you want to stop and look around.`;
+      `We’re looking for the ${commonName(animal)}. Follow me to the lookout.`;
   }
   function refresh(){
-    const {rig,animal,arrived}=tour,name=rig.person.name;
+    const {rig,animal,arrived,steps}=tour,name=rig.person.name;
+    const p=rig.body.position,gap=distance(player,p);
+    const behind=gap>4.5;
+    arrow.hidden=!behind;portrait.hidden=behind;
+    if(behind){
+      const angle=Math.atan2(p.x-player.x,player.z-p.z)+view.yaw;
+      arrow.firstElementChild.style.transform=`rotate(${angle}rad)`;
+    }
     const ready=arrived&&near===animal;
-    const label=ready?`${name} · ${animal.hidden?animal.cover:'Observe or photograph'}`:
-      following()?`Following ${name}`:arrived?`${name} · Approach`:`Follow ${name}`;
+    const label=behind?`${name}${steps.length?'':' is waiting'} · ${Math.ceil(gap)} m`:
+      ready?`${name} · ${animal.hidden?animal.cover:'Observe or photograph'}`:
+      steps.length?`Follow ${name}`:`${name} · Approach`;
     if(status.textContent===label)return;
     status.textContent=label;
-    control.disabled=ready;
-    control.title=following()?'Pause walk':ready?'Use Observe or the camera':'Resume walk';
     control.setAttribute('aria-label',`${label} · ${species[animal.id].name} · ${control.title}`);
   }
   control.onclick=()=>{
     if(expedition.active)return expedition.toggle();
-    if(!tour||jump||lens||onRock)return;
-    if(following()){stop();refresh();return}
-    const {rig,steps,spot,animal}=tour;
-    const target=steps.length>1?rig.body.position:spot;
-    const next=trail(player,target);
-    if(!next.length){toast('Move closer to the trail to rejoin');return}
-    stop();
-    route=tour.route=[...next,...steps.slice(0,-1)];
-    if(tour.arrived&&distance(spot,animal)>sightingRange(animal)){
-      const closer=lookout(spot,animal);
-      if(closer)route.push(...trail(spot,closer.spot));
-    }
-    refresh();
+    if(tour)minimap.open();
   };
   $('leaveWalk').onclick=()=>expedition.active?expedition.end():end();
-  function followSpeed(speed){
-    if(expedition.following)return Math.min(5.4,speed);
-    if(!following()||tour.steps.length<2)return speed;
-    // Use distance along the path, so the player doesn't cut a corner
-    // through a tree when the guide turns.
-    const {rig,steps}=tour;
-    let gap=-distance(rig.body.position,steps[0]),last=player;
-    for(const p of route){
-      gap+=distance(last,p);last=p;
-      if(p===steps[0])break;
-    }
-    return Math.min(speed,Math.max(0,gap-1.65)*3);
-  }
   function update(dt){
     if(!tour)return;
     const {rig,animal,steps}=tour,p=rig.body.position;
-    if(!available(animal)||swim.active||voyage||aboard()||distance(player,p)>28){
+    if(!available(animal)||swim.active||voyage||aboard()){
       toast(`Walk with ${rig.person.name} ended`);end();return;
     }
     rig.body.visible=true;
-    const steppingAside=steps.length===1&&distance(player,tour.spot)<2;
-    const moving=steps.length&&(following()||steppingAside)&&!jump&&distance(p,player)<5.8;
-    const goal=moving?steps[0]:steps.length?player:animal;
+    const moving=steps.length>0;
+    const goal=moving?steps[0]:animal;
     const angle=Math.atan2(goal.x-p.x,goal.z-p.z)-rig.body.rotation.y;
     rig.body.rotation.y+=Math.atan2(Math.sin(angle),Math.cos(angle))*Math.min(1,dt*9);
     if(moving){
@@ -359,15 +339,15 @@ function createGuidedWalk(shore){
       if(step===d)steps.shift();
     }
     p.y=shore.height(p.x,p.z);
-    rig.pose(time,tour.stride,!!moving,0,!steps.length);
-    if(!steps.length&&!tour.arrived&&distance(p,player)<4){
+    rig.pose(time,tour.stride,moving,0,!steps.length);
+    if(!steps.length&&!tour.arrived&&distance(p,player)<=4.5){
       tour.arrived=true;
       toast(`${rig.person.name}: ${tip()}`);
     }
     refresh();
   }
-  return {invitation,start,record,update,followSpeed,tip,
-    get leader(){return tour?.rig},get following(){return following()},
+  return {invitation,start,record,update,tip,
+    get leader(){return tour?.rig},
     get subject(){return tour?.arrived&&distance(player,tour.rig.body.position)<5?tour.animal:null}};
 }
 

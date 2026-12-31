@@ -53,7 +53,7 @@ body.swimming #jump,body.swimming.cruising:not(.looking):not(.sailing) #landings
 body.submerged #weather{display:none}
 body.cruising #jump{display:none}
 body.cruising:not(.looking):not(.sailing) #landings{display:flex}
-.crossings #launch{background:#d6ebdd;border:1px solid #7da991}
+.crossings #takeHelm{background:#d6ebdd;border:1px solid #7da991}
 #inspect span{overflow:hidden;text-overflow:ellipsis;max-width:37vw}
 #jump:disabled{cursor:default;opacity:.65;transform:translateY(2px);filter:none}
 #beach:focus{outline:none}

@@ -33,6 +33,8 @@ function createMarket(scene,guide,walker){
   }catch{}
   if(state.job&&!findAnimal(state.job.key))state.job=null;
   if(state.job?.proof&&!guide.jpeg(state.job.proof))delete state.job.proof;
+  const jobCompass=createWaypointCompass('jobCompass',hideJobGuide);
+  let guidedJob=state.job&&!state.job.proof?findAnimal(state.job.key):null;
   state.plants=Array.isArray(state.plants)?state.plants.filter(p=>plantCatalog.some(k=>k.id===p?.id)):[];
   state.aquariumPlaces??={};
   state.fragmentsBought??={};
@@ -93,6 +95,12 @@ function createMarket(scene,guide,walker){
       else toast('Storage unavailable · Could not save photographer progress');
       return false;
     }
+    if(next.job!==state.job){
+      if(next.job&&!next.job.proof){
+        guidedJob=findAnimal(next.job.key);
+        tracking=null;
+      }else hideJobGuide();
+    }
     state=next;return true;
   }
   function rank(){return ranks.findLastIndex(([,min])=>state.count>=min)}
@@ -120,6 +128,34 @@ function createMarket(scene,guide,walker){
   function priceLabel(a,p){
     return sold(p)?'Print sold':`${value(a,p)} coins at Fern Market`;
   }
+  function hideJobGuide(){
+    guidedJob=null;
+    jobCompass(null);
+  }
+  function showJobGuide(){
+    const a=findAnimal(state.job.key);
+    journal.close();
+    if(!inSeason(a))return toast(`${species[a.id].name} visits in ${seasonHint(a)}`);
+    stop();
+    tracking=null;
+    guidedJob=a;
+    updateJobGuide();
+  }
+  function updateJobGuide(){
+    if(!guidedJob)return;
+    if(!inSeason(guidedJob))return jobCompass(null);
+    // A job points to a habitat, never the encounter or its trail. Open water
+    // has no region centre, so use a fixed stretch of sea beyond Sunbeam Reef.
+    const {region,id}=guidedJob;
+    const target=region===openWater?{x:0,z:6}:trailEnd(region);
+    if(region===openWater?marine(beach):region.theme?reefAt(player.x,player.z)===region:
+      beach===region&&Math.hypot(player.x-target.x,player.z-target.z)<10){
+      hideJobGuide();
+      toast(`${region.name} · ${region.theme?'Dive to look':'Look'} for ${species[id].name}${species[id].nocturnal?' after dark':''}`);
+      return;
+    }
+    jobCompass(target,`Photo · ${region.name}`);
+  }
   function jobStatus(){
     if(!state.job)return '';
     const a=findAnimal(state.job.key);
@@ -131,10 +167,10 @@ function createMarket(scene,guide,walker){
       ${ranks.map(([name,min],i)=>`<div${rank()===i?' aria-current="step"':''}><span>${name}</span>${min} photos</div>`).join('')}
       </details>
       ${state.job?`<div class="fieldActions jobSummary"><span id="jobStatus">${jobStatus()}</span>
-        <button id="jobLink" aria-describedby="jobStatus">${state.job.proof?'Return to Eli':'Track animal'}</button></div>`:''}`;
+        <button id="jobLink" aria-describedby="jobStatus">${state.job.proof?'Return to Eli':'Show biome'}</button></div>`:''}`;
   }
   function bindKit(){
-    if($('jobLink'))$('jobLink').onclick=()=>state.job.proof?hike(stalls[1]):trackAnimal(findAnimal(state.job.key));
+    if($('jobLink'))$('jobLink').onclick=()=>state.job.proof?hike(stalls[1]):showJobGuide();
   }
   function page(index,title,content,message=''){
     const seller=['Jun · Print buyer','Eli · Wildlife editor','Bea · Outfitter','Kai · Trail gear','Iris · Furnishings',null,'Mara · Guide desk','Robin · Park ranger',merchant.name][index];
@@ -202,7 +238,7 @@ function createMarket(scene,guide,walker){
       $('migrationJobs').onclick=()=>jobs('',true);
       for(const b of journal.querySelectorAll('[data-offer]'))b.onclick=()=>{
         const a=list[+b.dataset.offer];
-        if(!state.job&&commit({job:{key:animalKey(a),migration,acceptedAt:Date.now()}}))jobs('Job accepted · Check your backpack anytime');
+        if(!state.job&&commit({job:{key:animalKey(a),migration,acceptedAt:Date.now()}}))jobs(`Job accepted · Follow the arrow to ${a.region.name}`);
       };
       return;
     }
@@ -212,11 +248,11 @@ function createMarket(scene,guide,walker){
       ${species[a.id].nocturnal?'<div><small>Night only · Look after dark</small></div>':''}
       ${job.migration?`<div><small>Migration job · ${seasonHint(a)}</small></div>`:''}
       <p>${job.proof?'Your photo is ready. Show it to Eli to collect your reward.':!inSeason(a)?`Away for the season. Return in ${seasonHint(a)}.`:'Photograph this species with C. Any location counts. Bring the new shot back to Eli.'}</p>
-      <button class="primary" id="assignment">${job.proof?'Show photo & collect':'Track animal'}</button>
+      <button class="primary" id="assignment">${job.proof?'Show photo & collect':'Show biome'}</button>
       ${job.proof?'':'<button class="plain" id="dropJob">Cancel job</button>'}`,message);
     $('assignment').onclick=()=>{
       if(state.job!==job)return;
-      if(!job.proof)return trackAnimal(a);
+      if(!job.proof)return showJobGuide();
       if(commit({job:null,coins:state.coins+payout,completed:state.completed+1}))
         jobs(`Eli: “That’s the shot!” · +${payout} coins`,job.migration);
     };
@@ -523,6 +559,7 @@ function createMarket(scene,guide,walker){
   }
   function update(){
     conservation.update();
+    updateJobGuide();
     square.visible=Math.abs(player.x-marketSite.x)<65&&Math.abs(player.z-marketSite.z)<65;
     if(square.visible)animate(time,sky.night,sky.dusk);
     if(!destination)return;

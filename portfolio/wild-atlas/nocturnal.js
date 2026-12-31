@@ -200,6 +200,10 @@ function populateNocturnal(scene,shore,encounters){
     const rx=bat?2.42:moth?1.29:hopping?1.12:.95,rz=bat?1.18:moth?.81:rx*.65;
     for(const [site,[x,z]] of Object.entries(entry.homes)){
       const region=inland.find(r=>r.id===site);
+      // A flight crossing the bridge must not follow the ground sample as it
+      // switches between the deck and riverbed at the edge of each railing.
+      const crossesBridge=bat&&Math.abs(x)<footbridge.halfLength+rx&&Math.abs(z-footbridge.z)<footbridge.halfWidth+rz;
+      const flightFloor=crossesBridge?deckHeight(0)+.65:null;
       const model=makeAnimal(id),tail=model.getObjectByName('tail'),head=model.getObjectByName('head');
       const left=model.getObjectByName('leftWing'),right=model.getObjectByName('rightWing');
       const feet=model.getObjectByName('forelegs'),phase=x*.39+z*.68;
@@ -261,7 +265,7 @@ function populateNocturnal(scene,shore,encounters){
             model.scale.set(scale,scale*(1+.16*alert),scale*(1-.23*alert));
             if(alert>.6)a.action='Tucking in';
           }
-          model.position.set(a.x,shore.height(a.x,a.z)+lift,a.z);
+          model.position.set(a.x,(flightFloor??shore.height(a.x,a.z))+lift,a.z);
           turnAnimal(model,yaw,dt,bat?5.5:2.6);
           model.rotation.set(pitch,model.rotation.y,bank,'YXZ');
         }};

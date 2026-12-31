@@ -26,7 +26,8 @@ const tracks=[mainland,islands.slice(0,3),islands.slice(3)];
 const landAt=(x,z)=>z<3?0:x<0?1:2;
 function biomes(x,z){
   const list=tracks[landAt(x,z)];
-  const v=x+2.7*Math.sin(z*.31)+1.6*Math.sin(z*.7);
+  const v=x+20*(noise(x*.021+18,z*.038+3)-.5)+4*Math.sin(z*.18+x*.053)
+    +5*(noise(x*.084,z*.095)-.5);
   for(let i=1;i<list.length;i++){
     const a=list[i-1],b=list[i],edge=(a.x+b.x)/2;
     if(v<edge+9)return {a,b,f:smooth(edge-9,edge+9,v)};
@@ -34,8 +35,18 @@ function biomes(x,z){
   const a=list.at(-1);
   return {a,b:a,f:0};
 }
+// The mesh join stays fixed; the habitat boundary winds across it.
+function inlandEdge(x){
+  return frontier+12*(noise(x*.032,17)-.5)+2.4*Math.sin(x*.19);
+}
+// Both meshes sample this rolling strip at their shared edge. A fixed
+// elevation there would leave a straight trench across the entire world.
+function coastalRise(x,z){
+  return 1.56+.51*Math.sin(.115*x+.13*z)+.69*(noise(x*.09,z*.1)-.5)
+    -.089*(z-frontier)+.42*smooth(30,52,x);
+}
 function regionAt(x,z){
-  if(z<frontier)return wildRegion(x,z);
+  if(z<frontier-9||z<frontier+9&&z<inlandEdge(x))return wildRegion(x,z);
   const {a,b,f}=biomes(x,z);
   return f<.5?a:b;
 }
@@ -92,8 +103,9 @@ function terrainAt(x,z,albedo,i,erosion){
     h=Math.min(h,(-z-9)*.34);
   }else{
     const across=a.island===1?x+84:x-84;
-    const radius=Math.pow(Math.pow(across/73,4)+Math.pow((z-48)/28,4),.25);
-    dist=(radius-1)*28+n*3.9+1.25*Math.cos(.43*x);
+    const bay=3.6*Math.sin(.083*x)+2.2*Math.cos(.17*x+1.7);
+    const radius=Math.hypot(across/77,(z-48+bay)/30);
+    dist=(radius-1)*30+n*3.9+1.25*Math.cos(.43*x)+7*(noise(.052*x,.048*z)-.5);
     h=Math.min(Math.max(-.76,h),-dist*.49+.11);
     if(caveInterior(x,z))h=-.285+.04*n;
   }
@@ -134,9 +146,9 @@ function terrainAt(x,z,albedo,i,erosion){
     ca.g=mix(ca.g,.16+.18*grain,sediment);
     ca.b=mix(ca.b,.18+.12*grain,sediment);
   }
-  if(z<frontier+8){
-    const fade=smooth(frontier+8,frontier,z);
-    h=mix(h,1.18,fade);
+  if(z<frontier+16){
+    const fade=smooth(frontier+9+5*Math.sin(.09*x)+3*n,frontier,z);
+    h=mix(h,coastalRise(x,z),fade);
     ca.lerp(seamGrass,fade);
   }
   const channelBed=riverBed(x,z,h);

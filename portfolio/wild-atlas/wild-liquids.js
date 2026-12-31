@@ -44,10 +44,11 @@ const freshwaterShader=`
     // separate so a view from below the cliff can't flood the falls.
     bool eastern=bed.x>35. && bed.x<158. && bed.z< -68. && bed.z>(bed.x<96. ? -188. : -125.);
     bool oasis=abs(bed.x+118.)<8. && abs(bed.z+141.)<7.;
-    bool stream=abs(bed.x)<12. && bed.z>-123. && bed.z< -56.;
+    bool spring=bed.z< -113. && length((bed.xz+vec2(.5,122.))*vec2(.8,1.))<8.5;
+    bool stream=spring||(abs(bed.x)<12. && bed.z>-121. && bed.z< -56.);
     bool upper=stream && bed.z< -96. && bed.y>8.;
     if(!(eastern||oasis||stream))return color;
-    float level=eastern?${reedLevel}:oasis?3.35:upper?10.04:1.62*(1.-smoothstep(-77.,-64.,bed.z));
+    float level=eastern?${reedLevel}:oasis?3.35:upper?${fernSpring.level}:1.62*(1.-smoothstep(-77.,-64.,bed.z));
     if(stream&&bed.z>=-64.)level=(sea(bed.xz).r-.4)*smoothstep(-64.,-56.,bed.z);
     float depth=level-bed.y;
     if(depth<-.09||eye.y<level)return color;
@@ -81,9 +82,13 @@ const freshwaterShader=`
         float bend=2.9*sin((p.y+97.54)*.22);
         lip=smoothstep(-101.6,-98.76,p.y);
         float widen=1.5*(1.-smoothstep(-105.,-99.,p.y));
-        mask=smoothstep(-119.,-114.,p.y)*(1.-smoothstep(-98.3,-97.5,p.y))
-          *(1.-smoothstep(3.05+widen,3.75+widen,abs(p.x-bend*(1.-lip))));
-        drift=vec2(.17,.85);
+        // Let the actual banks close the pool rather than fading out the water.
+        float run=smoothstep(-119.,-111.,p.y);
+        float channel=abs(p.x-bend*(1.-lip));
+        mask=(1.-smoothstep(-98.3,-97.5,p.y))*
+          (1.-smoothstep(3.05+widen,3.75+widen,channel)*smoothstep(-113.,-108.,p.y));
+        if(!spring && bed.z< -113. && abs(bed.x-2.9*sin((bed.z+97.54)*.22))>6.1)return color;
+        drift=mix(vec2(.18,.14),vec2(.54*cos((p.y+97.54)*.22),.85),run);
       }else{
         mask=smoothstep(-94.35,-93.96,p.y);
         impact=1.-smoothstep(.43,4.7,length(vec2(max(abs(p.x)-2.15,0.),p.y+93.5)));
@@ -107,6 +112,17 @@ const freshwaterShader=`
     vec2 normal=waveNormal(uv,t*.68)*energy+.095*warp;
     float rings=disturbances(p,t,normal);
     float froth=0.;
+    if(spring){
+      vec2 offset=p-vec2(${fernSpring.x},${fernSpring.z});
+      float d=length(offset)+.07*warp.x;
+      float pulse=sin(d*12.-t*5.+.35*sin(2.*t));
+      float ripple=(1.-smoothstep(.25,2.6,d))*pulse;
+      normal+=.23*ripple*offset/max(.18,d);
+      rings+=.36*max(0.,ripple);
+      froth=(1.-smoothstep(.12,.68,d+.16*warp.y))*smoothstep(.35,.78,cloud(p*6.+vec2(.3,-.8)*t));
+      shallow+=vec3(0.,.1,.08)*(1.-smoothstep(1.,5.,d));
+      deep+=vec3(0.,.15,.095)*(1.-smoothstep(.3,4.6,d));
+    }
     if(impact>0.){
       // Advect the foam away from the impact line. Using distance along
       // the outgoing current keeps each crest expanding around the sides.

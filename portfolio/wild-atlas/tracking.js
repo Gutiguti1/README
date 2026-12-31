@@ -20,10 +20,10 @@ function createTracking(scene,shore){
     leaf:'Nibbled leaves',eddy:'Ripples'
   };
   function sign(a){
-    const {name,kind}=species[a.id];
-    if(kind==='bird'||/eagle|macaw|toucan|owl|woodpecker|roadrunner|flamingo|ptarmigan|hornbill|mallard|quetzal|penguin|crane/i.test(name))return 'feather';
-    if(/deer|elk|sheep|zebra|giraffe/i.test(name))return 'hoof';
-    if(/butterfly|firefly|bee|dragonfly|ladybug/i.test(name))return 'leaf';
+    const {name,kind,motion}=species[a.id];
+    if(kind==='bird'||motion==='perch'||/eagle|macaw|toucan|owl|woodpecker|roadrunner|flamingo|ptarmigan|hornbill|mallard|quetzal|penguin|crane/i.test(name))return 'feather';
+    if(/deer|elk|sheep|zebra|giraffe|moose|ibex|goat|bison|musk ox|gemsbok|gazelle|boar|yak/i.test(name))return 'hoof';
+    if(motion==='flutter'||/butterfly|firefly|bee|dragonfly|ladybug/i.test(name))return 'leaf';
     if(/bear|tiger|lizard|scorpion|tortoise|chameleon|diamondback|crab|lobster/i.test(name))return 'claw';
     return kind==='pool'?'eddy':'paw';
   }
@@ -575,7 +575,7 @@ function createTracking(scene,shore){
     if(!output){
       const pan=ctx.createStereoPanner(),level=ctx.createGain(),filter=ctx.createBiquadFilter();
       level.gain.value=0;
-      filter.connect(pan).connect(level).connect(ctx.destination);
+      filter.connect(pan).connect(level).connect(audio.ambience);
       output={filter,pan,level,disconnect:()=>level.disconnect()};
     }
     const {filter,pan,level}=output,now=ctx.currentTime;

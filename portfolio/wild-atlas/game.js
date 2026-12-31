@@ -3,7 +3,8 @@ const canvas=$('beach');
 $('location-name').textContent=homeBase.name;
 $('locations').setAttribute('aria-label','Open discovery map');
 $('loading').textContent=`Arriving at ${homeBase.name}…`;
-document.title=`${homeBase.name} · Wild Atlas`;
+const gameTitle=document.title;
+document.title=`${homeBase.name} · ${gameTitle}`;
 let renderer;
 try {
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,powerPreference:'high-performance'});
@@ -42,7 +43,7 @@ player.set(trailhead.x,shore.height(trailhead.x,trailhead.z),trailhead.z);
 focus.copy(player);
 const keys=new Set(),ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const journal=$('journal');
-const discoveries=new Set([beach.id,beaches[0].id]);
+const discoveries=new Set([beach.id]);
 try{
   for(const id of JSON.parse(worldStorage.getItem('drift-cove:regions')||'[]'))discoveries.add(id);
   for(const r of habitats)if(JSON.parse(worldStorage.getItem(observationKey(r))||'[]').length)discoveries.add(r.id);
@@ -195,26 +196,7 @@ journal.onclick=e=>{
 };
 journal.onclose=()=>canvas.focus();
 
-// Ocean noise follows the swell. Audio is only started by the sound button.
-let audio;
-$('sound').onclick=async()=>{
-  if(!audio){
-    const ctx=new AudioContext(),size=ctx.sampleRate*8;
-    const buf=ctx.createBuffer(2,size,ctx.sampleRate);
-    for(let channel=0;channel<2;channel++){
-      const arr=buf.getChannelData(channel);
-      let prev=0;
-      for(let i=0;i<size;i++)arr[i]=prev=prev*.96+(Math.random()-.5)*.18;
-    }
-    const src=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
-    filter.frequency.value=940;gain.gain.value=0;src.buffer=buf;src.loop=true;
-    src.connect(filter).connect(gain).connect(ctx.destination);src.start();
-    audio={ctx,gain,filter,on:false};
-  }
-  await audio.ctx.resume();audio.on=!audio.on;
-  $('sound').setAttribute('aria-pressed',audio.on);
-  $('sound').querySelector('use').setAttribute('href',audio.on?'#audio':'#mute');
-};
+const audio=createGameAudio();
 
 // Index fixed boulders once. Sand and water boundaries remain live.
 const rockBins=new Map();
@@ -635,7 +617,8 @@ function walk(dt){
     const longHike=beach.inland&&route.length&&Math.hypot(route.at(-1).x-player.x,route.at(-1).z-player.z)>12;
     const hike=longHike?9:(beach.inland?5.4:4.05)*(brisk||sprintHeld?briskFactor:1);
     const wading=(onRock?2.65:hike)-clamp(depth)*1.94;
-    const step=Math.min(len,dt*(lens?1.75:visitors.followSpeed(mix(wading,4.6,swim.paddle))));
+    const speed=mix(wading,4.6,swim.paddle);
+    const step=Math.min(len,dt*(lens?1.75:expedition.following?Math.min(5.4,speed):speed));
     dx*=step/len;dz*=step/len;
     if(canWalk(player.x+dx,player.z+dz)){
       player.x+=dx;player.z+=dz;walking=step>0;
@@ -690,7 +673,7 @@ function move(dt){
   view.update(dt);
   sun.target.position.set(Math.round(focus.x),Math.round(focus.y),Math.round(focus.z));
   sun.position.copy(sun.target.position).add(new THREE.Vector3(17,21,-12));
-  $('marker').hidden=route.length===0||!!targetAnimal||visitors.following||expedition.following;
+  $('marker').hidden=route.length===0||!!targetAnimal||expedition.following;
   if(!$('marker').hidden){
     const {x,z}=rockTarget||route[route.length-1];
     const [u,v]=screenPoint(x,swim.active?player.y:aboard()?shore.tide:Math.max(floorHeight(x,z),shore.water(x,z)),z);
@@ -818,11 +801,7 @@ function frame(now){
     }
     $('loading').hidden=true;
   }
-  if(audio){
-    const swell=.5+.5*Math.sin(time*1.54);
-    audio.gain.gain.setTargetAtTime(audio.on?(.12+.19*swell)*(journal.open?.45:1):0,audio.ctx.currentTime,.19);
-    audio.filter.frequency.setTargetAtTime(850+940*swell,audio.ctx.currentTime,.3);
-  }
+  audio?.update(time,journal.open);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

@@ -4,24 +4,26 @@ function setHour(hour){
   clockOffset=(hour-9-time/18%24+48)%24;
 }
 function createWeather(){
-  const forecast=['Clear','Clear','Clear','Rain','Storm','Clear','Rain','Clear'];
-  const clouds=[0,0,0,.15,.32,0,.14,0],rain=[0,0,0,.56,1,0,.45,0];
+  const snowFronts=[0,0,0,.56,1,0,.45,0];
+  const cycleLength=57*snowFronts.length;
   const daytime=new THREE.Color(0xffedcf),sunset=new THREE.Color(0xff9e53),moon=new THREE.Color(0xb9defe);
   const state={night:0,dusk:0,mist:0,rain:0,snow:0,light:0,pool:0,update(dt){
     const hour=gameHour();
     const elevation=Math.sin(Math.PI*(hour-6)/12);
-    const slot=Math.floor(time/57)%forecast.length,next=(slot+1)%forecast.length;
-    const elapsed=time%57,f=smooth(43,57,elapsed);
-    // One short, softly fading mist bank after the final rain in each cycle.
-    const mist=slot===7?smooth(10,18,elapsed)*smooth(38,30,elapsed):0;
+    const cycle=Math.floor(time/cycleLength),phase=time%cycleLength;
+    // One brief shower per cycle, with a storm replacing every third shower.
+    const storm=cycle%3===2;
+    const shower=smooth(160,170,phase)*smooth(210,200,phase);
+    const mist=smooth(409,417,phase)*smooth(437,429,phase);
     state.night=smooth(.14,-.24,elevation);
     state.dusk=1-smooth(0,.34,Math.abs(elevation-.07));
-    state.mist=mix(clouds[slot],clouds[next],f)+.42*mist;
-    state.rain=mix(rain[slot],rain[next],f);
     const cold=['alpine','glacier','tundra','taiga'].includes(beach.id);
     const arid=['volcano','desert','badlands','canyon'].includes(beach.id);
-    state.snow=mix(state.snow,cold?.28+.7*state.rain:0,1-Math.exp(-dt*2));
-    if(cold||arid)state.rain=0;
+    const slot=Math.floor(phase/57),next=(slot+1)%snowFronts.length;
+    const flurry=cold?mix(snowFronts[slot],snowFronts[next],smooth(43,57,phase%57)):0;
+    state.snow=mix(state.snow,cold?.28+.7*flurry:0,1-Math.exp(-dt*2));
+    state.rain=cold||arid?0:shower*(storm?1:.45);
+    state.mist=.32*(cold?flurry:state.rain)+.42*mist;
     if(arid)state.mist*=.23;
     else if(beach.inland)state.mist*=.61;
     state.light=mix(state.light,+lightOn,1-Math.exp(-9*dt));
@@ -30,7 +32,7 @@ function createWeather(){
     sun.color.copy(daytime).lerp(sunset,state.dusk).lerp(moon,state.night);
     sun.intensity=2.18-1.4*state.mist-.43*state.rain+lightning;
     skyLight.intensity=1.73+state.mist*.17+lightning;
-    const skyName=cold?'Snow':arid?'Clear':mist>.5?'Mist':forecast[f<.5?slot:next];
+    const skyName=cold?'Snow':arid?'Clear':mist>.5?'Mist':state.rain>.2?storm?'Storm':'Rain':'Clear';
     const label=`${Math.floor(hour)%12||12}:${String(Math.floor(hour*60)%60).padStart(2,'0')} ${hour<12?'AM':'PM'} · ${skyName}`;
     if($('clock').textContent!==label)$('clock').textContent=label;
     $('weatherIcon').setAttribute('href',cold?'#snow':state.rain>.2?'#rain':state.night>.5?'#moon':'#sun');
@@ -55,21 +57,19 @@ function openKit(){
   openPage(`<div class="label">${currentSeason()} · Day ${fieldDay%daysPerSeason+1} of ${daysPerSeason}</div><h2 id="title">Backpack</h2>
     ${market.kit()}
     <div class="fieldActions">
-      <button id="mapKit" aria-keyshortcuts="M"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>Map <kbd>M</kbd></button>
+      <button id="inventoryKit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Inventory</button>
       ${photography.kit()}
       <button id="cuttingsKit"><svg aria-hidden="true"><use href="#sprout"/></svg>Plants</button>
       <button id="animalCarrier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V3h6v3M3 6h18l1 14H2L3 6Zm4 5v4m5-4v4m5-4v4"/></svg>
         <span>Animal carrier${contents?`<small>${contents}</small>`:''}</span></button>
-      <button id="inventoryKit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Inventory</button>
     </div>
     <div class="tool-list">${Object.entries(tools).map(([id,[label,help,key]])=>
       `<button data-tool="${id}" aria-keyshortcuts="${key}"><svg aria-hidden="true"><use href="#${id}"/></svg><span>${label}${id==='light'&&lightOn?' · On':''}
       <small>${help}</small></span><kbd>${key}</kbd></button>`).join('')}</div>`);
-  $('mapKit').onclick=()=>minimap.open(true);
+  $('inventoryKit').onclick=garden.inventory;
   $('gearKit').onclick=photography.inventory;
   $('cuttingsKit').onclick=botany.showCuttings;
   $('animalCarrier').onclick=()=>rehab.openCarrier();
-  $('inventoryKit').onclick=garden.inventory;
   market.bindKit();
   for(const b of journal.querySelectorAll('[data-tool]'))b.onclick=()=>{
     const id=b.dataset.tool;

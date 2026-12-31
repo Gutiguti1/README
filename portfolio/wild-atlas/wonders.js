@@ -1,5 +1,7 @@
 // The centres are for modelling; the chart pins are on footpaths, not in
 // the water or against the back of the cave. Keep the southern approaches open.
+const prismCave={name:'Prism Crystal Cave',x:-122,z:-193,stop:0,clear:7.6,
+  description:'Follow the blue crystals through the southern arch. Mineral-rich water left six-sided quartz towers in this hollow beneath the mesas.'};
 const wonderSites=[
   {name:'Skyburst Geyser',x:-81,z:-159,stop:4.2,clear:5.3,
     description:'Watch the vent between eruptions. Steam builds beneath the canyon rim until it lifts a whole column of water.'},
@@ -7,8 +9,7 @@ const wonderSites=[
     description:'Steam drifts through the pines. Each new film of dissolved minerals adds another pale ledge around the turquoise pool.'},
   {name:'Cathedral Redwoods',x:-82,z:-91,stop:1.5,clear:9.3,
     description:'Look up between the cinnamon-red trunks. A second forest of ferns and mosses can grow high in a redwood’s crown.'},
-  {name:'Prism Crystal Cave',x:-122,z:-193,stop:0,clear:7.6,
-    description:'Follow the blue crystals through the southern arch. Mineral-rich water left six-sided quartz towers in this hollow beneath the mesas.'}
+  prismCave
 ];
 
 // Used by landscape's clearing predicate, before the scenery batches are baked.
@@ -16,7 +17,7 @@ function clearWonderSite(x,z){
   if(x> -68||z> -79)return false;
   for(const s of wonderSites){
     const dx=x-s.x,dz=z-s.z;
-    if(dx*dx+dz*dz<s.clear*s.clear||Math.abs(dx)<3.4&&dz>0&&dz<10)return true;
+    if(dx*dx+dz*dz<s.clear*s.clear||Math.abs(dx)<3.4&&dz>0&&dz<(s===prismCave?24:10))return true;
   }
   return false;
 }

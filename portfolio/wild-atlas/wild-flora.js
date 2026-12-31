@@ -308,10 +308,10 @@ function growWilderness({inland,shore,instance,lawnInstance,clear,plantTree}){
     const cold=['alpine','tundra','glacier'].includes(id);
     const sparse=cold||['volcano','canyon','badlands','desert'].includes(id);
     const meadow=id==='meadow',jungle=id==='jungle';
-    const inside=(x,z,r)=>Math.abs(x-cx)+r<=32&&Math.abs(z-cz)+r<=28;
+    const inside=(x,z,r)=>z<frontier-r&&z>=world.north&&Math.abs(x)<=world.east&&regionAt(x,z).id===id;
     let planted=0;
     for(let t=0;t<f.count*6&&planted<f.count;t++){
-      const x=cx+range(-31,31),z=cz+range(-27,27),type=pick(f.trees);
+      const x=cx+range(-45,45),z=cz+range(-42,42),type=pick(f.trees);
       let s=range(.66,1.07);
       if(cold||type==='juniper')s*=id==='tundra'?.53:.81;
       const w=s*(type==='acacia'?2.66:['jade','gold','saguaro'].includes(type)?1.25:1.91);
@@ -326,8 +326,9 @@ function growWilderness({inland,shore,instance,lawnInstance,clear,plantTree}){
       planted++;
     }
     const patches=sparse?68:meadow?190:128;
-    for(let i=0;i<patches;i++){
-      const u=cx+range(-31,31),v=cz+range(-27,27),a=rand()*tau;
+    for(let i=0;i<patches*2;i++){
+      const u=cx+range(-45,45),v=cz+range(-42,42),a=rand()*tau;
+      if(!inside(u,v,0))continue;
       const accent=pick(f.flowers),flowers=meadow||rand()<(sparse?.17:.44);
       const n=meadow?10:7;
       for(let j=0;j<n;j++){
@@ -344,12 +345,12 @@ function growWilderness({inland,shore,instance,lawnInstance,clear,plantTree}){
       }
     }
     const bushes=sparse?72:jungle?135:100,rocks=sparse?93:52;
-    for(let i=0;i<bushes+rocks;i++){
-      const x=cx+range(-31,31),z=cz+range(-27,27),s=range(.49,1.31);
-      const r=(i<bushes?1.17:1.79)*s;
+    for(let i=0;i<2*(bushes+rocks);i++){
+      const x=cx+range(-45,45),z=cz+range(-42,42),s=range(.49,1.31);
+      const r=(i<2*bushes?1.17:1.79)*s;
       if(!inside(x,z,r)||!clear(x,z,r))continue;
       const p=ground(x,z);
-      if(i<bushes)shrub(p,s,f);
+      if(i<2*bushes)shrub(p,s,f);
       else scree(p,s,f,cold||id==='taiga');
     }
   }
@@ -385,6 +386,25 @@ function growWilderness({inland,shore,instance,lawnInstance,clear,plantTree}){
   }
   for(let i=0;i<45;i++){
     lawnPatch(range(12,49),range(-82,-71),i%3?3:7,i%3?null:pick(flowers));
+  }
+
+  // A broken crown of mossy stones around the upwelling, open downstream.
+  rand=randomSource(21933);
+  for(let i=0;i<14;i++){
+    const a=1.46+i*.26,r=range(2.1,3.6),w=range(.48,1.2);
+    const x=fernSpring.x+r*sin(a),z=fernSpring.z+r*cos(a);
+    const y=shore.height(x,z),h=Math.max(.35,fernSpring.level-y)+w*.48;
+    lump([x,y,z],pick(flora.falls.rocks),w,h,w*.87,a);
+    if(i%3)lump([x,y+h*.79,z],pick([0x60814a,0x526b3b]),w*.73,h*.25,w*.61,a);
+  }
+  const rushes={...flora.wetland,shrubs:['reeds']};
+  for(let i=0;i<450;i++){
+    const x=range(-9,8),z=range(-129,-113),p=ground(x,z);
+    const height=p[1]-fernSpring.level;
+    if(height<-.16||height>.42||wildWater(x,z)!==fernSpring.level)continue;
+    if(height<.07)shrub(p,range(.46,.77),rushes);
+    else if(i%3)scree(p,range(.19,.57),flora.falls,false);
+    else fan(p,range(.42,.76),flora.falls.greens);
   }
 
   // Trace the shallow shelf with small rafts of lilies and cattails. Reuse

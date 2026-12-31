@@ -412,7 +412,7 @@ function populateUplands(scene,shore,encounters){
         return regionAt(x,z)===region&&!blockedTerrain(x,z)&&!inGarden(x,z,1.25)&&h>wildWater(x,z)+.14&&
           Math.abs(h-shore.height(x+.45,z))<.55&&Math.abs(h-shore.height(x,z+.45))<.55;
       }
-      let x,z;
+      let x,z,clearing,bestGap=-1;
       for(let k=0;k<260;k++){
         x=region.x+46*(rand()-.5);z=region.z+41*(rand()-.5);
         if(k<75&&residents.length<3){
@@ -421,9 +421,16 @@ function populateUplands(scene,shore,encounters){
           const [dx,dz]=offsets[residents.length];
           x=start.x+dx+(rand()-.5)*5;z=start.z+dz+(rand()-.5)*5;
         }
-        if(!suitable(x,z)||Math.hypot(x-start.x,z-start.z)<5)continue;
-        if(residents.every(a=>sq(x-a.x)+sq(z-a.z)>49))break;
+        if(!suitable(x,z)||Math.hypot(x-start.x,z-start.z)<5||clearWonderSite(x,z)||
+          Math.hypot(x-hollowSite.x,z-hollowSite.z)<7)continue;
+        // Crowded habitats may run out of seven-metre gaps. Keep the best
+        // valid clearing instead of spawning at the last rejected sample.
+        const gap=residents.reduce((d,a)=>Math.min(d,sq(x-a.x)+sq(z-a.z)),Infinity);
+        if(gap>bestGap){bestGap=gap;clearing={x,z}}
+        if(gap>49)break;
       }
+      if(!clearing)return;
+      x=clearing.x;z=clearing.z;
       const model=makeAnimal(id),tail=model.getObjectByName('tail');
       const left=model.getObjectByName('leftWing'),right=model.getObjectByName('rightWing');
       const sizeFactor=.86+.23*rand(),scale=entry.scale*sizeFactor;
@@ -476,6 +483,7 @@ function populateUplands(scene,shore,encounters){
           if(left)left.rotation.z=-.93-.77*Math.sin(time*10+phase);
           if(right)right.rotation.z=.93+.77*Math.sin(time*10+phase);
         }};
+      if(entry.motion==='perch')a.update=birdBehavior(a,shore,phase);
       model.visible=false;scene.add(model);residents.push(a);encounters.push(a);
     });
   }

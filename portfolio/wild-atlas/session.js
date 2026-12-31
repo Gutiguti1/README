@@ -82,15 +82,23 @@ function createSession(){
   function pause(){
     if(!ready||journal.open||sleeping()||menu.open)return;
     keys.clear();sprintHeld=brisk=false;lastTap=lastPress=null;
-    if(audio)audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.025);
     $('pausedWorld').textContent=world.name;
     report();menu.showModal();
+    audio?.sync();
     $('resumeGame').focus();
+  }
+  function controls(show){
+    $('pauseTitle').textContent=show?'Controls':'Game paused';
+    $('pauseActions').hidden=show;
+    $('controlGuide').hidden=!show;
+    $(show?'backToPause':'showControls').focus({preventScroll:true});
+    menu.scrollTop=0;
   }
   function resume(){
     if(busy)return;
+    if(!$('controlGuide').hidden)return controls(false);
     previous=performance.now();
-    menu.close();canvas.focus({preventScroll:true});
+    menu.close();audio?.sync();canvas.focus({preventScroll:true});
   }
   async function manual(exit){
     if(busy)return;
@@ -109,6 +117,8 @@ function createSession(){
   }
   $('pauseGame').onclick=pause;
   $('resumeGame').onclick=resume;
+  $('showControls').onclick=()=>controls(true);
+  $('backToPause').onclick=()=>controls(false);
   $('saveGame').onclick=()=>manual(false);
   $('exitGame').onclick=()=>manual(true);
   menu.oncancel=e=>{e.preventDefault();resume()};

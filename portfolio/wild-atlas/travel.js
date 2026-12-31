@@ -92,14 +92,14 @@ function chooseBoat(){
   const atSea=beach===openWater,from=docks[beach.island];
   openPage(`<div class="label">${atSea?'Open water':'At the landing'}</div><h2 id="title">${atSea?'Return to shore':'Where to sail?'}</h2>
     <p>${atSea?'Choose a pier, or close to keep exploring.':'Take the sailboat out to look for wildlife or sail straight to another pier.'}</p>
-    <div class="crossings">${atSea?'':`<button id="launch"><svg><use href="#sailboat"/></svg><span>${parkedBoat?'Call sailboat & take the helm':'Take the helm'}
+    <div class="crossings">${atSea?'':`<button id="takeHelm"><svg><use href="#sailboat"/></svg><span>${parkedBoat?'Call sailboat & take the helm':'Take the helm'}
       <small>${parkedBoat?'Bring your sailboat to this pier':'Steer freely · park and get out anywhere'}</small></span><b>→</b></button>`}
     ${docks.filter(d=>d!==from).map(d=>{
       const known=tracks[d.island].filter(r=>discoveries.has(r.id)).map(r=>r.name);
       return `<button data-dock="${d.island}"><svg><use href="#waves"/></svg><span>${d.label}
         <small>${known.join(' · ')||'Uncharted shore'}</small></span><b>→</b></button>`;
     }).join('')}</div>`);
-  if(!atSea)$('launch').onclick=()=>{
+  if(!atSea)$('takeHelm').onclick=()=>{
     journal.close();berthAtPier(from);takeHelm();
   };
   for(const b of journal.querySelectorAll('[data-dock]'))b.onclick=()=>sail(docks[+b.dataset.dock]);
@@ -168,7 +168,7 @@ function enterRegion(r){
   beach=r;
   document.body.classList.toggle('cruising',r===openWater&&exploration.mode!=='kayak');
   $('location-name').textContent=r.name;
-  document.title=`${r.name} · Wild Atlas`;
+  document.title=`${r.name} · ${gameTitle}`;
   $('regionIcon').setAttribute('href',r.inland?'#summit':'#waves');
   if(r.theme){
     if(!swim.visited)swim.visited=new Set();

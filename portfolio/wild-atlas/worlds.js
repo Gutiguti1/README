@@ -61,7 +61,7 @@ const worldStorage=(()=>{
       }
     });
   }
-  function choose(){
+  function choose(onPlay){
     return new Promise(resolve=>{
       let worlds=[],legacy=[],busy=false;
       const error=text=>{
@@ -76,6 +76,7 @@ const worldStorage=(()=>{
       }
       async function play(world,create=false){
         if(busy)return;
+        onPlay?.();
         busy=true;
         try{
           const records=create?[]:world.importing?legacy:
