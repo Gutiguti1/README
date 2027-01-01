@@ -67,20 +67,20 @@
         "report": "In service"
       }
     ],
-    "fetched": 1798750769
+    "fetched": 1798768319
   },
   "sky": {
     "data": {
-      "obsTime": 1798750380,
+      "obsTime": 1798764780,
       "visib": "10+",
-      "cover": "BKN",
+      "cover": "FEW",
       "wxString": null
     },
-    "fetched": 1798750769
+    "fetched": 1798768319
   },
   "storms": {
     "data": [],
-    "fetched": 1798750769
+    "fetched": 1798768319
   },
   "aqi": {
     "data": [
