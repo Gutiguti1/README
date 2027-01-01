@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T13:21:32Z",
+ "generated_at": "2027-01-01T13:51:52Z",
  "as_of": null,
  "window_days": 14,
  "baseline": false,
@@ -16,7 +16,7 @@
    "name": "EUR-Lex / Cellar SPARQL: pending Commission proposals",
    "url": "https://publications.europa.eu/webapi/rdf/sparql",
    "ok": true,
-   "count": 1
+   "count": 3
   },
   {
    "key": "ep-oeil",
@@ -487,7 +487,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-18T11:30:37Z",
    "last_changed": "2026-12-18T11:30:37Z",
-   "change": "new",
+   "change": null,
    "hash": "74a2413af7909cec",
    "source_key": "news-env"
   },
@@ -505,7 +505,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-18T11:30:37Z",
    "last_changed": "2026-12-18T11:30:37Z",
-   "change": "new",
+   "change": null,
    "hash": "9f010265d56b5d2b",
    "source_key": "news-env"
   },
@@ -523,7 +523,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-18T11:30:37Z",
    "last_changed": "2026-12-18T11:30:37Z",
-   "change": "new",
+   "change": null,
    "hash": "f56dd002aa0c1cab",
    "source_key": "news-env"
   },
@@ -541,7 +541,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-18T11:30:37Z",
    "last_changed": "2026-12-18T11:30:37Z",
-   "change": "new",
+   "change": null,
    "hash": "3af6d7d879aa8e4e",
    "source_key": "news-env"
   },
@@ -667,7 +667,7 @@
    "procedure_url": null,
    "first_seen": "2026-12-18T11:30:37Z",
    "last_changed": "2026-12-18T11:30:37Z",
-   "change": "new",
+   "change": null,
    "hash": "efcc1d7528646147",
    "source_key": "eurlex-acts"
   },
@@ -742,7 +742,7 @@
    "procedure_url": null,
    "first_seen": "2026-11-13T06:00:00Z",
    "last_changed": "2026-12-18T11:30:37Z",
-   "change": "updated",
+   "change": null,
    "hash": "1138e5cd14db38e4",
    "source_key": "eurlex-acts"
   },
@@ -3586,6 +3586,26 @@
    "source_key": "eurlex-acts"
   },
   {
+   "id": "eurlex:52025PC0943",
+   "title": "Proposal to amend the ESG Ratings Regulation, European Green Bonds Regulation",
+   "official_title": "COM(2025) 943",
+   "summary": "Commission proposal COM(2025) 943 amending Regulations (EU) No 1095/2010, No 648/2012, No 600/2014, No 909/2014, 2015/2365, 2019/1156, 2021/23, 2022/858, 2023/1114, No 1060/2009, 2016/1011, 2017/2402, 2023/2631 and 2024/3005 as regards the further development of capital market…",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0943",
+   "date": "2025-12-04",
+   "jurisdiction": "EU",
+   "topic": "finance",
+   "status": "proposed",
+   "tags": [],
+   "procedure": "2025/0383(COD)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0383(COD)",
+   "first_seen": "2027-01-01T13:51:52Z",
+   "last_changed": "2027-01-01T13:51:52Z",
+   "change": "new",
+   "hash": "e65b17952b39a7e1",
+   "source_key": "eurlex-proposals"
+  },
+  {
    "id": "nim:66b0d405-8a57-44b7-91e7-f9a310b2bae0",
    "title": "Energieregeling",
    "summary": "Dutch measure transposing the Energy Efficiency Directive, published in Staatscourant (37730) on 19 November 2025.",
@@ -3860,6 +3880,28 @@
    "change": null,
    "hash": "49a6aff87215dcb3",
    "source_key": "eurlex-acts"
+  },
+  {
+   "id": "eurlex:52025PC0565",
+   "title": "Proposal to amend the Social Climate Fund",
+   "official_title": "COM(2025) 565",
+   "summary": "Commission proposal COM(2025) 565 establishing the European Fund for economic, social and territorial cohesion, agriculture and rural, fisheries and maritime, prosperity and security for the period 2028-2034 and amending Regulation (EU) 2023/955 and Regulation (EU, Euratom)…",
+   "source": "EUR-Lex (Commission proposals)",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0565",
+   "date": "2025-07-16",
+   "jurisdiction": "EU",
+   "topic": "emissions",
+   "status": "proposed",
+   "tags": [
+    "Fit for 55"
+   ],
+   "procedure": "2025/0240(COD)",
+   "procedure_url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0240(COD)",
+   "first_seen": "2027-01-01T13:51:52Z",
+   "last_changed": "2027-01-01T13:51:52Z",
+   "change": "new",
+   "hash": "2f3ce205c30ad586",
+   "source_key": "eurlex-proposals"
   },
   {
    "id": "eurlex:32025R1416",
